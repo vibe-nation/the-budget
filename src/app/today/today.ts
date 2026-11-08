@@ -8,14 +8,18 @@ import { CURRENCIES, Currency, MAGNITUDES, Magnitude, MoneyView, readStoredMoney
 import { ChartSeries, TodayData } from '../charts/timeline/timeline.model';
 import { NavSlot } from '../navigation/nav-slot';
 import {
+  SourceLink,
   TodayRow,
+  barPercent,
   daysInYear,
   formatAmount,
+  formatYearAmount,
+  fullCitation,
   perDay,
+  perMonth,
   readTodayMagnitude,
-  sourceHref,
   sourceLabel,
-  sourceTitle,
+  sourceLinks,
   storeTodayMagnitude,
   toTodayRows,
   todayTotal,
@@ -25,26 +29,39 @@ const TODAY_URL = 'data/today.json';
 
 /** One row of the table, everything already formatted. */
 interface TodayCell {
+  /** By position, as a name won't do for an element id. Rows keep their order when the view changes. */
+  readonly id: string;
   readonly name: string;
   readonly abbr?: string;
   readonly daily: string;
+  readonly monthly: string;
   readonly total: string;
+  readonly barPercent: number;
   readonly sourceLabel: string;
-  readonly sourceHref: string;
-  readonly sourceTitle: string;
+  readonly citations: readonly { readonly text: string; readonly links: readonly SourceLink[] }[];
   readonly parts: readonly TodayCell[];
 }
 
-function toCell(row: TodayRow, year: number, money: MoneyView): TodayCell {
+interface TableView {
+  readonly year: number;
+  readonly money: MoneyView;
+  /** The amount a full-width bar stands for. */
+  readonly largest: number;
+}
+
+function toCell(row: TodayRow, view: TableView, id: string): TodayCell {
+  const { year, money, largest } = view;
   return {
+    id,
     name: row.name,
     abbr: row.abbr,
     daily: formatAmount(perDay(row.amount, year), money),
-    total: formatAmount(row.amount, money),
+    monthly: formatAmount(perMonth(row.amount), money),
+    total: formatYearAmount(row.amount, money),
+    barPercent: barPercent(row.amount, largest),
     sourceLabel: sourceLabel(row),
-    sourceHref: sourceHref(row.source),
-    sourceTitle: sourceTitle(row.source),
-    parts: row.parts.map((part) => toCell(part, year, money)),
+    citations: row.sources.map((source) => ({ text: fullCitation(source), links: sourceLinks(source) })),
+    parts: row.parts.map((part, index) => toCell(part, view, `${id}-${index}`)),
   };
 }
 
@@ -76,18 +93,28 @@ export class Today {
 
   protected readonly cells = computed<readonly TodayCell[]>(() => {
     const data = this.data();
-    return data ? data.rows.map((row) => toCell(row, data.year, this.money())) : [];
+    if (!data) return [];
+    /* The rows come largest first. */
+    const view: TableView = { year: data.year, money: this.money(), largest: data.rows[0]?.amount ?? 0 };
+    return data.rows.map((row, index) => toCell(row, view, `today-source-${index}`));
   });
 
   protected readonly total = computed(() => {
     const data = this.data();
     if (!data?.rows.length) return null;
     const amount = todayTotal(data.rows);
-    return { daily: formatAmount(perDay(amount, data.year), this.money()), total: formatAmount(amount, this.money()) };
+    return {
+      daily: formatAmount(perDay(amount, data.year), this.money()),
+      monthly: formatAmount(perMonth(amount), this.money()),
+      total: formatYearAmount(amount, this.money()),
+    };
   });
 
   /** The act most rows cite, which the note names once so the rows need not. */
-  protected readonly law = computed(() => this.data()?.rows.find((row) => !row.lawShort)?.source ?? null);
+  protected readonly law = computed(() => this.data()?.rows.find((row) => !row.lawShort)?.sources[0] ?? null);
+
+  /** The ids of the rows whose full source is showing. */
+  protected readonly openSources = signal<ReadonlySet<string>>(new Set());
 
   constructor() {
     effect((onCleanup) => {
@@ -102,6 +129,21 @@ export class Today {
       next: ({ today, charts }) => this.data.set({ year: today.year, rows: toTodayRows(today, charts) }),
       error: (err) => this.error.set(`Данните не можаха да се заредят (${err?.status ?? 'мрежова грешка'}).`),
     });
+  }
+
+  protected toggleSource(id: string): void {
+    this.openSources.update((open) => {
+      const next = new Set(open);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }
+
+  /** The mouse's shortcut. The source button stays the way in for the keyboard and screen readers. */
+  protected toggleFromRow(id: string): void {
+    /* Dragging across a figure to copy it also ends in a click. */
+    if (window.getSelection()?.isCollapsed === false) return;
+    this.toggleSource(id);
   }
 
   protected setCurrency(currency: Currency): void {

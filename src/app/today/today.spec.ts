@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { LawCitation, TodayData } from '../charts/timeline/timeline.model';
 import { NavSlot } from '../navigation/nav-slot';
@@ -48,22 +48,43 @@ describe('Today', () => {
 
   afterEach(() => http.verify());
 
-  async function open(): Promise<HTMLElement> {
+  async function open(today: TodayData = data): Promise<HTMLElement> {
     const fixture = TestBed.createComponent(Today);
     await fixture.whenStable();
-    http.expectOne('data/today.json').flush(data);
+    http.expectOne('data/today.json').flush(today);
     http.expectOne('data/charts.json').flush([]);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('shows the year total and the daily amount with the source linked to its page', async () => {
+  it('shows the year total, the monthly and daily amounts and a short source', async () => {
     const page = await open();
 
     expect(text(page.querySelector('h1'))).toBe('Бюджетът през 2026 г.');
+    expect([...page.querySelectorAll('thead th')].map(text)).toEqual(['Институция', 'На ден', 'На месец', 'За 2026 г.', 'Източник']);
     const cells = [...page.querySelectorAll('tbody tr:first-child > *')].map(text);
-    expect(cells).toEqual(['Министерство на вътрешните работи МВР', '1 000 €', '365 000 €', 'чл. 12, ал. 1 · стр. 14']);
-    expect(page.querySelector('tbody a')?.getAttribute('href')).toBe('https://minfin.example/law.pdf#page=14');
+    expect(cells).toEqual(['Министерство на вътрешните работи МВР', '1 000 €', '30 417 €', '365 000 €', 'чл. 12, ал. 1']);
+  });
+
+  it('draws every row and part to one scale, with no bar for the total', async () => {
+    const page = await open({
+      year: 2026,
+      entries: [
+        { name: 'Голяма', value: 400, sources: [source], parts: [{ name: 'Част', value: 100, sources: [source] }] },
+        { name: 'Малка', value: 200, sources: [source] },
+      ],
+    });
+
+    const lengths = [...page.querySelectorAll<HTMLElement>('tbody .today-bar')].map((bar) => bar.style.getPropertyValue('--today-bar'));
+    expect(lengths).toEqual(['100', '25', '50']);
+    expect(page.querySelector('tfoot .today-bar')).toBeNull();
+  });
+
+  it('hides the bars from assistive technology, as the row states the amount', async () => {
+    const page = await open();
+
+    expect(page.querySelector('.today-bar-row')?.getAttribute('aria-hidden')).toBe('true');
+    expect(page.querySelector('.today-bar-row td')?.getAttribute('colspan')).toBe(String(page.querySelectorAll('thead th').length));
   });
 
   it('names the law once, in the note under the table', async () => {
@@ -74,10 +95,108 @@ describe('Today', () => {
     );
   });
 
-  it('marks the source link as leading off the site', async () => {
-    const page = await open();
+  describe('the full source', () => {
+    const toggle = (page: HTMLElement) => page.querySelector<HTMLButtonElement>('.today-source-toggle')!;
 
-    expect(page.querySelector('.today-source a svg')?.getAttribute('aria-hidden')).toBe('true');
+    const rowCell = (page: HTMLElement) => page.querySelector<HTMLElement>('tbody tr:first-child .today-num')!;
+
+    async function click(target: HTMLElement): Promise<void> {
+      target.click();
+      await TestBed.inject(ApplicationRef).whenStable();
+    }
+
+    it('stays hidden until asked for', async () => {
+      const page = await open();
+
+      expect(toggle(page).getAttribute('aria-expanded')).toBe('false');
+      expect(page.querySelector('.today-detail')).toBeNull();
+    });
+
+    it('opens under its row across the whole table, with the full citation and links', async () => {
+      const page = await open();
+
+      await click(toggle(page));
+
+      const detail = page.querySelector('tbody tr:first-child + .today-bar-row + .today-detail')!;
+      expect(text(detail)).toContain('Закон за държавния бюджет на Република България за 2026 г., ДВ, бр. 69 от 31.07.2026 г., стр. 14, чл. 12, ал. 1');
+      expect(detail.querySelector('td')?.getAttribute('colspan')).toBe(String(page.querySelectorAll('thead th').length));
+      expect([...detail.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+        'https://dv.example/act',
+        'https://minfin.example/law.pdf#page=14',
+      ]);
+    });
+
+    it('tells assistive technology what it opened', async () => {
+      const page = await open();
+
+      await click(toggle(page));
+
+      expect(toggle(page).getAttribute('aria-expanded')).toBe('true');
+      expect(toggle(page).getAttribute('aria-controls')).toBe(page.querySelector('.today-detail')?.id);
+    });
+
+    it('marks its links as leading off the site', async () => {
+      const page = await open();
+
+      await click(toggle(page));
+
+      expect(page.querySelector('.today-citation-links a svg')?.getAttribute('aria-hidden')).toBe('true');
+    });
+
+    it('closes on a second click', async () => {
+      const page = await open();
+
+      await click(toggle(page));
+      await click(toggle(page));
+
+      expect(page.querySelector('.today-detail')).toBeNull();
+    });
+
+    it('opens and closes on a click anywhere in the row', async () => {
+      const page = await open();
+
+      await click(rowCell(page));
+      expect(page.querySelector('.today-detail')).not.toBeNull();
+
+      await click(rowCell(page));
+      expect(page.querySelector('.today-detail')).toBeNull();
+    });
+
+    it('toggles once for a click on the button, which is inside the row', async () => {
+      const page = await open();
+
+      await click(toggle(page));
+
+      expect(toggle(page).getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('stays open on a click inside the citation, so it can be selected', async () => {
+      const page = await open();
+
+      await click(toggle(page));
+      await click(page.querySelector<HTMLElement>('.today-citations li')!);
+
+      expect(page.querySelector('.today-detail')).not.toBeNull();
+    });
+
+    it('leaves the row alone when the click ends a text selection', async () => {
+      const page = await open();
+      const selection = vi.spyOn(window, 'getSelection').mockReturnValue({ isCollapsed: false } as Selection);
+
+      await click(rowCell(page));
+      selection.mockRestore();
+
+      expect(page.querySelector('.today-detail')).toBeNull();
+    });
+
+    it('stays open when the reader changes the scale', async () => {
+      const page = await open();
+
+      await click(toggle(page));
+      await click([...toolbar().querySelectorAll('button')].find((candidate) => text(candidate) === 'хил')!);
+
+      expect(page.querySelector('.today-detail')).not.toBeNull();
+    });
   });
 
   function toolbar(): HTMLElement {
@@ -101,15 +220,15 @@ describe('Today', () => {
     await TestBed.inject(ApplicationRef).whenStable();
 
     const cells = [...page.querySelectorAll('tbody tr:first-child > td')].map(text);
-    expect(cells.slice(0, 2)).toEqual(['1,00 хил. €', '365,00 хил. €']);
+    expect(cells.slice(0, 3)).toEqual(['1,00 хил. €', '30,42 хил. €', '365 хил. €']);
     expect(localStorage.getItem('the-budget.money')).toBeNull();
   });
 
-  it('closes the table with the total for the year and per day', async () => {
+  it('closes the table with the total for the year, per month and per day', async () => {
     const page = await open();
 
     const cells = [...page.querySelectorAll('tfoot tr > *')].map(text);
-    expect(cells).toEqual(['Общо за показаните институции', '1 000 €', '365 000 €', '']);
+    expect(cells).toEqual(['Общо', '1 000 €', '30 417 €', '365 000 €', '']);
   });
 
   it('says that the total is not the whole state budget', async () => {

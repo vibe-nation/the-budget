@@ -30,25 +30,62 @@
   </div>
 </ng-template>
 
-<ng-template #row let-cell>
-  <th scope="row" class="today-name">
-    {{ cell.name }}
-    @if (cell.abbr) {
-      <span class="today-abbr">{{ cell.abbr }}</span>
-    }
-  </th>
-  <td class="today-num">{{ cell.daily }}</td>
-  <td class="today-num">{{ cell.total }}</td>
-  <td class="today-source">
-    <a [href]="cell.sourceHref" [title]="cell.sourceTitle" target="_blank" rel="noopener"
-      >{{ cell.sourceLabel }}
-      <svg class="today-external" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M15 3h6v6" />
-        <path d="M10 14 21 3" />
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      </svg>
-    </a>
-  </td>
+<ng-template #row let-cell let-isPart="isPart">
+  @let isOpen = openSources().has(cell.id);
+  <tr class="today-row" [class.today-part]="isPart" (click)="toggleFromRow(cell.id)">
+    <th scope="row" class="today-name">
+      {{ cell.name }}
+      @if (cell.abbr) {
+        <span class="today-abbr">{{ cell.abbr }}</span>
+      }
+    </th>
+    <td class="today-num">{{ cell.daily }}</td>
+    <td class="today-num">{{ cell.monthly }}</td>
+    <td class="today-num">{{ cell.total }}</td>
+    <td class="today-source">
+      <button
+        type="button"
+        class="today-source-toggle"
+        [attr.aria-expanded]="isOpen"
+        [attr.aria-controls]="isOpen ? cell.id : null"
+        [title]="isOpen ? 'Скрий пълния източник' : 'Покажи пълния източник'"
+        (click)="toggleSource(cell.id); $event.stopPropagation()"
+      >
+        {{ cell.sourceLabel }}
+        <svg class="today-chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+    </td>
+  </tr>
+  <tr class="today-bar-row" [class.today-part]="isPart" aria-hidden="true">
+    <td colspan="5"><span class="today-bar" [style.--today-bar]="cell.barPercent"></span></td>
+  </tr>
+  @if (isOpen) {
+    <tr class="today-detail" [id]="cell.id">
+      <td colspan="5">
+        <ul class="today-citations">
+          @for (citation of cell.citations; track citation.text) {
+            <li>
+              {{ citation.text }}
+              <span class="today-citation-links">
+                @for (link of citation.links; track link.href) {
+                  <a [href]="link.href" target="_blank" rel="noopener"
+                    >{{ link.label }}
+                    <svg class="today-external" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M15 3h6v6" />
+                      <path d="M10 14 21 3" />
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    </svg>
+                  </a>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </td>
+    </tr>
+  }
 </ng-template>
 
 <div class="today">
@@ -58,7 +95,7 @@
     <h1>Бюджетът през {{ year }} г.</h1>
     <p class="today-lead">
       Колко получава всяка институция по приетия закон за {{ year }} г., за годината и средно на
-      ден.
+      месец и на ден.
     </p>
 
     <div
@@ -72,33 +109,31 @@
           <tr>
             <th scope="col">Институция</th>
             <th scope="col" class="today-num">На ден</th>
+            <th scope="col" class="today-num">На месец</th>
             <th scope="col" class="today-num">За {{ year }} г.</th>
             <th scope="col">Източник</th>
           </tr>
         </thead>
         @for (cell of cells(); track cell.name) {
           <tbody>
-            <tr>
+            <ng-container
+              [ngTemplateOutlet]="row"
+              [ngTemplateOutletContext]="{ $implicit: cell }"
+            />
+            @for (part of cell.parts; track part.name) {
               <ng-container
                 [ngTemplateOutlet]="row"
-                [ngTemplateOutletContext]="{ $implicit: cell }"
+                [ngTemplateOutletContext]="{ $implicit: part, isPart: true }"
               />
-            </tr>
-            @for (part of cell.parts; track part.name) {
-              <tr class="today-part">
-                <ng-container
-                  [ngTemplateOutlet]="row"
-                  [ngTemplateOutletContext]="{ $implicit: part }"
-                />
-              </tr>
             }
           </tbody>
         }
         @if (total(); as total) {
           <tfoot>
             <tr>
-              <th scope="row" class="today-name">Общо за показаните институции</th>
+              <th scope="row" class="today-name">Общо</th>
               <td class="today-num">{{ total.daily }}</td>
+              <td class="today-num">{{ total.monthly }}</td>
               <td class="today-num">{{ total.total }}</td>
               <td></td>
             </tr>
@@ -121,8 +156,9 @@
       }
       „Общо“ е сборът на институциите в таблицата, а не целият държавен бюджет. Допълнителните
       средства, отпуснати през годината с постановления на Министерския съвет, не са включени. „На
-      ден“ е годишната сума, разделена на {{ days() }} дни. Левовете са по фиксирания курс 1 евро =
-      1,95583 лв.
+      месец“ е годишната сума, разделена на 12, а „На ден“ — на {{ days() }} дни. Левовете са по
+      фиксирания курс 1 евро = 1,95583 лв. Чертите под редовете показват годишните суми в един
+      мащаб.
     </p>
   }
 </div>

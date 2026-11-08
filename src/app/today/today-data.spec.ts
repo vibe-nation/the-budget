@@ -10,6 +10,7 @@ import { TodayRow, toTodayRows } from './today-table';
 const data = today as unknown as TodayData;
 const rows = toTodayRows(data, charts as unknown as ChartSeries[]);
 const everyRow: readonly TodayRow[] = rows.flatMap((row) => [row, ...row.parts]);
+const everyCitation = everyRow.flatMap(({ name, amount, sources }) => sources.map((source) => ({ name, amount, source })));
 
 describe('public/data/today.json', () => {
   it('resolves every institution and part to a figure', () => {
@@ -21,14 +22,14 @@ describe('public/data/today.json', () => {
   });
 
   it('cites, for each figure, the amount the law prints', () => {
-    for (const { name, amount, source } of everyRow) {
+    for (const { name, amount, source } of everyCitation) {
       expect(source.amountUnit, name).toBe('хил. евро');
       expect(Math.round(source.amount * 1000), name).toBe(Math.round(amount));
     }
   });
 
   it('places each figure at an article, row, column and page', () => {
-    for (const { name, source } of everyRow) {
+    for (const { name, source } of everyCitation) {
       expect(source.article, name).toBeTruthy();
       expect(source.row, name).toBeTruthy();
       expect(source.column, name).toBeTruthy();

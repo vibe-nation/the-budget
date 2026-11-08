@@ -32,6 +32,7 @@ h1 {
 /* The table keeps its columns on a phone and scrolls inside this box, not the page. */
 .today-scroll {
   overflow-x: auto;
+  container-type: inline-size;
 }
 
 .today-scroll:focus-visible {
@@ -41,15 +42,15 @@ h1 {
 
 .today-table {
   width: 100%;
-  min-width: 44rem;
+  min-width: 50rem;
   border-collapse: collapse;
   font-size: 17px;
-  line-height: 1.35;
+  line-height: 1.5;
 }
 
 .today-table thead th {
   padding: 0.15rem 0.5rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink-5);
   font-size: 16px;
   font-weight: 600;
   text-align: left;
@@ -57,9 +58,47 @@ h1 {
 
 .today-table td,
 .today-table tbody th {
-  padding: 0.1rem 0.5rem;
-  border-bottom: 1px solid var(--border);
+  padding: 0.1rem 0.5rem 0.35rem;
   vertical-align: baseline;
+}
+
+/* The rule under a row is its amount, thickened along the hairline as far as the figure
+   reaches. It stands in the row's bottom padding, clear of the text: touching the letters,
+   a short bar reads as an underlined word. */
+.today-table .today-bar-row td {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Measured against the visible box, not the table: on a phone the table is wider than the
+   screen and the longest bars would all look full. The floor keeps the smallest bodies
+   visible, as at scale they would be under a pixel. */
+.today-bar {
+  position: sticky;
+  inset-inline-start: 0;
+  display: block;
+  width: calc(var(--today-bar) * 1cqi);
+  height: 3px;
+  min-width: 2px;
+  margin-top: -3px;
+  border-radius: 0 2px 2px 0;
+  background-color: var(--ink);
+}
+
+.today-bar-row.today-part .today-bar {
+  height: 2px;
+  margin-top: -2px;
+}
+
+.today-row {
+  cursor: pointer;
+}
+
+/* Only where a pointer can hover: a tap on a phone would leave the row lit. */
+@media (hover: hover) {
+  .today-table tbody tr:not(.today-detail):hover {
+    background-color: var(--surface-3);
+  }
 }
 
 /* One line per row on a laptop, so the whole table fits its screen. Only a name may wrap
@@ -82,10 +121,6 @@ h1 {
   white-space: nowrap;
 }
 
-.today-table td.today-num {
-  font-weight: 600;
-}
-
 .today-table tfoot th,
 .today-table tfoot td {
   padding-block: 0.2rem;
@@ -98,23 +133,20 @@ h1 {
   padding-inline-start: 0;
 }
 
-.today-table tfoot td {
-  border-bottom: 0;
-}
-
 .today-name {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 400;
   text-align: left;
 }
 
 .today-abbr {
   margin-inline-start: 0.35rem;
+  color: var(--ink-3);
   font-size: 16px;
-  font-weight: 400;
 }
 
 .today-source {
+  color: var(--ink-3);
   font-size: 16px;
 }
 
@@ -130,26 +162,96 @@ h1 {
   stroke-linejoin: round;
 }
 
-.today-source a,
+.today-citation-links a,
 .today-note a {
   color: inherit;
   text-underline-offset: 2px;
 }
 
-.today-source a:hover,
+.today-citation-links a:hover,
 .today-note a:hover {
   text-decoration-thickness: 2px;
+}
+
+.today-source-toggle {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.today-source-toggle:hover {
+  text-decoration-line: underline;
+}
+
+.today-source-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.today-chevron {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.today-source-toggle[aria-expanded='true'] .today-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .today-chevron {
+    transition: transform 140ms ease;
+  }
+}
+
+/* More specific than the one-line rule for laptops: a citation is long and has to wrap. */
+.today-table .today-detail td {
+  padding: 0.35rem 0.5rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+/* On a phone the table is wider than its box. Held to the box's width and pinned to its edge,
+   the citation can be read wherever the table is scrolled to. */
+.today-citations {
+  position: sticky;
+  inset-inline-start: 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+  max-width: calc(100cqi - 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.today-citation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .today-table .today-part .today-name {
   padding-inline-start: 1.25rem;
   font-size: 16px;
-  font-weight: 400;
 }
 
 .today-table .today-part td.today-num {
   font-size: 16px;
-  font-weight: 400;
 }
 
 .today-note {

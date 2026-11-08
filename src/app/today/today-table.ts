@@ -8,8 +8,15 @@ export interface TodayRow {
   readonly abbr?: string;
   readonly lawShort?: string;
   readonly amount: number;
-  readonly source: LawCitation;
+  /** Never empty. The first is the one the row's short label names. */
+  readonly sources: readonly LawCitation[];
   readonly parts: readonly TodayRow[];
+}
+
+/** A link out to where a citation can be checked. */
+export interface SourceLink {
+  readonly label: string;
+  readonly href: string;
 }
 
 const CURRENCY_MARK: Readonly<Record<Currency, string>> = { EUR: '€', BGN: 'лв.' };
@@ -19,6 +26,7 @@ const CURRENCY_MARK: Readonly<Record<Currency, string>> = { EUR: '€', BGN: 'л
 const GROUPED = { useGrouping: 'always' as unknown as boolean };
 const wholeNumber = new Intl.NumberFormat('bg-BG', { maximumFractionDigits: 0, ...GROUPED });
 const scaledNumber = new Intl.NumberFormat('bg-BG', { minimumFractionDigits: 2, maximumFractionDigits: 2, ...GROUPED });
+const trimmedNumber = new Intl.NumberFormat('bg-BG', { maximumFractionDigits: 2, ...GROUPED });
 
 /* Its own key, not the chart's: the chart opens in billions, where most daily amounts here would round away. */
 const MAGNITUDE_STORAGE_KEY = 'the-budget.today-magnitude';
@@ -42,14 +50,13 @@ export function storeTodayMagnitude(magnitude: Magnitude): void {
   }
 }
 
-function figureOf(entry: TodayEntry, charts: readonly ChartSeries[], year: number): Pick<TodayRow, 'amount' | 'source'> | null {
-  if (!('series' in entry)) return entry.sources[0] ? { amount: entry.value, source: entry.sources[0] } : null;
+function figureOf(entry: TodayEntry, charts: readonly ChartSeries[], year: number): Pick<TodayRow, 'amount' | 'sources'> | null {
+  if (!('series' in entry)) return entry.sources.length ? { amount: entry.value, sources: entry.sources } : null;
 
   const chart = charts.find(({ id }) => id === entry.series);
   const point = chart?.data.find(({ date }) => date === `${year}-12-31`);
-  const source = point?.sources?.[0];
-  if (!chart || !point || !source) return null;
-  return { amount: convertMoney(point.value, chart.unit, { currency: 'EUR', magnitude: 1 }), source };
+  if (!chart || !point?.sources?.length) return null;
+  return { amount: convertMoney(point.value, chart.unit, { currency: 'EUR', magnitude: 1 }), sources: point.sources };
 }
 
 function toRows(entries: readonly TodayEntry[], charts: readonly ChartSeries[], year: number): TodayRow[] {
@@ -75,36 +82,48 @@ export const daysInYear = (year: number) => (new Date(Date.UTC(year, 1, 29)).get
 
 export const perDay = (amount: number, year: number) => amount / daysInYear(year);
 
+export const perMonth = (amount: number) => amount / 12;
+
+/** The length of a row's bar in percent. Parts share the institutions' scale, or the bars could not be compared. */
+export const barPercent = (amount: number, largest: number) => (largest > 0 ? (amount / largest) * 100 : 0);
+
 /* Below this a scaled amount would print as 0,00, which would read as nothing at all. */
 const SMALLEST_SHOWN = 0.005;
 
-function scaledFigure(value: number): string {
-  return value > 0 && value < SMALLEST_SHOWN ? `< ${scaledNumber.format(0.01)}` : scaledNumber.format(value);
-}
-
-/** A euro amount in the reader's view, naming scale and currency: a cell gets read on its own. */
-export function formatAmount(amountEur: number, money: MoneyView): string {
+function formatIn(amountEur: number, money: MoneyView, scaled: Intl.NumberFormat): string {
   const value = convertMoney(amountEur, 'EUR', money);
-  const figure = money.magnitude === 1 ? wholeNumber.format(value) : scaledFigure(value);
+  const tooSmall = value > 0 && value < SMALLEST_SHOWN;
+  const figure = money.magnitude === 1 ? wholeNumber.format(value) : tooSmall ? `< ${scaledNumber.format(0.01)}` : scaled.format(value);
   return `${figure} ${magnitudePrefix(money.magnitude)}${CURRENCY_MARK[money.currency]}`;
 }
 
-/* Short forms, to keep a row on one line. The link's tooltip spells out the full citation. */
-const shortIssue = ({ citation, date }: LawCitation['gazette']) => citation.replace(/ от .*$/, `/${date.slice(0, 4)}`);
-const shortPage = ({ page, actPage }: LawCitation['gazette']) => (page ? `стр. ${page}` : `акт от стр. ${actPage}`);
+/** A euro amount in the reader's view, naming scale and currency: a cell gets read on its own. */
+export const formatAmount = (amountEur: number, money: MoneyView) => formatIn(amountEur, money, scaledNumber);
 
-/** The act is named only when it isn't the one the page's note names. */
-export function sourceLabel({ source, lawShort }: Pick<TodayRow, 'source' | 'lawShort'>): string {
-  const place = lawPlace(source);
-  const page = shortPage(source.gazette);
-  return lawShort ? `${lawShort}, ${place} · ${shortIssue(source.gazette)}, ${page}` : `${place} · ${page}`;
+/** The year's amount, with no zeros after its last digit, so that in thousands it reads as the law prints it: 5 256 677,2. */
+export const formatYearAmount = (amountEur: number, money: MoneyView) => formatIn(amountEur, money, trimmedNumber);
+
+/** Where the figure stands, to keep a row on one line. The act is named only when it isn't the one the page's note names. */
+export function sourceLabel({ sources, lawShort }: Pick<TodayRow, 'sources' | 'lawShort'>): string {
+  const place = lawPlace(sources[0]);
+  return lawShort ? `${lawShort}, ${place}` : place;
 }
 
-/* `#page` opens the published PDF on the figure. The copies in public/budget aren't deployed. */
-export const sourceHref = ({ fileUrl, filePage }: LawCitation) => `${fileUrl}#page=${filePage}`;
+/** Everything needed to find and check the figure, for the row's expanded source. */
+export function fullCitation(source: LawCitation): string {
+  const { title, gazette, annex, row, column, amountUnit } = source;
+  return `${title}, ${gazette.citation}, ${lawPage(gazette)}, ${annex ?? lawPlace(source)}, ред „${row}“, колона „${column}“: ${lawFigure(source)} ${amountUnit}`;
+}
 
-/** Everything needed to find and check the figure, for the link's tooltip. */
-export function sourceTitle(source: LawCitation): string {
-  const { title, gazette, row, column, amountUnit } = source;
-  return `${title}, ${gazette.citation}, ${lawPage(gazette)}, ${lawPlace(source)}, ред „${row}“, колона „${column}“: ${lawFigure(source)} ${amountUnit}`;
+const isPdf = (url: string) => /\.pdf($|[?#])/i.test(url);
+
+/* A law's file is often the gazette page itself, and then it isn't a second link.
+   `#page` opens a published PDF on the figure, which neither gazette link can do. The copies in public/budget aren't deployed. */
+export function sourceLinks({ gazette, fileUrl, filePage }: LawCitation): SourceLink[] {
+  const links = [
+    ...(gazette.actUrl ? [{ label: 'Акт в ДВ', href: gazette.actUrl }] : []),
+    ...(gazette.issueUrl ? [{ label: 'Брой на ДВ', href: gazette.issueUrl }] : []),
+  ];
+  if (links.some(({ href }) => href === fileUrl)) return links;
+  return [...links, isPdf(fileUrl) ? { label: 'PDF на закона', href: `${fileUrl}#page=${filePage}` } : { label: 'Текст на закона', href: fileUrl }];
 }

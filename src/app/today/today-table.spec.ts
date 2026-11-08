@@ -2,13 +2,16 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { ChartSeries, LawCitation, TodayData } from '../charts/timeline/timeline.model';
 import {
+  barPercent,
   daysInYear,
   formatAmount,
+  formatYearAmount,
+  fullCitation,
   perDay,
+  perMonth,
   readTodayMagnitude,
-  sourceHref,
   sourceLabel,
-  sourceTitle,
+  sourceLinks,
   storeTodayMagnitude,
   toTodayRows,
   todayTotal,
@@ -94,6 +97,19 @@ describe('toTodayRows', () => {
   });
 });
 
+describe('the sources of a row', () => {
+  it('keeps every citation of a series figure, not just the first', () => {
+    const data: TodayData = { year: 2026, entries: [{ name: 'Съд', series: 'courts' }] };
+    const first = citation({ paragraph: 1 });
+    const second = citation({ paragraph: 3 });
+    const charts: ChartSeries[] = [
+      { id: 'courts', name: 'courts', unit: 'EUR', data: [{ date: '2026-12-31', value: 5, sources: [first, second] }] },
+    ];
+
+    expect(toTodayRows(data, charts)[0].sources).toEqual([first, second]);
+  });
+});
+
 describe('todayTotal', () => {
   it('adds the institutions without counting their parts again', () => {
     const data: TodayData = {
@@ -122,6 +138,23 @@ describe('perDay', () => {
   });
 });
 
+describe('perMonth', () => {
+  it('divides by twelve', () => {
+    expect(perMonth(1200)).toBe(100);
+  });
+});
+
+describe('barPercent', () => {
+  it('measures an amount against the largest one', () => {
+    expect(barPercent(200, 200)).toBe(100);
+    expect(barPercent(50, 200)).toBe(25);
+  });
+
+  it('draws nothing when there is no amount to measure against', () => {
+    expect(barPercent(0, 0)).toBe(0);
+  });
+});
+
 describe('formatAmount', () => {
   it('prints whole euro with every thousand grouped', () => {
     expect(plain(formatAmount(9964.4, { currency: 'EUR', magnitude: 1 }))).toBe('9 964 €');
@@ -140,6 +173,30 @@ describe('formatAmount', () => {
 
   it('never rounds a small amount down to a zero', () => {
     expect(plain(formatAmount(2879, { currency: 'EUR', magnitude: 1_000_000_000 }))).toBe('< 0,01 млрд. €');
+  });
+});
+
+describe('formatYearAmount', () => {
+  const thousands = { currency: 'EUR', magnitude: 1_000 } as const;
+
+  it('reads in thousands as the law prints it, with no zero after the last digit', () => {
+    expect(plain(formatYearAmount(5_256_677_200, thousands))).toBe('5 256 677,2 хил. €');
+  });
+
+  it('drops the decimals of a round amount', () => {
+    expect(plain(formatYearAmount(762_033_000, thousands))).toBe('762 033 хил. €');
+  });
+
+  it('keeps two decimals where they are not zeros', () => {
+    expect(plain(formatYearAmount(2_115_233_200, { currency: 'EUR', magnitude: 1_000_000_000 }))).toBe('2,12 млрд. €');
+  });
+
+  it('still prints whole units in full', () => {
+    expect(plain(formatYearAmount(5_256_677_200, { currency: 'EUR', magnitude: 1 }))).toBe('5 256 677 200 €');
+  });
+
+  it('never rounds a small amount down to a zero', () => {
+    expect(plain(formatYearAmount(2879, { currency: 'EUR', magnitude: 1_000_000_000 }))).toBe('< 0,01 млрд. €');
   });
 });
 
@@ -164,39 +221,54 @@ describe('the stored scale', () => {
 });
 
 describe('the source of a row', () => {
-  it('gives the article and page of the state budget act', () => {
-    expect(sourceLabel({ source: citation() })).toBe('чл. 12, ал. 1 · стр. 14');
+  it('names only where the figure stands in the state budget act', () => {
+    expect(sourceLabel({ sources: [citation()] })).toBe('чл. 12, ал. 1');
   });
 
-  it('names a different law and its gazette issue', () => {
-    const source = citation({
-      article: 1,
-      paragraph: 2,
-      gazette: {
-        citation: 'ДВ, бр. 68 от 28.07.2026 г.',
-        date: '2026-07-28',
-        page: null,
-        actPage: 34,
-        actUrl: 'https://dv.example/nzok',
-        issueUrl: null,
-      },
-    });
+  it('names the law too when it is a different one', () => {
+    expect(sourceLabel({ sources: [citation({ article: 1, paragraph: 2 })], lawShort: 'ЗБНЗОК' })).toBe('ЗБНЗОК, чл. 1, ал. 2');
+  });
 
-    expect(sourceLabel({ source, lawShort: 'ЗБНЗОК' })).toBe(
-      'ЗБНЗОК, чл. 1, ал. 2 · ДВ, бр. 68/2026, акт от стр. 34',
+  it('spells out the act, gazette, place, row, column and printed amount', () => {
+    expect(plain(fullCitation(citation()))).toBe(
+      'Закон за държавния бюджет на Република България за 2026 г., ДВ, бр. 69 от 31.07.2026 г., стр. 14, чл. 12, ал. 1, ред „II. РАЗХОДИ“, колона „Сума“: 2 115 233,2 хил. евро',
     );
   });
 
-  it('links to the published law, opened on the page', () => {
-    expect(sourceHref(citation())).toBe('https://minfin.example/law.pdf#page=14');
+  it('places a figure in an annex by the annex, and falls back to where the act starts', () => {
+    const source = citation({
+      annex: 'Приложение № 2 към чл. 6, ал. 3',
+      gazette: { ...citation().gazette, page: null, actPage: 34 },
+    });
+
+    expect(plain(fullCitation(source))).toContain('актът започва на стр. 34, Приложение № 2 към чл. 6, ал. 3, ред');
   });
 
-  it('spells out the row, column and printed amount', () => {
-    const title = plain(sourceTitle(citation()));
+  it('links to the act and to the published law, opened on the page', () => {
+    expect(sourceLinks(citation())).toEqual([
+      { label: 'Акт в ДВ', href: 'https://dv.example/act' },
+      { label: 'PDF на закона', href: 'https://minfin.example/law.pdf#page=14' },
+    ]);
+  });
 
-    expect(title).toContain('ДВ, бр. 69 от 31.07.2026 г., стр. 14');
-    expect(title).toContain('ред „II. РАЗХОДИ“');
-    expect(title).toContain('колона „Сума“');
-    expect(title).toContain('2 115 233,2 хил. евро');
+  it('links to the gazette issue where the act has no link of its own', () => {
+    const source = citation({ gazette: { ...citation().gazette, actUrl: null, issueUrl: 'https://dv.example/issue' } });
+
+    expect(sourceLinks(source).map((link) => link.href)).toEqual([
+      'https://dv.example/issue',
+      'https://minfin.example/law.pdf#page=14',
+    ]);
+  });
+
+  it('does not repeat a gazette page that is also the file of the law', () => {
+    const source = citation({ fileUrl: 'https://dv.example/act', filePage: 1 });
+
+    expect(sourceLinks(source)).toEqual([{ label: 'Акт в ДВ', href: 'https://dv.example/act' }]);
+  });
+
+  it('does not call a file a PDF when it is not one', () => {
+    const source = citation({ fileUrl: 'https://lex.example/law.html', filePage: 1 });
+
+    expect(sourceLinks(source).at(-1)).toEqual({ label: 'Текст на закона', href: 'https://lex.example/law.html' });
   });
 });
