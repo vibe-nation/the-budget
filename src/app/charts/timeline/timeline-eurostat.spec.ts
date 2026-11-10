@@ -38,28 +38,16 @@ describe('eurostatGuide', () => {
         code: 'D41PAY',
         meaning: 'Разходи за лихви',
       },
-      {
-        dimension: 'Geopolitical entity (reporting)',
-        option: 'Bulgaria',
-        code: 'BG',
-        meaning: 'България',
-      },
-      { dimension: 'Time', option: '1995 – 2025' },
     ]);
   });
 
-  it('prints the months of a monthly series', () => {
-    const chart = byId('inflation-annual-rate');
-    const { date: first } = chart.data[0];
-    const { date: last } = chart.data[chart.data.length - 1];
-    expect(eurostatGuide(chart)!.rows.at(-1)).toEqual({
-      dimension: 'Time',
-      option: `${first.slice(0, 7)} – ${last.slice(0, 7)}`,
-    });
-  });
-
-  it('leaves a point from another dataset out of the years of the series', () => {
-    expect(eurostatGuide(byId('government-debt-eur'))!.rows.at(-1)?.option).toMatch(/ – 2025$/);
+  it('leaves out the country and the years, which are the same for every series', () => {
+    for (const chart of all.filter(isEurostat)) {
+      const dimensions = eurostatGuide(chart)!.rows.map(({ dimension }) => dimension);
+      expect(dimensions, chart.id).not.toContain('Geopolitical entity (reporting)');
+      expect(dimensions, chart.id).not.toContain('geo');
+      expect(dimensions, chart.id).not.toContain('Time');
+    }
   });
 
   it('sends a point from another dataset to that dataset', () => {
@@ -75,7 +63,6 @@ describe('eurostatGuide', () => {
       option: 'Quarterly',
       code: 'Q',
     });
-    expect(guide.rows.at(-1)).toEqual({ dimension: 'Time', option: '2026-Q2' });
   });
 
   it('keeps the series directions for a point of its own dataset', () => {

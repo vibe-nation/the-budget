@@ -174,33 +174,42 @@
         <span class="dcb-section-title-rule"></span>
       </h4>
 
-      <p class="dcb-eurostat-intro">
-        @if (guide.preset) {
-          <a [href]="guide.url" target="_blank" rel="noopener">{{ guide.dataset }}</a>
-          се отваря с тези настройки. Ако видиш други, ги избери в „Customise your dataset“:
-        } @else {
+      <!-- A saved view's link is the source's own, so it needs no words here. -->
+      @if (!guide.preset) {
+        <p class="dcb-eurostat-intro">
           Евростат отваря таблицата с други настройки. Отвори
           <a [href]="guide.url" target="_blank" rel="noopener">{{ guide.dataset }}</a>
           и в „Customise your dataset“ избери:
-        }
-      </p>
+        </p>
+      }
 
-      <dl class="dcb-eurostat-list">
-        @for (row of guide.rows; track row.dimension) {
-          <div class="dcb-eurostat-row">
-            <dt>{{ row.dimension }}</dt>
-            <dd>
-              <strong>{{ row.option }}</strong>
-              @if (row.code) {
-                <code>{{ row.code }}</code>
-              }
-              @if (row.meaning) {
-                <span class="dcb-eurostat-meaning">{{ row.meaning }}</span>
-              }
-            </dd>
-          </div>
-        }
-      </dl>
+      <table class="dcb-eurostat-table">
+        <thead>
+          <tr>
+            <th scope="col">Поле</th>
+            <th scope="col">Избери</th>
+            <th scope="col">Код</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of guide.rows; track row.dimension) {
+            <tr>
+              <th scope="row" class="dcb-eurostat-dimension">{{ row.dimension }}</th>
+              <td>
+                <span class="dcb-eurostat-option">{{ row.option }}</span>
+                @if (row.meaning) {
+                  <span class="dcb-eurostat-meaning">{{ row.meaning }}</span>
+                }
+              </td>
+              <td class="dcb-eurostat-code">
+                @if (row.code) {
+                  <code>{{ row.code }}</code>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
     </section>
   }
 

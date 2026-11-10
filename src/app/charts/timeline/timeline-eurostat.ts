@@ -12,11 +12,16 @@ const DIMENSION_NAMES: Readonly<Record<string, string>> = {
   unit: 'Unit of measure',
   sector: 'Sector',
   na_item: 'National accounts indicator (ESA 2010)',
-  geo: 'Geopolitical entity (reporting)',
   age: 'Age class',
   statinfo: 'Statistical information',
   coicop18: 'Classification of individual consumption by purpose (COICOP) - 2018',
 };
+
+/**
+ * Dimensions left out of the directions: every series is Bulgaria's, and the years show on the
+ * chart, so naming them only takes room.
+ */
+const GENERIC = new Set(['geo']);
 
 const QUARTERLY: DatasetOption = { code: 'Q', label: { en: 'Quarterly', bg: 'Тримесечно' } };
 
@@ -28,16 +33,6 @@ function optionRow(dimension: string, { code, label }: DatasetOption): EurostatR
     code,
     ...(label?.bg ? { meaning: label.bg } : {}),
   };
-}
-
-/** The years or months the series takes from its own dataset, as Eurostat prints them. */
-function seriesPeriod({ data, dataset }: ChartSeries): string {
-  const period = (date: string) =>
-    date.slice(0, dataset?.selection?.['freq']?.code === 'M' ? 7 : 4);
-  const own = data.filter((point) => !point.dataset);
-  if (!own.length) return '';
-  const [first, last] = [period(own[0].date), period(own[own.length - 1].date)];
-  return first === last ? first : `${first} – ${last}`;
 }
 
 /**
@@ -54,15 +49,11 @@ export function eurostatGuide(
   const url = chart.sources?.find(({ dataset_id }) => dataset_id === dataset)?.url[0];
   if (!selection || !dataset || !url?.includes('ec.europa.eu/eurostat')) return undefined;
 
-  const period = point?.dataset?.period ?? seriesPeriod(chart);
   const quarterly = /Q\d$/.test(point?.dataset?.period ?? '');
-  const rows = Object.entries(selection).map(([dimension, option]) =>
-    optionRow(dimension, dimension === 'freq' && quarterly ? QUARTERLY : option),
-  );
-  return {
-    dataset,
-    url,
-    preset: url.includes('/bookmark/'),
-    rows: period ? [...rows, { dimension: 'Time', option: period }] : rows,
-  };
+  const rows = Object.entries(selection)
+    .filter(([dimension]) => !GENERIC.has(dimension))
+    .map(([dimension, option]) =>
+      optionRow(dimension, dimension === 'freq' && quarterly ? QUARTERLY : option),
+    );
+  return { dataset, url, preset: url.includes('/bookmark/'), rows };
 }

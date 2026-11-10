@@ -144,7 +144,9 @@ test('period ends', () => {
   assert.equal(periodEnd('2024'), '2024-12-31');
   assert.equal(periodEnd('2024-Q1'), '2024-03-31');
   assert.equal(periodEnd('2024-02'), '2024-02-29');
-  assert.throws(() => periodEnd('2024-S1'), /Unsupported/);
+  assert.equal(periodEnd('2024-S1'), '2024-06-30');
+  assert.equal(periodEnd('2024-S2'), '2024-12-31');
+  assert.throws(() => periodEnd('2024-S3'), /Unsupported/);
 });
 
 test('flags a default-view export and strips its suffix from the source link', () => {

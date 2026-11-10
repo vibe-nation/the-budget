@@ -213,12 +213,19 @@ function nationalCurrency(cube, pinned, rows, prefix) {
   );
 }
 
-/** End of the period: charts.json dates a year by its last day. */
+/** End of the period: charts.json dates a year, half-year, quarter or month by its last day. */
 export function periodEnd(time) {
   if (/^\d{4}$/.test(time)) return `${time}-12-31`;
+  const half = time.match(/^(\d{4})-S([12])$/);
   const quarter = time.match(/^(\d{4})-Q([1-4])$/);
   const month = time.match(/^(\d{4})-(\d{2})$/);
-  const [year, lastMonth] = quarter ? [+quarter[1], +quarter[2] * 3] : month ? [+month[1], +month[2]] : [];
+  const [year, lastMonth] = half
+    ? [+half[1], +half[2] * 6]
+    : quarter
+      ? [+quarter[1], +quarter[2] * 3]
+      : month
+        ? [+month[1], +month[2]]
+        : [];
   if (!year) throw new Error(`Unsupported period "${time}"`);
   const day = new Date(Date.UTC(year, lastMonth, 0)).getUTCDate();
   return `${year}-${String(lastMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`;

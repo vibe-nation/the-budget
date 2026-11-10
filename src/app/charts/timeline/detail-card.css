@@ -535,34 +535,66 @@
   color: var(--dcb-ink-2);
 }
 
-.dcb-eurostat-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  margin: 0;
-  font-size: 0.82rem;
+/* Field, option and code in columns, ruled like the election table. The field's
+   name is Eurostat's, so it may wrap; the code never does. */
+.dcb-eurostat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 
-.dcb-eurostat-list dt {
-  font-size: 0.75rem;
-  color: var(--dcb-ink-3);
-}
-
-.dcb-eurostat-list dd {
-  margin: 0;
+.dcb-eurostat-table thead th {
+  padding: 0 0.6rem 0.35rem 0;
+  border-bottom: 1px solid var(--dcb-rule-2);
+  font-weight: 600;
+  text-align: left;
   color: var(--dcb-ink);
 }
 
-.dcb-eurostat-list code {
-  margin-left: 0.3rem;
-  font-size: 0.72rem;
-  color: var(--dcb-ink-3);
+.dcb-eurostat-table thead th:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.dcb-eurostat-table tbody th,
+.dcb-eurostat-table td {
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  border-bottom: 1px solid var(--dcb-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.dcb-eurostat-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.dcb-eurostat-dimension {
+  width: 32%;
+  font-weight: 400;
+  color: var(--dcb-ink);
+}
+
+.dcb-eurostat-option {
+  display: block;
+  font-weight: 600;
+  color: var(--dcb-ink);
 }
 
 .dcb-eurostat-meaning {
   display: block;
+  margin-top: 0.1rem;
   color: var(--dcb-ink-3);
+}
+
+.dcb-eurostat-table td.dcb-eurostat-code {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dcb-eurostat-code code {
+  color: var(--dcb-ink);
 }
 
 .dcb-metric {
