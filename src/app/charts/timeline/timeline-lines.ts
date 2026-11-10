@@ -49,6 +49,14 @@ export const LINE_COLORS = [
   '#00acc1',
   '#a1887f',
   '#cddc39',
+  '#ff8f00',
+  '#37474f',
+  '#9575cd',
+  '#827717',
+  '#0288d1',
+  '#f48fb1',
+  '#004d40',
+  '#e65100',
 ];
 
 /** The colour of the series at `index` of the chart list, on the chart and in the legend alike. */
