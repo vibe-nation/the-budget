@@ -82,6 +82,7 @@ Before 2014 an institution usually has only a row in the roster (`чл. 4–6, �
 - **A row is renamed:** keep one line and cite each year's printed name.
 - **An institution is absent:** it gets no value, never `0`.
 - **Two rows the law keeps apart:** two lines. A sum is your calculation, not a published figure.
+- **Money the adopted law gives the institution outside its own row or article,** such as a point of `чл. 1, ал. 5` or a § of the преходни и заключителни разпоредби that names it: a `note` on that value with the provision, issue and page. The figure stays as printed. A clause that only limits how much of the figure may be spent, like the 88–93% of the 2000–2009 acts, gets no note.
 - **An amount per person:** `meta: { "axis": "monthly", "style": { "step": "end" } }`, not the money axis.
 - **A jump in the line:** check it in the law, then look for a change in what the row covers. Put the law's own facts in the value's `comment`, such as how much of the rise is staff costs. Add a cause only when a law or the draft's мотиви states it, with the source. Otherwise write that the cause is unconfirmed. A politician's or union's statement shows what was said, not why the money moved.
 

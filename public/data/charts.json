@@ -27439,5 +27439,3831 @@
         "comment": "В лева по курс 1,95583 разходите са 2 055,4 хил. лв. срещу 2 580,7 хил. лв. за 2025 г. (−20,4%). Персоналът е 889,6 хил. евро (1 739,9 хил. лв.) срещу 2 110,7 хил. лв. за 2025 г. Причината не е посочена в закона и не е потвърдена."
       }
     ]
+  },
+  {
+    "id": "defence-ministry-budget-eur",
+    "name": "Бюджет на Министерството на отбраната",
+    "sources": [
+      {
+        "name": {
+          "en": "State Budget Acts of the Republic of Bulgaria, 2000–2026 (adopted expenditure, State Gazette)",
+          "bg": "Закони за държавния бюджет на Република България, 2000–2026 г. (приети разходи, „Държавен вестник“)"
+        },
+        "dataset_id": "ZDBRB",
+        "url": ["https://dv.parliament.bg/DVWeb/broeveList.faces", "https://www.minfin.bg/bg/247"]
+      }
+    ],
+    "dataset": {
+      "id": "ZDBRB",
+      "label": {
+        "en": "State Budget Act",
+        "bg": "Закон за държавния бюджет"
+      },
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        },
+        "institution": {
+          "code": "MO",
+          "label": {
+            "en": "Ministry of Defence",
+            "bg": "Министерство на отбраната"
+          }
+        },
+        "indicator": {
+          "code": "EXPENDITURE",
+          "label": {
+            "en": "Adopted expenditure",
+            "bg": "Приети разходи"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "wholeYear": true
+    },
+    "data": [
+      {
+        "date": "2000-12-31",
+        "value": 325880163.41,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2000 г.",
+            "file": "ZDBRB-2000--DV-br-1-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false",
+            "amount": 637366.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 1 от 4.01.2000 г.",
+              "issue": 1,
+              "extraordinary": false,
+              "date": "2000-01-04",
+              "page": 3,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "17. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (15 420,6 + 621 945,6 = 637 366,2); Σ „от тях“ = разходи (607 342,7 + 29 700,0 + 323,5 = 637 366,2)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2001-12-31",
+        "value": 371404467.67,
+        "change": 45524304.26,
+        "change_percent": 13.06,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2001 г.",
+            "file": "ZDBRB-2001--DV-br-108-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false",
+            "amount": 726404,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2000 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2000-12-29",
+              "page": 3,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "16. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (28 100,0 + 698 304,0 = 726 404,0); Σ „от тях“ = разходи (673 239,0 + 47 000,0 + 2 500,0 + 3 665,0 = 726 404,0)"
+            }
+          }
+        ],
+        "comment": "Ръст от 637 366,2 на 726 404,0 хил. лв. (+89 037,8, +14,0%) спрямо 2000 г. По чл. 4, ал. 1 приходите растат от 15 420,6 на 28 100,0 хил. лв., а субсидията от 621 945,6 на 698 304,0 хил. лв. В редовете „от тях“ разходите за текуща издръжка растат от 607 342,7 на 673 239,0 хил. лв., инвестиционните (капиталовите) разходи от 29 700,0 на 47 000,0 хил. лв., разходите за научноизследователска и развойна дейност от 323,5 на 2 500,0 хил. лв., и се появява нов ред „разходи за финансово осигуряване на националната гвардейска част“ – 3 665,0 хил. лв. Причината не е потвърдена."
+      },
+      {
+        "date": "2002-12-31",
+        "value": 390376464.21,
+        "change": 18971996.54,
+        "change_percent": 4.98,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2002 г.",
+            "file": "ZDBRB-2002.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2877/zakon_za_budgeta_2002.pdf",
+            "amount": 763510,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 111 от 28.12.2001 г.",
+              "issue": 111,
+              "extraordinary": false,
+              "date": "2001-12-28",
+              "page": 10,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142390&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "7. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = превишение/дефицит; превишение/дефицит + финансиране = 0 (31 452,0 − 763 510,0 − 5 200,0 + 737 258,0 = 0); Σ „от тях“ = разходи (729 810,0 + 25 000,0 + 4 600,0 + 4 100,0 = 763 510,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2003-12-31",
+        "value": 414188349.7,
+        "change": 23811885.49,
+        "change_percent": 5.92,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2003 г.",
+            "file": "ZDBRB-2003.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2878/LBUDGET.pdf",
+            "amount": 810082,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 120 от 29.12.2002 г.",
+              "issue": 120,
+              "extraordinary": false,
+              "date": "2002-12-29",
+              "page": 4,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142392&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "7. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = превишение/дефицит; превишение/дефицит + финансиране = 0 (30 757,0 − 810 082,0 − 17 875,0 + 797 200,0 = 0); Σ „от тях“ = разходи (766 182,0 + 40 000,0 + 3 900,0 = 810 082,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2004-12-31",
+        "value": 425366008.29,
+        "change": 11177658.59,
+        "change_percent": 2.66,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2004 г.",
+            "file": "ZDBRB-2004.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2879/BUDGET20.pdf",
+            "amount": 831943.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 114 от 30.12.2003 г.",
+              "issue": 114,
+              "extraordinary": false,
+              "date": "2003-12-30",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=124338",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124554&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "7. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = превишение/дефицит; превишение/дефицит + финансиране = 0 (46 000,0 − 831 943,6 − 18 072,0 + 804 015,6 = 0); Σ „от тях“ = разходи (769 943,6 + 60 000,0 + 2 000,0 = 831 943,6)"
+            }
+          }
+        ],
+        "note": "Сумата в закона не е изменяна. Отделно от нея § 66 от преходните и заключителните разпоредби на закона (ДВ, бр. 114 от 2003 г., стр. 21) предоставя на Министерството на отбраната 22 000 хил. лв. от средствата за структурни реформи по чл. 1, ал. 2, т. 4 „във връзка с поетите ангажименти на Република България за изпълнение на Целите на въоръжените сили през 2004 г.“."
+      },
+      {
+        "date": "2005-12-31",
+        "value": 426328464.13,
+        "change": 962455.84,
+        "change_percent": 0.23,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2005 г.",
+            "file": "ZDBRB-2005.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2880/Budjet_zakon2005.pdf",
+            "amount": 833826,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 115 от 30.12.2004 г.",
+              "issue": 115,
+              "extraordinary": false,
+              "date": "2004-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=18017",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "7. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = излишък/дефицит (48 700,0 − 833 826,0 − 18 600,0 + 803 726,0 = 0); Σ „от тях“ = разходи (739 826,0 + 90 000,0 + 4 000,0 = 833 826,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2006-12-31",
+        "value": 479915943.61,
+        "change": 53587479.48,
+        "change_percent": 11.83,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2006 г.",
+            "file": "ZDBRB-2006.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2881/DB-2006+g+ot+NS-1.pdf",
+            "amount": 938634,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 105 от 29.12.2005 г.",
+              "issue": 105,
+              "extraordinary": false,
+              "date": "2005-12-29",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=1224",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81295&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "7. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = излишък/дефицит (48 700,0 − 938 634,0 − 26 876,0 + 916 810,0 = 0); Σ „от тях“ = разходи (750 335,0 + 185 589,0 + 2 710,0 = 938 634,0)"
+            }
+          }
+        ],
+        "note": "Сумата в закона не е изменяна. Отделно от нея § 73 от преходните и заключителните разпоредби на закона (ДВ, бр. 105 от 2005 г., стр. 22) предвижда средствата за участието на Република България в международни операции и мисии в размер на 74 млн. лв. да се осигуряват от централния бюджет „извън средствата, предвидени по разходната част по бюджета на Министерството на отбраната“.",
+        "comment": "Ръст от 833 826,0 на 938 634,0 хил. лв. (+104 808,0, +12,6%) спрямо 2005 г. По чл. 5, ал. 1 приходите остават 48 700,0 хил. лв., а субсидията расте от 803 726,0 на 916 810,0 хил. лв. В редовете „от тях“ инвестиционните разходи за ново въоръжение и техника растат от 90 000,0 на 185 589,0 хил. лв. (+95 589,0), разходите за текуща издръжка от 739 826,0 на 750 335,0 хил. лв., а разходите за научноизследователска и развойна дейност намаляват от 4 000,0 на 2 710,0 хил. лв. Причината не е потвърдена."
+      },
+      {
+        "date": "2007-12-31",
+        "value": 514924098.72,
+        "change": 35008155.11,
+        "change_percent": 7.04,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2007 г.",
+            "file": "ZDBRB-2007.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2882/Zakon+2007+DV108.pdf",
+            "amount": 1007104,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2006 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2006-12-29",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3060",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77130&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "7. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия = разходи (48 700,0 − 27 200,0 + 985 604,0 = 1 007 104,0); „от тях“ 808 625,0 + 196 479,0 + 2 000,0 = 1 007 104,0"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2008-12-31",
+        "value": 572337575.35,
+        "change": 57413476.63,
+        "change_percent": 10.56,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 1119395,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 31,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "6. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия = разходи (48 700,0 − 28 443,0 + 1 099 138,0 = 1 119 395,0); „в т.ч.“ 865 686,0 + 251 479,0 + 2 230,0 = 1 119 395,0"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 1119395,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 54,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 6, ал. 3",
+            "article": 6,
+            "paragraph": 3,
+            "row": "III. Разходи по бюджета на Министерството на отбраната за 2008 г. — Общо",
+            "column": "Разходи",
+            "filePage": 27,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики = Общо (917 178,0 + 1 395,0 + 3 876,0 + 70 960,0 + 125 986,0 = 1 119 395,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2009-12-31",
+        "value": 608498693.65,
+        "change": 36161118.3,
+        "change_percent": 6.12,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 1190120,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "6. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия = разходи (53 700,0 − 30 962,0 + 1 167 382,0 = 1 190 120,0), салдо 0,0; „в т.ч.“ 936 641,0 + 251 479,0 + 2 000,0 = 1 190 120,0"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 1190120,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 33,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 6, ал. 3",
+            "article": 6,
+            "paragraph": 3,
+            "row": "IV. Разходи по бюджета на Министерството на отбраната за 2009 г. — Общо",
+            "column": "Разходи",
+            "filePage": 32,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики = Общо (909 467,5 + 67 922,0 + 136 300,4 + 76 430,1 = 1 190 120,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2010-12-31",
+        "value": 455371888.15,
+        "change": -153126805.5,
+        "change_percent": -28.79,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2010 г.",
+            "file": "ZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/7558/ZDB+2010.pdf",
+            "amount": 890630,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 15.12.2009 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2009-12-15",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=27579",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=84713&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "6. Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия = разходи (72 000,0 − 23 263,0 + 841 893,0 = 890 630,0); Σ прил. № 2 = разходи (646 003,6 + 83 081,0 + 88 359,0 + 73 186,4)"
+            }
+          }
+        ],
+        "note": "Законът за изменение и допълнение на Закона за държавния бюджет за 2010 г. (ДВ, бр. 56 от 23.07.2010 г., § 4, т. 1, стр. 5) приема чл. 6, ал. 1 в нова редакция: разходите на Министерството на отбраната остават 890 630,0 хил. лв., а трансферите (нето) стават −18 610,4 вместо −23 263,0 хил. лв. и субсидията от централния бюджет 837 240,4 вместо 841 893,0 хил. лв.",
+        "comment": "Спад от 1 190 120,0 на 890 630,0 хил. лв. (−299 490,0, −25,2%) спрямо 2009 г. По чл. 6, ал. 1 приходите растат от 53 700,0 на 72 000,0 хил. лв., а субсидията от централния бюджет пада от 1 167 382,0 на 841 893,0 хил. лв. Редът за 2010 г. няма разбивка „в т.ч.“ (за 2009 г.: текуща издръжка 936 641,0, инвестиционни разходи 251 479,0 и научноизследователска дейност 2 000,0 хил. лв.). Причината не е потвърдена."
+      },
+      {
+        "date": "2011-12-31",
+        "value": 506501076.27,
+        "change": 51129188.12,
+        "change_percent": 10.63,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2011 г.",
+            "file": "ZDBRB-2011.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8842/2011.pdf",
+            "amount": 990630,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 17.12.2010 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2010-12-17",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41460",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=96065&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "6 Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия = разходи (62 000,0 − 21 610,4 + 950 240,4 = 990 630,0); Σ прил. № 2 = разходи (927 907,0 + 62 723,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2012-12-31",
+        "value": 501388157.46,
+        "change": -5112918.81,
+        "change_percent": -1.01,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2012 г.",
+            "file": "ZDBRB-2012.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/10270/ZDB+2012+-+DV99.pdf",
+            "amount": 980630,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 16.12.2011 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2011-12-16",
+              "page": 27,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=59467",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=113175&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "6 Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия = разходи (52 000,0 − 21 610,4 + 950 240,4 = 980 630,0); Σ прил. № 2 = разходи (918 389,0 + 62 241,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2013-12-31",
+        "value": 552432982.42,
+        "change": 51044824.96,
+        "change_percent": 9.69,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2013 г.",
+            "file": "ZDBRB-2013.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/11810/ZDB+2013-DV+102.pdf",
+            "amount": 1080465,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 21.12.2012 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2012-12-21",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=71189",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124988&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "6 Министерство на отбраната",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия = разходи (62 000,0 − 24 084,0 + 1 042 549,0 = 1 080 465,0); Σ прил. № 2 = разходи (1 006 857,0 + 73 608,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2014-12-31",
+        "value": 522271874.34,
+        "change": -30161108.08,
+        "change_percent": -5.61,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2014 г.",
+            "file": "ZDBRB-2014.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/13667/ZAKON_za_dyrjavniq_budjet_na_Republika_Bylgariq_za_2014.pdf",
+            "amount": 1021475,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 109 от 20.12.2013 г.",
+              "issue": 109,
+              "extraordinary": false,
+              "date": "2013-12-20",
+              "page": 18,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=81175",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142327&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 11,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV; IV + V = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики = II"
+            }
+          }
+        ],
+        "note": "ДВ, бр. 67 от 12.08.2014 г. (ЗИД на Закона за бюджета на НЗОК за 2014 г., § 3, т. 2, стр. 2) пренаписва чл. 55: разходите по чл. 4–46 се утвърждават в размер 90 на сто. По приложение № 7а (стр. 3) сумата по чл. 55, ал. 2 за Министерството на отбраната е 99 806 750 лв., от които 48 733 000 лв. (т. 1) отиват като допълнителен трансфер за НЗОК чрез намаление на бюджетното взаимоотношение, а останалите се предоставят, ако дефицитът по държавния бюджет не бъде превишен. Сумата в чл. 11 не се променя."
+      },
+      {
+        "date": "2015-12-31",
+        "value": 488073605.58,
+        "change": -34198268.76,
+        "change_percent": -6.77,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2015 г.",
+            "file": "ZDBRB-2015.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/15568/Zakon+za+durjaven+budget+2015.pdf",
+            "amount": 954589,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 107 от 24.12.2014 г.",
+              "issue": 107,
+              "extraordinary": false,
+              "date": "2014-12-24",
+              "page": 33,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=90900",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165335&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 12,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV; IV + V = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики = II"
+            }
+          }
+        ],
+        "note": "§ 10, т. 1, б. „д“ от преходните и заключителните разпоредби на Закона за държавния бюджет за 2016 г. (ДВ, бр. 96 от 9.12.2015 г., стр. 54) не променя чл. 11, но създава чл. 1, ал. 5, т. 3, с която от резерва за 2015 г. се разпределят до 57 200,0 хил. лв. за Министерството на отбраната, от тях 48 000,0 хил. лв. за персонал.",
+        "comment": "Спадът спрямо 2014 г. (от 1 021 475,0 на 954 589,0 хил. лв.) е в текущите разходи: от 969 081,0 на 897 907,0 хил. лв.; капиталовите растат от 52 394,0 на 56 682,0 хил. лв. Причината не е потвърдена от закон."
+      },
+      {
+        "date": "2016-12-31",
+        "value": 512871261.82,
+        "change": 24797656.24,
+        "change_percent": 4.95,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2016 г.",
+            "file": "ZDBRB-2016.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/17315/ZDB2016.pdf",
+            "amount": 1003089,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 96 (извънреден) от 9.12.2015 г.",
+              "issue": 96,
+              "extraordinary": true,
+              "date": "2015-12-09",
+              "page": 10,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99252",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=203078&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики = II"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2017-12-31",
+        "value": 552331746.62,
+        "change": 39460484.8,
+        "change_percent": 7.41,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2017 г.",
+            "file": "ZDBRB-2017.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/19036/Zakon+DBRB+2017.pdf",
+            "amount": 1080267,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 9.12.2016 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2016-12-09",
+              "page": 47,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109996",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 12,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики = II"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2018-12-31",
+        "value": 610134316.38,
+        "change": 57802569.76,
+        "change_percent": 9.94,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2018 г.",
+            "file": "ZDBRB-2018.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/35940/ZDB2018.pdf",
+            "amount": 1193319,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 12.12.2017 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2017-12-12",
+              "page": 29,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120521",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=284100&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 12,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики = II"
+            }
+          }
+        ],
+        "comment": "Ръстът спрямо 2017 г. (от 1 080 267,0 на 1 193 319,0 хил. лв.) е най-вече в разходите за персонал: ред 1.1 расте от 804 678,0 на 911 730,0 хил. лв.; капиталовите разходи са 55 364,0 хил. лв. (55 314,0 за 2017 г.) Причината не е потвърдена от закон."
+      },
+      {
+        "date": "2019-12-31",
+        "value": 1796787553.11,
+        "change": 1186653236.73,
+        "change_percent": 98.6,
+        "sources": [
+          {
+            "title": "Закон за изменение и допълнение на Закона за държавния бюджет на Република България за 2019 г.",
+            "file": null,
+            "fileUrl": null,
+            "amount": 3514211,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 60 от 30.07.2019 г.",
+              "issue": 60,
+              "extraordinary": false,
+              "date": "2019-07-30",
+              "page": 17,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=139850",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=351420&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "§ 2, т. 1: II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 17,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики = II"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2019 г.",
+            "file": "ZDBRB-2019.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/39412/ZDBRB+2019.pdf",
+            "amount": 1414211,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 103 (извънреден) от 13.12.2018 г.",
+              "issue": 103,
+              "extraordinary": true,
+              "date": "2018-12-13",
+              "page": 8,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132563",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326980&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики = II"
+            }
+          }
+        ],
+        "comment": "Приетата сума от 1 414 211,0 хил. лв. (ДВ, бр. 103 от 13.12.2018 г., чл. 11, ал. 1, ред „II. РАЗХОДИ“, стр. 8) е изменена на 3 514 211,0 хил. лв. с § 2, т. 1 от Закона за изменение и допълнение на Закона за държавния бюджет на Република България за 2019 г. (ДВ, бр. 60 от 30.07.2019 г., стр. 17). Увеличението е 2 100 000,0 хил. лв., изцяло в капиталовите разходи (от 103 397,7 на 2 203 397,7 хил. лв.), които по новия ред 2.1.1 включват 2 100 000,0 хил. лв. – левовата равностойност на 1 200 млн. щатски долара за изпълнение на международните договори с правителството на Съединените американски щати във връзка с придобиването на нов тип боен самолет. Текущите разходи остават 1 310 813,3 хил. лв., а бюджетното взаимоотношение с централния бюджет расте от 1 398 309,1 на 3 498 309,1 хил. лв. Със същия § 2 се създават ал. 5–8 за депозирането на преведените средства и за валутните разлики."
+      },
+      {
+        "date": "2020-12-31",
+        "value": 774129244.36,
+        "change": -1022658308.75,
+        "change_percent": -79.56,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2020 г.",
+            "file": "ZDBRB-2020.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/45899/Zakon+Budget+2020.pdf",
+            "amount": 1514065.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 100 от 20.12.2019 г.",
+              "issue": 100,
+              "extraordinary": false,
+              "date": "2019-12-20",
+              "page": 13,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143562",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=368368&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 12,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики = II"
+            }
+          }
+        ],
+        "comment": "Спрямо 2019 г. линията пада (от 3 514 211,0 хил. лв. след изменението на 1 514 065,2 хил. лв.), защото сумата за 2019 г. включва 2 100 000,0 хил. лв. за новия боен самолет (ДВ, бр. 60 от 30.07.2019 г.). Спрямо приетата сума за 2019 г. (1 414 211,0 хил. лв.) ръстът е 99 854,2 хил. лв.: персоналът расте от 995 922,3 на 1 095 514,5 хил. лв., капиталовите разходи от 103 397,7 на 146 296,0 хил. лв."
+      },
+      {
+        "date": "2021-12-31",
+        "value": 830908974.71,
+        "change": 56779730.35,
+        "change_percent": 7.08,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2021 г.",
+            "file": "ZDBRB-2021.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/46095/ZDB+2021.pdf",
+            "amount": 1625116.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 104 от 8.12.2020 г.",
+              "issue": 104,
+              "extraordinary": false,
+              "date": "2020-12-08",
+              "page": 13,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154110",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414666&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 12,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "note": "Законът за изменение и допълнение (ДВ, бр. 77 от 2021 г., § 1, т. 5, нова ал. 5 на чл. 1, стр. 14–15) не променя чл. 11, но разпределя от резерва по чл. 1, ал. 2, раздел II, т. 5.4 за Министерството на отбраната 20 200,0 хил. лв. за дейност в условията на засилен миграционен натиск (т. 16) и до 5 000,0 хил. лв. за увеличаване на капиталовите разходи за дистанционно управляема летателна система (т. 19)."
+      },
+      {
+        "date": "2022-12-31",
+        "value": 962469028.49,
+        "change": 131560053.78,
+        "change_percent": 14.67,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2022 г.",
+            "file": "ZDBRB-2022.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/51091/18_22-ZDBRB-2022.pdf",
+            "amount": 1882425.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 18 от 4.03.2022 г.",
+              "issue": 18,
+              "extraordinary": false,
+              "date": "2022-03-04",
+              "page": 44,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=170229",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false"
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 16,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "note": "Извън чл. 11 законът приема в централния бюджет (чл. 1, ал. 5, т. 7, стр. 33) 406 246,3 хил. лв. за област „Отбрана“: 180 000,0 за системата и инфраструктурата за новия тип боен самолет, 100 000,0 за бойна техника за батальонни бойни групи и 126 246,3 за въоръжение и техника, вкл. самолетите МиГ-29. Законът за изменение и допълнение (ДВ, бр. 52 от 2022 г., § 1, стр. 7) пренаписва чл. 1 и запазва за областта същите 406 246,3 хил. лв. в две точки (110 000,0 и 296 246,3). Чл. 11 не се променя."
+      },
+      {
+        "date": "2023-12-31",
+        "value": 1217982697.88,
+        "change": 255513669.39,
+        "change_percent": 23.44,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2023 г.",
+            "file": "ZDBRB-2023.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/55662/ZDBRB2023%2C+DB.66.pdf",
+            "amount": 2382167.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 66 от 1.08.2023 г.",
+              "issue": 66,
+              "extraordinary": false,
+              "date": "2023-08-01",
+              "page": 76,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=198020",
+              "issueUrl": null
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 15,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "note": "Извън чл. 11 законът приема в централния бюджет (чл. 1, ал. 5, т. 4, стр. 65) 776 448,2 хил. лв. за област „Отбрана“, в т.ч. 75 000,0 хил. лв. за увеличаване на възнагражденията на персонала в системата на Министерството на отбраната от 1 август 2023 г.",
+        "comment": "Разходите растат от 1 882 425,8 на 2 382 167,1 хил. лв. (+499 741,3 хил. лв., +26,5%). Персоналът расте от 1 223 382,3 на 1 485 683,5 хил. лв. (+262 301,2 хил. лв.), което е 52% от ръста, а капиталовите разходи от 294 033,4 на 481 098,3 хил. лв. (+187 064,9 хил. лв.). Причината не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2024-12-31",
+        "value": 1088639605.69,
+        "change": -129343092.19,
+        "change_percent": -11.21,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2024 г.",
+            "file": "ZDBRB-2024.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/57073/ZDB2024.pdf",
+            "amount": 2129194,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 (извънреден) от 30.12.2023 г.",
+              "issue": 108,
+              "extraordinary": true,
+              "date": "2023-12-30",
+              "page": 14,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
+              "issueUrl": null
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 14,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи = II (капиталови празни); Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "note": "Извън чл. 11 законът приема в централния бюджет (чл. 1, ал. 5, т. 4, стр. 4) 40 000,0 хил. лв. за боеприпаси и горива за бойна подготовка.",
+        "comment": "Разходите намаляват от 2 382 167,1 на 2 129 194,0 хил. лв. (−252 973,1 хил. лв., −10,6%). Законът оставя реда „Капиталови разходи“ празен (за 2023 г. те са 481 098,3 хил. лв.), а персоналът расте от 1 485 683,5 на 1 680 069,5 хил. лв. (+194 386,0 хил. лв.). По чл. 106, ал. 1 и 2 (стр. 75) капиталовите разходи по консолидираната фискална програма за 2024 г. са с лимит до 9 994 003,7 хил. лв., а Министерският съвет одобрява допълнителни разходи/трансфери за капиталови разходи по бюджетите на първостепенните разпоредители с бюджет по чл. 5, 6 и 8–49 в рамките на този лимит."
+      },
+      {
+        "date": "2025-12-31",
+        "value": 2225880674.7,
+        "change": 1137241069.01,
+        "change_percent": 68.62,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2025 г.",
+            "file": "ZDBRB-2025.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/60901/ZDBRB+2025.pdf",
+            "amount": 4353444.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 26 (извънреден) от 27.03.2025 г.",
+              "issue": 26,
+              "extraordinary": true,
+              "date": "2025-03-27",
+              "page": 10,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
+              "issueUrl": null
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "comment": "Разходите растат от 2 129 194,0 на 4 353 444,2 хил. лв. (+2 224 250,2 хил. лв., +104,5%). Капиталовите разходи, празни в закона за 2024 г., са 1 390 619,0 хил. лв., а персоналът расте от 1 680 069,5 на 2 465 591,9 хил. лв. (+785 522,4 хил. лв.). Причината за ръста на персонала не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2026-12-31",
+        "value": 2568607900,
+        "change": 342727225.3,
+        "change_percent": 14.3,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2026 г.",
+            "file": "ZDBRB-2026.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+            "amount": 2568607.9,
+            "amountUnit": "хил. евро",
+            "gazette": {
+              "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+              "issue": 69,
+              "extraordinary": false,
+              "date": "2026-07-31",
+              "page": 12,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+              "issueUrl": null
+            },
+            "article": 11,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 12,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "comment": "В лева по курс 1,95583 разходите са 5 023 760,4 хил. лв. срещу 4 353 444,2 хил. лв. за 2025 г. (+15,4%). Персоналът е 1 326 697,8 хил. евро (2 594 795,4 хил. лв.) срещу 2 465 591,9 хил. лв., а капиталовите разходи 868 880,2 хил. евро (1 699 382,0 хил. лв.) срещу 1 390 619,0 хил. лв. Причината не е посочена в закона и не е потвърдена."
+      }
+    ]
+  },
+  {
+    "id": "regional-ministry-budget-eur",
+    "name": "Бюджет на МРРБ",
+    "sources": [
+      {
+        "name": {
+          "en": "State Budget Acts of the Republic of Bulgaria, 2000–2026 (adopted expenditure, State Gazette)",
+          "bg": "Закони за държавния бюджет на Република България, 2000–2026 г. (приети разходи, „Държавен вестник“)"
+        },
+        "dataset_id": "ZDBRB",
+        "url": ["https://dv.parliament.bg/DVWeb/broeveList.faces", "https://www.minfin.bg/bg/247"]
+      }
+    ],
+    "dataset": {
+      "id": "ZDBRB",
+      "label": {
+        "en": "State Budget Act",
+        "bg": "Закон за държавния бюджет"
+      },
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        },
+        "institution": {
+          "code": "MRRB",
+          "label": {
+            "en": "Ministry of Regional Development and Public Works",
+            "bg": "Министерство на регионалното развитие и благоустройството"
+          }
+        },
+        "indicator": {
+          "code": "EXPENDITURE",
+          "label": {
+            "en": "Adopted expenditure",
+            "bg": "Приети разходи"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "wholeYear": true
+    },
+    "data": [
+      {
+        "date": "2000-12-31",
+        "value": 44630157.02,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2000 г.",
+            "file": "ZDBRB-2000--DV-br-1-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false",
+            "amount": 87289,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 1 от 4.01.2000 г.",
+              "issue": 1,
+              "extraordinary": false,
+              "date": "2000-01-04",
+              "page": 3,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "12. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (34 813,7 + 52 475,3 = 87 289,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2001-12-31",
+        "value": 208153776.15,
+        "change": 163523619.13,
+        "change_percent": 129.38,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2001 г.",
+            "file": "ZDBRB-2001--DV-br-108-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false",
+            "amount": 407113.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2000 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2000-12-29",
+              "page": 3,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "11. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия + финансиране = разходи (343 075,9 + 49 923,5 + 77 445,8 − 63 331,8 = 407 113,4)"
+            }
+          }
+        ],
+        "comment": "Ръст от 87 289,0 на 407 113,4 хил. лв. (+319 824,4, почти 4,7 пъти) спрямо 2000 г. По чл. 4, ал. 1 приходите на министерството растат от 34 813,7 на 343 075,9 хил. лв., субсидията – от 52 475,3 на 77 445,8 хил. лв., а редът получава и трансфери 49 923,5 хил. лв. и финансиране −63 331,8 хил. лв. Ръстът идва главно от приходите. Законът не казва какво е включено в тях и причината не е потвърдена."
+      },
+      {
+        "date": "2002-12-31",
+        "value": 186975708.52,
+        "change": -21178067.63,
+        "change_percent": -10.72,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2002 г.",
+            "file": "ZDBRB-2002.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2877/zakon_za_budgeta_2002.pdf",
+            "amount": 365692.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 111 от 28.12.2001 г.",
+              "issue": 111,
+              "extraordinary": false,
+              "date": "2001-12-28",
+              "page": 10,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142390&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "16. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = превишение/дефицит; превишение/дефицит + финансиране = 0 (523 216,1 − 365 692,7 − 29 450,0 + 49 751,2 = 177 824,6; 177 824,6 − 177 824,6 = 0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2003-12-31",
+        "value": 188957731.5,
+        "change": 1982022.98,
+        "change_percent": 1.05,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2003 г.",
+            "file": "ZDBRB-2003.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2878/LBUDGET.pdf",
+            "amount": 369569.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 120 от 29.12.2002 г.",
+              "issue": 120,
+              "extraordinary": false,
+              "date": "2002-12-29",
+              "page": 4,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142392&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "16. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = превишение/дефицит; превишение/дефицит + финансиране = 0 (353 164,0 − 369 569,2 − 33 911,0 + 26 204,3 = −24 111,9; −24 111,9 + 24 111,9 = 0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2004-12-31",
+        "value": 200533430.82,
+        "change": 11575699.32,
+        "change_percent": 5.94,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2004 г.",
+            "file": "ZDBRB-2004.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2879/BUDGET20.pdf",
+            "amount": 392209.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 114 от 30.12.2003 г.",
+              "issue": 114,
+              "extraordinary": false,
+              "date": "2003-12-30",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=124338",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124554&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "16. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = превишение/дефицит; превишение/дефицит + финансиране = 0 (46 000,0 − 392 209,3 − 32 926,1 + 256 300,8 = −122 834,6; −122 834,6 + 122 834,6 = 0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2005-12-31",
+        "value": 257432087.66,
+        "change": 56898656.84,
+        "change_percent": 24.85,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2005 г.",
+            "file": "ZDBRB-2005.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2880/Budjet_zakon2005.pdf",
+            "amount": 503493.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 115 от 30.12.2004 г.",
+              "issue": 115,
+              "extraordinary": false,
+              "date": "2004-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=18017",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "16. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 9,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = излишък/дефицит (158 568,0 − 503 493,4 − 32 630,2 + 288 563,5 = −88 992,1); дефицит + финансиране = 0 (−88 992,1 + 88 992,1 = 0)"
+            }
+          }
+        ],
+        "comment": "Ръст от 392 209,3 на 503 493,4 хил. лв. (+111 284,1, +28,4%) спрямо 2004 г. По чл. 5, ал. 1 приходите растат от 46 000,0 на 158 568,0 хил. лв., субсидията – от 256 300,8 на 288 563,5 хил. лв., трансферите са −32 630,2 хил. лв. (при −32 926,1), а дефицитът намалява от 122 834,6 на 88 992,1 хил. лв. Разбивка по видове разходи законът не дава и причината не е потвърдена."
+      },
+      {
+        "date": "2006-12-31",
+        "value": 271749640.82,
+        "change": 14317553.16,
+        "change_percent": 5.41,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2006 г.",
+            "file": "ZDBRB-2006.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2881/DB-2006+g+ot+NS-1.pdf",
+            "amount": 531496.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 105 от 29.12.2005 г.",
+              "issue": 105,
+              "extraordinary": false,
+              "date": "2005-12-29",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=1224",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81295&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "16. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = излишък/дефицит (185 220,0 − 531 496,1 − 41 441,1 + 276 912,3 = −110 804,9); дефицит + финансиране = 0 (−110 804,9 + 110 804,9 = 0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2007-12-31",
+        "value": 55269425.26,
+        "change": -216480215.56,
+        "change_percent": -132.4,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2007 г.",
+            "file": "ZDBRB-2007.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2882/Zakon+2007+DV108.pdf",
+            "amount": 108097.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2006 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2006-12-29",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3060",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77130&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "16. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + трансфери + субсидия = дефицит (9 900,0 − 108 097,6 + 3 334,6 + 50 606,8 = −44 256,2); дефицит + финансиране = 0"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2007 г.",
+            "file": "ZDBRB-2007.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2882/Zakon+2007+DV108.pdf",
+            "amount": 108097.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2006 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2006-12-29",
+              "page": 26,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3060",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77130&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 5, ал. 3",
+            "article": 5,
+            "paragraph": 3,
+            "row": "VIII. Разходи по бюджета на Министерството на регионалното развитие и благоустройството за 2007 г. по политики — Общо",
+            "column": "Разходи",
+            "filePage": 26,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики = Общо (88 512,0 + 5 248,5 + 8 405,9 + 2 153,4 + 3 777,8 = 108 097,6)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2008-12-31",
+        "value": 35318969.44,
+        "change": -19950455.82,
+        "change_percent": -44.05,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 69077.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 31,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "15. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + субсидия = дефицит (14 907,0 − 69 077,9 + 54 154,4 = −16,5); дефицит + финансиране = 0"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 69077.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 55,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 6, ал. 3",
+            "article": 6,
+            "paragraph": 3,
+            "row": "ХII. Разходи по бюджета на Министерството на регионалното развитие и благоустройството за 2008 г. — Общо",
+            "column": "Разходи",
+            "filePage": 28,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики = Общо (49 091,6 + 9 366,8 + 1 395,3 + 2 674,8 + 6 549,4 = 69 077,9)"
+            }
+          }
+        ],
+        "comment": "Спад от 108 097,6 на 69 077,9 хил. лв. (−39 019,7, −36,1%) спрямо 2007 г. За 2007 г. редът има трансфери 3 334,6 хил. лв. и дефицит 44 256,2 хил. лв., покрит с финансиране; за 2008 г. дефицитът е 16,5 хил. лв. По приложение № 2 политиката по териториално развитие и благоустрояване пада от 88 512,0 на 49 091,6 хил. лв. Причината не е потвърдена."
+      },
+      {
+        "date": "2009-12-31",
+        "value": 37204358.25,
+        "change": 1885388.81,
+        "change_percent": 5.2,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 72765.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "15. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (18 208,0 + 54 557,4 = 72 765,4)"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 72765.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 34,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 6, ал. 3",
+            "article": 6,
+            "paragraph": 3,
+            "row": "ХIII. Разходи по бюджета на Министерството на регионалното развитие и благоустройството за 2009 г. — Общо",
+            "column": "Разходи",
+            "filePage": 33,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики = Общо (49 972,4 + 10 599,3 + 1 509,1 + 2 551,5 + 8 133,1 = 72 765,4)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2010-12-31",
+        "value": 126910927.84,
+        "change": 89706569.59,
+        "change_percent": 109.32,
+        "sources": [
+          {
+            "title": "Закон за изменение и допълнение на Закона за държавния бюджет на Република България за 2010 г.",
+            "file": "ZIDZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8206/ZID+2010.pdf",
+            "amount": 248216.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 56 от 23.07.2010 г.",
+              "issue": 56,
+              "extraordinary": false,
+              "date": "2010-07-23",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=34857",
+              "issueUrl": null
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "15 Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + субсидия = салдо (285 955,0 − 248 216,2 + 24 315,2 = 62 054,0); салдо + финансиране = 0"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2010 г.",
+            "file": "ZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/7558/ZDB+2010.pdf",
+            "amount": 310270.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 15.12.2009 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2009-12-15",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=27579",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=84713&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "15. Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (285 955,0 + 24 315,2 = 310 270,2); Σ прил. № 2 = разходи (586,0 + 21 337,5 + 3 182,6 + 274 739,2 + 1 862,1 + 159,0 + 8 403,8)"
+            }
+          }
+        ],
+        "comment": "Приетата сума от 310 270,2 хил. лв. (ДВ, бр. 99 от 15.12.2009 г., чл. 6, ал. 1, ред 15, стр. 7) е изменена на 248 216,2 хил. лв. с § 4, т. 1 от Закона за изменение и допълнение на Закона за държавния бюджет за 2010 г. (ДВ, бр. 56 от 23.07.2010 г., стр. 5). Намалението е 62 054,0 хил. лв.: приходите (285 955,0 хил. лв.) и субсидията от централния бюджет (24 315,2 хил. лв.) не се променят, а бюджетното салдо става излишък от 62 054,0 хил. лв. Ръстът спрямо 2009 г. (72 765,4 хил. лв.): в закона за 2009 г. Национална агенция „Пътна инфраструктура“ е отделен ред 39 с разходи 313 016,0 хил. лв.; в закона за 2010 г. такъв ред няма, приходите на министерството растат от 18 208,0 на 285 955,0 хил. лв., а в приложение № 2 политиката за техническата инфраструктура и транспортната достъпност е 274 739,2 хил. лв. (219 791,4 след изменението). Законът не казва изрично, че агенцията е включена в бюджета на министерството; причината не е потвърдена."
+      },
+      {
+        "date": "2011-12-31",
+        "value": 126910927.84,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2011 г.",
+            "file": "ZDBRB-2011.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8842/2011.pdf",
+            "amount": 248216.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 17.12.2010 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2010-12-17",
+              "page": 8,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41460",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=96065&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "15 Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + субсидия = салдо (290 254,0 − 248 216,2 + 44 113,5 = 86 151,3); IV + V = 0; Σ прил. № 2 (позиции 1–8, без „в т.ч.“) = разходи"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2012-12-31",
+        "value": 131479576.45,
+        "change": 4568648.61,
+        "change_percent": 3.54,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2012 г.",
+            "file": "ZDBRB-2012.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/10270/ZDB+2012+-+DV99.pdf",
+            "amount": 257151.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 16.12.2011 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2011-12-16",
+              "page": 28,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=59467",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=113175&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "15 Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + субсидия = салдо (271 368,5 − 257 151,7 + 96 708,2 = 110 925,0); IV + V = 0; Σ прил. № 2 (без „в т.ч.“) = разходи"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2013-12-31",
+        "value": 131632964.01,
+        "change": 153387.56,
+        "change_percent": 0.12,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2013 г.",
+            "file": "ZDBRB-2013.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/11810/ZDB+2013-DV+102.pdf",
+            "amount": 257451.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 21.12.2012 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2012-12-21",
+              "page": 8,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=71189",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124988&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "15 Министерство на регионалното развитие и благоустройството",
+            "column": "Разходи",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + трансфери + субсидия = салдо (271 448,5 − 257 451,7 − 1 200,0 + 98 128,2 = 110 925,0); IV + V = 0; Σ прил. № 2 (без „в т.ч.“) = разходи"
+            }
+          }
+        ],
+        "note": "С § 88, т. 2 от Закона за изменение и допълнение на Закона за устройство на територията (ДВ, бр. 66 от 26.07.2013 г.) в Закона за държавния бюджет за 2013 г. името „Министерството на регионалното развитие и благоустройството“ се заменя навсякъде с „Министерството на регионалното развитие“. Сумата не се променя."
+      },
+      {
+        "date": "2014-12-31",
+        "value": 108078513.98,
+        "change": -23554450.03,
+        "change_percent": -19.65,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2014 г.",
+            "file": "ZDBRB-2014.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/13667/ZAKON_za_dyrjavniq_budjet_na_Republika_Bylgariq_za_2014.pdf",
+            "amount": 211383.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 109 от 20.12.2013 г.",
+              "issue": 109,
+              "extraordinary": false,
+              "date": "2013-12-20",
+              "page": 26,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=81175",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142327&allowCache=true&openDirectly=false"
+            },
+            "article": 20,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 19,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV; IV + V = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики и програми = II"
+            }
+          }
+        ],
+        "note": "ДВ, бр. 67 от 12.08.2014 г. (ЗИД на Закона за бюджета на НЗОК за 2014 г., § 3, т. 2, стр. 2) пренаписва чл. 55: разходите по чл. 4–46 се утвърждават в размер 90 на сто. По приложение № 7а (стр. 3) сумата по чл. 55, ал. 2 за Министерството на регионалното развитие е 20 654 160 лв., от които 10 085 000 лв. (т. 1) отиват като допълнителен трансфер за НЗОК чрез намаление на бюджетното взаимоотношение, а останалите се предоставят, ако дефицитът по държавния бюджет не бъде превишен. Сумата в чл. 20 не се променя. ДВ, бр. 98 от 28.11.2014 г. (ЗИД на ЗДБРБ за 2014 г., § 1, т. 6, стр. 14) създава чл. 1, ал. 7, т. 4: до 16 400,0 хил. лв. от резерва за структурни и допълнителни фискални мерки за Министерството на регионалното развитие; чл. 20 не се променя."
+      },
+      {
+        "date": "2015-12-31",
+        "value": 161835384.47,
+        "change": 53756870.49,
+        "change_percent": 39.83,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2015 г.",
+            "file": "ZDBRB-2015.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/15568/Zakon+za+durjaven+budget+2015.pdf",
+            "amount": 316522.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 107 от 24.12.2014 г.",
+              "issue": 107,
+              "extraordinary": false,
+              "date": "2014-12-24",
+              "page": 43,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=90900",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165335&allowCache=true&openDirectly=false"
+            },
+            "article": 22,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 22,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV; IV + V = 0; текущи + капиталови = II; III.1 + III.2 + III.3 = III; Σ области на политики и програми = II"
+            }
+          }
+        ],
+        "comment": "Ръстът спрямо 2014 г. (от 211 383,2 на 316 522,5 хил. лв.) е в капиталовите разходи (от 53 883,2 на 119 962,9 хил. лв.) и в текущите (от 157 500,0 на 196 559,6 хил. лв.); приходите растат от 246 100,0 на 271 095,5 хил. лв. През 2014 г. министерството е „Министерството на регионалното развитие“, от 2015 г. – „Министерството на регионалното развитие и благоустройството“. Причината за ръста не е потвърдена от закон."
+      },
+      {
+        "date": "2016-12-31",
+        "value": 166969777.54,
+        "change": 5134393.07,
+        "change_percent": 3.12,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2016 г.",
+            "file": "ZDBRB-2016.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/17315/ZDB2016.pdf",
+            "amount": 326564.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 96 (извънреден) от 9.12.2015 г.",
+              "issue": 96,
+              "extraordinary": true,
+              "date": "2015-12-09",
+              "page": 20,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99252",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=203078&allowCache=true&openDirectly=false"
+            },
+            "article": 22,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 20,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV; IV + V = 0; текущи + капиталови = II; III.1 + III.2 + III.3 = III; Σ области на политики и програми = II"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2017-12-31",
+        "value": 204979011.47,
+        "change": 38009233.93,
+        "change_percent": 20.44,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2017 г.",
+            "file": "ZDBRB-2017.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/19036/Zakon+DBRB+2017.pdf",
+            "amount": 400904.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 9.12.2016 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2016-12-09",
+              "page": 56,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109996",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false"
+            },
+            "article": 22,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 21,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики и програми = II"
+            }
+          }
+        ],
+        "comment": "Ръстът спрямо 2016 г. (от 326 564,5 на 400 904,1 хил. лв.) е в текущите разходи: от 196 804,6 на 280 565,4 хил. лв.; капиталовите падат от 129 759,9 на 120 338,7 хил. лв. Приходите растат от 270 907,0 на 354 173,1 хил. лв., от тях държавните такси от 263 273,3 на 348 352,3 хил. лв. Причината не е потвърдена от закон."
+      },
+      {
+        "date": "2018-12-31",
+        "value": 213906627.88,
+        "change": 8927616.41,
+        "change_percent": 4.26,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2018 г.",
+            "file": "ZDBRB-2018.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/35940/ZDB2018.pdf",
+            "amount": 418365,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 12.12.2017 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2017-12-12",
+              "page": 39,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120521",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=284100&allowCache=true&openDirectly=false"
+            },
+            "article": 22,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 22,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики и програми = II"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2019-12-31",
+        "value": 264181242.75,
+        "change": 50274614.87,
+        "change_percent": 21.03,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2019 г.",
+            "file": "ZDBRB-2019.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/39412/ZDBRB+2019.pdf",
+            "amount": 516693.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 103 (извънреден) от 13.12.2018 г.",
+              "issue": 103,
+              "extraordinary": true,
+              "date": "2018-12-13",
+              "page": 17,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132563",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326980&allowCache=true&openDirectly=false"
+            },
+            "article": 22,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 17,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики и програми = II"
+            }
+          }
+        ],
+        "comment": "Ръстът спрямо 2018 г. (от 418 365,0 на 516 693,6 хил. лв.) е в капиталовите разходи: от 147 419,9 на 282 857,2 хил. лв.; текущите падат от 270 945,1 на 233 836,4 хил. лв. Причината не е потвърдена от закон."
+      },
+      {
+        "date": "2020-12-31",
+        "value": 615788591.03,
+        "change": 351607348.28,
+        "change_percent": 79.91,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2021 г.",
+            "file": "ZDBRB-2021.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/46095/ZDB+2021.pdf",
+            "amount": 1204377.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 104 от 8.12.2020 г.",
+              "issue": 104,
+              "extraordinary": false,
+              "date": "2020-12-08",
+              "page": 78,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154110",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414666&allowCache=true&openDirectly=false"
+            },
+            "article": 22,
+            "paragraph": 1,
+            "row": "§ 6, т. 2, б. „а“: II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 77,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики и програми = II"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2020 г.",
+            "file": "ZDBRB-2020.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/45899/Zakon+Budget+2020.pdf",
+            "amount": 438682.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 100 от 20.12.2019 г.",
+              "issue": 100,
+              "extraordinary": false,
+              "date": "2019-12-20",
+              "page": 26,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143562",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=368368&allowCache=true&openDirectly=false"
+            },
+            "article": 22,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 28,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; текущи + капиталови = II; III.1 + III.2 = III; Σ области на политики и програми = II"
+            }
+          }
+        ],
+        "comment": "Приетата сума от 438 682,3 хил. лв. (ДВ, бр. 100 от 20.12.2019 г., чл. 22, ал. 1, ред „II. РАЗХОДИ“, стр. 26) е изменена на 1 204 377,8 хил. лв. с § 6, т. 2, б. „а“ от преходните и заключителните разпоредби на Закона за държавния бюджет на Република България за 2021 г. (ДВ, бр. 104 от 8.12.2020 г., стр. 78). Увеличението е 765 695,5 хил. лв.: текущите разходи растат от 295 585,1 на 776 871,7 хил. лв., капиталовите от 143 097,2 на 427 506,1 хил. лв.; приходите от държавни такси растат от 358 886,9 на 548 886,9 хил. лв., а бюджетното взаимоотношение с централния бюджет от 97 105,4 на 672 800,9 хил. лв. Със същата т. 2 (б. „д“) се създава ал. 5: 200 000 хил. лв. от разходите по раздел II, т. 2.1 не могат да се разходват до 23 декември 2020 г.; дотогава Министерският съвет може да ги пренасочи за мерки срещу COVID-19 (ал. 6), а остатъкът се разходва по бюджета на министерството (ал. 7). Законът не посочва за какво е останалата част от увеличението; причината не е потвърдена."
+      },
+      {
+        "date": "2021-12-31",
+        "value": 465746562.84,
+        "change": -150042028.19,
+        "change_percent": -27.75,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2021 г.",
+            "file": "ZDBRB-2021.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/46095/ZDB+2021.pdf",
+            "amount": 910921.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 104 от 8.12.2020 г.",
+              "issue": 104,
+              "extraordinary": false,
+              "date": "2020-12-08",
+              "page": 26,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154110",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414666&allowCache=true&openDirectly=false"
+            },
+            "article": 22,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 25,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "note": "Законът за изменение и допълнение (ДВ, бр. 77 от 2021 г., § 1, т. 5, нова ал. 5, т. 5 на чл. 1, стр. 14) не променя чл. 22, но разпределя от резерва по чл. 1, ал. 2, раздел II, т. 5.4 до 100 000,0 хил. лв. на министерството за текущ ремонт и поддръжка на републиканската пътна мрежа."
+      },
+      {
+        "date": "2022-12-31",
+        "value": 1298264164.06,
+        "change": 832517601.22,
+        "change_percent": 94.39,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2022 г.",
+            "file": "ZDBRB-2022.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/51091/18_22-ZDBRB-2022.pdf",
+            "amount": 2539184,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 18 от 4.03.2022 г.",
+              "issue": 18,
+              "extraordinary": false,
+              "date": "2022-03-04",
+              "page": 60,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=170229",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false"
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 32,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "comment": "Разходите растат от 910 921,1 на 2 539 184,0 хил. лв. (+1 628 262,9 хил. лв., +178,7%). Текущите разходи растат от 423 379,3 на 1 402 090,6 хил. лв. (+978 711,3 хил. лв.), а капиталовите от 487 541,8 на 1 137 093,4 хил. лв. (+649 551,6 хил. лв.). По ал. 2 политиката за техническата инфраструктура е 2 510 793,1 хил. лв. Причината не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2023-12-31",
+        "value": 1434939590.86,
+        "change": 136675426.8,
+        "change_percent": 10,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2023 г.",
+            "file": "ZDBRB-2023.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/55662/ZDBRB2023%2C+DB.66.pdf",
+            "amount": 2806497.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 66 от 1.08.2023 г.",
+              "issue": 66,
+              "extraordinary": false,
+              "date": "2023-08-01",
+              "page": 90,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=198020",
+              "issueUrl": null
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 29,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2024-12-31",
+        "value": 567582816.5,
+        "change": -867356774.36,
+        "change_percent": -86.63,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2024 г.",
+            "file": "ZDBRB-2024.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/57073/ZDB2024.pdf",
+            "amount": 1110095.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 (извънреден) от 30.12.2023 г.",
+              "issue": 108,
+              "extraordinary": true,
+              "date": "2023-12-30",
+              "page": 29,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
+              "issueUrl": null
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 29,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи = II (капиталови 0,0); Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "comment": "Разходите намаляват от 2 806 497,9 на 1 110 095,5 хил. лв. (−1 696 402,4 хил. лв., −60,4%). Законът дава капиталови разходи 0,0 хил. лв. (за 2023 г. те са 1 368 763,0 хил. лв.), а текущите намаляват от 1 437 734,9 на 1 110 095,5 хил. лв. По чл. 106, ал. 1 и 2 (стр. 75) капиталовите разходи по консолидираната фискална програма за 2024 г. са с лимит до 9 994 003,7 хил. лв., а Министерският съвет одобрява допълнителни разходи/трансфери за капиталови разходи по бюджетите на първостепенните разпоредители с бюджет по чл. 5, 6 и 8–49 в рамките на този лимит."
+      },
+      {
+        "date": "2025-12-31",
+        "value": 1058603610.74,
+        "change": 491020794.24,
+        "change_percent": 60.39,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2025 г.",
+            "file": "ZDBRB-2025.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/60901/ZDBRB+2025.pdf",
+            "amount": 2070448.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 26 (извънреден) от 27.03.2025 г.",
+              "issue": 26,
+              "extraordinary": true,
+              "date": "2025-03-27",
+              "page": 21,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
+              "issueUrl": null
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 21,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "comment": "Разходите растат от 1 110 095,5 на 2 070 448,7 хил. лв. (+960 353,2 хил. лв., +86,5%). Капиталовите разходи, 0,0 хил. лв. в закона за 2024 г., са 1 090 139,0 хил. лв., а текущите намаляват от 1 110 095,5 на 980 309,7 хил. лв."
+      },
+      {
+        "date": "2026-12-31",
+        "value": 1058603600,
+        "change": -10.74,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2026 г.",
+            "file": "ZDBRB-2026.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+            "amount": 1058603.6,
+            "amountUnit": "хил. евро",
+            "gazette": {
+              "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+              "issue": 69,
+              "extraordinary": false,
+              "date": "2026-07-31",
+              "page": 26,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+              "issueUrl": null
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 26,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = 0; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II; Σ редове III = III"
+            }
+          }
+        ],
+        "comment": "Общата сума е равна на тази за 2025 г. (2 070 448,7 хил. лв.), превърната по курс 1,95583 и закръглена (2 070 448,7 / 1,95583 = 1 058 603,6). Разпределението не е просто превърнато: текущите разходи са 643 941,3 хил. евро (1 259 439,7 хил. лв.) срещу 980 309,7 хил. лв. за 2025 г., а капиталовите 414 662,3 хил. евро (811 009,0 хил. лв.) срещу 1 090 139,0 хил. лв."
+      }
+    ]
+  },
+  {
+    "id": "bdz-subsidy-eur",
+    "name": "Субсидия за „БДЖ – Пътнически превози“",
+    "sources": [
+      {
+        "name": {
+          "en": "State Budget Acts of the Republic of Bulgaria, 2000–2026 (adopted expenditure, State Gazette)",
+          "bg": "Закони за държавния бюджет на Република България, 2000–2026 г. (приети разходи, „Държавен вестник“)"
+        },
+        "dataset_id": "ZDBRB",
+        "url": ["https://dv.parliament.bg/DVWeb/broeveList.faces", "https://www.minfin.bg/bg/247"]
+      }
+    ],
+    "dataset": {
+      "id": "ZDBRB",
+      "label": {
+        "en": "State Budget Act",
+        "bg": "Закон за държавния бюджет"
+      },
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        },
+        "institution": {
+          "code": "BDZ",
+          "label": {
+            "en": "Subsidy to BDZ Passenger Services",
+            "bg": "„БДЖ – Пътнически превози“ ЕООД"
+          }
+        },
+        "indicator": {
+          "code": "EXPENDITURE",
+          "label": {
+            "en": "Adopted expenditure",
+            "bg": "Приети разходи"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "wholeYear": true
+    },
+    "data": [
+      {
+        "date": "2015-12-31",
+        "value": 71580863.37,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2015 г.",
+            "file": "ZDBRB-2015.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/15568/Zakon+za+durjaven+budget+2015.pdf",
+            "amount": 140000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 107 от 24.12.2014 г.",
+              "issue": 107,
+              "extraordinary": false,
+              "date": "2014-12-24",
+              "page": 45,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=90900",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165335&allowCache=true&openDirectly=false"
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "1.2.1.1. Субсидии за „БДЖ Пътнически превози“ – ЕООД",
+            "column": "Сума",
+            "filePage": 24,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "1.2.1.1 + 1.2.1.2 = 1.2.1; I − II + III = IV; IV + V = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 30 000,0 хил. лв. от централния бюджет: чл. 49, ал. 2, приложение № 5, ред II.3, ДВ, бр. 107 от 24.12.2014 г., стр. 83."
+      },
+      {
+        "date": "2016-12-31",
+        "value": 89476079.21,
+        "change": 17895215.84,
+        "change_percent": 22.22,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2016 г.",
+            "file": "ZDBRB-2016.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/17315/ZDB2016.pdf",
+            "amount": 175000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 96 (извънреден) от 9.12.2015 г.",
+              "issue": 96,
+              "extraordinary": true,
+              "date": "2015-12-09",
+              "page": 22,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99252",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=203078&allowCache=true&openDirectly=false"
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "1.2.1.1. Субсидии за „БДЖ Пътнически превози“ ЕООД",
+            "column": "Сума",
+            "filePage": 22,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "1.2.1.1 + 1.2.1.2 = 1.2.1; I − II + III = IV; IV + V = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "comment": "Ръстът спрямо 2015 г. (от 140 000,0 на 175 000,0 хил. лв.) е по реда за субсидията в бюджета на Министерството на транспорта, информационните технологии и съобщенията (чл. 24, ал. 1, ред 1.2.1.1). Причината не е потвърдена от закон.",
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 30 000,0 хил. лв. от централния бюджет: чл. 49, ал. 2, приложение № 5, ред II.3, ДВ, бр. 96 (извънреден) от 9.12.2015 г., стр. 57."
+      },
+      {
+        "date": "2017-12-31",
+        "value": 89476079.21,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2017 г.",
+            "file": "ZDBRB-2017.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/19036/Zakon+DBRB+2017.pdf",
+            "amount": 175000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 9.12.2016 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2016-12-09",
+              "page": 59,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109996",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false"
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ Пътнически превози“ – ЕООД",
+            "column": "Сума",
+            "filePage": 24,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "1.2.1.1 + 1.2.1.2 = 1.2.1; I − II + III = IV; IV + V = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 35 000,0 хил. лв. от централния бюджет: чл. 50, ал. 2, приложение № 5, ред II.3, ДВ, бр. 98 от 9.12.2016 г., стр. 97."
+      },
+      {
+        "date": "2018-12-31",
+        "value": 89476079.21,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2018 г.",
+            "file": "ZDBRB-2018.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/35940/ZDB2018.pdf",
+            "amount": 175000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 12.12.2017 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2017-12-12",
+              "page": 42,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120521",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=284100&allowCache=true&openDirectly=false"
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ Пътнически превози“ ЕООД",
+            "column": "Сума",
+            "filePage": 25,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "1.2.1.1 + 1.2.1.2 = 1.2.1; I − II + III = IV; IV + V = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 35 000,0 хил. лв. от централния бюджет: чл. 51, ал. 2, приложение № 5, ред II.3, ДВ, бр. 99 от 12.12.2017 г., стр. 79."
+      },
+      {
+        "date": "2019-12-31",
+        "value": 89476079.21,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2019 г.",
+            "file": "ZDBRB-2019.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/39412/ZDBRB+2019.pdf",
+            "amount": 175000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 103 (извънреден) от 13.12.2018 г.",
+              "issue": 103,
+              "extraordinary": true,
+              "date": "2018-12-13",
+              "page": 19,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132563",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326980&allowCache=true&openDirectly=false"
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ Пътнически превози“ – ЕООД",
+            "column": "Сума",
+            "filePage": 19,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "1.2.1.1 + 1.2.1.2 = 1.2.1; I − II + III = IV; IV + V = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 39 000,0 хил. лв. от централния бюджет: чл. 49, ал. 2, ред II.3, ДВ, бр. 103 (извънреден) от 13.12.2018 г., стр. 31."
+      },
+      {
+        "date": "2020-12-31",
+        "value": 89476079.21,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2020 г.",
+            "file": "ZDBRB-2020.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/45899/Zakon+Budget+2020.pdf",
+            "amount": 175000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 100 от 20.12.2019 г.",
+              "issue": 100,
+              "extraordinary": false,
+              "date": "2019-12-20",
+              "page": 28,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143562",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=368368&allowCache=true&openDirectly=false"
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ – Пътнически превози“ – ЕООД",
+            "column": "Сума",
+            "filePage": 31,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "1.2.1.1 + 1.2.1.2 = 1.2.1; I − II + III = IV; IV + V = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 139 000,0 хил. лв. от централния бюджет: чл. 49, ал. 2, ред 3, ДВ, бр. 100 от 20.12.2019 г., стр. 46."
+      },
+      {
+        "date": "2021-12-31",
+        "value": 97470127.77,
+        "change": 7994048.56,
+        "change_percent": 8.55,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2021 г.",
+            "file": "ZDBRB-2021.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/46095/ZDB+2021.pdf",
+            "amount": 190635,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 104 от 8.12.2020 г.",
+              "issue": 104,
+              "extraordinary": false,
+              "date": "2020-12-08",
+              "page": 29,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154110",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414666&allowCache=true&openDirectly=false"
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ – Пътнически превози“ ЕООД",
+            "column": "Сума",
+            "filePage": 28,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ 1.2.1.1–1.2.1.2 = 1.2.1 = 1.2; I − II + III = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 109 000,0 хил. лв. от централния бюджет: чл. 49, ал. 2, ред 3, ДВ, бр. 104 от 8.12.2020 г., стр. 47."
+      },
+      {
+        "date": "2022-12-31",
+        "value": 100310354.17,
+        "change": 2840226.4,
+        "change_percent": 2.87,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2022 г.",
+            "file": "ZDBRB-2022.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/51091/18_22-ZDBRB-2022.pdf",
+            "amount": 196190,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 18 от 4.03.2022 г.",
+              "issue": 18,
+              "extraordinary": false,
+              "date": "2022-03-04",
+              "page": 62,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=170229",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false"
+            },
+            "article": 25,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ – Пътнически превози“ ЕООД",
+            "column": "Сума",
+            "filePage": 34,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ 1.2.1.1–1.2.1.2 = 1.2.1 = 1.2; I − II + III = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер на две места: 30 730,0 хил. лв. в бюджета на министерството (чл. 25, ал. 1, ред 2.2.2, ДВ, бр. 18 от 4.03.2022 г., стр. 62) и 18 270,0 хил. лв. от централния бюджет (чл. 50, ал. 2, т. 3, стр. 83). Двете суми са на отделни места в закона."
+      },
+      {
+        "date": "2023-12-31",
+        "value": 100310354.17,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2023 г.",
+            "file": "ZDBRB-2023.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/55662/ZDBRB2023%2C+DB.66.pdf",
+            "amount": 196190,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 66 от 1.08.2023 г.",
+              "issue": 66,
+              "extraordinary": false,
+              "date": "2023-08-01",
+              "page": 93,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=198020",
+              "issueUrl": null
+            },
+            "article": 25,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ – Пътнически превози“ – ЕООД",
+            "column": "Сума",
+            "filePage": 32,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "Σ 1.2.1.1–1.2.1.3 = 1.2.1 = 1.2; I − II + III = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 49 000,0 хил. лв. в бюджета на министерството: чл. 25, ал. 1, ред 2.2.2, ДВ, бр. 66 от 1.08.2023 г., стр. 93."
+      },
+      {
+        "date": "2024-12-31",
+        "value": 107315052.94,
+        "change": 7004698.77,
+        "change_percent": 6.75,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2024 г.",
+            "file": "ZDBRB-2024.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/57073/ZDB2024.pdf",
+            "amount": 209890,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 (извънреден) от 30.12.2023 г.",
+              "issue": 108,
+              "extraordinary": true,
+              "date": "2023-12-30",
+              "page": 31,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
+              "issueUrl": null
+            },
+            "article": 25,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ – Пътнически превози“ – ЕООД",
+            "column": "Сума",
+            "filePage": 31,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "Σ 1.2.1.1–1.2.1.4 = 1.2.1 = 1.2; I − II + III = 0; текущи + капиталови = II (капиталови празни: текущи = II)"
+            }
+          }
+        ],
+        "note": "Законът не дава капиталов трансфер за дружеството: в чл. 25 (ДВ, бр. 108 (извънреден) от 30.12.2023 г., стр. 31) капиталовите редове са празни, а капиталовите разходи са събрани в общ лимит, който Министерският съвет разпределя (чл. 106)."
+      },
+      {
+        "date": "2025-12-31",
+        "value": 116518306.81,
+        "change": 9203253.87,
+        "change_percent": 8.22,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2025 г.",
+            "file": "ZDBRB-2025.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/60901/ZDBRB+2025.pdf",
+            "amount": 227890,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 26 (извънреден) от 27.03.2025 г.",
+              "issue": 26,
+              "extraordinary": true,
+              "date": "2025-03-27",
+              "page": 23,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
+              "issueUrl": null
+            },
+            "article": 25,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ – Пътнически превози“ ЕООД",
+            "column": "Сума",
+            "filePage": 23,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "Σ 1.2.1.1–1.2.1.4 = 1.2.1 = 1.2; I − II + III = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 71 930,3 хил. лв. в бюджета на министерството: чл. 25, ал. 1, ред 2.2.2, ДВ, бр. 26 (извънреден) от 27.03.2025 г., стр. 23."
+      },
+      {
+        "date": "2026-12-31",
+        "value": 110692400,
+        "change": -5825906.81,
+        "change_percent": -5.13,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2026 г.",
+            "file": "ZDBRB-2026.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+            "amount": 110692.4,
+            "amountUnit": "хил. евро",
+            "gazette": {
+              "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+              "issue": 69,
+              "extraordinary": false,
+              "date": "2026-07-31",
+              "page": 29,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+              "issueUrl": null
+            },
+            "article": 25,
+            "paragraph": 1,
+            "row": "1.2.1.1. – за „БДЖ – Пътнически превози“ ЕООД",
+            "column": "Сума",
+            "filePage": 29,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "Σ 1.2.1.1–1.2.1.4 = 1.2.1 = 1.2; I − II + III = 0; текущи + капиталови = II"
+            }
+          }
+        ],
+        "note": "Отделно от субсидията законът дава на дружеството капиталов трансфер 41 650,7 хил. евро в бюджета на министерството: чл. 25, ал. 1, ред 2.2.2, ДВ, бр. 69 от 31.07.2026 г., стр. 29."
+      }
+    ]
+  },
+  {
+    "id": "agriculture-ministry-budget-eur",
+    "name": "Бюджет на Министерството на земеделието",
+    "sources": [
+      {
+        "name": {
+          "en": "State Budget Acts of the Republic of Bulgaria, 2000–2026 (adopted expenditure, State Gazette)",
+          "bg": "Закони за държавния бюджет на Република България, 2000–2026 г. (приети разходи, „Държавен вестник“)"
+        },
+        "dataset_id": "ZDBRB",
+        "url": ["https://dv.parliament.bg/DVWeb/broeveList.faces", "https://www.minfin.bg/bg/247"]
+      }
+    ],
+    "dataset": {
+      "id": "ZDBRB",
+      "label": {
+        "en": "State Budget Act",
+        "bg": "Закон за държавния бюджет"
+      },
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        },
+        "institution": {
+          "code": "MZ",
+          "label": {
+            "en": "Ministry of Agriculture",
+            "bg": "Министерство на земеделието и храните"
+          }
+        },
+        "indicator": {
+          "code": "EXPENDITURE",
+          "label": {
+            "en": "Adopted expenditure",
+            "bg": "Приети разходи"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "wholeYear": true
+    },
+    "data": [
+      {
+        "date": "2000-12-31",
+        "value": 156943701.65,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2000 г.",
+            "file": "ZDBRB-2000--DV-br-1-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false",
+            "amount": 306955.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 1 от 4.01.2000 г.",
+              "issue": 1,
+              "extraordinary": false,
+              "date": "2000-01-04",
+              "page": 3,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "9. Министерство на земеделието, горите и аграрната реформа",
+            "column": "Разходи",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (190 420,4 + 116 534,8 = 306 955,2)"
+            }
+          }
+        ],
+        "note": "Сумата в закона не е изменяна. Параграф 6, ал. 2 от преходните и заключителните разпоредби на закона (ДВ, бр. 1 от 2000 г., стр. 8) възлага на Министерския съвет да намали от бюджета на Министерството на земеделието, горите и аграрната реформа приходите, разходите и трансфера на Държавен фонд „Земеделие“ за 2000 г. и да одобри план-сметка на фонда; законът не посочва сумата."
+      },
+      {
+        "date": "2001-12-31",
+        "value": 148487547.49,
+        "change": -8456154.16,
+        "change_percent": -5.54,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2001 г.",
+            "file": "ZDBRB-2001--DV-br-108-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false",
+            "amount": 290416.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2000 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2000-12-29",
+              "page": 3,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "9. Министерство на земеделието и горите",
+            "column": "Разходи",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери + субсидия = разходи (190 219,2 + 19 558,4 + 80 638,8 = 290 416,4)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2002-12-31",
+        "value": 179752892.63,
+        "change": 31265345.14,
+        "change_percent": 19.05,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2002 г.",
+            "file": "ZDBRB-2002.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2877/zakon_za_budgeta_2002.pdf",
+            "amount": 351566.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 111 от 28.12.2001 г.",
+              "issue": 111,
+              "extraordinary": false,
+              "date": "2001-12-28",
+              "page": 10,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142390&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "17. Министерство на земеделието и горите",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = превишение/дефицит (245 644,2 − 351 566,1 + 118 202,8 = 12 280,9); превишение + финансиране = 0 (12 280,9 − 12 280,9)"
+            }
+          }
+        ],
+        "comment": "Ръст от 290 416,4 на 351 566,1 хил. лв. (+61 149,7, +21,1%) спрямо 2001 г. По чл. 4, ал. 1 приходите на министерството растат от 190 219,2 на 245 644,2 хил. лв., а субсидията от централния бюджет от 80 638,8 на 118 202,8 хил. лв.; трансфери (19 558,4 хил. лв. през 2001 г.) за 2002 г. няма. За 2002 г. редът има подред „17.1. в т. ч. Фонд „Тютюн““ с приходи 94 000,0 и разходи 84 000,0 хил. лв., какъвто за 2001 г. няма. Причината не е потвърдена."
+      },
+      {
+        "date": "2003-12-31",
+        "value": 204519360.07,
+        "change": 24766467.44,
+        "change_percent": 12.89,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2003 г.",
+            "file": "ZDBRB-2003.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2878/LBUDGET.pdf",
+            "amount": 400005.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 120 от 29.12.2002 г.",
+              "issue": 120,
+              "extraordinary": false,
+              "date": "2002-12-29",
+              "page": 4,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142392&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "17. Министерство на земеделието и горите",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = превишение/дефицит (298 000,0 − 400 005,1 + 98 363,0 = −3 642,1); дефицит + финансиране = 0 (−3 642,1 + 3 642,1)"
+            }
+          }
+        ],
+        "comment": "Ръст от 351 566,1 на 400 005,1 хил. лв. (+48 439,0, +13,8%) спрямо 2002 г. По чл. 4, ал. 1 приходите растат от 245 644,2 на 298 000,0 хил. лв., а субсидията от централния бюджет намалява от 118 202,8 на 98 363,0 хил. лв.; вместо превишение от 12 280,9 хил. лв. редът има дефицит от 3 642,1 хил. лв., покрит с финансиране. Причината не е потвърдена."
+      },
+      {
+        "date": "2004-12-31",
+        "value": 200705736.18,
+        "change": -3813623.89,
+        "change_percent": -1.88,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2004 г.",
+            "file": "ZDBRB-2004.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2879/BUDGET20.pdf",
+            "amount": 392546.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 114 от 30.12.2003 г.",
+              "issue": 114,
+              "extraordinary": false,
+              "date": "2003-12-30",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=124338",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124554&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "17. Министерство на земеделието и горите",
+            "column": "Разходи",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = превишение/дефицит (306 710,0 − 392 546,3 + 80 436,3 = −5 400,0); дефицит + финансиране = 0 (−5 400,0 + 5 400,0)"
+            }
+          }
+        ],
+        "note": "Сумата в закона не е изменяна. Отделно § 70 от преходните и заключителните разпоредби на закона (ДВ, бр. 114 от 2003 г., стр. 21) предвижда при преизпълнение на приходите по републиканския бюджет Министерският съвет да осигури допълнително 25 млн. лв., от които 5 млн. лв. по бюджета на Министерството на земеделието и горите за фонд „Тютюн“."
+      },
+      {
+        "date": "2005-12-31",
+        "value": 236472852.96,
+        "change": 35767116.78,
+        "change_percent": 16.36,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2005 г.",
+            "file": "ZDBRB-2005.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2880/Budjet_zakon2005.pdf",
+            "amount": 462500.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 115 от 30.12.2004 г.",
+              "issue": 115,
+              "extraordinary": false,
+              "date": "2004-12-30",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=18017",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "17. Министерство на земеделието и горите",
+            "column": "Разходи",
+            "filePage": 9,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = 345 894,8 − 462 500,7 + 109 914,8 = −6 691,1 при отпечатан дефицит −6 691,2 (разлика 0,1 от закръгляване в закона; същата разлика има на реда на МФ: 101 500,0 − 236 810,8 + 118 561,8 = −16 749,0 при отпечатано −16 749,1); дефицит + финансиране = 0 (−6 691,2 + 6 691,2)"
+            }
+          }
+        ],
+        "comment": "Ръст от 392 546,3 на 462 500,7 хил. лв. (+69 954,4, +17,8%) спрямо 2004 г. По чл. 5, ал. 1 приходите растат от 306 710,0 на 345 894,8 хил. лв., а субсидията от централния бюджет от 80 436,3 на 109 914,8 хил. лв.; дефицитът е 6 691,2 хил. лв. (5 400,0 хил. лв. за 2004 г.). Причината не е потвърдена."
+      },
+      {
+        "date": "2006-12-31",
+        "value": 251034496.86,
+        "change": 14561643.9,
+        "change_percent": 5.97,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2006 г.",
+            "file": "ZDBRB-2006.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2881/DB-2006+g+ot+NS-1.pdf",
+            "amount": 490980.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 105 от 29.12.2005 г.",
+              "issue": 105,
+              "extraordinary": false,
+              "date": "2005-12-29",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=1224",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81295&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "17. Министерство на земеделието и горите",
+            "column": "Разходи",
+            "filePage": 11,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = салдо (355 364,1 − 490 980,8 − 250,0 + 135 866,7 = 0,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2007-12-31",
+        "value": 251553662.64,
+        "change": 519165.78,
+        "change_percent": 0.21,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2007 г.",
+            "file": "ZDBRB-2007.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2882/Zakon+2007+DV108.pdf",
+            "amount": 491996.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2006 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2006-12-29",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3060",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77130&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "17. Министерство на земеделието и горите",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = салдо (220 000,0 − 491 996,2 − 169 360,0 + 441 356,2 = 0,0); Σ прил. № 2, раздел VI = разходи (358 648,6 + 102 031,5 + 6 188,6 + 920,1 + 24 207,4 = 491 996,2)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2008-12-31",
+        "value": 199179683.31,
+        "change": -52373979.33,
+        "change_percent": -23.24,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 389561.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 31,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "16. Министерство на земеделието и продоволствието",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (117 516,8 + 272 044,8 = 389 561,6)"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 389561.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 55,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 6, ал. 3",
+            "article": 6,
+            "paragraph": 3,
+            "row": "ХIII. Разходи по бюджета на Министерството на земеделието и продоволствието за 2008 г. — Общо",
+            "column": "Разходи",
+            "filePage": 28,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики и програми = Общо (361 689,1 + 4 843,9 + 23 028,6 = 389 561,6)"
+            }
+          }
+        ],
+        "comment": "Спад от 491 996,2 на 389 561,6 хил. лв. (−102 434,6, −20,8%) спрямо 2007 г. Министерството е отпечатано като „Министерство на земеделието и продоволствието“. В закона за 2007 г. разходите на Министерството на земеделието и горите включват „Политика в областта на горското и ловното стопанство“ – 102 031,5 хил. лв. (приложение № 2, раздел VI); в закона за 2008 г. „Държавна агенция по горите“ е отделен ред 36 в чл. 6, ал. 1 с разходи 127 416,4 хил. лв., а приложение № 2 на министерството няма горска политика. Трансферите на министерството (−169 360,0 хил. лв. през 2007 г., които по чл. 5, ал. 10 от закона за 2007 г. са за Държавен фонд „Земеделие“) за 2008 г. липсват. Законът не казва изрично защо; причината не е потвърдена."
+      },
+      {
+        "date": "2009-12-31",
+        "value": 194016913.54,
+        "change": -5162769.77,
+        "change_percent": -2.63,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 379464.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "16. Министерство на земеделието и храните",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (117 516,8 + 261 947,3 = 379 464,1); „в т. ч. Селскостопанска академия“ 43 974,0 е част от реда, не отделен ред"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 379464.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 34,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 6, ал. 3",
+            "article": 6,
+            "paragraph": 3,
+            "row": "ХIV. Разходи по бюджета на Министерството на земеделието и храните за 2009 г. — Общо",
+            "column": "Разходи",
+            "filePage": 33,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики и програми = Общо (347 659,5 + 5 773,4 + 26 031,2 = 379 464,1)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2010-12-31",
+        "value": 131173670.51,
+        "change": -62843243.03,
+        "change_percent": -38.65,
+        "sources": [
+          {
+            "title": "Закон за изменение и допълнение на Закона за държавния бюджет на Република България за 2010 г.",
+            "file": "ZIDZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8206/ZID+2010.pdf",
+            "amount": 256553.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 56 от 23.07.2010 г.",
+              "issue": 56,
+              "extraordinary": false,
+              "date": "2010-07-23",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=34857",
+              "issueUrl": null
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "16 Министерство на земеделието и храните",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "приходи + субсидия = разходи (200 340,0 + 56 213,4 = 256 553,4); Σ изменено прил. № 2, раздел ХІV (§ 10, стр. 20) = разходи (168 652,0 + 4 951,9 + 51 417,4 + 31 532,1 = 256 553,4)"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2010 г.",
+            "file": "ZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/7558/ZDB+2010.pdf",
+            "amount": 308236.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 15.12.2009 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2009-12-15",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=27579",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=84713&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "16. Министерство на земеделието и храните",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (200 340,0 + 107 896,6 = 308 236,6); Σ прил. № 2, раздел ХІV = разходи (209 460,0 + 6 308,5 + 56 417,4 + 36 050,7 = 308 236,6)"
+            }
+          }
+        ],
+        "note": "Отделно от сумата § 66, ал. 1 от преходните и заключителните разпоредби на закона (ДВ, бр. 99 от 2009 г., стр. 31) позволява на Министерския съвет да предостави след 30 юни 2010 г. по бюджета на Министерството на земеделието и храните до 80 млн. лв. за премиране на тютюнопроизводителите от фонд „Тютюн“, ако не се влошава бюджетното салдо по чл. 1, ал. 3.",
+        "comment": "Приетата сума от 308 236,6 хил. лв. (ДВ, бр. 99 от 15.12.2009 г., чл. 6, ал. 1, ред 16, стр. 7) е изменена на 256 553,4 хил. лв. с § 4, т. 1 от Закона за изменение и допълнение на Закона за държавния бюджет за 2010 г. (ДВ, бр. 56 от 23.07.2010 г., стр. 5). Намалението е 51 683,2 хил. лв.: приходите остават 200 340,0 хил. лв., а субсидията от централния бюджет пада от 107 896,6 на 56 213,4 хил. лв. Със § 10 от същия закон (стр. 20) приложение № 2 е изменено: политиката в областта на земеделието и селските райони пада от 209 460,0 на 168 652,0, рибарството от 6 308,5 на 4 951,9, горите и дивечът от 56 417,4 на 51 417,4, а програма „Администрация“ от 36 050,7 на 31 532,1 хил. лв. Спадът спрямо 2009 г. е 122 910,7 хил. лв. (−32,4%; по приетия закон 71 227,5 хил. лв.). В закона за 2009 г. „Държавна агенция по горите“ е отделен ред 21 с разходи 112 029,9 хил. лв.; в закона за 2010 г. такъв ред няма, а приложение № 2 на министерството съдържа „Политика в областта на съхраняване и увеличаване на горите и дивеча“. Приходите на министерството растат от 117 516,8 на 200 340,0 хил. лв., а субсидията пада от 261 947,3 на 56 213,4 хил. лв. Причината не е потвърдена."
+      },
+      {
+        "date": "2011-12-31",
+        "value": 130789997.09,
+        "change": -383673.42,
+        "change_percent": -0.29,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2011 г.",
+            "file": "ZDBRB-2011.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8842/2011.pdf",
+            "amount": 255803,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 17.12.2010 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2010-12-17",
+              "page": 8,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41460",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=96065&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "16 Министерство на земеделието и храните",
+            "column": "Разходи",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (200 340,0 + 55 463,0 = 255 803,0); Σ прил. № 2, раздел ХІV = разходи (167 901,6 + 4 951,9 + 51 417,4 + 31 532,1 = 255 803,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2012-12-31",
+        "value": 124897000.25,
+        "change": -5892996.84,
+        "change_percent": -4.61,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2012 г.",
+            "file": "ZDBRB-2012.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/10270/ZDB+2012+-+DV99.pdf",
+            "amount": 244277.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 16.12.2011 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2011-12-16",
+              "page": 28,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=59467",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=113175&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "16 Министерство на земеделието и храните",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (174 000,0 + 70 277,3 = 244 277,3); Σ прил. № 2, раздел ХІV = разходи (178 725,8 + 5 644,5 + 39 013,8 + 20 893,2 = 244 277,3)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2013-12-31",
+        "value": 123231722.59,
+        "change": -1665277.66,
+        "change_percent": -1.34,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2013 г.",
+            "file": "ZDBRB-2013.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/11810/ZDB+2013-DV+102.pdf",
+            "amount": 241020.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 21.12.2012 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2012-12-21",
+              "page": 8,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=71189",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124988&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "16 Министерство на земеделието и храните",
+            "column": "Разходи",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (174 000,0 + 67 020,3 = 241 020,3); Σ прил. № 2, раздел ХІV = разходи (175 234,2 + 5 644,5 + 39 013,8 + 21 127,8 = 241 020,3)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2014-12-31",
+        "value": 107055061.02,
+        "change": -16176661.57,
+        "change_percent": -14.05,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2014 г.",
+            "file": "ZDBRB-2014.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/13667/ZAKON_za_dyrjavniq_budjet_na_Republika_Bylgariq_za_2014.pdf",
+            "amount": 209381.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 109 от 20.12.2013 г.",
+              "issue": 109,
+              "extraordinary": false,
+              "date": "2013-12-20",
+              "page": 27,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=81175",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142327&allowCache=true&openDirectly=false"
+            },
+            "article": 21,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 20,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; III = III.1; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "note": "ДВ, бр. 67 от 12.08.2014 г. (ЗИД на Закона за бюджета на НЗОК за 2014 г., § 3, т. 2, стр. 2) пренаписва чл. 55: разходите по чл. 4–46 се утвърждават в размер 90 на сто. По приложение № 7а (стр. 3) сумата по чл. 55, ал. 2 за Министерството на земеделието и храните е 16 812 438 лв., от които 8 209 000 лв. (т. 1) отиват като допълнителен трансфер за НЗОК чрез намаление на бюджетното взаимоотношение, а останалите се предоставят, ако дефицитът по държавния бюджет не бъде превишен. Сумата в чл. 21 не се променя. ДВ, бр. 98 от 28.11.2014 г. (ЗИД на ЗДБРБ за 2014 г., § 1, т. 6, стр. 14) създава чл. 1, ал. 7, т. 5: до 16 400,0 хил. лв. от резерва за структурни и допълнителни фискални мерки за Министерството на земеделието и храните; чл. 21 не се променя."
+      },
+      {
+        "date": "2015-12-31",
+        "value": 116055536.52,
+        "change": 9000475.5,
+        "change_percent": 8.07,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2015 г.",
+            "file": "ZDBRB-2015.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/15568/Zakon+za+durjaven+budget+2015.pdf",
+            "amount": 226984.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 107 от 24.12.2014 г.",
+              "issue": 107,
+              "extraordinary": false,
+              "date": "2014-12-24",
+              "page": 44,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=90900",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165335&allowCache=true&openDirectly=false"
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 23,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; III = III.1; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "note": "§ 10 от преходните и заключителните разпоредби на Закона за държавния бюджет за 2016 г. (ДВ, бр. 96 от 2015 г., стр. 53–54) не променя чл. 23, но създава чл. 1, ал. 5, т. 8, с която от резерва за 2015 г. се разпределят до 4 000,0 хил. лв. за персонал на Министерството на земеделието и храните."
+      },
+      {
+        "date": "2016-12-31",
+        "value": 126242158.06,
+        "change": 10186621.54,
+        "change_percent": 8.41,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2016 г.",
+            "file": "ZDBRB-2016.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/17315/ZDB2016.pdf",
+            "amount": 246908.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 96 (извънреден) от 9.12.2015 г.",
+              "issue": 96,
+              "extraordinary": true,
+              "date": "2015-12-09",
+              "page": 21,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99252",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=203078&allowCache=true&openDirectly=false"
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 21,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2017-12-31",
+        "value": 105093438.59,
+        "change": -21148719.47,
+        "change_percent": -18.28,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2017 г.",
+            "file": "ZDBRB-2017.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/19036/Zakon+DBRB+2017.pdf",
+            "amount": 205544.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 9.12.2016 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2016-12-09",
+              "page": 58,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109996",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false"
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 23,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "comment": "Разходите падат от 246 908,2 на 205 544,9 хил. лв. (−41 363,3 хил. лв., −16,8%). Текущите разходи падат от 238 651,2 на 197 787,9 хил. лв., в т.ч. персоналът от 141 163,6 на 113 533,8 хил. лв., а капиталовите – от 8 257,0 на 7 757,0 хил. лв. По ал. 2 политиката в областта на земеделието и селските райони пада от 199 415,2 на 154 166,9 хил. лв. Приходите са 159 000,0 хил. лв. (160 000,0 хил. лв. за 2016 г.). Причината не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2018-12-31",
+        "value": 107416339.87,
+        "change": 2322901.28,
+        "change_percent": 2.19,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2018 г.",
+            "file": "ZDBRB-2018.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/35940/ZDB2018.pdf",
+            "amount": 210088.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 12.12.2017 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2017-12-12",
+              "page": 41,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120521",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=284100&allowCache=true&openDirectly=false"
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 24,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2019-12-31",
+        "value": 98620023.21,
+        "change": -8796316.66,
+        "change_percent": -8.54,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2019 г.",
+            "file": "ZDBRB-2019.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/39412/ZDBRB+2019.pdf",
+            "amount": 192884,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 103 (извънреден) от 13.12.2018 г.",
+              "issue": 103,
+              "extraordinary": true,
+              "date": "2018-12-13",
+              "page": 18,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132563",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326980&allowCache=true&openDirectly=false"
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 18,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "comment": "Разходите падат от 210 088,1 на 192 884,0 хил. лв. (−17 204,1 хил. лв., −8,2%), а персоналът – от 116 059,0 на 107 369,9 хил. лв. От 2019 г. таблицата по чл. 23, ал. 1 има ред III.2.1.1 „– за Селскостопанската академия“ с предоставени трансфери −25 011,5 хил. лв., които не са част от разходите (ред II). В законите за 2014–2018 г. такъв ред няма и академията не е спомената. Законът не казва дали издръжката ѝ е била в разходите на министерството преди 2019 г.; причината за спада не е потвърдена."
+      },
+      {
+        "date": "2020-12-31",
+        "value": 104109713.01,
+        "change": 5489689.8,
+        "change_percent": 5.42,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2020 г.",
+            "file": "ZDBRB-2020.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/45899/Zakon+Budget+2020.pdf",
+            "amount": 203620.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 100 от 20.12.2019 г.",
+              "issue": 100,
+              "extraordinary": false,
+              "date": "2019-12-20",
+              "page": 27,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143562",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=368368&allowCache=true&openDirectly=false"
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 29,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2021-12-31",
+        "value": 124486893.03,
+        "change": 20377180.02,
+        "change_percent": 17.83,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2021 г.",
+            "file": "ZDBRB-2021.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/46095/ZDB+2021.pdf",
+            "amount": 243475.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 104 от 8.12.2020 г.",
+              "issue": 104,
+              "extraordinary": false,
+              "date": "2020-12-08",
+              "page": 28,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154110",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414666&allowCache=true&openDirectly=false"
+            },
+            "article": 23,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 27,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "note": "Законът за изменение и допълнение (ДВ, бр. 77 от 2021 г., § 1, т. 5, нова ал. 5, т. 11 на чл. 1, стр. 14) не променя чл. 23, но разпределя от резерва по чл. 1, ал. 2, раздел II, т. 5.4 до 15 000,0 хил. лв. на Министерството на земеделието, храните и горите за преодоляване на последиците от градушки.",
+        "comment": "Разходите растат от 203 620,9 на 243 475,2 хил. лв. (+39 854,3 хил. лв., +19,6%). Персоналът расте от 128 106,8 на 154 961,1 хил. лв. (+26 854,3 хил. лв.), субсидиите за „Напоителни системи“ – ЕАД – от 19 000,0 на 24 000,0 хил. лв., а капиталовите разходи – от 5 757,0 на 8 757,0 хил. лв. Ал. 6 на чл. 23 (стр. 29) изключва ограниченията на § 16 от Закона за изменение и допълнение на Закона за администрацията при увеличението на персонала на Изпълнителна агенция „Борба с градушките“ с 200 щатни бройки. Причината за ръста не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2022-12-31",
+        "value": 78423431.48,
+        "change": -46063461.55,
+        "change_percent": -45.4,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2022 г.",
+            "file": "ZDBRB-2022.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/51091/18_22-ZDBRB-2022.pdf",
+            "amount": 153382.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 18 от 4.03.2022 г.",
+              "issue": 18,
+              "extraordinary": false,
+              "date": "2022-03-04",
+              "page": 61,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=170229",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false"
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 33,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "comment": "Разходите падат от 243 475,2 на 153 382,9 хил. лв. (−90 092,3 хил. лв., −37,0%), а министерството вече е „Министерството на земеделието“. По ал. 2 политиката в областта на съхраняването и увеличаването на горите и дивеча пада от 30 556,3 на 607,1 хил. лв., а тази в областта на земеделието и селските райони – от 186 180,1 на 127 738,3 хил. лв.; персоналът пада от 154 961,1 на 80 352,4 хил. лв. Същият закон дава в бюджета на Министерския съвет (чл. 6, ал. 2, стр. 39) „Политика в областта на съхраняването и увеличаването на горите“ с 29 674,3 хил. лв. и бюджетна програма „Безопасност по хранителната верига“ с 67 529,7 хил. лв. Законът не казва изрично кои структури са преминали към Министерския съвет; причината не е потвърдена."
+      },
+      {
+        "date": "2023-12-31",
+        "value": 148051313.25,
+        "change": 69627881.77,
+        "change_percent": 61.49,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2023 г.",
+            "file": "ZDBRB-2023.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/55662/ZDBRB2023%2C+DB.66.pdf",
+            "amount": 289563.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 66 от 1.08.2023 г.",
+              "issue": 66,
+              "extraordinary": false,
+              "date": "2023-08-01",
+              "page": 91,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=198020",
+              "issueUrl": null
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 30,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0); текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "note": "Извън чл. 24 законът приема в централния бюджет (чл. 1, ал. 5, т. 8.3 и 8.4, стр. 66) 6 000,0 хил. лв. за увеличение на възнагражденията на персонала в системата на Министерството на земеделието и храните – за Българската агенция по безопасност на храните, и 2 000,0 хил. лв. – за Изпълнителната агенция по горите, считано от 1 август 2023 г. Сумата в чл. 24 не включва тези средства.",
+        "comment": "Разходите растат от 153 382,9 на 289 563,2 хил. лв. (+136 180,3 хил. лв., +88,8%), а министерството отново е „Министерството на земеделието и храните“. По ал. 2 политиката в областта на съхраняването и увеличаването на горите и дивеча расте от 607,1 на 35 612,2 хил. лв., а тази в областта на земеделието и селските райони – от 127 738,3 на 223 770,9 хил. лв.; персоналът расте от 80 352,4 на 193 006,1 хил. лв. В закона за 2023 г. бюджетът на Министерския съвет вече няма политика за горите и програма „Безопасност по хранителната верига“, а чл. 1, ал. 5, т. 8.3 и 8.4 (стр. 66) отнасят Българската агенция по безопасност на храните и Изпълнителната агенция по горите към системата на министерството. Законът не посочва причината за промяната; тя не е потвърдена."
+      },
+      {
+        "date": "2024-12-31",
+        "value": 155301687.77,
+        "change": 7250374.52,
+        "change_percent": 4.78,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2024 г.",
+            "file": "ZDBRB-2024.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/57073/ZDB2024.pdf",
+            "amount": 303743.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 (извънреден) от 30.12.2023 г.",
+              "issue": 108,
+              "extraordinary": true,
+              "date": "2023-12-30",
+              "page": 30,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
+              "issueUrl": null
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 30,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0); текущи = II (капиталови празни); Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "comment": "Законът оставя реда „Капиталови разходи“ празен (за 2023 г. те са 8 000,0 хил. лв.), а персоналът расте от 193 006,1 на 215 012,7 хил. лв. По чл. 106, ал. 1 и 2 (стр. 75) капиталовите разходи по консолидираната фискална програма за 2024 г. са с лимит до 9 994 003,7 хил. лв., а Министерският съвет одобрява допълнителни разходи/трансфери за капиталови разходи по бюджетите на първостепенните разпоредители с бюджет по чл. 5, 6 и 8–49 в рамките на този лимит."
+      },
+      {
+        "date": "2025-12-31",
+        "value": 188837884.68,
+        "change": 33536196.91,
+        "change_percent": 19.49,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2025 г.",
+            "file": "ZDBRB-2025.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/60901/ZDBRB+2025.pdf",
+            "amount": 369334.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 26 (извънреден) от 27.03.2025 г.",
+              "issue": 26,
+              "extraordinary": true,
+              "date": "2025-03-27",
+              "page": 22,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
+              "issueUrl": null
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 22,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (−20 000,0); IV + V = 0; текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ],
+        "comment": "Разходите растат от 303 743,7 на 369 334,8 хил. лв. (+65 591,1 хил. лв., +21,6%). Персоналът расте от 215 012,7 на 254 890,2 хил. лв. (+39 877,5 хил. лв.), капиталовите разходи, празни в закона за 2024 г., са 20 180,1 хил. лв., а бюджетна програма „Администрация“ расте от 21 921,9 на 37 180,3 хил. лв. Причината не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2026-12-31",
+        "value": 200331600,
+        "change": 11493715.32,
+        "change_percent": 5.91,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2026 г.",
+            "file": "ZDBRB-2026.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+            "amount": 200331.6,
+            "amountUnit": "хил. евро",
+            "gazette": {
+              "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+              "issue": 69,
+              "extraordinary": false,
+              "date": "2026-07-31",
+              "page": 27,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+              "issueUrl": null
+            },
+            "article": 24,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 27,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (−10 225,8); IV + V = 0; текущи + капиталови = II; Σ редове III = III; Σ приходи = I; Σ ал. 2 = II"
+            }
+          }
+        ]
+      }
+    ]
   }
 ]
