@@ -5,6 +5,13 @@
       <app-legend-search [charts]="charts()" [picked]="legendPicks()" (pickedChange)="pickLegend($event)" />
     }
     <div class="toolbar-end">
+      @if (hypothesisToggles().length) {
+        <app-events-menu
+          label="FactCheck"
+          [toggles]="hypothesisToggles()"
+          (toggled)="toggleHypothesis($event)"
+        />
+      }
       @if (eventToggles().length) {
         <app-events-menu [toggles]="eventToggles()" (toggled)="toggleEventBand($event)" />
       }
@@ -51,6 +58,14 @@
   @if (error(); as message) {
     <p class="stage-status stage-status--error">{{ message }}</p>
   } @else if (initialOption(); as option) {
+    @if (hypothesisTableRows().length) {
+      <app-hypotheses-table
+        [rows]="hypothesisTableRows()"
+        [activeHighlight]="activeHighlight()"
+        (toggled)="toggleHypothesis($event)"
+        (highlighted)="toggleHighlight($event)"
+      />
+    }
     <div class="stage-canvas-wrap">
       <div
         echarts

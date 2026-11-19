@@ -16,17 +16,18 @@ const personOf = (bar: GanttBar) => bar.content.name;
 
 /**
  * Lights the selected bar and every other bar of the same person, and dims the
- * rest; with nothing selected all bars rest. Returns new bars for those whose
- * state changed, so the chart can be updated without a rebuild.
+ * rest; with nothing selected all bars rest. Bars in `also` are lit with the
+ * selected one, as a highlight's are. Returns new bars for those whose state
+ * changed, so the chart can be updated without a rebuild.
  */
-export function paintSelection(bars: readonly GanttBar[], selectedId: string | null): GanttBar[] {
+export function paintSelection(bars: readonly GanttBar[], selectedId: string | null, also: readonly string[] = []): GanttBar[] {
   const selected = selectedId === null ? undefined : bars.find((bar) => bar.content.id === selectedId);
   const person = selected ? personOf(selected) : '';
 
   return bars.map((bar) => {
     const state = !selected
       ? SEL_NONE
-      : bar === selected
+      : bar === selected || also.includes(bar.content.id)
         ? SEL_SELECTED
         : person && personOf(bar) === person
           ? SEL_RELATED

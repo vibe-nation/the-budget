@@ -1,5 +1,5 @@
 import { INITIAL_VIEW_FROM, TimelineZoom } from './timeline-view';
-import { DEFAULT_LINE_SHAPE, LegendSelection, LineShape, ValueAxisName, displayValue, drawnPoints, isStepped, valueAxisOf, withPlans } from './timeline-lines';
+import { DEFAULT_LINE_SHAPE, LegendSelection, LineShape, ValueAxisName, displayValue, drawnPoints, isStepped, valueAxisOf, withCompanions } from './timeline-lines';
 import { MoneyView } from './timeline-money';
 import { ChartSeries } from './timeline.model';
 
@@ -117,7 +117,11 @@ export function valueAxisRanges(
   window: TimeWindow,
   shape: LineShape = DEFAULT_LINE_SHAPE
 ): ValueAxisRanges {
-  const shown = withPlans(charts.filter((chart) => legend?.[chart.id] !== false));
+  /* A hypothesis is switched by its own entry, apart from its line, and is off unless it is on. */
+  const shown = charts.flatMap((chart) => [
+    ...(legend?.[chart.id] !== false ? withCompanions([{ ...chart, hypotheses: undefined }]) : []),
+    ...(chart.hypotheses ?? []).filter(({ id }) => legend?.[id] === true),
+  ]);
   const stepsFor = (axis: ValueAxisName) => {
     const extent = visibleExtent(shown.filter((chart) => valueAxisOf(chart) === axis), money, window, shape);
     return extent && stepsOf(extent);

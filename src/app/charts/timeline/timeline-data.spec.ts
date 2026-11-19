@@ -23,6 +23,18 @@ describe('toBudgetPeriodGroup', () => {
     expect(items[0].title).toContain('удължен до приемането на бюджета за 2026 г.');
   });
 
+  it('cites after the law what the year adds, on its own bar only', () => {
+    const planned = { name: 'Бюджетно салдо', quote: '-5 484 420,4' };
+    const withPlan: BudgetPeriods = {
+      ...periods,
+      budgets: [{ ...periods.budgets[0], sources: [planned] }],
+    };
+    const [carried, own] = toBudgetPeriodGroup(withPlan).items;
+
+    expect(own.sources?.map((s) => s.name)).toEqual(['ЗДБРБ 2026', 'Бюджетно салдо']);
+    expect(carried.sources?.some((s) => s.name === 'Бюджетно салдо')).toBe(false);
+  });
+
   it('never states an adoption date the law did not yield', () => {
     expect(toBudgetPeriodGroup(periods).items[1].description).toContain('не е установена');
   });

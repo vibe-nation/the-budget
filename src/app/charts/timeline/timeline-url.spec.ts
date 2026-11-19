@@ -4,6 +4,7 @@ import charts from '../../../../public/data/charts.json';
 import { DEFAULT_MONEY, MoneyView } from './timeline-money';
 import {
   hiddenEventsFromUrl,
+  hypothesesFromUrl,
   legendFromUrl,
   lineShapeFromUrl,
   moneyFromUrl,
@@ -117,16 +118,40 @@ describe('hiddenEventsFromUrl', () => {
   });
 });
 
+describe('hypothesesFromUrl', () => {
+  const ids = ['h1', 'h2'];
+  const fallback = new Set(['h2']);
+
+  it('shows the hypotheses named, and only those on offer', () => {
+    expect(hypothesesFromUrl(viewParams('/?factcheck=h1,gone'), ids, fallback)).toEqual(
+      new Set(['h1']),
+    );
+  });
+
+  it('reads an empty list as none shown', () => {
+    expect(hypothesesFromUrl(viewParams('/?factcheck='), ids, fallback)).toEqual(new Set());
+  });
+
+  it('keeps the fallback without a list', () => {
+    expect(hypothesesFromUrl(viewParams('/'), ids, fallback)).toBe(fallback);
+  });
+
+  it('round-trips through the query', () => {
+    const query = viewQuery(lines, {}, events, new Set(), STORED, 'step', ['h2']);
+    expect(hypothesesFromUrl(viewParams(`/?${query}`), ids, new Set())).toEqual(new Set(['h2']));
+  });
+});
+
 describe('viewQuery', () => {
   it('states the series on, the money and the events shown', () => {
     expect(viewQuery(lines, { b: false }, events, new Set(['x']), STORED, 'line')).toBe(
-      'lines=a,c&currency=BGN&scale=1000&events=y&shape=line',
+      'lines=a,c&currency=BGN&scale=1000&events=y&factcheck=&shape=line',
     );
   });
 
   it('states every part at its default too', () => {
     expect(viewQuery([], {}, [], new Set(), DEFAULT_MONEY, 'step')).toBe(
-      'lines=&currency=EUR&scale=1000000000&events=&shape=step',
+      'lines=&currency=EUR&scale=1000000000&events=&factcheck=&shape=step',
     );
   });
 

@@ -31,6 +31,10 @@ describe('paintSelection', () => {
     expect(state(paintSelection(lit, 'gone'))).toEqual([SEL_NONE, SEL_NONE, SEL_NONE, SEL_NONE]);
   });
 
+  it('lights the bars of a highlight with the selected one, and not their namesakes', () => {
+    expect(state(paintSelection(bars, 'c', ['a']))).toEqual([SEL_SELECTED, SEL_DIMMED, SEL_SELECTED, SEL_DIMMED]);
+  });
+
   it('reuses bars whose state did not change', () => {
     expect(paintSelection(bars, null)[0]).toBe(bars[0]);
   });

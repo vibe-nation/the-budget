@@ -28,6 +28,7 @@ import {
   storeLabels,
   toggledLegend,
 } from './timeline-lines';
+import { HIGHLIGHT_SERIES_ID } from './timeline-hypotheses';
 import { ChartPoint, ChartSeries, GanttGroup } from './timeline.model';
 import charts from '../../../../public/data/charts.json';
 import extras from '../../../../public/data/chart-extras.json';
@@ -746,7 +747,10 @@ describe('the two grids', () => {
   });
 
   it('put a today line on each', () => {
-    const indices = option.series.filter((entry: any) => entry.markLine).map((entry: any) => entry.xAxisIndex);
+    /* The highlight's lines stay in the option, empty, to be filled on a click. */
+    const indices = option.series
+      .filter((entry: any) => entry.markLine && !String(entry.id).startsWith(HIGHLIGHT_SERIES_ID))
+      .map((entry: any) => entry.xAxisIndex);
 
     expect(indices).toEqual([0, 1]);
   });

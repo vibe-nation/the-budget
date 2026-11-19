@@ -85,14 +85,17 @@ export function attachPlans(charts: readonly ChartSeries[]): ChartSeries[] {
     });
 }
 
-/** The series and their plans: everything the line grid draws. */
-export const withPlans = (charts: readonly ChartSeries[]): ChartSeries[] => charts.flatMap((chart) => (chart.plan ? [chart, chart.plan] : [chart]));
+/** The series with their plans and hypotheses: everything the line grid draws. */
+export const withCompanions = (charts: readonly ChartSeries[]): ChartSeries[] =>
+  charts.flatMap((chart) => [chart, ...(chart.plan ? [chart.plan] : []), ...(chart.hypotheses ?? [])]);
 
 /** The series a line on the chart draws. A plan's line carries its series' name, which the legend
- *  switches by, so its own id tells the two apart. */
+ *  switches by, so its own id tells the two apart. A hypothesis' line gives the series it is
+ *  set against, whose reading is what a click on it asks about. */
 export function chartOfLine(charts: readonly ChartSeries[], seriesName: unknown, seriesId: unknown): ChartSeries | undefined {
   const chart = charts.find(({ id }) => id === seriesName);
-  return chart?.plan && chart.plan.id === seriesId ? chart.plan : chart;
+  if (!chart) return charts.find(({ hypotheses }) => hypotheses?.some(({ id }) => id === seriesId));
+  return chart.plan && chart.plan.id === seriesId ? chart.plan : chart;
 }
 
 /** The colour a series is drawn in: a plan takes its series'. */
@@ -227,7 +230,7 @@ export function valueAxisOf(chart: ChartSeries): ValueAxisName {
 }
 
 /* A coefficient states no unit of its own: its axis names it. */
-const unitSuffix = (chart: ChartSeries, money: MoneyView) =>
+export const unitSuffix = (chart: ChartSeries, money: MoneyView) =>
   chart.unit === 'percent' ? '%' : chart.unit === 'coefficient' ? '' : moneySuffix(seriesMoney(chart, money));
 
 /** Each series with what `chart-extras.json` gives it, by id. */

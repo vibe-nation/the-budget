@@ -52,7 +52,7 @@ function ownBar(entry: BudgetPeriodYear, regime: BudgetRegime): GanttItem {
       ? `В сила от 1 януари ${entry.year} г., но обнародван ${entry.lateByDays} дни по-късно — дотогава се е харчело по бюджета за ${entry.year - 1} г.`
       : undefined,
     color: PERIOD_OWN_COLOR,
-    sources: [annualLawSource(entry.law)],
+    sources: [annualLawSource(entry.law), ...(entry.sources ?? [])],
   };
 }
 

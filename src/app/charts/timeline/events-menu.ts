@@ -5,10 +5,15 @@ export interface EventToggle {
   readonly label: string;
   readonly color: string;
   readonly shown: boolean;
+  /** Opened beside the label, in a new tab: a hypothesis' sources. */
+  readonly links?: readonly { readonly label: string; readonly url: string }[];
 }
 
-/* The toolbar's dropdown of events. It stays open across ticks, so several
-   can be switched in one go. `TimelineChart` owns which ones are shown. */
+let nextPanel = 0;
+
+/* The toolbar's dropdown of events, and of the FactCheck hypotheses. It stays
+   open across ticks, so several can be switched in one go. `TimelineChart` owns
+   which ones are shown. */
 @Component({
   selector: 'app-events-menu',
   templateUrl: './events-menu.html',
@@ -22,8 +27,11 @@ export class EventsMenu {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly toggles = input.required<readonly EventToggle[]>();
+  /** The button's name, and the panel's. */
+  readonly label = input('Събития');
   readonly toggled = output<string>();
 
+  protected readonly panelId = `toolbar-menu-panel-${nextPanel++}`;
   protected readonly open = signal(false);
   protected readonly shownCount = computed(() => this.toggles().filter((toggle) => toggle.shown).length);
 

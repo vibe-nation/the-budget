@@ -14,6 +14,7 @@ import { NavSlot } from '../../navigation/nav-slot';
 import { BUDGET_PERIOD_ROW, toBudgetPeriodGroup } from './budget-periods';
 import { DetailCard } from './detail-card';
 import { EventsMenu } from './events-menu';
+import { HypothesesTable } from './hypotheses-table';
 import { LegendSearch, isListed } from './legend-search';
 import { LinesLegend } from './lines-legend';
 import { SettingsDialog } from './settings-dialog';
@@ -35,6 +36,23 @@ import {
 import { RoleMove, RoleRow, RolesPanel } from './roles-panel';
 import { NARROW_WIDTH_PX, TimelineOption, TimelineView, buildTimelineOption, legendColumnWidth, valueAxisLayout } from './timeline-chart-option';
 import { attachElections } from './timeline-elections';
+import {
+  HYPOTHESES_URL,
+  HYPOTHESIS_COLOR,
+  HighlightRef,
+  attachHypotheses,
+  buildHighlightLines,
+  buildHighlightSegments,
+  highlightBarIds,
+  highlightOf,
+  sameHighlight,
+  hypothesesOf,
+  hypothesisLegend,
+  hypothesisRows,
+  sourceLinks,
+  readStoredShownHypotheses,
+  storeShownHypotheses,
+} from './timeline-hypotheses';
 import { eventSelectionUpdate, inMenuOrder, readStoredHiddenEvents, storeHiddenEvents } from './timeline-events';
 import { adjustImpreciseOverlaps } from './timeline-lanes';
 import { ValueAxisRanges, timeWindow, valueAxisPatches, valueAxisRanges } from './timeline-value-axes';
@@ -63,8 +81,8 @@ import {
 import { CURRENCIES, Currency, MAGNITUDES, Magnitude, MoneyView, readStoredMoney, storeMoney } from './timeline-money';
 import { GANTT_SERIES_ID, RelatedTenureRow, centeredZoom, paintSelection, relatedTenures } from './timeline-selection';
 import { SNAP_RADIUS_PX, SnapSeries, nearestPoint, snapCandidates } from './timeline-snap';
-import { hiddenEventsFromUrl, legendFromUrl, lineShapeFromUrl, moneyFromUrl, viewParams, viewQuery } from './timeline-url';
-import { BudgetPeriods, CardContent, ChartExtras, ChartPoint, ChartSeries, Election, GanttBar, GanttGroup, TimelineEvent } from './timeline.model';
+import { hiddenEventsFromUrl, hypothesesFromUrl, legendFromUrl, lineShapeFromUrl, moneyFromUrl, viewParams, viewQuery } from './timeline-url';
+import { BudgetPeriods, CardContent, ChartExtras, ChartPoint, ChartSeries, Election, GanttBar, GanttGroup, HypothesesData, TimelineEvent } from './timeline.model';
 
 // `LineChart` hosts the today line and the events: marks on empty series.
 echarts.use([CustomChart, LineChart, GridComponent, DataZoomComponent, LegendComponent, TooltipComponent, MarkAreaComponent, MarkLineComponent, MarkPointComponent, LabelLayout, CanvasRenderer]);
@@ -99,7 +117,7 @@ const DEFAULT_SELECTED_ROWS: readonly string[] = DEFAULT_ROW_ORDER.slice(0, 7);
 
 @Component({
   selector: 'app-timeline-chart',
-  imports: [NgxEchartsDirective, RolesPanel, DetailCard, EventsMenu, LegendSearch, LinesLegend, SettingsDialog],
+  imports: [NgxEchartsDirective, RolesPanel, DetailCard, EventsMenu, HypothesesTable, LegendSearch, LinesLegend, SettingsDialog],
   providers: [provideEchartsCore({ echarts })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './timeline-chart.html',
@@ -136,6 +154,19 @@ export class TimelineChart {
       shown: !this.hiddenEvents().has(id),
     }))
   );
+  /* Which hypotheses the FactCheck menu has on. Off until asked for: a hypothesis is not data. */
+  private readonly shownHypotheses = signal(readStoredShownHypotheses());
+  protected readonly hypothesisToggles = computed(() =>
+    hypothesesOf(this.charts()).map(({ id, hypothesis }) => ({
+      id,
+      label: hypothesis.statement,
+      color: HYPOTHESIS_COLOR,
+      shown: this.shownHypotheses().has(id),
+      links: sourceLinks(hypothesis),
+    }))
+  );
+  /* The same hypotheses, in a table above the chart whose rows switch them too. */
+  protected readonly hypothesisTableRows = computed(() => hypothesisRows(this.charts(), this.shownHypotheses()));
   private readonly names = computed(() => (this.groups() ?? []).map((group) => group.name));
   protected readonly error = signal<string | null>(null);
 
@@ -155,6 +186,8 @@ export class TimelineChart {
     return pick ? chartCard(pick.chart, pick.point, this.money()) : (this.selectedEntry() ?? this.selectedBar()?.content ?? null);
   });
   protected readonly cardOpen = signal(false);
+  /* The note under a hypothesis last clicked: its bar is selected and its stretch drawn out. */
+  protected readonly activeHighlight = signal<HighlightRef | null>(null);
   protected readonly related = signal<readonly RelatedTenureRow[]>([]);
 
   protected readonly currencies = CURRENCIES;
@@ -212,15 +245,18 @@ export class TimelineChart {
       chartExtras: this.http.get<ChartExtras[]>(CHART_EXTRAS_URL),
       elections: this.http.get<Election[]>(ELECTIONS_URL),
       events: this.http.get<TimelineEvent[]>(EVENTS_URL),
+      hypotheses: this.http.get<HypothesesData>(HYPOTHESES_URL),
     }).subscribe({
-      next: ({ roles, periods, charts, chartExtras, elections, events }) => {
+      next: ({ roles, periods, charts, chartExtras, elections, events, hypotheses }) => {
         /* Before the budget row joins: its dates are the acts' own and must not
            be nudged by the resolver. */
         adjustImpreciseOverlaps(roles);
         attachElections(roles, elections);
-        this.charts.set(attachPlans(attachChartExtras(charts, chartExtras)));
+        this.charts.set(attachHypotheses(attachPlans(attachChartExtras(charts, chartExtras)), hypotheses.hypotheses));
         this.events.set(events);
         this.hiddenEvents.set(hiddenEventsFromUrl(this.openedWith, events, this.hiddenEvents()));
+        const hypothesisIds = hypothesesOf(this.charts()).map(({ id }) => id);
+        this.shownHypotheses.set(hypothesesFromUrl(this.openedWith, hypothesisIds, this.shownHypotheses()));
         this.initRows([toBudgetPeriodGroup(periods), ...roles]);
       },
       error: (err) => this.error.set(`Данните не можаха да се заредят (${err?.status ?? 'мрежова грешка'}).`),
@@ -241,7 +277,10 @@ export class TimelineChart {
        the page to the top on every switch, and each would be a step of the back button. */
     effect(() => {
       if (!this.groups()) return;
-      const query = viewQuery(this.charts(), this.legendSelection(), this.events(), this.hiddenEvents(), this.money(), this.lineShape());
+      const factcheck = hypothesesOf(this.charts())
+        .map(({ id }) => id)
+        .filter((id) => this.shownHypotheses().has(id));
+      const query = viewQuery(this.charts(), this.legendSelection(), this.events(), this.hiddenEvents(), this.money(), this.lineShape(), factcheck);
       this.location.replaceState('/', query, this.location.getState());
     });
   }
@@ -269,6 +308,7 @@ export class TimelineChart {
       hiddenEvents: this.hiddenEvents(),
       pick: this.selectedPick(),
       selectedEvent: this.selectedEntry()?.id ?? null,
+      highlight: highlightOf(this.charts(), this.activeHighlight()),
     });
     const gantt = option.series.at(-1) as unknown as { data: GanttBar[] };
 
@@ -278,11 +318,11 @@ export class TimelineChart {
     const kept = id !== null && gantt.data.some((bar) => bar.content.id === id);
     if (id !== null && !kept) this.clearSelectionState();
     this.litEvent = this.selectedEntry()?.id ?? null;
-    gantt.data = paintSelection(gantt.data, kept ? id : null);
+    gantt.data = paintSelection(gantt.data, kept ? id : null, this.highlightBars());
     this.bars = gantt.data;
     this.axis = { min: +new Date(option.xAxis[0].min), max: +new Date(option.xAxis[0].max) };
     this.rangesDrawn = JSON.stringify(this.valueRanges());
-    this.snapSeries = snapCandidates(option.series, this.charts().map((chart) => chart.id));
+    this.snapSeries = snapCandidates(option.series, [...this.charts(), ...hypothesesOf(this.charts())].map((chart) => chart.id));
     if (kept) this.showBar(id);
 
     if (!this.chart) {
@@ -336,8 +376,9 @@ export class TimelineChart {
     this.applyLegend(legendWith(this.legendSelection(), added, true));
   }
 
+  /* The hypotheses ride along in the legend the chart draws, each by the FactCheck menu. */
   private drawn(selection: LegendSelection): LegendSelection {
-    return drawnLegend(selection, this.charts(), this.legendPicks());
+    return { ...drawnLegend(selection, this.charts(), this.legendPicks()), ...hypothesisLegend(this.charts(), this.shownHypotheses()) };
   }
 
   /* The HTML legend owns which series are on, and sets the chart's legend
@@ -548,6 +589,20 @@ export class TimelineChart {
     this.chart?.dispatchAction({ type: shown ? 'legendSelect' : 'legendUnSelect', name: id });
   }
 
+  /* Through the legend, as a series switch is, since a hypothesis can widen its axis. One
+     switched on brings its line along: it is read against that line. */
+  protected toggleHypothesis(id: string): void {
+    const shown = new Set(this.shownHypotheses());
+    const on = !shown.delete(id);
+    if (on) shown.add(id);
+    this.shownHypotheses.set(shown);
+    storeShownHypotheses(shown);
+    const line = this.charts().find(({ hypotheses }) => hypotheses?.some((entry) => entry.id === id));
+    this.applyLegend(on && line ? legendWith(this.legendSelection(), [line], true) : this.legendSelection());
+    /* A hypothesis switched off takes its lit note along: its bars, stretch and days. */
+    if (!on && this.activeHighlight()?.hypothesis === id) this.clearSelection();
+  }
+
   private toggleEntry(content: CardContent): void {
     const open = this.selectedEntry()?.id === content.id && this.cardOpen();
     this.clearSelectionState();
@@ -572,12 +627,44 @@ export class TimelineChart {
     this.paintSelected(null, pick);
   }
 
-  protected selectBar(id: string): void {
+  /* A second click on the same note lets it go. The line it is read against comes on with it,
+     and its bars are lit, without a card, those whose rows are shown. */
+  protected toggleHighlight(ref: HighlightRef): void {
+    const active = this.activeHighlight();
+    if (sameHighlight(active, ref)) {
+      this.clearSelection();
+      return;
+    }
+    const found = highlightOf(this.charts(), ref);
+    if (!found) return;
+    const lines = [found.chart, ...found.also];
+    if (lines.some(({ id }) => this.legendSelection()[id] === false)) {
+      this.applyLegend(legendWith(this.legendSelection(), lines, true));
+    }
+    const [barId] = highlightBarIds(found.highlight).filter((id) => this.bars.some((bar) => bar.content.id === id));
+    if (barId) {
+      this.selectBar(barId, ref);
+    } else {
+      this.clearSelectionState();
+      this.activeHighlight.set(ref);
+      this.paintSelected(null, null);
+    }
+  }
+
+  /* The bars the active highlight names, lit with the one selected. */
+  private highlightBars(): string[] {
+    const lit = highlightOf(this.charts(), this.activeHighlight());
+    return lit ? highlightBarIds(lit.highlight) : [];
+  }
+
+  protected selectBar(id: string, highlight: HighlightRef | null = null): void {
+    this.activeHighlight.set(highlight);
     this.selectedEntry.set(null);
     this.selectedPick.set(null);
     this.paintSelected(id, null);
     this.showBar(id);
-    this.cardOpen.set(true);
+    /* A highlight lights its bar and leaves the card shut: its note says what the bar is. */
+    this.cardOpen.set(highlight === null);
     this.reveal();
   }
 
@@ -589,7 +676,7 @@ export class TimelineChart {
   /* One update for the bars, the point mark and the event alike: each `setOption`
      redraws every bar, whatever it touches. */
   private paintSelected(barId: string | null, pick: ChartPick | null, eventId: string | null = null): void {
-    this.bars = paintSelection(this.bars, barId);
+    this.bars = paintSelection(this.bars, barId, this.highlightBars());
     const point = pick?.point;
     const marked = point ? pick.chart : null;
     const series: object[] = [{ id: GANTT_SERIES_ID, data: this.bars }];
@@ -601,6 +688,9 @@ export class TimelineChart {
     this.markedChart = marked;
     series.push(...eventSelectionUpdate(this.events(), this.litEvent, eventId));
     this.litEvent = eventId;
+    const lit = highlightOf(this.charts(), this.activeHighlight());
+    series.push(...buildHighlightSegments(this.charts(), lit, this.money(), this.lineShape()));
+    series.push(...buildHighlightLines(lit?.highlight ?? null));
     this.chart?.setOption({ series });
   }
 
@@ -619,6 +709,7 @@ export class TimelineChart {
     this.selectedPick.set(null);
     this.related.set([]);
     this.cardOpen.set(false);
+    this.activeHighlight.set(null);
   }
 
   private clearSelection(): void {

@@ -13,7 +13,8 @@ import {
   valueAxisPatches,
   valueAxisRanges,
 } from './timeline-value-axes';
-import { ChartPick, LegendSelection, LineShape, ValueAxisName, buildLegend, buildLineSeries, lineColor, valueAxisOf, withPlans } from './timeline-lines';
+import { ChartPick, LegendSelection, LineShape, ValueAxisName, buildLegend, buildLineSeries, lineColor, valueAxisOf, withCompanions } from './timeline-lines';
+import { LitHighlight, buildHighlightLines, buildHighlightSegments, buildHypothesisBudgets, buildHypothesisSegment, buildHypothesisSeries, buildHypothesisVerticalLines, hypothesesOf, isHypothesis } from './timeline-hypotheses';
 import { DEFAULT_MONEY, MoneyView, formatNumber, moneyAxisName, widestMoneyLabel } from './timeline-money';
 import { buildCurrentDateLine, buildGanttSeries } from './timeline-series';
 import { ChartSeries, GanttGroup, TimelineEvent } from './timeline.model';
@@ -139,6 +140,8 @@ export interface TimelineView {
   readonly pick?: ChartPick | null;
   /** The picked event's card id, baked in for the same reason. */
   readonly selectedEvent?: string | null;
+  /** The highlight clicked under a hypothesis, with its line: its stretch is drawn out. */
+  readonly highlight?: LitHighlight | null;
 }
 
 export type TimelineOption = ReturnType<typeof buildTimelineOption>;
@@ -362,8 +365,19 @@ export function buildTimelineOption(
       buildCurrentDateLine(1),
       ...buildEventSeriesList(events, view.selectedEvent ?? null),
       ...charts.flatMap((chart, index) =>
-        withPlans([chart]).map((line) => buildLineSeries(line, money, view.labels, lineColor(index), view.pick?.chart === line ? view.pick.point : null, view.lineShape))
+        withCompanions([chart]).map((line) =>
+          isHypothesis(line)
+            ? buildHypothesisSeries(line, money, view.lineShape)
+            : buildLineSeries(line, money, view.labels, lineColor(index), view.pick?.chart === line ? view.pick.point : null, view.lineShape)
+        )
       ),
+      ...hypothesesOf(charts).flatMap(buildHypothesisBudgets),
+      ...hypothesesOf(charts).flatMap(buildHypothesisVerticalLines),
+      ...charts.flatMap((chart) =>
+        (chart.hypotheses ?? []).flatMap((hypothesis) => buildHypothesisSegment(hypothesis, chart, money, view.lineShape))
+      ),
+      ...buildHighlightSegments(charts, view.highlight ?? null, money, view.lineShape),
+      ...buildHighlightLines(view.highlight?.highlight ?? null),
       buildGanttSeries(groups),
     ],
     textStyle: { fontFamily: FONT, fontSize: 14 },

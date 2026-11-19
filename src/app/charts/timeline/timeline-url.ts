@@ -53,6 +53,18 @@ export function hiddenEventsFromUrl(
   return new Set(events.map(({ id }) => id).filter((id) => !on.has(id)));
 }
 
+/** The address names the hypotheses that are shown. Without a list, `fallback`. */
+export function hypothesesFromUrl(
+  params: ViewParams,
+  ids: readonly string[],
+  fallback: ReadonlySet<string>,
+): ReadonlySet<string> {
+  const shown = params.get('factcheck');
+  if (shown === null) return fallback;
+  const on = listed(shown);
+  return new Set(ids.filter((id) => on.has(id)));
+}
+
 /**
  * The query for this view. It always states every part, even at its default: an address that
  * left one out would open with whatever the next reader's browser has stored.
@@ -64,8 +76,9 @@ export function viewQuery(
   hidden: ReadonlySet<string>,
   money: MoneyView,
   lineShape: LineShape,
+  factcheck: readonly string[] = [],
 ): string {
   const lines = charts.filter(({ id }) => legend[id] !== false).map(({ id }) => id);
   const shown = events.filter(({ id }) => !hidden.has(id)).map(({ id }) => id);
-  return `lines=${joined(lines)}&currency=${money.currency}&scale=${money.magnitude}&events=${joined(shown)}&shape=${lineShape}`;
+  return `lines=${joined(lines)}&currency=${money.currency}&scale=${money.magnitude}&events=${joined(shown)}&factcheck=${joined(factcheck)}&shape=${lineShape}`;
 }

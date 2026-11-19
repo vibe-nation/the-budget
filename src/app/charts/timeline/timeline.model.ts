@@ -1,6 +1,8 @@
 /** A citation, as the data files carry it and the card prints it. */
 export interface Source {
   readonly name: string;
+  /** Who made the statement cited, when that is a person rather than the medium. */
+  readonly author?: string;
   readonly link?: readonly string[];
   readonly date?: string;
   readonly media?: string;
@@ -283,6 +285,8 @@ export interface ChartSeries {
   readonly horizontalLines?: readonly HorizontalLine[];
   /** The series whose `meta.planOf` names this one, hung on it at load. */
   readonly plan?: ChartSeries;
+  /** The hypotheses of `hypotheses.json` that name this series, hung on it at load. */
+  readonly hypotheses?: readonly HypothesisSeries[];
 }
 
 /* `public/data/budget-periods.json` — when each budget law was actually in
@@ -309,6 +313,9 @@ export interface BudgetPeriodYear {
   readonly lateByDays: number;
   /** The stretch of the year before its own law: the extension laws behind it. */
   readonly gap?: { readonly laws: readonly BudgetPeriodLaw[] };
+  /** What else the year's own bar cites after its law, such as the deficit the law planned and
+   *  the amendments that changed it, each with its full citation. */
+  readonly sources?: readonly Source[];
 }
 
 /** One segment of a gapless, non-overlapping partition of the whole span. */
@@ -325,4 +332,145 @@ export interface BudgetRegime {
 export interface BudgetPeriods {
   readonly budgets: readonly BudgetPeriodYear[];
   readonly regimes: readonly BudgetRegime[];
+}
+
+/**
+ * What a hypothesis says one reading of its line should be. An exact `value` is drawn as a
+ * line; `above`/`below` (strict) as a band, since a bound alone gives no single value.
+ */
+export interface HypothesisPoint {
+  /** The reading it is set against, dated as the line's own points are. */
+  readonly date: string;
+  readonly value?: number;
+  readonly above?: number;
+  readonly below?: number;
+  /** How many days of the reading's period fall within the hypothesis' scope. */
+  readonly daysCovered: number;
+}
+
+/**
+ * The time a hypothesis is about: every term of `name` in the `roles.json` row `role`, from the
+ * day `from` on when it is given, or the days from `from` to `to`, both included.
+ */
+export type HypothesisScope =
+  | { readonly role: string; readonly name: string; readonly from?: string }
+  | { readonly from: string; readonly to: string };
+
+/** A claim about one line of `public/data/charts.json`, to compare with what the line shows. */
+export interface Hypothesis {
+  readonly id: string;
+  /** The claim in Bulgarian, as a reader would put it. */
+  readonly statement: string;
+  readonly chartId: string;
+  readonly scope: HypothesisScope;
+  /** Where the claim was made, such as a broadcast with the moment it is said. */
+  readonly sources?: readonly HypothesisSource[];
+  /** What the black line shows, a line of text per year: how the year really ended. */
+  readonly description?: readonly string[];
+  readonly data: readonly HypothesisPoint[];
+  /** Days marked across the chart while the hypothesis is shown, such as where its scope's
+   *  budgets begin and end. */
+  readonly verticalLines?: readonly HypothesisVerticalLine[];
+  /** Budget years shaded across the chart while the hypothesis is shown. */
+  readonly budgets?: readonly HypothesisBudget[];
+  /** A stretch of the line drawn out in red while the hypothesis is shown, from its first reading
+   *  to its last, as a highlight's is. */
+  readonly segment?: HypothesisSegment;
+  /** Its own black line left undrawn, points and all; what it brings along is still drawn. */
+  readonly hideLine?: boolean;
+  /** Numbered notes under the hypothesis, each pointing at the chart when clicked. */
+  readonly highlights?: readonly HypothesisHighlight[];
+}
+
+/**
+ * A note under a hypothesis that points at the chart. Clicked, it lights the bars it names, the
+ * rest dimmed and no card opened, and draws out the stretch of the hypothesis' line it names.
+ */
+export interface HypothesisHighlight {
+  readonly text: string;
+  /** Bars by their row, name and first day, as `roles.json` or the budget row has them. The
+   *  first is the one the chart brings into view. */
+  readonly bars?: readonly { readonly row: string; readonly name: string; readonly from: string }[];
+  /** Two readings of the hypothesis' line, both included, and the readings between them. */
+  readonly segment?: HypothesisSegment;
+  /** Other lines, by `charts.json` id, drawn out over the same segment and switched on with the
+   *  note. */
+  readonly alsoCharts?: readonly string[];
+  /** Lines on which a dashed reference line joins the segment's first and last readings; hovered,
+   *  it tells the change between them and the line's `text`. */
+  readonly referenceLines?: readonly HypothesisReferenceLine[];
+  /** Days marked across the chart while the note is lit, such as where its budget begins and
+   *  ends. */
+  readonly verticalLines?: readonly HypothesisVerticalLine[];
+}
+
+/**
+ * A budget year shaded with a hypothesis: the days its law ran in `budget-periods.json`, from
+ * the first day of its own law to the last day it ran extended, both included.
+ */
+/** A source of a hypothesis. Its quote, when it has a `highlight`, is clicked as a note is. */
+export interface HypothesisSource extends Source {
+  readonly highlight?: Omit<HypothesisHighlight, 'text'>;
+}
+
+/** A stretch of a line, by two of its readings' dates. */
+export interface HypothesisSegment {
+  readonly from: string;
+  readonly to: string;
+  /** Only the parts of the stretch strictly under this value are drawn out: a stepped year whose
+   *  reading is under it, and on a plain line the run down to where it crosses the value. */
+  readonly below?: number;
+  /** Only the readings are marked, with no line between them. */
+  readonly dots?: boolean;
+  /** Readings, by date, left unmarked. */
+  readonly except?: readonly string[];
+}
+
+export interface HypothesisBudget {
+  readonly budgetYear: number;
+  readonly from: string;
+  readonly to: string;
+  readonly label: string;
+}
+
+/**
+ * A day marked across the chart with a hypothesis. One set by a budget names its `budgetYear`
+ * and `edge`: the first day of that year's own law in `budget-periods.json`, or its last.
+ */
+export interface HypothesisVerticalLine {
+  readonly date: string;
+  readonly label: string;
+  readonly budgetYear?: number;
+  readonly edge?: 'start' | 'end';
+}
+
+/** A reference line of a highlight: on the `charts.json` line `chartId`, with what it says. */
+export interface HypothesisReferenceLine {
+  readonly chartId: string;
+  readonly text?: string;
+}
+
+/** `public/data/hypotheses.json`. */
+export interface HypothesesData {
+  readonly title: string;
+  readonly description: string;
+  readonly hypotheses: readonly Hypothesis[];
+}
+
+/** One point of a hypothesis set against the line's reading for the same date. */
+export interface HypothesisReading {
+  readonly point: HypothesisPoint;
+  /** The line's value; `null` where it has no reading for that date. */
+  readonly actual: number | null;
+  /** Whether the line bears the hypothesis out; `null` without a reading. */
+  readonly holds: boolean | null;
+}
+
+/**
+ * A hypothesis as its line draws it: in the line's unit, on its axis, each point the value the
+ * line would show were the hypothesis true. `readings` runs alongside `data`.
+ */
+export interface HypothesisSeries extends ChartSeries {
+  readonly hypothesis: Hypothesis;
+  readonly readings: readonly HypothesisReading[];
 }
