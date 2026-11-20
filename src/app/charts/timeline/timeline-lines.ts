@@ -61,6 +61,7 @@ export const LINE_COLORS = [
   '#ff5252',
   '#6d4c41',
   '#26a69a',
+  '#c51162',
 ];
 
 /** The colour of the series at `index` of the chart list, on the chart and in the legend alike. */
@@ -127,6 +128,12 @@ export const legendForAll = (charts: readonly ChartSeries[], shown: boolean): Le
 export const legendWith = (selection: LegendSelection, charts: readonly ChartSeries[], shown: boolean): LegendSelection => ({
   ...selection,
   ...legendForAll(charts, shown),
+});
+
+/** The legend with only these series on, every other of `all` off. */
+export const legendOnly = (all: readonly ChartSeries[], charts: readonly ChartSeries[]): LegendSelection => ({
+  ...legendForAll(all, false),
+  ...legendForAll(charts, true),
 });
 
 /** The legend the chart draws: the reader's, with every series the search leaves out

@@ -1,0 +1,821 @@
+import { describe, expect, it } from 'vitest';
+
+import { buildTimelineOption } from './timeline-chart-option';
+import { humanDate, shortDate } from './timeline-format';
+import {
+  HYPOTHESIS_COLOR,
+  attachHypotheses,
+  HIGHLIGHT_SERIES_ID,
+  buildHighlightLines,
+  buildHighlightSegment,
+  buildHighlightSegments,
+  buildReferenceLine,
+  buildHypothesisBudgets,
+  highlightBarIds,
+  highlightOf,
+  buildHypothesisSeries,
+  buildHypothesisVerticalLines,
+  holdsAt,
+  hypothesesOf,
+  hypothesisLegend,
+  hypothesisSeries,
+  hypothesisRows,
+  hypothesisValue,
+  pointClaim,
+  quoteParts,
+  sourceLinks,
+  linkTime,
+  sourceQuote,
+  litLines,
+  partsBelow,
+  sameHighlight,
+} from './timeline-hypotheses';
+import { attachPlans, chartOfLine, withCompanions } from './timeline-lines';
+import { valueAxisRanges } from './timeline-value-axes';
+import { DEFAULT_MONEY } from './timeline-money';
+import { ChartSeries, GanttGroup, Hypothesis, HypothesisPoint } from './timeline.model';
+
+const line: ChartSeries = {
+  id: 'balance',
+  name: 'Салдо',
+  unit: 'percent',
+  meta: { wholeYear: true, startsOff: true },
+  data: [
+    { date: '2009-12-31', value: -4.4 },
+    { date: '2010-12-31', value: -3.7 },
+    { date: '2011-12-31', value: 0.3 },
+    { date: '2013-12-31', value: 1.6 },
+  ],
+};
+
+const surplus = (dates: readonly string[]): Hypothesis => ({
+  id: 'surplus',
+  statement: 'Винаги излишък',
+  chartId: 'balance',
+  scope: { role: 'Министър-председател', name: 'Някой' },
+  data: dates.map((date) => ({ date, above: 0, daysCovered: 365 })),
+});
+
+const at = (point: Partial<HypothesisPoint>): HypothesisPoint => ({
+  date: '2009-12-31',
+  daysCovered: 365,
+  ...point,
+});
+
+describe('a hypothesis point', () => {
+  it('holds strictly within its bounds, or at its exact value', () => {
+    expect(holdsAt(at({ above: 0 }), 0.1)).toBe(true);
+    expect(holdsAt(at({ above: 0 }), 0)).toBe(false);
+    expect(holdsAt(at({ below: 3 }), 3)).toBe(false);
+    expect(holdsAt(at({ above: 0, below: 3 }), 1)).toBe(true);
+    expect(holdsAt(at({ value: 2 }), 2)).toBe(true);
+    expect(holdsAt(at({ value: 2 }), 2.1)).toBe(false);
+  });
+
+  it('would have the line keep its value within the bounds, and stop at the bound it crosses', () => {
+    expect(hypothesisValue(at({ above: 0 }), 1.6)).toBe(1.6);
+    expect(hypothesisValue(at({ above: 0 }), -4.4)).toBe(0);
+    expect(hypothesisValue(at({ below: 3 }), 5)).toBe(3);
+  });
+
+  it('gives a value without a reading only when it states one', () => {
+    expect(hypothesisValue(at({ above: 0 }), null)).toBeNull();
+    expect(hypothesisValue(at({ value: 2 }), null)).toBe(2);
+  });
+
+  it('says what it claims in the reader’s units', () => {
+    const asIs = (value: number) => value;
+    expect(pointClaim(at({ above: 0 }), asIs, '%')).toBe('над 0%');
+    expect(pointClaim(at({ below: -3 }), asIs, '%')).toBe('под −3%');
+    expect(pointClaim(at({ above: 0, below: 3 }), asIs, '%')).toBe('между 0% и 3%');
+    expect(pointClaim(at({ value: 1.5 }), asIs, '%')).toBe('1,5%');
+  });
+});
+
+describe('a hypothesis series', () => {
+  it('reads each point against the line and leaves out a bound with no reading', () => {
+    const series = hypothesisSeries(line, surplus(['2009-12-31', '2011-12-31', '2012-12-31']));
+
+    expect(series.data).toEqual([
+      { date: '2009-12-31', value: 0 },
+      { date: '2011-12-31', value: 0.3 },
+    ]);
+    expect(series.readings.map(({ actual, holds }) => [actual, holds])).toEqual([
+      [-4.4, false],
+      [0.3, true],
+    ]);
+  });
+
+  it('takes the line’s unit and whole-year drawing, but not whether it starts off', () => {
+    const series = hypothesisSeries(line, surplus(['2009-12-31']));
+
+    expect(series.unit).toBe('percent');
+    expect(series.meta).toEqual({ wholeYear: true });
+  });
+
+  it('hangs on the line it names, after the line’s plan', () => {
+    const plan: ChartSeries = { ...line, id: 'plan', data: [], meta: { planOf: 'balance' } };
+    const [hung, other] = attachHypotheses(attachPlans([line, plan, { ...line, id: 'other' }]), [
+      surplus(['2009-12-31']),
+    ]);
+
+    expect(hung.hypotheses?.map(({ id }) => id)).toEqual(['hypothesis-surplus']);
+    expect(other.hypotheses).toBeUndefined();
+    expect(withCompanions([hung]).map(({ id }) => id)).toEqual([
+      'balance',
+      'plan',
+      'hypothesis-surplus',
+    ]);
+  });
+});
+
+describe('a drawn hypothesis', () => {
+  const [hung] = attachHypotheses(
+    [line],
+    [surplus(['2009-12-31', '2010-12-31', '2011-12-31', '2013-12-31'])],
+  );
+  const series = hung.hypotheses![0];
+
+  it('goes by its own name, so the FactCheck menu switches it apart from its line, dotted and black', () => {
+    const drawn = buildHypothesisSeries(series) as any;
+
+    expect(drawn).toMatchObject({ id: 'hypothesis-surplus', name: 'hypothesis-surplus' });
+    expect(drawn.lineStyle).toMatchObject({ color: HYPOTHESIS_COLOR, type: 'dotted' });
+    expect(drawn.itemStyle.color).toBe(HYPOTHESIS_COLOR);
+  });
+
+  it('draws nothing of its line when hidden, its series kept for the legend', () => {
+    const drawn = buildHypothesisSeries(series) as any;
+    const hidden = buildHypothesisSeries({
+      ...series,
+      hypothesis: { ...series.hypothesis, hideLine: true },
+    }) as any;
+
+    expect(drawn.data.length).toBeGreaterThan(0);
+    expect(hidden).toMatchObject({ id: drawn.id, name: drawn.name, data: [] });
+  });
+
+  it('is on in the legend only when the reader has it shown', () => {
+    expect(hypothesesOf([hung, line]).map(({ id }) => id)).toEqual(['hypothesis-surplus']);
+    expect(hypothesisLegend([hung], new Set())).toEqual({ 'hypothesis-surplus': false });
+    expect(hypothesisLegend([hung], new Set(['hypothesis-surplus']))).toEqual({
+      'hypothesis-surplus': true,
+    });
+  });
+
+  it('gives its line when clicked, whose reading the card shows', () => {
+    expect(chartOfLine([hung], 'hypothesis-surplus', 'hypothesis-surplus')).toBe(hung);
+  });
+
+  it('marks the points the line does not bear out', () => {
+    const drawn = buildHypothesisSeries(series) as any;
+    const marked = drawn.data.filter(
+      (item: any) => item.content && !item.opening && item.symbol === 'emptyDiamond',
+    );
+
+    expect(marked.map((item: any) => item.content.date)).toEqual(['2009-12-31', '2010-12-31']);
+  });
+
+  it('opens each run of years with a step and breaks where a year is missing', () => {
+    const drawn = buildHypothesisSeries(series) as any;
+
+    expect(drawn.data.map((item: any) => item.value)).toEqual([
+      ['2008-12-31', 0],
+      ['2009-12-31', 0],
+      ['2010-12-31', 0],
+      ['2011-12-31', 0.3],
+      ['2013-12-31', null],
+      ['2012-12-31', 1.6],
+      ['2013-12-31', 1.6],
+    ]);
+  });
+
+  it('draws straight from point to point when the reader asks for lines, still from the year’s start', () => {
+    const drawn = buildHypothesisSeries(series, DEFAULT_MONEY, 'line') as any;
+
+    expect(drawn.step).toBeUndefined();
+    expect(drawn.data.filter((item: any) => item.opening).map((item: any) => item.value)).toEqual([
+      ['2008-12-31', 0],
+      ['2012-12-31', 1.6],
+    ]);
+  });
+
+  it('compares the claim with the reading in its tooltip', () => {
+    const drawn = buildHypothesisSeries(series) as any;
+    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[1] });
+
+    expect(html).toContain('Винаги излишък');
+    expect(html).toContain('над 0%');
+    expect(html).toContain('−4,4%');
+    expect(html).toContain('data-holds="false"');
+    expect(html).toContain('Хипотеза · 2009 г.');
+    expect(html).toContain('Някой, дни на поста');
+    expect(html).toContain('365 от 365');
+  });
+
+  it('names its period and its source in the tooltip, for a hypothesis over dates', () => {
+    const dated: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      scope: { from: '1997-01-01', to: '2021-12-31' },
+      sources: [
+        {
+          name: 'Предаване',
+          author: 'Някой Някоев',
+          media: 'bTV',
+          date: '2025-02-07',
+          link: ['https://example.org/v'],
+        },
+      ],
+    };
+    const [withDated] = attachHypotheses([line], [dated]);
+    const drawn = buildHypothesisSeries(withDated.hypotheses![0]) as any;
+    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[1] });
+
+    expect(html).toContain('Дни в периода');
+    expect(html).toContain(`Източник: Някой Някоев, bTV, ${humanDate('2025-02-07')}`);
+  });
+
+  it('quotes its first source in the tooltip, with the locator apart', () => {
+    const quoted: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      sources: [
+        { name: 'Видео' },
+        { name: 'Предаване', quote: 'Бюджетът е на излишък. [„Предаване“, 4:23–4:31]' },
+        { name: 'Статия', quote: 'Друго.' },
+      ],
+    };
+    const [withQuote] = attachHypotheses([line], [quoted]);
+    const drawn = buildHypothesisSeries(withQuote.hypotheses![0]) as any;
+    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[1] });
+
+    expect(sourceQuote(quoted)).toEqual({
+      text: 'Бюджетът е на излишък.',
+      locator: '„Предаване“, 4:23–4:31',
+    });
+    expect(sourceQuote({ ...quoted, sources: [{ name: 'С', quote: 'Без място.' }] })).toEqual({
+      text: 'Без място.',
+      locator: null,
+    });
+    expect(sourceQuote(surplus([]))).toBeNull();
+    expect(html).toContain('„Бюджетът е на излишък.“');
+    expect(html).toContain('[„Предаване“, 4:23–4:31]');
+    expect(html).not.toContain('Друго.');
+  });
+
+  it('reads the moment a video link opens at', () => {
+    expect(linkTime('https://www.youtube.com/watch?v=x&t=263s')).toBe('4:23');
+    expect(linkTime('https://youtu.be/x?t=65')).toBe('1:05');
+    expect(linkTime('https://example.org/a')).toBeNull();
+    expect(
+      sourceLinks({
+        ...surplus([]),
+        sources: [
+          {
+            name: 'В',
+            author: 'А',
+            media: 'bTV',
+            link: ['https://www.youtube.com/watch?v=x&t=263s'],
+          },
+        ],
+      }),
+    ).toEqual([{ label: 'А, bTV, 4:23', url: 'https://www.youtube.com/watch?v=x&t=263s' }]);
+  });
+
+  it('links its sources by medium, and only those with a link', () => {
+    const cited: Hypothesis = {
+      ...surplus([]),
+      sources: [
+        {
+          name: 'Предаване',
+          author: 'Някой Някоев',
+          media: 'bTV',
+          link: ['https://example.org/v'],
+        },
+        { name: 'Видео', media: 'bTV', link: ['https://example.org/w'] },
+        { name: 'Статия', link: ['https://example.org/a'] },
+        { name: 'Без връзка' },
+      ],
+    };
+
+    expect(sourceLinks(cited)).toEqual([
+      { label: 'Някой Някоев, bTV', url: 'https://example.org/v' },
+      { label: 'bTV', url: 'https://example.org/w' },
+      { label: 'Статия', url: 'https://example.org/a' },
+    ]);
+    expect(sourceLinks(surplus([]))).toEqual([]);
+  });
+
+  it('is drawn right after its line in the chart option', () => {
+    const row: GanttGroup = {
+      name: 'Ред',
+      items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }],
+    };
+    const option = buildTimelineOption([row], [row], [hung]) as any;
+    const ids = option.series.map((entry: any) => entry.id);
+
+    expect(ids.indexOf('hypothesis-surplus')).toBe(ids.indexOf('balance') + 1);
+  });
+
+  it('widens its axis when it states a value past the line’s', () => {
+    const exact: Hypothesis = {
+      ...surplus([]),
+      data: [{ date: '2010-12-31', value: 9, daysCovered: 365 }],
+    };
+    const [withExact] = attachHypotheses([line], [exact]);
+    const window = { from: Date.parse('2008-01-01'), to: Date.parse('2015-01-01') };
+
+    const on = { 'hypothesis-surplus': true };
+
+    expect(
+      valueAxisRanges([withExact], DEFAULT_MONEY, on, window).percent!.max,
+    ).toBeGreaterThanOrEqual(9);
+    expect(valueAxisRanges([withExact], DEFAULT_MONEY, {}, window).percent!.max).toBeLessThan(9);
+    expect(valueAxisRanges([line], DEFAULT_MONEY, on, window).percent!.max).toBeLessThan(9);
+  });
+
+  it('sets its axis on its own when its line is off', () => {
+    const exact: Hypothesis = {
+      ...surplus([]),
+      data: [{ date: '2010-12-31', value: 9, daysCovered: 365 }],
+    };
+    const [withExact] = attachHypotheses([line], [exact]);
+    const window = { from: Date.parse('2008-01-01'), to: Date.parse('2015-01-01') };
+    const ranges = valueAxisRanges(
+      [withExact],
+      DEFAULT_MONEY,
+      { balance: false, 'hypothesis-surplus': true },
+      window,
+    );
+
+    expect(ranges.percent!.max).toBeGreaterThanOrEqual(9);
+    expect(ranges.percent!.min).toBe(0);
+  });
+});
+
+describe('the FactCheck table', () => {
+  const later: Hypothesis = {
+    ...surplus(['2011-12-31']),
+    id: 'later',
+    statement: 'Излишък след 2010',
+  };
+  const [chart] = attachHypotheses([line], [surplus(['2009-12-31']), later]);
+
+  it('has a row for every hypothesis, marked whether it is switched on', () => {
+    expect(
+      hypothesisRows([chart], new Set(['hypothesis-later'])).map(({ id, shown }) => [id, shown]),
+    ).toEqual([
+      ['hypothesis-surplus', false],
+      ['hypothesis-later', true],
+    ]);
+  });
+
+  it('names who made the statement and when, once for sources that share them', () => {
+    const sourced: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      sources: [
+        {
+          name: 'Видео',
+          author: 'Автор',
+          media: 'bTV',
+          date: '2025-02-07',
+          link: ['https://example.org/v?t=263s'],
+        },
+        {
+          name: 'Статия',
+          author: 'Автор',
+          media: 'bTV Новините',
+          date: '2025-02-07',
+          link: ['https://example.org/a'],
+        },
+      ],
+    };
+    const [withSources] = attachHypotheses([line], [sourced]);
+    const [row] = hypothesisRows([withSources], new Set(['hypothesis-surplus']));
+    const [bare] = hypothesisRows([chart], new Set(['hypothesis-surplus']));
+
+    expect(row.statement).toBe('Винаги излишък');
+    expect(row.author).toBe('Автор');
+    expect(row.date).toBe(shortDate('2025-02-07'));
+    expect(row.links).toEqual([
+      { label: '4:23', url: 'https://example.org/v?t=263s', title: 'Автор, bTV' },
+    ]);
+    expect(bare.description).toEqual([]);
+    expect([bare.author, bare.date]).toEqual(['', '']);
+  });
+
+  it('lists everyone who said it, in their own words, from the sources that quote them', () => {
+    const said: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      sources: [
+        {
+          name: 'Видео',
+          author: 'Първи',
+          media: 'bTV',
+          date: '2025-02-07',
+          link: ['https://example.org/v?t=263s'],
+          quote: 'Винаги излишък. [bTV, 4:23]',
+        },
+        { name: 'Без цитат', author: 'Никой' },
+        {
+          name: 'Друго видео',
+          author: 'Втори',
+          media: 'Канал 3',
+          quote: 'Почти без дефицит.',
+          highlight: { bars: [] },
+        },
+      ],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [said]), new Set());
+
+    expect(row.author).toBe('Първи, Никой, Втори');
+    expect(row.sayings).toEqual([
+      {
+        author: 'Първи',
+        text: 'Винаги излишък.',
+        parts: [{ text: 'Винаги излишък.', highlight: null }],
+        where: `bTV, ${humanDate('2025-02-07')}`,
+        url: 'https://example.org/v?t=263s',
+        time: '4:23',
+        highlight: null,
+      },
+      {
+        author: 'Втори',
+        text: 'Почти без дефицит.',
+        parts: [{ text: 'Почти без дефицит.', highlight: null }],
+        where: 'Канал 3',
+        url: null,
+        time: null,
+        highlight: 2,
+      },
+    ]);
+  });
+});
+
+describe('quoteParts', () => {
+  const quote = 'Бяхме на излишък. Малко минахме към дефицит. Това е истината.';
+
+  it('keeps a quote without triggers whole', () => {
+    expect(quoteParts(quote)).toEqual([{ text: quote, highlight: null }]);
+    expect(quoteParts('', [{}])).toEqual([{ text: '', highlight: null }]);
+  });
+
+  it('cuts the quote at each trigger, in the quote’s order, and joins back into it', () => {
+    const parts = quoteParts(quote, [
+      { trigger: 'Това е истината.' },
+      {},
+      { trigger: 'Малко минахме към дефицит.' },
+    ]);
+
+    expect(parts).toEqual([
+      { text: 'Бяхме на излишък. ', highlight: null },
+      { text: 'Малко минахме към дефицит.', highlight: 2 },
+      { text: ' ', highlight: null },
+      { text: 'Това е истината.', highlight: 0 },
+    ]);
+    expect(parts.map(({ text }) => text).join('')).toBe(quote);
+  });
+
+  it('leaves out a trigger the quote lacks and one overlapping an earlier one', () => {
+    expect(
+      quoteParts(quote, [
+        { trigger: 'Бяхме на излишък.' },
+        { trigger: 'излишък. Малко' },
+        { trigger: 'Никога не е казано.' },
+      ]),
+    ).toEqual([
+      { text: 'Бяхме на излишък.', highlight: 0 },
+      { text: ' Малко минахме към дефицит. Това е истината.', highlight: null },
+    ]);
+  });
+});
+
+describe('a hypothesis’ quotes and its notes’ triggers', () => {
+  it('cuts each quote at the triggers it holds, unless the quote lights the chart itself', () => {
+    const said: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      sources: [
+        { name: 'Видео', quote: 'Бяхме на излишък. После дефицит. [Канал 3, 10:14]' },
+        { name: 'Друго', quote: 'После дефицит.', highlight: { bars: [] } },
+      ],
+      highlights: [
+        { text: 'Излишъкът', trigger: 'Бяхме на излишък.' },
+        { text: 'Дефицитът', trigger: 'После дефицит.' },
+      ],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [said]), new Set());
+
+    expect(row.sayings.map(({ parts }) => parts)).toEqual([
+      [
+        { text: 'Бяхме на излишък.', highlight: 0 },
+        { text: ' ', highlight: null },
+        { text: 'После дефицит.', highlight: 1 },
+      ],
+      [{ text: 'После дефицит.', highlight: null }],
+    ]);
+  });
+});
+
+describe('a hypothesis’ vertical lines', () => {
+  const marked: Hypothesis = {
+    ...surplus(['2010-12-31']),
+    verticalLines: [
+      { date: '2010-01-01', label: 'Първи бюджет', budgetYear: 2010, edge: 'start' },
+      { date: '2013-12-31', label: 'Последен бюджет', budgetYear: 2013, edge: 'end' },
+    ],
+  };
+
+  it('draws none for a hypothesis without them', () => {
+    const [chart] = attachHypotheses([line], [surplus(['2010-12-31'])]);
+    expect(buildHypothesisVerticalLines(hypothesesOf([chart])[0])).toEqual([]);
+  });
+
+  it('marks its days across both grids, switched by the hypothesis’ own legend entry', () => {
+    const [chart] = attachHypotheses([line], [marked]);
+    const series = buildHypothesisVerticalLines(hypothesesOf([chart])[0]);
+
+    expect(series.map(({ name, xAxisIndex }) => [name, xAxisIndex])).toEqual([
+      ['hypothesis-surplus', 0],
+      ['hypothesis-surplus', 1],
+    ]);
+    expect(series[1].markLine.data.map(({ name, xAxis }) => [name, xAxis])).toEqual([
+      ['Първи бюджет', Date.UTC(2010, 0, 1)],
+      ['Последен бюджет', Date.UTC(2013, 11, 31)],
+    ]);
+    expect(series[1].markLine.lineStyle).toEqual({ color: '#000000', type: 'solid', width: 1 });
+    /* Named in the line grid only: over the bars a label would cover them. */
+    expect(series.map(({ markLine }) => markLine.label.show)).toEqual([false, true]);
+    /* Only seen: nothing to hover. */
+    expect(series.every(({ markLine }) => markLine.silent && !('tooltip' in markLine))).toBe(true);
+  });
+
+  it('is part of the chart option', () => {
+    const [chart] = attachHypotheses([line], [marked]);
+    const row: GanttGroup = {
+      name: 'Ред',
+      items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }],
+    };
+    const option = buildTimelineOption([row], [row], [chart]) as any;
+    const ids = option.series.map((entry: any) => entry.id);
+
+    expect(ids).toContain('hypothesis-surplus:lines:0');
+    expect(ids).toContain('hypothesis-surplus:lines:1');
+  });
+});
+
+describe('the budgets a hypothesis shades', () => {
+  it('shades none without budgets', () => {
+    const [hung] = attachHypotheses([line], [surplus(['2009-12-31'])]);
+    expect(buildHypothesisBudgets(hung.hypotheses![0])).toEqual([]);
+  });
+
+  it('shades each budget in both grids, by the hypothesis’ name, through its last day', () => {
+    const shaded: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      budgets: [{ budgetYear: 2009, from: '2009-01-01', to: '2009-12-31', label: 'Бюджет 2009' }],
+    };
+    const [hung] = attachHypotheses([line], [shaded]);
+    const drawn = buildHypothesisBudgets(hung.hypotheses![0]) as any[];
+
+    expect(drawn.map(({ name, xAxisIndex }) => [name, xAxisIndex])).toEqual([
+      ['hypothesis-surplus', 0],
+      ['hypothesis-surplus', 1],
+    ]);
+    expect(drawn[1].markArea.data).toEqual([
+      [{ name: 'Бюджет 2009', xAxis: Date.UTC(2009, 0, 1) }, { xAxis: Date.UTC(2010, 0, 1) }],
+    ]);
+  });
+});
+
+describe('a highlight under a hypothesis', () => {
+  const noted: Hypothesis = {
+    ...surplus(['2009-12-31']),
+    highlights: [
+      {
+        text: 'Бюджет 2010',
+        bars: [
+          { row: 'Бюджет в сила', name: '2010', from: '2010-01-01' },
+          { row: 'Министър-председател', name: 'Някой', from: '2009-07-27' },
+        ],
+        segment: { from: '2009-12-31', to: '2010-12-31' },
+      },
+      { text: 'Само текст' },
+    ],
+    sources: [
+      { name: 'Без бележка', quote: 'Друго.' },
+      {
+        name: 'Видео',
+        quote: 'Бяхме на излишък.',
+        highlight: { bars: [{ row: 'Бюджет в сила', name: '2011', from: '2011-01-01' }] },
+      },
+    ],
+  };
+  const charts = attachHypotheses([line], [noted]);
+
+  it('is read on its own line and its others, or on its others alone', () => {
+    const found = highlightOf(charts, { hypothesis: 'hypothesis-surplus', index: 0 })!;
+    const debt = { ...line, id: 'debt' };
+
+    expect(litLines({ ...found, also: [debt] }).map(({ id }) => id)).toEqual(['balance', 'debt']);
+    expect(
+      litLines({ ...found, highlight: { ...found.highlight, ownLine: false }, also: [debt] }).map(
+        ({ id }) => id,
+      ),
+    ).toEqual(['debt']);
+  });
+
+  it('is found from a quote that lights the chart, by its source’s place', () => {
+    const ref = { hypothesis: 'hypothesis-surplus', index: 1, saying: true };
+    const found = highlightOf(charts, ref);
+
+    expect(found?.chart.id).toBe('balance');
+    expect(found?.highlight.text).toBe('Бяхме на излишък.');
+    expect(highlightBarIds(found!.highlight)).toEqual(['Бюджет в сила|2011|2011-01-01']);
+    expect(highlightOf(charts, { ...ref, index: 0 })).toBeNull();
+    expect(sameHighlight(ref, { ...ref, saying: false })).toBe(false);
+    expect(sameHighlight(ref, { ...ref })).toBe(true);
+  });
+
+  it('is found by its hypothesis and place, with the line it is read against', () => {
+    const found = highlightOf(charts, { hypothesis: 'hypothesis-surplus', index: 0 });
+
+    expect(found?.chart.id).toBe('balance');
+    expect(found?.highlight.text).toBe('Бюджет 2010');
+    expect(highlightOf(charts, { hypothesis: 'hypothesis-surplus', index: 5 })).toBeNull();
+    expect(highlightOf(charts, null)).toBeNull();
+  });
+
+  it('names its bars by the ids the gantt gives them, in its order', () => {
+    expect(highlightBarIds(noted.highlights![0])).toEqual([
+      'Бюджет в сила|2010|2010-01-01',
+      'Министър-председател|Някой|2009-07-27',
+    ]);
+    expect(highlightBarIds(noted.highlights![1])).toEqual([]);
+  });
+
+  it('draws out the line’s readings from the segment’s first to its last', () => {
+    const { highlight, chart } = highlightOf(charts, {
+      hypothesis: 'hypothesis-surplus',
+      index: 0,
+    })!;
+    const drawn = buildHighlightSegment(chart, highlight, DEFAULT_MONEY, 'line') as any;
+
+    expect(drawn.id).toBe(HIGHLIGHT_SERIES_ID);
+    expect(drawn.name).toBe('balance');
+    expect(drawn.data.map((item: any) => item.value)).toEqual([
+      ['2009-12-31', -4.4],
+      ['2010-12-31', -3.7],
+    ]);
+    expect(drawn.step).toBe(false);
+  });
+
+  it('joins the segment’s ends with a black dashed line that tells the change on hover', () => {
+    const { highlight, chart } = highlightOf(charts, {
+      hypothesis: 'hypothesis-surplus',
+      index: 0,
+    })!;
+    const plain = buildReferenceLine(chart, highlight) as any;
+    const drawn = buildReferenceLine(chart, {
+      ...highlight,
+      referenceLines: [{ chartId: 'balance', text: 'Дефицитът намалява с 0,7%.' }],
+    }) as any;
+
+    expect(plain.markLine.data).toEqual([]);
+    expect(drawn.name).toBe('balance');
+    const [[start, end]] = drawn.markLine.data;
+    expect([start.coord, end.coord]).toEqual([
+      ['2009-12-31', -4.4],
+      ['2010-12-31', -3.7],
+    ]);
+    expect(drawn.markLine).toMatchObject({
+      silent: false,
+      label: { show: false },
+      lineStyle: { color: '#000000', type: 'dashed' },
+    });
+    expect(drawn.markLine.tooltip.formatter).toContain('Разлика: +0,7%');
+    expect(drawn.markLine.tooltip.formatter).toContain('Дефицитът намалява с 0,7%.');
+    expect(buildReferenceLine(null, null).markLine.data).toEqual([]);
+  });
+
+  it('draws out only the years under a stepped segment’s bound, each run opening unmarked', () => {
+    const points = [
+      { date: '2010-12-31', value: -3.7 },
+      { date: '2011-12-31', value: -1.7 },
+      { date: '2012-12-31', value: -0.8 },
+      { date: '2013-12-31', value: 0.3 },
+      { date: '2014-12-31', value: -3.8 },
+    ];
+    expect(partsBelow(points, 0, true)).toEqual([
+      { date: '2010-12-31', value: -1.7, opening: true },
+      points[1],
+      points[2],
+      null,
+      { date: '2013-12-31', value: -3.8, opening: true },
+      points[4],
+    ]);
+  });
+
+  it('cuts a plain line where it crosses a segment’s bound', () => {
+    const points = [
+      { date: '2010-01-01', value: -2 },
+      { date: '2010-01-05', value: 2 },
+      { date: '2010-01-09', value: -2 },
+    ];
+    expect(partsBelow(points, 0, false)).toEqual([
+      points[0],
+      { date: '2010-01-03', value: 0, opening: true },
+      null,
+      { date: '2010-01-07', value: 0, opening: true },
+      points[2],
+    ]);
+  });
+
+  it('draws a bounded hypothesis segment with gaps between its runs', () => {
+    const drawn = buildHighlightSegment(
+      line,
+      { text: '', segment: { from: '0000-01-01', to: '9999-12-31', below: -1e9 } },
+      DEFAULT_MONEY,
+      'line',
+    ) as any;
+    expect(drawn.data).toEqual([]);
+  });
+
+  it('marks only the readings of a dotted segment', () => {
+    const segment = { from: '0000-01-01', to: '9999-12-31' };
+    const lined = buildHighlightSegment(line, { text: '', segment }) as any;
+    const dotted = buildHighlightSegment(line, {
+      text: '',
+      segment: { ...segment, dots: true },
+    }) as any;
+    expect(lined.lineStyle.opacity).toBeGreaterThan(0);
+    expect(dotted.lineStyle.opacity).toBe(0);
+    expect(dotted.data).toEqual(lined.data);
+  });
+
+  it('leaves the readings a segment excepts unmarked', () => {
+    const segment = { from: '0000-01-01', to: '9999-12-31' };
+    const all = buildHighlightSegment(line, { text: '', segment }) as any;
+    const [first] = all.data;
+    const some = buildHighlightSegment(line, {
+      text: '',
+      segment: { ...segment, except: [first.value[0]] },
+    }) as any;
+    expect(some.data[0]).toEqual({ value: [null, null] });
+    expect(some.data.slice(1)).toEqual(all.data.slice(1));
+  });
+
+  it('stays in the option empty without a segment, to be filled on a click', () => {
+    expect(buildHighlightSegment(null, null).data).toEqual([]);
+    expect(buildHighlightSegment(line, { text: 'Само текст' }).data).toEqual([]);
+  });
+
+  it('draws out its other lines over the same segment, each in a series kept while unlit', () => {
+    const debt: ChartSeries = {
+      id: 'debt',
+      name: 'Дълг',
+      unit: 'percent',
+      data: [
+        { date: '2009-12-31', value: 14.6 },
+        { date: '2010-12-31', value: 15.3 },
+        { date: '2011-12-31', value: 15.2 },
+      ],
+    };
+    const withDebt = attachHypotheses(
+      [line, debt],
+      [{ ...noted, highlights: [{ ...noted.highlights![0], alsoCharts: ['debt'] }] }],
+    );
+    const lit = highlightOf(withDebt, { hypothesis: 'hypothesis-surplus', index: 0 });
+    const drawn = buildHighlightSegments(withDebt, lit, DEFAULT_MONEY, 'line') as any[];
+
+    expect(lit?.also.map(({ id }) => id)).toEqual(['debt']);
+    expect(drawn.map(({ id }) => id)).toEqual([
+      HIGHLIGHT_SERIES_ID,
+      `${HIGHLIGHT_SERIES_ID}:reference`,
+      `${HIGHLIGHT_SERIES_ID}:debt`,
+      `${HIGHLIGHT_SERIES_ID}:debt:reference`,
+    ]);
+    expect(drawn[2].data.map((item: any) => item.value)).toEqual([
+      ['2009-12-31', 14.6],
+      ['2010-12-31', 15.3],
+    ]);
+    const unlit = buildHighlightSegments(withDebt, null) as any[];
+    expect(unlit.map(({ id }) => id)).toEqual(drawn.map(({ id }) => id));
+    expect(unlit.map(({ data }) => data)).toEqual([[], [], [], []]);
+  });
+
+  it('marks the days a highlight names across both grids, and none when nothing is lit', () => {
+    const lines = buildHighlightLines({
+      text: 'Бюджет 2010',
+      verticalLines: [
+        { date: '2010-01-01', label: 'Начало', budgetYear: 2010, edge: 'start' },
+        { date: '2010-12-31', label: 'Край', budgetYear: 2010, edge: 'end' },
+      ],
+    }) as any[];
+
+    expect(lines.map((s) => s.xAxisIndex)).toEqual([0, 1]);
+    expect(lines[1].markLine.data).toEqual([
+      { name: 'Начало', xAxis: Date.UTC(2010, 0, 1) },
+      { name: 'Край', xAxis: Date.UTC(2010, 11, 31) },
+    ]);
+    expect((buildHighlightLines(null) as any[]).map((s) => s.markLine.data)).toEqual([[], []]);
+  });
+});

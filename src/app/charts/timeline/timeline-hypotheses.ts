@@ -1,0 +1,846 @@
+import { readNames, storeNames } from './role-order';
+import { humanDate, shortDate } from './timeline-format';
+import {
+  DEFAULT_LINE_SHAPE,
+  LegendSelection,
+  LineShape,
+  PERCENT_AXIS,
+  buildLineSeries,
+  displayValue,
+  isStepped,
+  unitSuffix,
+} from './timeline-lines';
+import { DEFAULT_MONEY, MoneyView, formatNumber } from './timeline-money';
+import {
+  ChartPoint,
+  ChartSeries,
+  Hypothesis,
+  HypothesisHighlight,
+  HypothesisPoint,
+  HypothesisReading,
+  HypothesisSeries,
+  HypothesisVerticalLine,
+  Source,
+} from './timeline.model';
+
+/** The file the hypotheses come from. */
+export const HYPOTHESES_URL = 'data/hypotheses.json';
+
+/** Every hypothesis is drawn in the page's ink, apart from the data's colours. */
+export const HYPOTHESIS_COLOR = '#0f1115';
+
+/* The shown ones rather than the hidden: a hypothesis is not data, so one added later opens
+   hidden until the reader asks for it in the FactCheck menu. */
+const SHOWN_HYPOTHESES_STORAGE_KEY = 'the-budget.shownHypotheses';
+export const readStoredShownHypotheses = (): ReadonlySet<string> =>
+  new Set(readNames(SHOWN_HYPOTHESES_STORAGE_KEY));
+export const storeShownHypotheses = (shown: ReadonlySet<string>): void =>
+  storeNames(SHOWN_HYPOTHESES_STORAGE_KEY, shown);
+
+/** The hypotheses hung on the series, in their order. */
+export const hypothesesOf = (charts: readonly ChartSeries[]): readonly HypothesisSeries[] =>
+  charts.flatMap((chart) => chart.hypotheses ?? []);
+
+/** The legend entries of the hypotheses: each on only when the reader has it shown. */
+export const hypothesisLegend = (
+  charts: readonly ChartSeries[],
+  shown: ReadonlySet<string>,
+): LegendSelection => Object.fromEntries(hypothesesOf(charts).map(({ id }) => [id, shown.has(id)]));
+
+/** Whether a reading bears a point out: equal to its exact value, or strictly within its bounds. */
+export function holdsAt({ value, above, below }: HypothesisPoint, actual: number): boolean {
+  if (value !== undefined) return actual === value;
+  return (above === undefined || actual > above) && (below === undefined || actual < below);
+}
+
+/**
+ * The value the line would show were the point true: its exact value; otherwise the reading where
+ * it keeps within the bounds, and past a bound the bound itself, as near to the reading as the
+ * hypothesis allows. A bound alone gives no value, so without a reading there is none.
+ */
+export function hypothesisValue(point: HypothesisPoint, actual: number | null): number | null {
+  if (point.value !== undefined) return point.value;
+  if (actual === null) return null;
+  if (point.above !== undefined && actual <= point.above) return point.above;
+  if (point.below !== undefined && actual >= point.below) return point.below;
+  return actual;
+}
+
+/** A hypothesis read against its line. It takes the line's unit, axis and whole-year drawing. */
+export function hypothesisSeries(chart: ChartSeries, hypothesis: Hypothesis): HypothesisSeries {
+  const actualAt = new Map(chart.data.map(({ date, value }) => [date, value]));
+  const drawn = hypothesis.data.flatMap((point) => {
+    const actual = actualAt.get(point.date) ?? null;
+    const value = hypothesisValue(point, actual);
+    const reading: HypothesisReading = {
+      point,
+      actual,
+      holds: actual === null ? null : holdsAt(point, actual),
+    };
+    return value === null ? [] : [{ value, reading }];
+  });
+  const { axis, wholeYear } = chart.meta ?? {};
+  return {
+    id: `hypothesis-${hypothesis.id}`,
+    name: hypothesis.statement,
+    unit: chart.unit,
+    meta: { ...(axis ? { axis } : {}), ...(wholeYear ? { wholeYear } : {}) },
+    data: drawn.map(({ value, reading }) => ({ date: reading.point.date, value })),
+    hypothesis,
+    readings: drawn.map(({ reading }) => reading),
+  };
+}
+
+/** Each series with the hypotheses that name it in `chartId`. */
+export function attachHypotheses(
+  charts: readonly ChartSeries[],
+  hypotheses: readonly Hypothesis[],
+): ChartSeries[] {
+  return charts.map((chart) => {
+    const own = hypotheses.filter(({ chartId }) => chartId === chart.id);
+    return own.length
+      ? { ...chart, hypotheses: own.map((hypothesis) => hypothesisSeries(chart, hypothesis)) }
+      : chart;
+  });
+}
+
+export const isHypothesis = (chart: ChartSeries): chart is HypothesisSeries =>
+  'hypothesis' in chart;
+
+const year = (date: string) => Number(date.slice(0, 4));
+const daysInYear = (date: string) =>
+  new Date(Date.UTC(year(date), 1, 29)).getUTCMonth() === 1 ? 366 : 365;
+
+/* The points in runs without a gap: a whole-year line breaks where a year is missing, and
+   another kind of line has no step to go by, so it stays one run. */
+function runsOf(series: HypothesisSeries, stepped: boolean): number[][] {
+  const runs: number[][] = [];
+  series.data.forEach(({ date }, index) => {
+    const previous = series.data[index - 1];
+    const breaks = !previous || (!!series.meta?.wholeYear && year(date) - year(previous.date) > 1);
+    if (breaks) runs.push([index]);
+    else runs.at(-1)!.push(index);
+  });
+  return stepped || series.meta?.wholeYear ? runs : [series.data.map((_, index) => index)];
+}
+
+/* A true minus, as on the series' own tooltip. */
+const tooltipNumber = (value: number) => formatNumber(value).replace('-', '−');
+
+/** What a point says the value is, in the reader's units: „над 0%“, „под 3%“, „между 0% и 3%“ or one value. */
+export function pointClaim(
+  { value, above, below }: HypothesisPoint,
+  convert: (value: number) => number,
+  suffix: string,
+): string {
+  const shown = (amount: number) => `${tooltipNumber(convert(amount))}${suffix}`;
+  if (value !== undefined) return shown(value);
+  if (above !== undefined && below !== undefined) return `между ${shown(above)} и ${shown(below)}`;
+  return above !== undefined ? `над ${shown(above)}` : `под ${shown(below!)}`;
+}
+
+/** Text from the data files, made safe to put into a tooltip's HTML. */
+const escapeHtml = (text: string) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+/* Who said it and where: „Тошко Йорданов, bTV“, or the source's name without either. */
+const sourceBy = ({ name, author, media }: Source): string =>
+  [author, media].filter(Boolean).join(', ') || name;
+
+/** The moment a video link opens at, from its `t=263s` or `t=263`: „4:23“. */
+export function linkTime(url: string): string | null {
+  const seconds = /[?&#]t=(\d+)s?(?:&|$)/.exec(url)?.[1];
+  if (seconds === undefined) return null;
+  const total = Number(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+/** The links of a hypothesis' sources, each named by its author and medium, and a video's by its moment too. */
+export const sourceLinks = ({ sources = [] }: Hypothesis): { label: string; url: string }[] =>
+  sources.flatMap((source) => {
+    const url = source.link?.[0];
+    if (!url) return [];
+    const time = linkTime(url);
+    return [{ label: time ? `${sourceBy(source)}, ${time}` : sourceBy(source), url }];
+  });
+
+/** The links that open a video at a moment, named by the moment, „4:23“, and titled by who
+ *  said it there: a hypothesis can be said by more than one person. */
+export const timestampLinks = ({
+  sources = [],
+}: {
+  readonly sources?: readonly Source[];
+}): { label: string; url: string; title: string }[] =>
+  sources.flatMap((source) => {
+    const url = source.link?.[0];
+    const time = url && linkTime(url);
+    return time ? [{ label: time, url, title: sourceBy(source) }] : [];
+  });
+
+/** A quote split from the locator it ends on in `[…]`. */
+const splitQuote = (quote: string): { text: string; locator: string | null } => {
+  const [, text, locator] = /^(.*?)\s*(?:\[([^\]]*)\])?\s*$/s.exec(quote)!;
+  return { text, locator: locator ?? null };
+};
+
+/** A stretch of a quote: plain words, or a note's trigger, with the note's place. */
+export interface QuotePart {
+  readonly text: string;
+  readonly highlight: number | null;
+}
+
+/**
+ * A quote cut at the notes' triggers, each where it first appears. A trigger the quote lacks, or
+ * one overlapping an earlier one, is left out. The parts joined give back the quote.
+ */
+export function quoteParts(
+  text: string,
+  highlights: readonly Pick<HypothesisHighlight, 'trigger'>[] = [],
+): QuotePart[] {
+  const found = highlights
+    .flatMap(({ trigger }, highlight) => {
+      const at = trigger ? text.indexOf(trigger) : -1;
+      return at < 0 ? [] : [{ at, end: at + trigger!.length, highlight }];
+    })
+    .sort((a, b) => a.at - b.at);
+  const parts: QuotePart[] = [];
+  let cursor = 0;
+  for (const { at, end, highlight } of found) {
+    if (at < cursor) continue;
+    if (at > cursor) parts.push({ text: text.slice(cursor, at), highlight: null });
+    parts.push({ text: text.slice(at, end), highlight });
+    cursor = end;
+  }
+  if (cursor < text.length || !parts.length) {
+    parts.push({ text: text.slice(cursor), highlight: null });
+  }
+  return parts;
+}
+
+/** One time the hypothesis was said: by whom, in their words, where and when. */
+export interface Saying {
+  readonly author: string;
+  readonly text: string;
+  /** The quote cut at the notes' triggers; whole, in one part, when it lights the chart itself. */
+  readonly parts: readonly QuotePart[];
+  /** „Канал 3, 7 февруари 2025 г.“: the medium and the day, whichever are known. */
+  readonly where: string;
+  readonly url: string | null;
+  readonly time: string | null;
+  /** Its source's place among the hypothesis' sources, when its quote lights the chart. */
+  readonly highlight: number | null;
+}
+
+/* Each source that quotes the words: the same claim, in each speaker's own wording. */
+const sayingsOf = ({ sources = [], highlights }: Hypothesis): Saying[] =>
+  sources.flatMap((source, index) => {
+    if (!source.quote) return [];
+    const url = source.link?.[0] ?? null;
+    const { text } = splitQuote(source.quote);
+    return [
+      {
+        author: source.author ?? '',
+        text,
+        parts: source.highlight ? [{ text, highlight: null }] : quoteParts(text, highlights),
+        where: [source.media, source.date && humanDate(source.date)].filter(Boolean).join(', '),
+        url,
+        time: url && linkTime(url),
+        highlight: source.highlight ? index : null,
+      },
+    ];
+  });
+
+/** The first quote the sources carry, split from the locator it ends on in `[…]`. One is
+ *  enough for a tooltip; the menu links every source. */
+export function sourceQuote({
+  sources = [],
+}: Hypothesis): { text: string; locator: string | null } | null {
+  const quote = sources.find((source) => source.quote)?.quote;
+  return quote ? splitQuote(quote) : null;
+}
+
+/* Who said it and when, for the tooltip, which a reader cannot click into. */
+const sourceLine = ({ sources = [] }: Hypothesis): string =>
+  sources
+    .map((source) =>
+      [sourceBy(source), source.date && humanDate(source.date)].filter(Boolean).join(', '),
+    )
+    .join('; ');
+
+const VERDICT = {
+  true: { text: 'Отговаря', mark: '✓' },
+  false: { text: 'Не отговаря', mark: '✗' },
+  null: { text: 'Няма данни', mark: '–' },
+} as const;
+
+function hypothesisTooltip(
+  series: HypothesisSeries,
+  reading: HypothesisReading,
+  marker: string,
+  convert: (value: number) => number,
+  suffix: string,
+): string {
+  const { point, actual, holds } = reading;
+  const { statement, scope } = series.hypothesis;
+  const verdict = VERDICT[`${holds}`];
+  const source = sourceLine(series.hypothesis);
+  const quote = sourceQuote(series.hypothesis);
+  const quotes = quote
+    ? `<div style="margin-top:6px;padding:0 14px;font-size:13px;font-style:italic;color:#334155;">„${escapeHtml(quote.text)}“${quote.locator ? `<span style="font-style:normal;color:#64748b;"> [${escapeHtml(quote.locator)}]</span>` : ''}</div>`
+    : '';
+  const scopeLabel = 'role' in scope ? `${escapeHtml(scope.name)}, дни на поста` : 'Дни в периода';
+  const row = (label: string, value: string) =>
+    `<div style="display:flex;justify-content:space-between;gap:16px;margin-top:6px;padding:0 14px;font-size:14px;"><span style="color:#64748b;">${label}</span><span style="font-weight:700;color:#0f1115;font-variant-numeric:tabular-nums;">${value}</span></div>`;
+  return `<div style="font-family:'Sofia Sans',sans-serif;max-width:420px;min-width:240px;padding:12px 0 0;white-space:normal;word-wrap:break-word;line-height:1.3;">
+      <div style="padding:0 14px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#64748b;">${marker}Хипотеза · ${series.meta?.wholeYear ? `${year(point.date)} г.` : shortDate(point.date)}</div>
+      <div style="margin-top:6px;padding:0 14px;font-size:14px;font-weight:700;color:#0f1115;">${escapeHtml(statement)}</div>
+      ${quotes}
+      ${row('По хипотезата', pointClaim(point, convert, suffix))}
+      ${row('Реално', actual === null ? 'няма данни' : `${tooltipNumber(convert(actual))}${suffix}`)}
+      ${row(scopeLabel, `${point.daysCovered} от ${daysInYear(point.date)}`)}
+      ${source ? `<div style="margin-top:8px;padding:0 14px;font-size:12px;color:#64748b;">Източник: ${escapeHtml(source)}</div>` : ''}
+      <div data-holds="${holds}" style="margin-top:11px;padding:8px 14px 10px;background:#f1f5f9;color:#0f1115;font-weight:700;">${verdict.mark} ${verdict.text}</div>
+    </div>`;
+}
+
+/**
+ * A hypothesis drawn beside its line: dotted and black, and switched on its own, from the
+ * FactCheck menu, by its own name. A point the line does not bear out is marked hollow and larger.
+ */
+export function buildHypothesisSeries(
+  series: HypothesisSeries,
+  money: MoneyView = DEFAULT_MONEY,
+  shape: LineShape = DEFAULT_LINE_SHAPE,
+) {
+  const color = HYPOTHESIS_COLOR;
+  const stepped = isStepped(series, shape);
+  const convert = displayValue(series, money);
+  const suffix = unitSuffix(series, money);
+  const item = (point: ChartPoint, index: number) => {
+    const reading = series.readings[index];
+    const value = convert(point.value);
+    return {
+      content: { date: point.date, value },
+      value: [point.date, value],
+      ...(reading.holds === false
+        ? { symbol: 'emptyDiamond', symbolSize: 11, itemStyle: { borderWidth: 2 } }
+        : {}),
+    };
+  };
+  /* A whole-year run opens on the close of the year before its first point, as a step does on
+     the line itself, so the claim starts where its first year starts in either shape. The
+     opening is marked as its first year's point is, and shows that year in its tooltip. */
+  const opening = (at: number) => {
+    const point = series.data[at];
+    return {
+      ...item(point, at),
+      value: [`${year(point.date) - 1}${point.date.slice(4)}`, convert(point.value)],
+      opening: true,
+    };
+  };
+  const data = runsOf(series, stepped).flatMap((run, index) => [
+    ...(index ? [{ value: [series.data[run[0]].date, null] }] : []),
+    ...(series.meta?.wholeYear ? [opening(run[0])] : []),
+    ...run.map((at) => item(series.data[at], at)),
+  ]);
+
+  return {
+    ...buildLineSeries(series, money, false, color, null, shape),
+    name: series.id,
+    label: { show: false },
+    emphasis: { focus: 'series', label: { show: false } },
+    lineStyle: { color, type: 'dotted', width: 2.5 },
+    tooltip: {
+      formatter: (params: any) => {
+        const index = series.data.findIndex(({ date }) => date === params.data.content?.date);
+        return index < 0
+          ? ''
+          : hypothesisTooltip(series, series.readings[index], params.marker, convert, suffix);
+      },
+    },
+    /* Hidden, it keeps its series, so the legend still switches it, with nothing drawn. */
+    data: series.hypothesis.hideLine ? [] : data,
+  };
+}
+
+/* Each author and each date once: the sources of one statement share them, as a video and its
+   write-up do. */
+const unique = (values: readonly (string | undefined)[]) => [...new Set(values.filter(Boolean))];
+const statedBy = ({ sources = [] }: Hypothesis) => ({
+  author: unique(sources.map(({ author }) => author)).join(', '),
+  date: unique(sources.map(({ date }) => date))
+    .map((date) => shortDate(date!))
+    .join(', '),
+});
+
+/** A hypothesis in the FactCheck table above the chart. */
+export interface HypothesisRow {
+  readonly id: string;
+  readonly statement: string;
+  /** The video moments the statement was made at, each a link shown after it. */
+  readonly links: readonly {
+    readonly label: string;
+    readonly url: string;
+    readonly title: string;
+  }[];
+  /** Who made the statement, and when, from its sources; empty without any. */
+  readonly author: string;
+  readonly date: string;
+  /** Whether its line is drawn: a click on the row switches it. */
+  readonly shown: boolean;
+  /** The text under the table that explains its black line, a line per year. */
+  readonly description: readonly string[];
+  /** The notes under its explanation, each clicked to point at the chart, with the
+   *  moments of the videos it cites. */
+  readonly highlights: readonly {
+    readonly text: string;
+    readonly links: readonly {
+      readonly label: string;
+      readonly url: string;
+      readonly title: string;
+    }[];
+  }[];
+  /** Who said it, each in their own words, from the sources that quote them. */
+  readonly sayings: readonly Saying[];
+}
+
+/** Every hypothesis, a row each, in their order. One switched off keeps its row, so it can be
+ *  switched back on from there. */
+export const hypothesisRows = (
+  charts: readonly ChartSeries[],
+  shown: ReadonlySet<string>,
+): HypothesisRow[] =>
+  hypothesesOf(charts).map(({ id, hypothesis }) => ({
+    id,
+    statement: hypothesis.statement,
+    links: timestampLinks(hypothesis),
+    ...statedBy(hypothesis),
+    shown: shown.has(id),
+    description: hypothesis.description ?? [],
+    highlights: (hypothesis.highlights ?? []).map((note) => ({
+      text: note.text,
+      links: timestampLinks(note),
+    })),
+    sayings: sayingsOf(hypothesis),
+  }));
+
+/* As the events' day lines: over the bars, and under the data lines in the line grid. */
+const GANTT_GRID = 0;
+const LINE_GRID = 1;
+
+/**
+ * The days a hypothesis marks, across both grids. They go by the hypothesis' own name, so its
+ * FactCheck switch shows and hides them with its line.
+ */
+export function buildHypothesisVerticalLines(series: HypothesisSeries) {
+  const lines = series.hypothesis.verticalLines ?? [];
+  if (!lines.length) return [];
+  return verticalLineSeries(`${series.id}:lines`, series.id, lines);
+}
+
+function verticalLineSeries(
+  idPrefix: string,
+  name: string,
+  lines: readonly HypothesisVerticalLine[],
+) {
+  return [GANTT_GRID, LINE_GRID].map((grid) => ({
+    id: `${idPrefix}:${grid}`,
+    type: 'line',
+    name,
+    data: [],
+    xAxisIndex: grid,
+    yAxisIndex: grid,
+    markLine: {
+      /* Only seen: no hover, no tooltip. */
+      silent: true,
+      z: grid === GANTT_GRID ? 15 : 2,
+      animation: false,
+      symbol: 'none',
+      lineStyle: { color: '#000000', type: 'solid', width: 1 },
+      emphasis: { disabled: true },
+      label: {
+        show: grid === LINE_GRID,
+        position: 'insideEndTop',
+        formatter: '{b}',
+        color: HYPOTHESIS_COLOR,
+        fontFamily: 'Sofia Sans',
+        fontSize: 12,
+        backgroundColor: 'rgba(255, 255, 255, 0.85)',
+        padding: [1, 3],
+      },
+      /* Epochs, as the bars' UTC days, rather than date strings ECharts reads as local midnight. */
+      data: lines.map(({ date, label }) => ({ name: label, xAxis: +new Date(date) })),
+    },
+  }));
+}
+
+const DAY = 86_400_000;
+/* Light enough for the lines to read through, as the events' bands. */
+const BUDGET_FILL = 'rgba(15, 17, 21, 0.07)';
+
+/**
+ * The budget years a hypothesis shades, across both grids: under the bars, as the events'
+ * bands are, and under the lines. They go by the hypothesis' own name, so its FactCheck switch
+ * shows and hides them with its line.
+ */
+export function buildHypothesisBudgets(series: HypothesisSeries) {
+  const budgets = series.hypothesis.budgets ?? [];
+  if (!budgets.length) return [];
+  return [GANTT_GRID, LINE_GRID].map((grid) => ({
+    id: `${series.id}:budgets:${grid}`,
+    type: 'line',
+    name: series.id,
+    data: [],
+    xAxisIndex: grid,
+    yAxisIndex: grid,
+    markArea: {
+      silent: true,
+      z: grid === GANTT_GRID ? 5 : 1,
+      animation: false,
+      emphasis: { disabled: true },
+      itemStyle: { color: BUDGET_FILL, borderColor: 'rgba(15, 17, 21, 0.35)', borderWidth: 1 },
+      label: {
+        show: grid === LINE_GRID,
+        /* Upright, as the events' bands are: a budget is often too short for a level name. */
+        position: 'inside',
+        rotate: 90,
+        color: HYPOTHESIS_COLOR,
+        fontFamily: 'Sofia Sans',
+        fontSize: 12,
+      },
+      /* Epochs, as the bars' UTC days; the band takes in the whole of its last day. */
+      data: budgets.map(({ from, to, label }) => [
+        { name: label, xAxis: +new Date(from) },
+        { xAxis: +new Date(to) + DAY },
+      ]),
+    },
+  }));
+}
+
+/** A highlight by its hypothesis and its place in the list. */
+export interface HighlightRef {
+  readonly hypothesis: string;
+  /** Of the notes, or with `saying`, of the sources, whose quote lights the chart. */
+  readonly index: number;
+  readonly saying?: boolean;
+}
+
+/** Whether two refs name the same note or quote. */
+export const sameHighlight = (a: HighlightRef | null, b: HighlightRef | null): boolean =>
+  !!a && !!b && a.hypothesis === b.hypothesis && a.index === b.index && !a.saying === !b.saying;
+
+/** A highlight with the line its hypothesis is read against and the other lines it draws on. */
+export interface LitHighlight {
+  readonly highlight: HypothesisHighlight;
+  readonly chart: ChartSeries;
+  readonly also: readonly ChartSeries[];
+}
+
+/** The lines a lit highlight is read on, the only ones left on while it is lit. */
+export const litLines = ({ highlight, chart, also }: LitHighlight): ChartSeries[] => [
+  ...(highlight.ownLine === false ? [] : [chart]),
+  ...also,
+];
+
+/** The highlight `ref` names, with the lines it draws on. */
+export function highlightOf(
+  charts: readonly ChartSeries[],
+  ref: HighlightRef | null,
+): LitHighlight | null {
+  if (!ref) return null;
+  const chart = charts.find(({ hypotheses }) =>
+    hypotheses?.some(({ id }) => id === ref.hypothesis),
+  );
+  const series = chart?.hypotheses?.find(({ id }) => id === ref.hypothesis);
+  const source = ref.saying ? series?.hypothesis.sources?.[ref.index] : undefined;
+  const highlight: HypothesisHighlight | undefined = ref.saying
+    ? source?.highlight && { text: source.quote ?? '', ...source.highlight }
+    : series?.hypothesis.highlights?.[ref.index];
+  if (!chart || !highlight) return null;
+  const also = (highlight.alsoCharts ?? []).flatMap((id) => charts.filter((c) => c.id === id));
+  return { highlight, chart, also };
+}
+
+/** Every line some highlight draws out besides its hypothesis' own, each given its own series. */
+const alsoChartIds = (charts: readonly ChartSeries[]): string[] => [
+  ...new Set(
+    hypothesesOf(charts).flatMap(({ hypothesis }) =>
+      (hypothesis.highlights ?? []).flatMap(({ alsoCharts = [] }) => alsoCharts),
+    ),
+  ),
+];
+
+/**
+ * The stretches a highlight draws out: on its hypothesis' line and on each of its other lines.
+ * One series for every line any highlight may draw on, empty unless lit, so the set of ids stays
+ * the same from click to click and a click can fill or empty them without a rebuild.
+ */
+export function buildHighlightSegments(
+  charts: readonly ChartSeries[],
+  lit: LitHighlight | null,
+  money: MoneyView = DEFAULT_MONEY,
+  shape: LineShape = DEFAULT_LINE_SHAPE,
+) {
+  const highlight = lit?.highlight ?? null;
+  const own = lit?.chart ?? null;
+  return [
+    buildHighlightSegment(own, highlight, money, shape),
+    buildReferenceLine(own, highlight, money),
+    ...alsoChartIds(charts).flatMap((id) => {
+      const chart = lit?.also.find((other) => other.id === id) ?? null;
+      return [
+        buildHighlightSegment(chart, highlight, money, shape, `${HIGHLIGHT_SERIES_ID}:${id}`),
+        buildReferenceLine(chart, highlight, money, `${HIGHLIGHT_SERIES_ID}:${id}:reference`),
+      ];
+    }),
+  ];
+}
+
+/**
+ * The stretch a hypothesis draws out on its line while shown, as a lit highlight's: by the
+ * hypothesis' legend name, so it comes and goes with it.
+ */
+export function buildHypothesisSegment(
+  series: HypothesisSeries,
+  chart: ChartSeries,
+  money: MoneyView = DEFAULT_MONEY,
+  shape: LineShape = DEFAULT_LINE_SHAPE,
+) {
+  const segment = series.hypothesis.segment;
+  if (!segment) return [];
+  const highlight = { text: '', segment };
+  return [
+    {
+      ...buildHighlightSegment(chart, highlight, money, shape, `${series.id}:segment`),
+      name: series.id,
+    },
+  ];
+}
+
+/** The ids the gantt gives the bars a highlight names, in its order. */
+export const highlightBarIds = ({ bars = [] }: HypothesisHighlight): string[] =>
+  bars.map(({ row, name, from }) => `${row}|${name}|${from}`);
+
+export const HIGHLIGHT_SERIES_ID = 'hypothesis-highlight';
+const HIGHLIGHT_COLOR = '#dc2626';
+
+/**
+ * The days a lit highlight marks, across both grids, as a hypothesis' own. Always in the option, with no
+ * line when nothing is lit, so a click can fill them without a rebuild.
+ */
+export function buildHighlightLines(highlight: HypothesisHighlight | null) {
+  return verticalLineSeries(
+    `${HIGHLIGHT_SERIES_ID}:lines`,
+    HIGHLIGHT_SERIES_ID,
+    highlight?.verticalLines ?? [],
+  );
+}
+
+/**
+ * The stretch of a line a highlight draws out: its readings from the segment's first to its
+ * last, over the line in a thick red, in the line's shape. Always in the option, empty with no
+ * highlight, so a click can fill it without a rebuild.
+ */
+export function buildHighlightSegment(
+  chart: ChartSeries | null,
+  highlight: HypothesisHighlight | null,
+  money: MoneyView = DEFAULT_MONEY,
+  shape: LineShape = DEFAULT_LINE_SHAPE,
+  id = HIGHLIGHT_SERIES_ID,
+) {
+  const segment = highlight?.segment;
+  if (!chart || !segment) {
+    /* On the line grid's first value axis: an axis of the bars' grid would not do. */
+    return {
+      id,
+      name: HIGHLIGHT_SERIES_ID,
+      type: 'line',
+      xAxisIndex: 1,
+      yAxisIndex: PERCENT_AXIS,
+      data: [],
+    };
+  }
+  const convert = displayValue(chart, money);
+  const points = chart.data.filter(({ date }) => date >= segment.from && date <= segment.to);
+  const bounded: readonly (SegmentPoint | null)[] =
+    segment.below === undefined
+      ? points
+      : partsBelow(points, segment.below, isStepped(chart, shape));
+  /* A reading left out leaves a gap, so no line is drawn across it. */
+  const drawn = bounded.map((point) =>
+    point && !point.opening && segment.except?.includes(point.date) ? null : point,
+  );
+  const { yAxisIndex, step } = buildLineSeries(
+    chart,
+    money,
+    false,
+    HIGHLIGHT_COLOR,
+    null,
+    shape,
+  ) as {
+    yAxisIndex: number;
+    step?: string;
+  };
+  return {
+    id,
+    /* By its line's legend name: switched off in the legend, the line takes it along. */
+    name: chart.meta?.planOf ?? chart.id,
+    type: 'line',
+    xAxisIndex: 1,
+    yAxisIndex,
+    step: step ?? false,
+    z: 10,
+    /* Only seen: the line beneath keeps its hover and clicks. */
+    silent: true,
+    animation: false,
+    symbol: 'circle',
+    symbolSize: 10,
+    itemStyle: { color: HIGHLIGHT_COLOR },
+    lineStyle: { color: HIGHLIGHT_COLOR, width: 5, opacity: segment.dots ? 0 : 0.85 },
+    tooltip: { show: false },
+    data: drawn.map((point) =>
+      point === null
+        ? { value: [null, null] }
+        : {
+            value: [point.date, convert(point.value)],
+            ...(point.opening ? { symbol: 'none' } : {}),
+          },
+    ),
+  };
+}
+
+type SegmentPoint = { readonly date: string; readonly value: number; readonly opening?: boolean };
+
+/**
+ * The parts of a stretch strictly under `below`, runs parted by `null`. A stepped reading holds
+ * its value from the reading before it, so each run opens there, unmarked, at its first value. A
+ * plain line is cut where it crosses `below`, at the day it would reach it.
+ */
+export function partsBelow(
+  points: readonly ChartPoint[],
+  below: number,
+  stepped: boolean,
+): (SegmentPoint | null)[] {
+  const out: (SegmentPoint | null)[] = [];
+  const gap = () => {
+    if (out.length && out[out.length - 1] !== null) out.push(null);
+  };
+  if (stepped) {
+    points.forEach((point, index) => {
+      if (index === 0) return;
+      if (point.value >= below) return gap();
+      if (!out.length || out[out.length - 1] === null) {
+        out.push({ date: points[index - 1].date, value: point.value, opening: true });
+      }
+      out.push(point);
+    });
+    return out;
+  }
+  const crossing = (a: ChartPoint, b: ChartPoint): SegmentPoint => {
+    const [from, to] = [Date.parse(a.date), Date.parse(b.date)];
+    const at = from + ((below - a.value) / (b.value - a.value)) * (to - from);
+    return { date: new Date(at).toISOString().slice(0, 10), value: below, opening: true };
+  };
+  points.forEach((point, index) => {
+    const before = points[index - 1];
+    const under = point.value < below;
+    if (before && before.value < below !== under) {
+      if (under) gap();
+      out.push(crossing(before, point));
+      if (!under) gap();
+    }
+    if (under) out.push(point);
+  });
+  return out;
+}
+
+/**
+ * The reference line a highlight draws on a line, in a series of its own: the stretch is silent,
+ * and a silent series silences its marks too. Always in the option, empty unless lit.
+ */
+export function buildReferenceLine(
+  chart: ChartSeries | null,
+  highlight: HypothesisHighlight | null,
+  money: MoneyView = DEFAULT_MONEY,
+  id = `${HIGHLIGHT_SERIES_ID}:reference`,
+) {
+  const segment = highlight?.segment;
+  const reference = chart && highlight?.referenceLines?.find(({ chartId }) => chartId === chart.id);
+  const yAxisIndex = chart
+    ? (buildLineSeries(chart, money, false, HIGHLIGHT_COLOR, null) as { yAxisIndex: number })
+        .yAxisIndex
+    : PERCENT_AXIS;
+  const points =
+    reference && segment
+      ? chart.data.filter(({ date }) => date >= segment.from && date <= segment.to)
+      : [];
+  return {
+    id,
+    /* By its line's legend name: switched off in the legend, the line takes it along. */
+    name: chart ? (chart.meta?.planOf ?? chart.id) : HIGHLIGHT_SERIES_ID,
+    type: 'line',
+    xAxisIndex: 1,
+    yAxisIndex,
+    data: [],
+    markLine: chart
+      ? referenceLine(chart, points, displayValue(chart, money), reference?.text)
+      : { data: [] },
+  };
+}
+
+/** One decimal, as the chart prints readings; the change with its sign always shown. */
+const oneDecimal = new Intl.NumberFormat('bg-BG', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+const signedChange = new Intl.NumberFormat('bg-BG', {
+  signDisplay: 'exceptZero',
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+/**
+ * A black dashed line straight from a segment's first reading to its last. Hovered, it tells the
+ * change between them in the line's displayed unit, and what the note says of it.
+ */
+function referenceLine(
+  chart: ChartSeries,
+  points: readonly ChartPoint[],
+  convert: (value: number) => number,
+  text?: string,
+) {
+  const first = points[0];
+  const last = points.at(-1);
+  if (!first || !last || first === last) return { data: [] };
+  const from = convert(first.value);
+  const to = convert(last.value);
+  const percent = chart.unit === 'percent';
+  const reading = (value: number) => `${oneDecimal.format(value)}${percent ? '%' : ''}`;
+  /* In the line's own unit, as its readings are printed. */
+  const change = `${signedChange.format(to - from)}${percent ? '%' : ''}`;
+  const tip =
+    `<div style="padding:8px 12px"><b>Разлика: ${change}</b><br>` +
+    `${shortDate(first.date)}: ${reading(from)} → ${shortDate(last.date)}: ${reading(to)}` +
+    (text
+      ? `<div style="margin-top:6px;max-width:320px;white-space:normal">${escapeHtml(text)}</div>`
+      : '') +
+    `</div>`;
+  return {
+    silent: false,
+    /* Over every line, the red stretch too. */
+    z: 20,
+    animation: false,
+    symbol: 'none',
+    lineStyle: { color: '#000000', type: 'dashed', width: 2 },
+    emphasis: { lineStyle: { width: 3 } },
+    label: { show: false },
+    /* On the mark itself: the series' tooltip does not reach it. */
+    tooltip: { formatter: tip },
+    data: [[{ coord: [first.date, from] }, { coord: [last.date, to] }]],
+  };
+}

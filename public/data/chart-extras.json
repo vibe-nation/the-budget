@@ -47,6 +47,12 @@
     }
   },
   {
+    "chartId": "gdp-eur",
+    "eurostatLinks": {
+      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/b9030b6e-a9b4-4325-9b5c-ff24cc5c4aca?lang=en"
+    }
+  },
+  {
     "chartId": "government-interest-percent",
     "eurostatLinks": {
       "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/0b3a01e3-1f36-49c1-86ba-0b78b6edccd7?lang=en"

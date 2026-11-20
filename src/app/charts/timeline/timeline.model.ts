@@ -378,7 +378,7 @@ export interface Hypothesis {
   readonly segment?: HypothesisSegment;
   /** Its own black line left undrawn, points and all; what it brings along is still drawn. */
   readonly hideLine?: boolean;
-  /** Numbered notes under the hypothesis, each pointing at the chart when clicked. */
+  /** Notes under the hypothesis, each pointing at the chart when clicked. */
   readonly highlights?: readonly HypothesisHighlight[];
 }
 
@@ -388,11 +388,19 @@ export interface Hypothesis {
  */
 export interface HypothesisHighlight {
   readonly text: string;
+  /** The words of a source's quote the note answers, exactly as the quote has them. Clicked in
+   *  the quote, they light the note as the note itself does. */
+  readonly trigger?: string;
   /** Bars by their row, name and first day, as `roles.json` or the budget row has them. The
    *  first is the one the chart brings into view. */
   readonly bars?: readonly { readonly row: string; readonly name: string; readonly from: string }[];
   /** Two readings of the hypothesis' line, both included, and the readings between them. */
   readonly segment?: HypothesisSegment;
+  /** `false` leaves the hypothesis' own line off while the note is lit, with all it draws on it:
+   *  the note is read on its `alsoCharts` alone. */
+  readonly ownLine?: boolean;
+  /** Where what the note says comes from, linked after it. */
+  readonly sources?: readonly Source[];
   /** Other lines, by `charts.json` id, drawn out over the same segment and switched on with the
    *  note. */
   readonly alsoCharts?: readonly string[];

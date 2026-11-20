@@ -45,6 +45,7 @@ import {
   buildHighlightSegments,
   highlightBarIds,
   highlightOf,
+  litLines,
   sameHighlight,
   hypothesesOf,
   hypothesisLegend,
@@ -68,6 +69,7 @@ import {
   chartColor,
   chartOfLine,
   drawnLegend,
+  legendOnly,
   legendWith,
   pointAtTime,
   pointMark,
@@ -627,8 +629,8 @@ export class TimelineChart {
     this.paintSelected(null, pick);
   }
 
-  /* A second click on the same note lets it go. The line it is read against comes on with it,
-     and its bars are lit, without a card, those whose rows are shown. */
+  /* A second click on the same note lets it go. Only the lines it draws on stay on, and its bars
+     are lit, without a card, those whose rows are shown. */
   protected toggleHighlight(ref: HighlightRef): void {
     const active = this.activeHighlight();
     if (sameHighlight(active, ref)) {
@@ -637,10 +639,7 @@ export class TimelineChart {
     }
     const found = highlightOf(this.charts(), ref);
     if (!found) return;
-    const lines = [found.chart, ...found.also];
-    if (lines.some(({ id }) => this.legendSelection()[id] === false)) {
-      this.applyLegend(legendWith(this.legendSelection(), lines, true));
-    }
+    this.applyLegend(legendOnly(this.charts(), litLines(found)));
     const [barId] = highlightBarIds(found.highlight).filter((id) => this.bars.some((bar) => bar.content.id === id));
     if (barId) {
       this.selectBar(barId, ref);

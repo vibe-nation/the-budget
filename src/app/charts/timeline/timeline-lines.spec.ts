@@ -19,6 +19,7 @@ import {
   chartOfLine,
   drawnLegend,
   legendForAll,
+  legendOnly,
   legendWith,
   nearestPoint,
   pointAtTime,
@@ -665,6 +666,8 @@ describe('a switch on the legend', () => {
     const selection = { a: false, b: true, c: false };
     expect(legendWith(selection, [series('a', 'percent')], true)).toEqual({ a: true, b: true, c: false });
     expect(legendWith(selection, [series('b', 'percent')], false)).toEqual({ a: false, b: false, c: false });
+    const all = ['a', 'b', 'c'].map((id) => series(id, 'percent'));
+    expect(legendOnly(all, [all[2]])).toEqual({ a: false, b: false, c: true });
   });
 });
 
