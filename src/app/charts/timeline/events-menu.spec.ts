@@ -42,35 +42,14 @@ describe('EventsMenu', () => {
     expect(items().length).toBe(2);
   });
 
-  it('names itself and its panel after its label, Събития unless told otherwise', async () => {
+  it('names its panel after the button, Събития', async () => {
     expect(trigger().textContent).toContain('Събития');
-    fixture.componentRef.setInput('label', 'FactCheck');
     trigger().click();
     await settle();
 
-    expect(trigger().textContent).toContain('FactCheck');
     const panel = element.querySelector('[role=group]')!;
-    expect(panel.getAttribute('aria-label')).toBe('FactCheck');
+    expect(panel.getAttribute('aria-label')).toBe('Събития');
     expect(trigger().getAttribute('aria-controls')).toBe(panel.id);
-  });
-
-  it('links a toggle’s sources in a new tab', async () => {
-    fixture.componentRef.setInput('toggles', [
-      {
-        id: 'h',
-        label: 'Хипотеза',
-        color: 'black',
-        shown: false,
-        links: [{ label: 'bTV', url: 'https://example.org/v' }],
-      },
-    ]);
-    trigger().click();
-    await settle();
-    const link = element.querySelector<HTMLAnchorElement>('.events-link')!;
-
-    expect(link.href).toBe('https://example.org/v');
-    expect(link.target).toBe('_blank');
-    expect(link.textContent).toContain('bTV');
   });
 
   it('closes on a click outside it and on Escape', async () => {

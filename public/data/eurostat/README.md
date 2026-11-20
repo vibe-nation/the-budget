@@ -22,16 +22,6 @@
 - **Периоди с данни:** 1995 – 2025
 - **Произход:** експорт на целия набор от Евростат
 
-## [`gov_10q_ggdebt_jsonstat.json`](gov_10q_ggdebt_jsonstat.json)
-
-Тримесечен държавен дълг на България по сектори, инструменти и мерни единици. От него са точките за 30.06.2026 в двете серии за дълга.
-
-- **Набор:** `GOV_10Q_GGDEBT`
-- **Страница:** https://ec.europa.eu/eurostat/databrowser/view/GOV_10Q_GGDEBT/default/table?lang=en
-- **Обновен от Евростат:** 2026-10-21
-- **Периоди с данни:** 1995-Q4 – 2026-Q2
-- **Адрес:** `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?format=JSON&lang=EN&geo=BG`
-
 ## [`ilc_di12_jsonstat.json`](ilc_di12_jsonstat.json)
 
 Коефициент на Джини на еквивалентния разполагаем доход по възраст, за 41 държави и групи държави. От него е серията за България в графиката, за цялото население.

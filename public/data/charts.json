@@ -534,16 +534,6 @@
         "url": [
           "https://ec.europa.eu/eurostat/databrowser/view/GOV_10DD_EDPT1/default/table?lang=en"
         ]
-      },
-      {
-        "name": {
-          "en": "Quarterly government debt (Eurostat, euro)",
-          "bg": "Тримесечен държавен дълг (Евростат, евро)"
-        },
-        "dataset_id": "GOV_10Q_GGDEBT",
-        "url": [
-          "https://ec.europa.eu/eurostat/databrowser/view/GOV_10Q_GGDEBT/default/table?lang=en"
-        ]
       }
     ],
     "dataset": {
@@ -765,18 +755,6 @@
         "value": 34797000000,
         "change": 9820100000,
         "change_percent": 32.86
-      },
-      {
-        "date": "2026-06-30",
-        "value": 35396300000,
-        "change": 599300000,
-        "change_percent": 1.71,
-        "dataset": {
-          "id": "GOV_10Q_GGDEBT",
-          "updated": "2026-10-21T11:00:00+0200",
-          "period": "2026-Q2",
-          "status": "p"
-        }
       }
     ]
   },
@@ -832,16 +810,6 @@
         "dataset_id": "GOV_10DD_EDPT1",
         "url": [
           "https://ec.europa.eu/eurostat/databrowser/view/GOV_10DD_EDPT1/default/table?lang=en"
-        ]
-      },
-      {
-        "name": {
-          "en": "Quarterly government debt (Eurostat, % of GDP)",
-          "bg": "Тримесечен държавен дълг (Евростат, % от БВП)"
-        },
-        "dataset_id": "GOV_10Q_GGDEBT",
-        "url": [
-          "https://ec.europa.eu/eurostat/databrowser/view/GOV_10Q_GGDEBT/default/table?lang=en"
         ]
       }
     ],
@@ -1064,18 +1032,6 @@
         "value": 29.9,
         "change": 6.2,
         "change_percent": 23.13
-      },
-      {
-        "date": "2026-06-30",
-        "value": 28.7,
-        "change": -1.2,
-        "change_percent": -4.1,
-        "dataset": {
-          "id": "GOV_10Q_GGDEBT",
-          "updated": "2026-10-21T11:00:00+0200",
-          "period": "2026-Q2",
-          "status": "p"
-        }
       }
     ]
   },

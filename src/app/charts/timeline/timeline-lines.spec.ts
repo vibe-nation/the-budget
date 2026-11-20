@@ -437,7 +437,8 @@ describe('chartCard', () => {
     const at = (chart: ChartSeries, date: string) => chart.data.find((point) => point.date === date) as ChartPoint;
 
     expect(chartCard(debt, at(debt, '2013-12-31')).reading?.label).toBe('за 2013 г. —');
-    expect(chartCard(debt, at(debt, '2026-06-30')).reading?.label).toBe('към 30 юни 2026 г.');
+    const quarter = { date: '2026-06-30', value: 1, change: 0, change_percent: 0, dataset: { id: 'GOV_10Q_GGDEBT', updated: '', period: '2026-Q2', status: 'p' } } as ChartPoint;
+    expect(chartCard({ ...debt, data: [...debt.data, quarter] }, quarter).reading?.label).toBe('към 30 юни 2026 г.');
     expect(chartCard(inflation, at(inflation, '2013-12-31')).reading?.label).toBe('към 31 декември 2013 г.');
   });
 

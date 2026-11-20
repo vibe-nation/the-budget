@@ -30,7 +30,7 @@ export const HYPOTHESES_URL = 'data/hypotheses.json';
 export const HYPOTHESIS_COLOR = '#0f1115';
 
 /* The shown ones rather than the hidden: a hypothesis is not data, so one added later opens
-   hidden until the reader asks for it in the FactCheck menu. */
+   hidden until the reader asks for it in the FactCheck table. */
 const SHOWN_HYPOTHESES_STORAGE_KEY = 'the-budget.shownHypotheses';
 export const readStoredShownHypotheses = (): ReadonlySet<string> =>
   new Set(readNames(SHOWN_HYPOTHESES_STORAGE_KEY));
@@ -160,15 +160,6 @@ export function linkTime(url: string): string | null {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }
 
-/** The links of a hypothesis' sources, each named by its author and medium, and a video's by its moment too. */
-export const sourceLinks = ({ sources = [] }: Hypothesis): { label: string; url: string }[] =>
-  sources.flatMap((source) => {
-    const url = source.link?.[0];
-    if (!url) return [];
-    const time = linkTime(url);
-    return [{ label: time ? `${sourceBy(source)}, ${time}` : sourceBy(source), url }];
-  });
-
 /** The links that open a video at a moment, named by the moment, „4:23“, and titled by who
  *  said it there: a hypothesis can be said by more than one person. */
 export const timestampLinks = ({
@@ -256,7 +247,7 @@ const sayingsOf = ({ sources = [], highlights }: Hypothesis): Saying[] =>
   });
 
 /** The first quote the sources carry, split from the locator it ends on in `[…]`. One is
- *  enough for a tooltip; the menu links every source. */
+ *  enough for a tooltip; the table links every source. */
 export function sourceQuote({
   sources = [],
 }: Hypothesis): { text: string; locator: string | null } | null {
@@ -310,7 +301,7 @@ function hypothesisTooltip(
 
 /**
  * A hypothesis drawn beside its line: dotted and black, and switched on its own, from the
- * FactCheck menu, by its own name. A point the line does not bear out is marked hollow and larger.
+ * FactCheck table, by its own name. A point the line does not bear out is marked hollow and larger.
  */
 export function buildHypothesisSeries(
   series: HypothesisSeries,

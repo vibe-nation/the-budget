@@ -35,15 +35,13 @@
   {
     "chartId": "government-debt-eur",
     "eurostatLinks": {
-      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/278e4968-edeb-405a-9113-a1f6b546c3c0?lang=en",
-      "GOV_10Q_GGDEBT": "https://ec.europa.eu/eurostat/databrowser/bookmark/4c075d97-0a09-44d1-8aa8-6b6d4da3c64b?lang=en"
+      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/278e4968-edeb-405a-9113-a1f6b546c3c0?lang=en"
     }
   },
   {
     "chartId": "government-debt-percent",
     "eurostatLinks": {
-      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/621521b3-453b-4d26-ba3a-b1c1ea809a08?lang=en",
-      "GOV_10Q_GGDEBT": "https://ec.europa.eu/eurostat/databrowser/bookmark/06977ae6-b91b-4948-bd73-8d18c0c3bb3d?lang=en"
+      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/621521b3-453b-4d26-ba3a-b1c1ea809a08?lang=en"
     }
   },
   {

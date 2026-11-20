@@ -34,7 +34,7 @@ The exception is a money series reaching back to 1995 or 1996. `MIO_NAC` applies
 
 A percentage whose scale would flatten the other lines keeps `unit: "percent"` and gets `"meta": { "axis": "inflation" }` in `charts.json`, added by hand after the write, which puts it on an axis of its own. Yearly inflation needs this: it reaches 547.6% in December 1997, and the debt lines around 30% would lie flat beside it. A replace keeps `meta`. A series whose `meta.planOf` names the one being refreshed holds a draft budget's planned figures; it is separate and survives the replace. Never merge planned values into the Eurostat series.
 
-The two debt series hold a row from the quarterly `GOV_10Q_GGDEBT` for 2026-06-30. A replace drops it; add it back unless the annual data now covers that date.
+The two debt series hold only year-end points. Don't add a later quarter's reading from `GOV_10Q_GGDEBT` to them, even though "Adding the latest period" allows it for a stock.
 
 ## A new line in the app
 

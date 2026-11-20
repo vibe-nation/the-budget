@@ -5,13 +5,6 @@
       <app-legend-search [charts]="charts()" [picked]="legendPicks()" (pickedChange)="pickLegend($event)" />
     }
     <div class="toolbar-end">
-      @if (hypothesisToggles().length) {
-        <app-events-menu
-          label="FactCheck"
-          [toggles]="hypothesisToggles()"
-          (toggled)="toggleHypothesis($event)"
-        />
-      }
       @if (eventToggles().length) {
         <app-events-menu [toggles]="eventToggles()" (toggled)="toggleEventBand($event)" />
       }

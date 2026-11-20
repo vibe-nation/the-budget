@@ -38,7 +38,6 @@ import { NARROW_WIDTH_PX, TimelineOption, TimelineView, buildTimelineOption, leg
 import { attachElections } from './timeline-elections';
 import {
   HYPOTHESES_URL,
-  HYPOTHESIS_COLOR,
   HighlightRef,
   attachHypotheses,
   buildHighlightLines,
@@ -50,7 +49,6 @@ import {
   hypothesesOf,
   hypothesisLegend,
   hypothesisRows,
-  sourceLinks,
   readStoredShownHypotheses,
   storeShownHypotheses,
 } from './timeline-hypotheses';
@@ -156,18 +154,9 @@ export class TimelineChart {
       shown: !this.hiddenEvents().has(id),
     }))
   );
-  /* Which hypotheses the FactCheck menu has on. Off until asked for: a hypothesis is not data. */
+  /* Which hypotheses are on. Off until asked for: a hypothesis is not data. */
   private readonly shownHypotheses = signal(readStoredShownHypotheses());
-  protected readonly hypothesisToggles = computed(() =>
-    hypothesesOf(this.charts()).map(({ id, hypothesis }) => ({
-      id,
-      label: hypothesis.statement,
-      color: HYPOTHESIS_COLOR,
-      shown: this.shownHypotheses().has(id),
-      links: sourceLinks(hypothesis),
-    }))
-  );
-  /* The same hypotheses, in a table above the chart whose rows switch them too. */
+  /* The hypotheses, in a table above the chart whose rows switch them. */
   protected readonly hypothesisTableRows = computed(() => hypothesisRows(this.charts(), this.shownHypotheses()));
   private readonly names = computed(() => (this.groups() ?? []).map((group) => group.name));
   protected readonly error = signal<string | null>(null);
@@ -378,7 +367,7 @@ export class TimelineChart {
     this.applyLegend(legendWith(this.legendSelection(), added, true));
   }
 
-  /* The hypotheses ride along in the legend the chart draws, each by the FactCheck menu. */
+  /* The hypotheses ride along in the legend the chart draws, each by its row in the FactCheck table. */
   private drawn(selection: LegendSelection): LegendSelection {
     return { ...drawnLegend(selection, this.charts(), this.legendPicks()), ...hypothesisLegend(this.charts(), this.shownHypotheses()) };
   }

@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { HighlightRef, HypothesisRow, sameHighlight } from './timeline-hypotheses';
 
 /* Above the chart, the FactCheck hypotheses: what each says, who said it and when. A click on a
-   row switches its line on the chart, as its tick in the FactCheck menu does; `TimelineChart`
+   row switches its line on the chart; `TimelineChart`
    owns which are shown. */
 @Component({
   selector: 'app-hypotheses-table',

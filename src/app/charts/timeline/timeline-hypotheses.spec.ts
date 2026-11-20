@@ -23,7 +23,6 @@ import {
   hypothesisValue,
   pointClaim,
   quoteParts,
-  sourceLinks,
   linkTime,
   sourceQuote,
   litLines,
@@ -136,7 +135,7 @@ describe('a drawn hypothesis', () => {
   );
   const series = hung.hypotheses![0];
 
-  it('goes by its own name, so the FactCheck menu switches it apart from its line, dotted and black', () => {
+  it('goes by its own name, so the FactCheck table switches it apart from its line, dotted and black', () => {
     const drawn = buildHypothesisSeries(series) as any;
 
     expect(drawn).toMatchObject({ id: 'hypothesis-surplus', name: 'hypothesis-surplus' });
@@ -266,43 +265,6 @@ describe('a drawn hypothesis', () => {
     expect(linkTime('https://www.youtube.com/watch?v=x&t=263s')).toBe('4:23');
     expect(linkTime('https://youtu.be/x?t=65')).toBe('1:05');
     expect(linkTime('https://example.org/a')).toBeNull();
-    expect(
-      sourceLinks({
-        ...surplus([]),
-        sources: [
-          {
-            name: 'В',
-            author: 'А',
-            media: 'bTV',
-            link: ['https://www.youtube.com/watch?v=x&t=263s'],
-          },
-        ],
-      }),
-    ).toEqual([{ label: 'А, bTV, 4:23', url: 'https://www.youtube.com/watch?v=x&t=263s' }]);
-  });
-
-  it('links its sources by medium, and only those with a link', () => {
-    const cited: Hypothesis = {
-      ...surplus([]),
-      sources: [
-        {
-          name: 'Предаване',
-          author: 'Някой Някоев',
-          media: 'bTV',
-          link: ['https://example.org/v'],
-        },
-        { name: 'Видео', media: 'bTV', link: ['https://example.org/w'] },
-        { name: 'Статия', link: ['https://example.org/a'] },
-        { name: 'Без връзка' },
-      ],
-    };
-
-    expect(sourceLinks(cited)).toEqual([
-      { label: 'Някой Някоев, bTV', url: 'https://example.org/v' },
-      { label: 'bTV', url: 'https://example.org/w' },
-      { label: 'Статия', url: 'https://example.org/a' },
-    ]);
-    expect(sourceLinks(surplus([]))).toEqual([]);
   });
 
   it('is drawn right after its line in the chart option', () => {

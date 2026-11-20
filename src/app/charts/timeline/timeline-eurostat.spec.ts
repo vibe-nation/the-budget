@@ -10,6 +10,30 @@ const LINK = 'https://ec.europa.eu/eurostat/databrowser/bookmark/saved?lang=en';
 
 const all = charts as unknown as ChartSeries[];
 const byId = (id: string) => all.find((chart) => chart.id === id)!;
+/* The annual debt series with a later quarter's reading from another dataset, as the
+   published one carried until its year-end points were kept alone. */
+const QUARTER = {
+  date: '2026-06-30',
+  value: 1,
+  change: 0,
+  change_percent: 0,
+  dataset: { id: 'GOV_10Q_GGDEBT', updated: '2026-10-21T11:00:00+0200', period: '2026-Q2', status: 'p' },
+};
+const withQuarter = (): ChartSeries => {
+  const debt = byId('government-debt-eur');
+  return {
+    ...debt,
+    data: [...debt.data, QUARTER],
+    sources: [
+      ...debt.sources!,
+      {
+        name: { en: 'Quarterly government debt (Eurostat, euro)', bg: 'Тримесечен държавен дълг (Евростат, евро)' },
+        dataset_id: 'GOV_10Q_GGDEBT',
+        url: ['https://ec.europa.eu/eurostat/databrowser/view/GOV_10Q_GGDEBT/default/table?lang=en'],
+      },
+    ],
+  } as ChartSeries;
+};
 const isEurostat = (chart: ChartSeries) =>
   !!chart.sources?.some(({ url }) => url[0].includes('ec.europa.eu/eurostat'));
 
@@ -51,11 +75,7 @@ describe('eurostatGuide', () => {
   });
 
   it('sends a point from another dataset to that dataset', () => {
-    const chart = byId('government-debt-eur');
-    const guide = eurostatGuide(
-      chart,
-      chart.data.find(({ date }) => date === '2026-06-30')!,
-    )!;
+    const guide = eurostatGuide(withQuarter(), QUARTER)!;
     expect(guide.dataset).toBe('GOV_10Q_GGDEBT');
     expect(guide.url).toContain('GOV_10Q_GGDEBT');
     expect(guide.rows[0]).toMatchObject({
@@ -94,7 +114,7 @@ describe('eurostatGuide', () => {
   it('sends a point from another dataset to its own saved view', () => {
     const quarterly = `${LINK}q`;
     const [saved] = attachChartExtras(
-      [byId('government-debt-eur')],
+      [withQuarter()],
       [
         {
           chartId: 'government-debt-eur',
