@@ -29,7 +29,7 @@ import {
   storeLabels,
   toggledLegend,
 } from './timeline-lines';
-import { HIGHLIGHT_SERIES_ID } from './timeline-hypotheses';
+import { HIGHLIGHT_SERIES_ID, SOURCE_LINES_ID } from './timeline-hypotheses';
 import { ChartPoint, ChartSeries, GanttGroup } from './timeline.model';
 import charts from '../../../../public/data/charts.json';
 import extras from '../../../../public/data/chart-extras.json';
@@ -47,7 +47,8 @@ describe('the lines on offer', () => {
   it('draw every plan with the series it names', () => {
     const plans = (charts as unknown as ChartSeries[]).filter(({ meta }) => meta?.planOf);
     expect(plans.length).toBeGreaterThan(0);
-    for (const plan of plans) expect(all.find(({ id }) => id === plan.meta!.planOf)?.plan?.id).toBe(plan.id);
+    for (const plan of plans)
+      expect(all.find(({ id }) => id === plan.meta!.planOf)?.plan?.id).toBe(plan.id);
   });
 
   it('never share a colour', () => {
@@ -65,8 +66,15 @@ describe('the lines on offer', () => {
   });
 
   it('keep a part of a total off even among the first four', () => {
-    const series = (id: string, startsOff = false) => ({ id, meta: { startsOff } }) as unknown as ChartSeries;
-    const starting = startingLegend([series('a'), series('b', true), series('c'), series('d'), series('e')]);
+    const series = (id: string, startsOff = false) =>
+      ({ id, meta: { startsOff } }) as unknown as ChartSeries;
+    const starting = startingLegend([
+      series('a'),
+      series('b', true),
+      series('c'),
+      series('d'),
+      series('e'),
+    ]);
 
     expect(starting).toEqual({ b: false, e: false });
   });
@@ -77,19 +85,32 @@ describe('the lines on offer', () => {
     }
   });
 
-  it('hold a budget or a year\'s deficit flat across its year, and let a reading at a moment slope', () => {
-    const held = (match: (id: string) => boolean) => all.filter(({ id }) => match(id)).map(({ meta }) => !!meta?.wholeYear);
+  it("hold a budget or a year's deficit flat across its year, and let a reading at a moment slope", () => {
+    const held = (match: (id: string) => boolean) =>
+      all.filter(({ id }) => match(id)).map(({ meta }) => !!meta?.wholeYear);
 
-    expect(held((id) => id.endsWith('-budget-eur'))).toEqual(all.filter(({ id }) => id.endsWith('-budget-eur')).map(() => true));
+    expect(held((id) => id.endsWith('-budget-eur'))).toEqual(
+      all.filter(({ id }) => id.endsWith('-budget-eur')).map(() => true),
+    );
     expect(held((id) => id.startsWith('government-deficit-and-surplus'))).toEqual([true, true]);
-    expect(held((id) => id.startsWith('government-debt') || id === 'inflation-annual-rate' || id === 'gini-coefficient')).toEqual([false, false, false, false]);
+    expect(
+      held(
+        (id) =>
+          id.startsWith('government-debt') ||
+          id === 'inflation-annual-rate' ||
+          id === 'gini-coefficient',
+      ),
+    ).toEqual([false, false, false, false]);
   });
 
   it('give a whole-year line one closing point for every year it covers', () => {
     for (const { id, data } of all.filter(({ meta }) => meta?.wholeYear)) {
       const years = data.map(({ date }) => Number(date.slice(0, 4)));
 
-      expect(data.every(({ date }) => date.endsWith('-12-31')), id).toBe(true);
+      expect(
+        data.every(({ date }) => date.endsWith('-12-31')),
+        id,
+      ).toBe(true);
       expect(years, id).toEqual(years.map((_, index) => years[0] + index));
     }
   });
@@ -123,7 +144,10 @@ describe('a line for a whole year', () => {
   });
 
   it('shows neither a mark nor a label at that opening', () => {
-    expect(buildLineSeries(wholeYear(1, 2)).data[0]).toMatchObject({ symbol: 'none', label: { show: false } });
+    expect(buildLineSeries(wholeYear(1, 2)).data[0]).toMatchObject({
+      symbol: 'none',
+      label: { show: false },
+    });
     expect(buildLineSeries(wholeYear(1, 2)).data[1]).not.toHaveProperty('symbol');
   });
 
@@ -137,7 +161,9 @@ describe('a line for a whole year', () => {
 
   it('names the point each item draws, which a click looks up by date', () => {
     const chart = wholeYear(1, 2);
-    const drawn = buildLineSeries(chart).data.slice(1).map(({ content }) => content.date);
+    const drawn = buildLineSeries(chart)
+      .data.slice(1)
+      .map(({ content }) => content.date);
 
     expect(drawn).toEqual(chart.data.map(({ date }) => date));
   });
@@ -163,7 +189,9 @@ describe('a line for a whole year', () => {
 
   describe('when the reader asks for plain lines', () => {
     it('slopes from point to point', () => {
-      expect(buildLineSeries(wholeYear(1, 2), undefined, false, undefined, null, 'line')).not.toHaveProperty('step');
+      expect(
+        buildLineSeries(wholeYear(1, 2), undefined, false, undefined, null, 'line'),
+      ).not.toHaveProperty('step');
     });
 
     it('adds no opening a year early', () => {
@@ -186,14 +214,23 @@ describe('a monthly amount on the card', () => {
   beforeAll(() => moment.locale('bg'));
   afterAll(() => moment.locale('en'));
 
-  const threshold: ChartSeries = { ...series('threshold-eur', 'EUR', 2300), meta: { axis: 'monthly' } };
+  const threshold: ChartSeries = {
+    ...series('threshold-eur', 'EUR', 2300),
+    meta: { axis: 'monthly' },
+  };
 
   it('states a plain amount, with no magnitude from the money axis', () => {
-    expect(chartCard(threshold, threshold.data[0], { currency: 'EUR', magnitude: 1_000_000_000 }).reading?.value).toBe('2300 евро');
+    expect(
+      chartCard(threshold, threshold.data[0], { currency: 'EUR', magnitude: 1_000_000_000 }).reading
+        ?.value,
+    ).toBe('2300 евро');
   });
 
   it('follows the currency', () => {
-    expect(chartCard(threshold, threshold.data[0], { currency: 'BGN', magnitude: 1_000_000 }).reading?.value).toContain('4498,41');
+    expect(
+      chartCard(threshold, threshold.data[0], { currency: 'BGN', magnitude: 1_000_000 }).reading
+        ?.value,
+    ).toContain('4498,41');
   });
 
   it('is drawn on the monthly axis', () => {
@@ -205,7 +242,10 @@ describe('attachChartExtras', () => {
   const line = { value: -3, color: 'red', width: 2 };
 
   it('gives a series the lines listed under its id, and no other', () => {
-    const [listed, other] = attachChartExtras([series('a', 'percent'), series('b', 'percent')], [{ chartId: 'a', horizontalLines: [line] }]);
+    const [listed, other] = attachChartExtras(
+      [series('a', 'percent'), series('b', 'percent')],
+      [{ chartId: 'a', horizontalLines: [line] }],
+    );
 
     expect(listed.horizontalLines).toEqual([line]);
     expect(other.horizontalLines).toBeUndefined();
@@ -222,19 +262,30 @@ describe('a horizontal line', () => {
   const line = { value: -3, color: 'red', width: 2 };
 
   it('sits on the series, so the legend switches it too', () => {
-    const { markLine } = buildLineSeries({ ...series('a', 'percent'), horizontalLines: [line] }) as any;
+    const { markLine } = buildLineSeries({
+      ...series('a', 'percent'),
+      horizontalLines: [line],
+    }) as any;
 
-    expect(markLine.data).toEqual([{ yAxis: -3, lineStyle: { color: 'red', width: 2, type: 'solid' } }]);
+    expect(markLine.data).toEqual([
+      { yAxis: -3, lineStyle: { color: 'red', width: 2, type: 'solid' } },
+    ]);
   });
 
   it('follows the money view on a money series', () => {
-    const { markLine } = buildLineSeries({ ...series('a', 'BGN'), horizontalLines: [{ ...line, value: 1_955_830_000 }] }) as any;
+    const { markLine } = buildLineSeries({
+      ...series('a', 'BGN'),
+      horizontalLines: [{ ...line, value: 1_955_830_000 }],
+    }) as any;
 
     expect(markLine.data[0].yAxis).toBeCloseTo(1);
   });
 
   it('takes its dash and its always-visible label from the config', () => {
-    const { markLine } = buildLineSeries({ ...series('a', 'percent'), horizontalLines: [{ ...line, type: 'dotted', label: 'Праг' }] }) as any;
+    const { markLine } = buildLineSeries({
+      ...series('a', 'percent'),
+      horizontalLines: [{ ...line, type: 'dotted', label: 'Праг' }],
+    }) as any;
     const [{ lineStyle, label }] = markLine.data;
 
     expect(lineStyle.type).toBe('dotted');
@@ -242,7 +293,10 @@ describe('a horizontal line', () => {
   });
 
   it('shows its value in a tooltip of its own', () => {
-    const { markLine } = buildLineSeries({ ...series('a', 'percent'), horizontalLines: [{ ...line, value: 0 }, line] }) as any;
+    const { markLine } = buildLineSeries({
+      ...series('a', 'percent'),
+      horizontalLines: [{ ...line, value: 0 }, line],
+    }) as any;
     const html = markLine.tooltip.formatter({ dataIndex: 1 });
 
     expect(markLine.silent).toBe(false);
@@ -261,7 +315,11 @@ describe('chartCard', () => {
   beforeAll(() => moment.locale('bg'));
   afterAll(() => moment.locale('en'));
 
-  const source = { name: { en: 'Debt', bg: 'Дълг' }, dataset_id: 'GOV_10DD_EDPT1', url: ['https://ec.europa.eu/eurostat/a', 'https://ec.europa.eu/eurostat/b'] };
+  const source = {
+    name: { en: 'Debt', bg: 'Дълг' },
+    dataset_id: 'GOV_10DD_EDPT1',
+    url: ['https://ec.europa.eu/eurostat/a', 'https://ec.europa.eu/eurostat/b'],
+  };
 
   describe('of a point that names its own source', () => {
     const budget = (charts as unknown as ChartSeries[]).find(({ id }) => id === 'mvr-budget-eur')!;
@@ -274,7 +332,9 @@ describe('chartCard', () => {
       expect(cited.name).toBe('Закон за държавния бюджет на Република България за 2014 г.');
       expect(cited.media).toBe('Държавен вестник');
       expect(cited.date).toBe('2013-12-20');
-      expect(cited.quote).toBe('II. РАЗХОДИ: 999 556,0 хил. лв. [чл. 12, ал. 1; ДВ, бр. 109 от 20.12.2013 г., стр. 19]');
+      expect(cited.quote).toBe(
+        'II. РАЗХОДИ: 999 556,0 хил. лв. [чл. 12, ал. 1; ДВ, бр. 109 от 20.12.2013 г., стр. 19]',
+      );
     });
 
     it('links the act first and opens the ministry PDF on the page', () => {
@@ -299,34 +359,58 @@ describe('chartCard', () => {
     it('lists the annex that repeats the total, with its own reference and page', () => {
       const [, annex] = chartCard(budget, year('2008-12-31')).sources!;
 
-      expect(annex.quote).toContain('[Приложение № 2 към чл. 6, ал. 3; ДВ, бр. 113 от 28.12.2007 г., стр. 54]');
+      expect(annex.quote).toContain(
+        '[Приложение № 2 към чл. 6, ал. 3; ДВ, бр. 113 от 28.12.2007 г., стр. 54]',
+      );
       expect(annex.link?.at(-1)).toContain('#page=27');
     });
 
     it('never strays from the amount the law prints, whatever the series', () => {
-      const lawSeries = (charts as unknown as ChartSeries[]).filter(({ data }) => data.some((point) => point.sources));
+      const lawSeries = (charts as unknown as ChartSeries[]).filter(({ data }) =>
+        data.some((point) => point.sources),
+      );
 
       expect(lawSeries).toHaveLength(29);
-      const inUnits: Readonly<Record<string, number>> = { 'лв.': 1 / 1.95583, 'хил. лв.': 1_000 / 1.95583, 'млн. лв.': 1_000_000 / 1.95583, евро: 1, 'хил. евро': 1_000 };
+      const inUnits: Readonly<Record<string, number>> = {
+        'лв.': 1 / 1.95583,
+        'хил. лв.': 1_000 / 1.95583,
+        'млн. лв.': 1_000_000 / 1.95583,
+        евро: 1,
+        'хил. евро': 1_000,
+      };
       for (const { id, data } of lawSeries) {
         for (const { date, value, sources } of data) {
           const [{ amount, amountUnit }] = sources!;
-          expect(Math.abs(value - amount * inUnits[amountUnit]), `${id} ${date}`).toBeLessThan(0.01);
+          expect(Math.abs(value - amount * inUnits[amountUnit]), `${id} ${date}`).toBeLessThan(
+            0.01,
+          );
         }
       }
     });
 
     it('cites a decree’s sole article as printed, „Член единствен“', () => {
-      const wage = (charts as unknown as ChartSeries[]).find(({ id }) => id === 'minimum-wage-eur')!;
-      const [decree] = chartCard(wage, wage.data.find(({ date }) => date === '2027-01-01')!).sources!;
-      const [numbered] = chartCard(wage, wage.data.find(({ date }) => date === '2000-02-01')!).sources!;
+      const wage = (charts as unknown as ChartSeries[]).find(
+        ({ id }) => id === 'minimum-wage-eur',
+      )!;
+      const [decree] = chartCard(
+        wage,
+        wage.data.find(({ date }) => date === '2027-01-01')!,
+      ).sources!;
+      const [numbered] = chartCard(
+        wage,
+        wage.data.find(({ date }) => date === '2000-02-01')!,
+      ).sources!;
 
-      expect(decree.quote).toContain('[чл. единствен, ал. 1; ДВ, бр. 100 от 3.11.2026 г., актът започва на стр. 21]');
+      expect(decree.quote).toContain(
+        '[чл. единствен, ал. 1; ДВ, бр. 100 от 3.11.2026 г., актът започва на стр. 21]',
+      );
       expect(numbered.quote).toContain('[чл. 1, ал. 1;');
     });
 
     it('takes the exact 2002 judiciary figure, not the rounded table', () => {
-      const judiciary = (charts as unknown as ChartSeries[]).find(({ id }) => id === 'judiciary-budget-eur')!;
+      const judiciary = (charts as unknown as ChartSeries[]).find(
+        ({ id }) => id === 'judiciary-budget-eur',
+      )!;
       const [exact, rounded] = judiciary.data.find(({ date }) => date === '2002-12-31')!.sources!;
 
       expect(exact.amount).toBe(121873.7);
@@ -334,21 +418,29 @@ describe('chartCard', () => {
     });
 
     describe('where the law uses points, not paragraphs', () => {
-      const threshold = (charts as unknown as ChartSeries[]).find(({ id }) => id === 'max-insurance-income-eur')!;
+      const threshold = (charts as unknown as ChartSeries[]).find(
+        ({ id }) => id === 'max-insurance-income-eur',
+      )!;
       const on = (date: string) => threshold.data.find((point) => point.date === date)!;
 
       it('names the point and letter, and prints a plain amount as the law does', () => {
         const [cited] = chartCard(threshold, on('2022-04-01')).sources!;
 
-        expect(cited.quote).toBe('максимален месечен размер на осигурителния доход: 3400 лв. [чл. 9, т. 2, б. „г“; ДВ, бр. 18 от 4.03.2022 г., стр. 12]');
+        expect(cited.quote).toBe(
+          'максимален месечен размер на осигурителния доход: 3400 лв. [чл. 9, т. 2, б. „г“; ДВ, бр. 18 от 4.03.2022 г., стр. 12]',
+        );
       });
 
       it('keeps the cents of a converted amount', () => {
-        expect(chartCard(threshold, on('2026-01-01')).sources![0].quote).toContain(': 2111,64 евро [');
+        expect(chartCard(threshold, on('2026-01-01')).sources![0].quote).toContain(
+          ': 2111,64 евро [',
+        );
       });
 
       it('says where the act starts when no copy of the issue shows the page', () => {
-        expect(chartCard(threshold, on('2024-01-01')).sources![0].quote).toContain('актът започва на стр. 79]');
+        expect(chartCard(threshold, on('2024-01-01')).sources![0].quote).toContain(
+          'актът започва на стр. 79]',
+        );
       });
 
       it('marks an amount no law prints', () => {
@@ -360,7 +452,9 @@ describe('chartCard', () => {
     });
 
     it('keeps the series source when no point is picked', () => {
-      expect(chartCard(budget).sources).toEqual(budget.sources?.map(({ name, url }) => ({ name: name.bg, link: url })));
+      expect(chartCard(budget).sources).toEqual(
+        budget.sources?.map(({ name, url }) => ({ name: name.bg, link: url })),
+      );
     });
 
     it('keeps the series source for a point without its own', () => {
@@ -409,7 +503,10 @@ describe('chartCard', () => {
   });
 
   describe('in an annual series', () => {
-    const annual: ChartSeries = { ...series('a', 'EUR', 7_147_500_000), dataset: { selection: { freq: { code: 'A' } } } };
+    const annual: ChartSeries = {
+      ...series('a', 'EUR', 7_147_500_000),
+      dataset: { selection: { freq: { code: 'A' } } },
+    };
 
     it('labels a year-end reading by its year, and keeps the date as a note', () => {
       expect(chartCard(annual, { date: '2013-12-31', value: 7_147_500_000 }).reading).toEqual({
@@ -420,33 +517,58 @@ describe('chartCard', () => {
     });
 
     it('keeps the date on a later reading that does not close a year', () => {
-      expect(chartCard(annual, { date: '2026-06-30', value: 1_000_000_000 }).reading?.label).toBe('към 30 юни 2026 г.');
-      expect(chartCard(annual, { date: '2026-06-30', value: 1_000_000_000 }).reading).not.toHaveProperty('note');
+      expect(chartCard(annual, { date: '2026-06-30', value: 1_000_000_000 }).reading?.label).toBe(
+        'към 30 юни 2026 г.',
+      );
+      expect(
+        chartCard(annual, { date: '2026-06-30', value: 1_000_000_000 }).reading,
+      ).not.toHaveProperty('note');
     });
   });
 
   it('dates every reading of a monthly series, December too', () => {
-    const monthly: ChartSeries = { ...series('a', 'percent', 2), dataset: { selection: { freq: { code: 'M' } } } };
-    expect(chartCard(monthly, monthly.data[0]).reading).toEqual({ label: 'към 31 декември 2023 г.', value: '2%' });
+    const monthly: ChartSeries = {
+      ...series('a', 'percent', 2),
+      dataset: { selection: { freq: { code: 'M' } } },
+    };
+    expect(chartCard(monthly, monthly.data[0]).reading).toEqual({
+      label: 'към 31 декември 2023 г.',
+      value: '2%',
+    });
   });
 
   it('reads the frequency the published series state', () => {
     const published = charts as unknown as ChartSeries[];
     const debt = published.find(({ id }) => id === 'government-debt-eur') as ChartSeries;
     const inflation = published.find(({ id }) => id === 'inflation-annual-rate') as ChartSeries;
-    const at = (chart: ChartSeries, date: string) => chart.data.find((point) => point.date === date) as ChartPoint;
+    const at = (chart: ChartSeries, date: string) =>
+      chart.data.find((point) => point.date === date) as ChartPoint;
 
     expect(chartCard(debt, at(debt, '2013-12-31')).reading?.label).toBe('за 2013 г. —');
-    const quarter = { date: '2026-06-30', value: 1, change: 0, change_percent: 0, dataset: { id: 'GOV_10Q_GGDEBT', updated: '', period: '2026-Q2', status: 'p' } } as ChartPoint;
-    expect(chartCard({ ...debt, data: [...debt.data, quarter] }, quarter).reading?.label).toBe('към 30 юни 2026 г.');
-    expect(chartCard(inflation, at(inflation, '2013-12-31')).reading?.label).toBe('към 31 декември 2013 г.');
+    const quarter = {
+      date: '2026-06-30',
+      value: 1,
+      change: 0,
+      change_percent: 0,
+      dataset: { id: 'GOV_10Q_GGDEBT', updated: '', period: '2026-Q2', status: 'p' },
+    } as ChartPoint;
+    expect(chartCard({ ...debt, data: [...debt.data, quarter] }, quarter).reading?.label).toBe(
+      'към 30 юни 2026 г.',
+    );
+    expect(chartCard(inflation, at(inflation, '2013-12-31')).reading?.label).toBe(
+      'към 31 декември 2013 г.',
+    );
   });
 
   it('prints the reading in the units the reader has chosen', () => {
     const chart = series('a', 'EUR', 1_000_000_000);
 
-    expect(chartCard(chart, chart.data[0], { currency: 'EUR', magnitude: 1_000_000_000 }).reading?.value).toMatch(/^1 млрд/);
-    expect(chartCard(chart, chart.data[0], { currency: 'BGN', magnitude: 1_000_000 }).reading?.value).toMatch(/^1\s?955,83 млн/);
+    expect(
+      chartCard(chart, chart.data[0], { currency: 'EUR', magnitude: 1_000_000_000 }).reading?.value,
+    ).toMatch(/^1 млрд/);
+    expect(
+      chartCard(chart, chart.data[0], { currency: 'BGN', magnitude: 1_000_000 }).reading?.value,
+    ).toMatch(/^1\s?955,83 млн/);
   });
 
   it('adds no unit to a coefficient, whose axis names it', () => {
@@ -458,7 +580,10 @@ describe('chartCard', () => {
     for (const chart of charts as unknown as ChartSeries[]) {
       const { sources } = chartCard(chart);
       expect(sources?.length, chart.id).toBeGreaterThan(0);
-      expect(sources?.every(({ name, link }) => name && link?.length), chart.id).toBe(true);
+      expect(
+        sources?.every(({ name, link }) => name && link?.length),
+        chart.id,
+      ).toBe(true);
     }
   });
 });
@@ -489,16 +614,25 @@ describe('the point mark', () => {
   const chart = series('a', 'EUR', 1_000_000_000);
 
   it('sits on the point in the units the line is drawn in, by the same date', () => {
-    const { data } = pointMark(chart, chart.data[0], { currency: 'EUR', magnitude: 1_000_000 }, '#123456');
+    const { data } = pointMark(
+      chart,
+      chart.data[0],
+      { currency: 'EUR', magnitude: 1_000_000 },
+      '#123456',
+    );
     expect(data).toEqual([{ coord: ['2023-12-31', 1_000] }]);
   });
 
   it('lets a click through to the point beneath', () => {
-    expect(pointMark(chart, chart.data[0], { currency: 'EUR', magnitude: 1_000_000 }, '#123456').silent).toBe(true);
+    expect(
+      pointMark(chart, chart.data[0], { currency: 'EUR', magnitude: 1_000_000 }, '#123456').silent,
+    ).toBe(true);
   });
 
   it('is built into the series of the picked point, and no other', () => {
-    expect(buildLineSeries(chart, undefined, false, '#123456', chart.data[0])).toHaveProperty('markPoint');
+    expect(buildLineSeries(chart, undefined, false, '#123456', chart.data[0])).toHaveProperty(
+      'markPoint',
+    );
     expect(buildLineSeries(chart)).not.toHaveProperty('markPoint');
   });
 });
@@ -509,14 +643,28 @@ describe('buildLineSeries', () => {
   });
 
   it('draws on the second grid, by unit', () => {
-    expect(buildLineSeries(series('a', 'percent'))).toMatchObject({ xAxisIndex: 1, yAxisIndex: PERCENT_AXIS });
-    expect(buildLineSeries(series('b', 'EUR'))).toMatchObject({ xAxisIndex: 1, yAxisIndex: MONEY_AXIS });
-    expect(buildLineSeries(series('c', 'coefficient'))).toMatchObject({ xAxisIndex: 1, yAxisIndex: COEFFICIENT_AXIS });
-    expect(buildLineSeries({ ...series('d', 'percent'), meta: { axis: 'inflation' } })).toMatchObject({ xAxisIndex: 1, yAxisIndex: INFLATION_AXIS });
+    expect(buildLineSeries(series('a', 'percent'))).toMatchObject({
+      xAxisIndex: 1,
+      yAxisIndex: PERCENT_AXIS,
+    });
+    expect(buildLineSeries(series('b', 'EUR'))).toMatchObject({
+      xAxisIndex: 1,
+      yAxisIndex: MONEY_AXIS,
+    });
+    expect(buildLineSeries(series('c', 'coefficient'))).toMatchObject({
+      xAxisIndex: 1,
+      yAxisIndex: COEFFICIENT_AXIS,
+    });
+    expect(
+      buildLineSeries({ ...series('d', 'percent'), meta: { axis: 'inflation' } }),
+    ).toMatchObject({ xAxisIndex: 1, yAxisIndex: INFLATION_AXIS });
   });
 
   it('shows a coefficient as published, with no money view and no percent sign', () => {
-    const line = buildLineSeries(series('a', 'coefficient', 37.7), { currency: 'BGN', magnitude: 1_000 }) as any;
+    const line = buildLineSeries(series('a', 'coefficient', 37.7), {
+      currency: 'BGN',
+      magnitude: 1_000,
+    }) as any;
     const html = line.tooltip.formatter({ data: line.data[0], marker: '' });
 
     expect(line.data[0].value[1]).toBe(37.7);
@@ -557,7 +705,10 @@ describe('buildLineSeries', () => {
 
     it('marks a fall as down', () => {
       const chart = series('a', 'EUR', 2_000_000_000);
-      const html = tooltip({ ...chart, data: [{ ...chart.data[0], change: -500_000_000, change_percent: -20 }] });
+      const html = tooltip({
+        ...chart,
+        data: [{ ...chart.data[0], change: -500_000_000, change_percent: -20 }],
+      });
 
       expect(html).toContain('data-change="down"');
       expect(html).toContain('▼');
@@ -618,8 +769,13 @@ describe('the number labels', () => {
   });
 
   it('reach the series through the option', () => {
-    const row: GanttGroup = { name: 'Ред', items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }] };
-    const option = buildTimelineOption([row], [row], [series('a', 'percent')], [], { labels: true });
+    const row: GanttGroup = {
+      name: 'Ред',
+      items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }],
+    };
+    const option = buildTimelineOption([row], [row], [series('a', 'percent')], [], {
+      labels: true,
+    });
 
     expect((option.series[2] as any).label.show).toBe(true);
   });
@@ -635,7 +791,10 @@ describe('buildLegend', () => {
   const charts = [series('government-deficit-and-surplus-bgn', 'BGN'), series('gdp-bgn', 'BGN')];
 
   it('opens with its series on', () => {
-    expect(buildLegend(charts, undefined).selected).toEqual({ 'government-deficit-and-surplus-bgn': true, 'gdp-bgn': true });
+    expect(buildLegend(charts, undefined).selected).toEqual({
+      'government-deficit-and-surplus-bgn': true,
+      'gdp-bgn': true,
+    });
   });
 
   it('keeps what the reader chose', () => {
@@ -665,8 +824,16 @@ describe('a switch on the legend', () => {
 
   it('switches only the series it is given and leaves the rest as they were', () => {
     const selection = { a: false, b: true, c: false };
-    expect(legendWith(selection, [series('a', 'percent')], true)).toEqual({ a: true, b: true, c: false });
-    expect(legendWith(selection, [series('b', 'percent')], false)).toEqual({ a: false, b: false, c: false });
+    expect(legendWith(selection, [series('a', 'percent')], true)).toEqual({
+      a: true,
+      b: true,
+      c: false,
+    });
+    expect(legendWith(selection, [series('b', 'percent')], false)).toEqual({
+      a: false,
+      b: false,
+      c: false,
+    });
     const all = ['a', 'b', 'c'].map((id) => series(id, 'percent'));
     expect(legendOnly(all, [all[2]])).toEqual({ a: false, b: false, c: true });
   });
@@ -676,7 +843,7 @@ describe('the legend the chart draws', () => {
   const all = [series('a', 'percent'), series('b', 'percent'), series('c', 'percent')];
   const selection = { a: true, c: false };
 
-  it('is the reader\'s own with nothing picked in the search, naming every series', () => {
+  it("is the reader's own with nothing picked in the search, naming every series", () => {
     expect(drawnLegend(selection, all, new Set())).toEqual({ a: true, b: true, c: false });
   });
 
@@ -688,14 +855,17 @@ describe('the legend the chart draws', () => {
     expect(drawnLegend(selection, all, new Set(['c']))).toEqual({ a: false, b: false, c: false });
   });
 
-  it('keeps the reader\'s switches apart', () => {
+  it("keeps the reader's switches apart", () => {
     drawnLegend(selection, all, new Set(['a']));
     expect(selection).toEqual({ a: true, c: false });
   });
 });
 
 describe('the two grids', () => {
-  const row: GanttGroup = { name: 'Ред', items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }] };
+  const row: GanttGroup = {
+    name: 'Ред',
+    items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }],
+  };
   const option = buildTimelineOption([row], [row], [series('a', 'percent')]);
 
   it('share one zoom and one time span', () => {
@@ -708,7 +878,7 @@ describe('the two grids', () => {
     expect(option.dataZoom[0].filterMode).toBe('none');
   });
 
-  it('let the pointer run free: snapping near a point is the component\'s, by pixel', () => {
+  it("let the pointer run free: snapping near a point is the component's, by pixel", () => {
     expect(option.xAxis[0].axisPointer.snap).toBe(false);
     expect(option.xAxis[1].axisPointer.snap).toBe(false);
   });
@@ -725,17 +895,25 @@ describe('the two grids', () => {
 
   it('stand every value axis on the left, so switching one on keeps both edges', () => {
     const charts = [series('a', 'percent'), series('g', 'coefficient')];
-    const option = (legend: Record<string, boolean>) => buildTimelineOption([row], [row], charts, [], { legend });
+    const option = (legend: Record<string, boolean>) =>
+      buildTimelineOption([row], [row], charts, [], { legend });
     const on = option({ a: true, g: true });
     const off = option({ a: true, g: false });
 
-    expect((on.yAxis.slice(1) as any[]).map(({ position }) => position)).toEqual(['left', 'left', 'left', 'left', 'left']);
+    expect((on.yAxis.slice(1) as any[]).map(({ position }) => position)).toEqual([
+      'left',
+      'left',
+      'left',
+      'left',
+      'left',
+    ]);
     expect([on.grid[0].left, on.grid[0].right]).toEqual([off.grid[0].left, off.grid[0].right]);
     expect((on.yAxis[3] as any).offset).toBeGreaterThan(0);
   });
 
   it('show the percent axis only with a percentage to plot', () => {
-    const [, percent, money] = buildTimelineOption([row], [row], [series('a', 'BGN')]).yAxis as any[];
+    const [, percent, money] = buildTimelineOption([row], [row], [series('a', 'BGN')])
+      .yAxis as any[];
 
     expect(percent.show).toBe(false);
     expect(money).toMatchObject({ offset: 0, show: true, splitLine: { show: true } });
@@ -751,9 +929,14 @@ describe('the two grids', () => {
   });
 
   it('put a today line on each', () => {
-    /* The highlight's lines stay in the option, empty, to be filled on a click. */
+    /* The highlight's and the card sources' lines stay in the option, empty, to be filled on a click. */
     const indices = option.series
-      .filter((entry: any) => entry.markLine && !String(entry.id).startsWith(HIGHLIGHT_SERIES_ID))
+      .filter(
+        (entry: any) =>
+          entry.markLine &&
+          !String(entry.id).startsWith(HIGHLIGHT_SERIES_ID) &&
+          !String(entry.id).startsWith(SOURCE_LINES_ID),
+      )
       .map((entry: any) => entry.xAxisIndex);
 
     expect(indices).toEqual([0, 1]);
@@ -762,8 +945,10 @@ describe('the two grids', () => {
   it('shorten the row names on a narrow chart, and keep the full name as the category', () => {
     const named = (name: string): GanttGroup => ({ name, items: row.items });
     const groups = [named('Председател на комисия по бюджет и финанси'), named('Вицепрезидент')];
-    const yAxis = (narrow: boolean) => (buildTimelineOption(groups, groups, [], [], { narrow }).yAxis as any[])[0];
-    const printed = (narrow: boolean) => yAxis(narrow).data.map((name: string) => yAxis(narrow).axisLabel.formatter(name));
+    const yAxis = (narrow: boolean) =>
+      (buildTimelineOption(groups, groups, [], [], { narrow }).yAxis as any[])[0];
+    const printed = (narrow: boolean) =>
+      yAxis(narrow).data.map((name: string) => yAxis(narrow).axisLabel.formatter(name));
 
     expect(printed(true)).toEqual(['Бюджетна комисия', 'Вицепрезидент']);
     expect(printed(false)).toEqual(['Председател на комисия по бюджет и финанси', 'Вицепрезидент']);
@@ -772,11 +957,22 @@ describe('the two grids', () => {
   });
 
   it('keep each line its colour whatever events there are', () => {
-    const band = (id: string) => ({ id, meta: { style: { itemStyle: { color: 'grey' } } }, items: [{ name: id, value: ['2020-01-01', null] as [string, null] }] });
+    const band = (id: string) => ({
+      id,
+      meta: { style: { itemStyle: { color: 'grey' } } },
+      items: [{ name: id, value: ['2020-01-01', null] as [string, null] }],
+    });
     const colors = (count: number) => {
       const events = Array.from({ length: count }, (_, index) => band(`event-${index}`));
-      const { series: entries } = buildTimelineOption([row], [row], [series('a', 'EUR'), series('b', 'percent')], events);
-      return (entries as any[]).filter(({ name }) => name === 'a' || name === 'b').map(({ lineStyle }) => lineStyle.color);
+      const { series: entries } = buildTimelineOption(
+        [row],
+        [row],
+        [series('a', 'EUR'), series('b', 'percent')],
+        events,
+      );
+      return (entries as any[])
+        .filter(({ name }) => name === 'a' || name === 'b')
+        .map(({ lineStyle }) => lineStyle.color);
     };
 
     expect(colors(3)).toEqual(colors(0));
@@ -796,12 +992,25 @@ describe('plans', () => {
   });
 
   it('take the axis and the whole-year drawing of their series, whatever they carry', () => {
-    const monthly: ChartSeries = { ...series('monthly', 'EUR'), meta: { axis: 'monthly', wholeYear: true } };
-    const own: ChartSeries = { ...series('own', 'EUR'), meta: { planOf: 'monthly', axis: 'inflation', style: { step: 'end' } } };
+    const monthly: ChartSeries = {
+      ...series('monthly', 'EUR'),
+      meta: { axis: 'monthly', wholeYear: true },
+    };
+    const own: ChartSeries = {
+      ...series('own', 'EUR'),
+      meta: { planOf: 'monthly', axis: 'inflation', style: { step: 'end' } },
+    };
     const [{ plan: drawn }] = attachPlans([monthly, own]);
 
-    expect(drawn?.meta).toEqual({ planOf: 'monthly', axis: 'monthly', wholeYear: true, style: { step: 'end' } });
-    expect(attachPlans([actual, { ...plan, meta: { planOf: 'actual', wholeYear: true } }])[0].plan?.meta).toEqual({ planOf: 'actual' });
+    expect(drawn?.meta).toEqual({
+      planOf: 'monthly',
+      axis: 'monthly',
+      wholeYear: true,
+      style: { step: 'end' },
+    });
+    expect(
+      attachPlans([actual, { ...plan, meta: { planOf: 'actual', wholeYear: true } }])[0].plan?.meta,
+    ).toEqual({ planOf: 'actual' });
   });
 
   it('stay series of their own when what they name is missing', () => {
@@ -828,7 +1037,10 @@ describe('plans', () => {
   });
 
   it('are drawn after their series, in its colour', () => {
-    const row: GanttGroup = { name: 'Ред', items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }] };
+    const row: GanttGroup = {
+      name: 'Ред',
+      items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }],
+    };
     const option = buildTimelineOption([row], [row], attachPlans([actual, plan])) as any;
     const drawn = option.series.filter((entry: any) => entry.name === 'actual');
 

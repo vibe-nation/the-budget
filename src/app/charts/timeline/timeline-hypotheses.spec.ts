@@ -10,6 +10,7 @@ import {
   buildHighlightSegment,
   buildHighlightSegments,
   buildReferenceLine,
+  buildSourceLines,
   buildHypothesisBudgets,
   highlightBarIds,
   highlightOf,
@@ -653,9 +654,28 @@ describe('a highlight under a hypothesis', () => {
       label: { show: false },
       lineStyle: { color: '#000000', type: 'dashed' },
     });
-    expect(drawn.markLine.tooltip.formatter).toContain('Разлика: +0,7%');
-    expect(drawn.markLine.tooltip.formatter).toContain('Дефицитът намалява с 0,7%.');
+    const tip = drawn.markLine.tooltip.formatter({ dataIndex: 0 });
+    expect(tip).toContain('Разлика: +0,7%');
+    expect(tip).toContain('Дефицитът намалява с 0,7%.');
     expect(buildReferenceLine(null, null).markLine.data).toEqual([]);
+  });
+
+  it('draws one dashed line per reference over its own days, each with its own tip', () => {
+    const { highlight, chart } = highlightOf(charts, {
+      hypothesis: 'hypothesis-surplus',
+      index: 0,
+    })!;
+    const drawn = buildReferenceLine(chart, {
+      ...highlight,
+      referenceLines: [
+        { chartId: 'balance', text: 'Първа.' },
+        { chartId: 'balance', text: 'Втора.', from: '2009-12-31', to: '2010-12-31' },
+      ],
+    }) as any;
+
+    expect(drawn.markLine.data).toHaveLength(2);
+    expect(drawn.markLine.tooltip.formatter({ dataIndex: 0 })).toContain('Първа.');
+    expect(drawn.markLine.tooltip.formatter({ dataIndex: 1 })).toContain('Втора.');
   });
 
   it('draws out only the years under a stepped segment’s bound, each run opening unmarked', () => {
@@ -779,5 +799,24 @@ describe('a highlight under a hypothesis', () => {
       { name: 'Край', xAxis: Date.UTC(2010, 11, 31) },
     ]);
     expect((buildHighlightLines(null) as any[]).map((s) => s.markLine.data)).toEqual([[], []]);
+  });
+});
+
+describe('buildSourceLines', () => {
+  it('marks only the dated sources that ask to be shown, by their medium', () => {
+    const [gantt, lines] = buildSourceLines([
+      { name: 'Видео', media: 'bTV', date: '2020-11-10', showOnChart: true },
+      { name: 'Без медия', date: '2020-10-24', showOnChart: true },
+      { name: 'Скрит', date: '2020-09-25' },
+      { name: 'Без дата', showOnChart: true },
+    ]) as any[];
+
+    expect(lines.markLine.data).toEqual([
+      { name: 'bTV', xAxis: +new Date('2020-11-10') },
+      { name: 'Без медия', xAxis: +new Date('2020-10-24') },
+    ]);
+    expect(gantt.markLine.data).toHaveLength(2);
+    expect(lines.markLine.label.show).toBe(false);
+    expect((buildSourceLines([])[1] as any).markLine.data).toEqual([]);
   });
 });

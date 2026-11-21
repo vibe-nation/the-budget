@@ -12,6 +12,8 @@ export interface Source {
   /** Which endpoint the source supports. An item with neither on any source is imprecise. */
   readonly from?: { readonly date?: string };
   readonly to?: { readonly date?: string };
+  /** `true` marks the source's `date` on the chart with a vertical line while its card is open. */
+  readonly showOnChart?: boolean;
 }
 
 /** One bar. `value` is `[from, to]`; a `null` end is a tenure still running. */
@@ -262,7 +264,10 @@ export interface ChartSeries {
   readonly unit: 'BGN' | 'EUR' | 'percent' | 'coefficient';
   readonly sources?: readonly ChartSource[];
   /** The dataset and its filters, by dimension; `freq.code` is Eurostat's: `A` annual, `M` monthly. */
-  readonly dataset?: { readonly id?: string; readonly selection?: Readonly<Record<string, DatasetOption>> };
+  readonly dataset?: {
+    readonly id?: string;
+    readonly selection?: Readonly<Record<string, DatasetOption>>;
+  };
   /**
    * `axis` takes a series off the shared axis, where the scales would flatten one line or the
    * other: a large percentage, or an amount per person a month beside billions.
@@ -456,6 +461,10 @@ export interface HypothesisVerticalLine {
 export interface HypothesisReferenceLine {
   readonly chartId: string;
   readonly text?: string;
+  /** Two readings of the line the dashed line joins, when not the segment's first and last, so
+   *  one note can draw several on the same line. */
+  readonly from?: string;
+  readonly to?: string;
 }
 
 /** `public/data/hypotheses.json`. */

@@ -497,6 +497,59 @@
           "date": "2021-09-16",
           "quote": "В ал. 3 числото „-5 484 420,4“ се заменя с „-5 625 680,4“. [ДВ, бр. 77 от 16.09.2021 г., стр. 13, § 1, т. 3]",
           "comment": "Приет от 46-ото Народно събрание на 11.09.2021 г., в сила от 16.09.2021 г. Дефицитът по държавния бюджет се увеличава със 141 260,0 хил. лв. до 5 625 680,4 хил. лв.; новите разходи са главно резерв от 1 699 399,2 хил. лв. за мерки, свързани с COVID-19."
+        },
+        {
+          "name": "Защо бюджет 2021 може да се окаже разрушителен за държавните финанси? - Money.bg - Епизод 35",
+          "link": ["https://www.youtube.com/watch?v=-HqtmP57txM"],
+          "media": "Money.bg",
+          "date": "2020-11-10",
+          "showOnChart": true
+        },
+        {
+          "name": "Бюджет 2021 - помощ за българите или риск за държавата?",
+          "link": ["https://www.youtube.com/watch?v=trZXPYMwp_M"],
+          "media": "Телевизия СКАТ",
+          "date": "2020-10-24",
+          "showOnChart": true
+        },
+        {
+          "name": "Кирил Петков: бюджет 2021 е предизборен и ще е с двойно по-голям дефици от предвиденото",
+          "author": "Кирил Петков",
+          "link": ["https://www.youtube.com/watch?v=bLrej89rUKI"],
+          "media": "Yvo Bojkov",
+          "date": "2020-11-16",
+          "showOnChart": true
+        },
+        {
+          "name": "Денят ON AIR: Експерти за Бюджет 2021: Хаотичен и предизборен",
+          "link": ["https://www.youtube.com/watch?v=LhK3zdLOdIk"],
+          "media": "Bulgaria ON AIR",
+          "date": "2020-11-02",
+          "showOnChart": true
+        },
+        {
+          "name": "Светът е бизнес:Дацов: Бюджет 2021 може да бъде под контрол,без да се отклонява в значителни граници",
+          "author": "Любомир Дацов",
+          "link": ["https://www.youtube.com/watch?v=6hup5z8yNCk"],
+          "media": "Bloomberg TV Bulgaria",
+          "date": "2020-09-25",
+          "showOnChart": true
+        },
+        {
+          "name": "Светът е бизнес: Милев Велчев: Бюджет 2021 е неизпълним в сегашния му вид",
+          "author": "Милен Велчев",
+          "link": ["https://www.youtube.com/watch?v=YQ3MbiRqnCY"],
+          "media": "Bloomberg TV Bulgaria",
+          "date": "2020-12-15",
+          "showOnChart": true
+        },
+        {
+          "name": "ГЕРБ: Бюджет 2021 е бюджетът на изпълнените обещания",
+          "author": "ГЕРБ",
+          "link": ["https://www.youtube.com/watch?v=cwBg_y39hao"],
+          "media": "Политическа партия ГЕРБ",
+          "date": "2020-11-06",
+          "showOnChart": true
         }
       ]
     },

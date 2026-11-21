@@ -632,6 +632,24 @@ export function buildHighlightLines(highlight: HypothesisHighlight | null) {
   );
 }
 
+export const SOURCE_LINES_ID = 'card-sources';
+
+/**
+ * The days of an open card's sources that ask to be shown on the chart, across both grids, with
+ * no label; each is named, for the record, by its medium or, without one, the source's name. Always in the option, with no line when no card
+ * is open, so opening one can fill them without a rebuild.
+ */
+export function buildSourceLines(sources: readonly Source[]) {
+  /* Unlabelled: the card next to them says what they are. */
+  return verticalLineSeries(
+    `${SOURCE_LINES_ID}:lines`,
+    SOURCE_LINES_ID,
+    sources
+      .filter((source) => source.showOnChart && source.date)
+      .map((source) => ({ date: source.date!, label: source.media ?? source.name })),
+  ).map((series) => ({ ...series, markLine: { ...series.markLine, label: { show: false } } }));
+}
+
 /**
  * The stretch of a line a highlight draws out: its readings from the segment's first to its
  * last, over the line in a thick red, in the line's shape. Always in the option, empty with no
@@ -761,15 +779,21 @@ export function buildReferenceLine(
   id = `${HIGHLIGHT_SERIES_ID}:reference`,
 ) {
   const segment = highlight?.segment;
-  const reference = chart && highlight?.referenceLines?.find(({ chartId }) => chartId === chart.id);
+  const references = chart
+    ? (highlight?.referenceLines ?? []).filter(({ chartId }) => chartId === chart.id)
+    : [];
   const yAxisIndex = chart
     ? (buildLineSeries(chart, money, false, HIGHLIGHT_COLOR, null) as { yAxisIndex: number })
         .yAxisIndex
     : PERCENT_AXIS;
-  const points =
-    reference && segment
-      ? chart.data.filter(({ date }) => date >= segment.from && date <= segment.to)
-      : [];
+  /* Each over its own days, or the segment's when it names none. */
+  const spans = chart
+    ? references.flatMap(({ from = segment?.from, to = segment?.to, text }) =>
+        from && to
+          ? [{ points: chart.data.filter(({ date }) => date >= from && date <= to), text }]
+          : [],
+      )
+    : [];
   return {
     id,
     /* By its line's legend name: switched off in the legend, the line takes it along. */
@@ -778,9 +802,7 @@ export function buildReferenceLine(
     xAxisIndex: 1,
     yAxisIndex,
     data: [],
-    markLine: chart
-      ? referenceLine(chart, points, displayValue(chart, money), reference?.text)
-      : { data: [] },
+    markLine: chart ? referenceLine(chart, spans, displayValue(chart, money)) : { data: [] },
   };
 }
 
@@ -796,31 +818,36 @@ const signedChange = new Intl.NumberFormat('bg-BG', {
 });
 
 /**
- * A black dashed line straight from a segment's first reading to its last. Hovered, it tells the
- * change between them in the line's displayed unit, and what the note says of it.
+ * Black dashed lines, each straight from a span's first reading to its last. Hovered, one tells
+ * the change between them in the line's displayed unit, and what the note says of it.
  */
 function referenceLine(
   chart: ChartSeries,
-  points: readonly ChartPoint[],
+  spans: readonly { readonly points: readonly ChartPoint[]; readonly text?: string }[],
   convert: (value: number) => number,
-  text?: string,
 ) {
-  const first = points[0];
-  const last = points.at(-1);
-  if (!first || !last || first === last) return { data: [] };
-  const from = convert(first.value);
-  const to = convert(last.value);
   const percent = chart.unit === 'percent';
   const reading = (value: number) => `${oneDecimal.format(value)}${percent ? '%' : ''}`;
-  /* In the line's own unit, as its readings are printed. */
-  const change = `${signedChange.format(to - from)}${percent ? '%' : ''}`;
-  const tip =
-    `<div style="padding:8px 12px"><b>Разлика: ${change}</b><br>` +
-    `${shortDate(first.date)}: ${reading(from)} → ${shortDate(last.date)}: ${reading(to)}` +
-    (text
-      ? `<div style="margin-top:6px;max-width:320px;white-space:normal">${escapeHtml(text)}</div>`
-      : '') +
-    `</div>`;
+  const tips: string[] = [];
+  const data = spans.flatMap(({ points, text }) => {
+    const first = points[0];
+    const last = points.at(-1);
+    if (!first || !last || first === last) return [];
+    const from = convert(first.value);
+    const to = convert(last.value);
+    /* In the line's own unit, as its readings are printed. */
+    const change = `${signedChange.format(to - from)}${percent ? '%' : ''}`;
+    tips.push(
+      `<div style="padding:8px 12px"><b>Разлика: ${change}</b><br>` +
+        `${shortDate(first.date)}: ${reading(from)} → ${shortDate(last.date)}: ${reading(to)}` +
+        (text
+          ? `<div style="margin-top:6px;max-width:320px;white-space:normal">${escapeHtml(text)}</div>`
+          : '') +
+        `</div>`,
+    );
+    return [[{ coord: [first.date, from] }, { coord: [last.date, to] }]];
+  });
+  if (!data.length) return { data: [] };
   return {
     silent: false,
     /* Over every line, the red stretch too. */
@@ -830,8 +857,8 @@ function referenceLine(
     lineStyle: { color: '#000000', type: 'dashed', width: 2 },
     emphasis: { lineStyle: { width: 3 } },
     label: { show: false },
-    /* On the mark itself: the series' tooltip does not reach it. */
-    tooltip: { formatter: tip },
-    data: [[{ coord: [first.date, from] }, { coord: [last.date, to] }]],
+    /* On the mark itself: the series' tooltip does not reach it. One tip per line. */
+    tooltip: { formatter: ({ dataIndex }: { dataIndex: number }) => tips[dataIndex] ?? '' },
+    data,
   };
 }

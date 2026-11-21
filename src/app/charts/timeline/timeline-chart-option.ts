@@ -14,10 +14,10 @@ import {
   valueAxisRanges,
 } from './timeline-value-axes';
 import { ChartPick, LegendSelection, LineShape, ValueAxisName, buildLegend, buildLineSeries, lineColor, valueAxisOf, withCompanions } from './timeline-lines';
-import { LitHighlight, buildHighlightLines, buildHighlightSegments, buildHypothesisBudgets, buildHypothesisSegment, buildHypothesisSeries, buildHypothesisVerticalLines, hypothesesOf, isHypothesis } from './timeline-hypotheses';
+import { LitHighlight, buildHighlightLines, buildHighlightSegments, buildSourceLines, buildHypothesisBudgets, buildHypothesisSegment, buildHypothesisSeries, buildHypothesisVerticalLines, hypothesesOf, isHypothesis } from './timeline-hypotheses';
 import { DEFAULT_MONEY, MoneyView, formatNumber, moneyAxisName, widestMoneyLabel } from './timeline-money';
 import { buildCurrentDateLine, buildGanttSeries } from './timeline-series';
-import { ChartSeries, GanttGroup, TimelineEvent } from './timeline.model';
+import { ChartSeries, GanttGroup, Source, TimelineEvent } from './timeline.model';
 
 const BG_MONTHS = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
 
@@ -142,6 +142,8 @@ export interface TimelineView {
   readonly selectedEvent?: string | null;
   /** The highlight clicked under a hypothesis, with its line: its stretch is drawn out. */
   readonly highlight?: LitHighlight | null;
+  /** The open card's sources, whose `showOnChart` ones are marked with a vertical line. */
+  readonly sources?: readonly Source[];
 }
 
 export type TimelineOption = ReturnType<typeof buildTimelineOption>;
@@ -378,6 +380,7 @@ export function buildTimelineOption(
       ),
       ...buildHighlightSegments(charts, view.highlight ?? null, money, view.lineShape),
       ...buildHighlightLines(view.highlight?.highlight ?? null),
+      ...buildSourceLines(view.sources ?? []),
       buildGanttSeries(groups),
     ],
     textStyle: { fontFamily: FONT, fontSize: 14 },

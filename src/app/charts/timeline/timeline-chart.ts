@@ -41,6 +41,7 @@ import {
   HighlightRef,
   attachHypotheses,
   buildHighlightLines,
+  buildSourceLines,
   buildHighlightSegments,
   highlightBarIds,
   highlightOf,
@@ -177,6 +178,10 @@ export class TimelineChart {
     return pick ? chartCard(pick.chart, pick.point, this.money()) : (this.selectedEntry() ?? this.selectedBar()?.content ?? null);
   });
   protected readonly cardOpen = signal(false);
+  /* The sources of the card showing, which may mark their days on the chart. */
+  private readonly cardSources = computed(() => (this.cardOpen() ? (this.card()?.sources ?? []) : []), {
+    equal: (a, b) => a.length === b.length && a.every((source, i) => source === b[i]),
+  });
   /* The note under a hypothesis last clicked: its bar is selected and its stretch drawn out. */
   protected readonly activeHighlight = signal<HighlightRef | null>(null);
   protected readonly related = signal<readonly RelatedTenureRow[]>([]);
@@ -264,6 +269,12 @@ export class TimelineChart {
       untracked(() => this.rebuild(visible, all, narrow, money, labels, lineShape));
     });
 
+    /* The open card's sources marked on the chart, without a rebuild that would reset the zoom. */
+    effect(() => {
+      const sources = this.cardSources();
+      untracked(() => this.chart?.setOption({ series: buildSourceLines(sources) }));
+    });
+
     /* Straight to the address and not through the router: a navigation would scroll
        the page to the top on every switch, and each would be a step of the back button. */
     effect(() => {
@@ -300,6 +311,7 @@ export class TimelineChart {
       pick: this.selectedPick(),
       selectedEvent: this.selectedEntry()?.id ?? null,
       highlight: highlightOf(this.charts(), this.activeHighlight()),
+      sources: this.cardSources(),
     });
     const gantt = option.series.at(-1) as unknown as { data: GanttBar[] };
 
