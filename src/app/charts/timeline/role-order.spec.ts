@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { applyOrder, moveRole, ordersEqual, readStoredPanelOpen, reconcileOrder, restoreSelection, storePanelOpen } from './role-order';
+import {
+  applyOrder,
+  moveRole,
+  ordersEqual,
+  readStoredPanelOpen,
+  reconcileOrder,
+  restoreSelection,
+  storePanelOpen,
+} from './role-order';
 
 describe('reconcileOrder', () => {
   it('uses the canonical order when nothing is stored', () => {

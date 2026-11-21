@@ -18,6 +18,7 @@ import {
   HypothesisHighlight,
   HypothesisPoint,
   HypothesisReading,
+  HypothesisSegment,
   HypothesisSeries,
   HypothesisVerticalLine,
   Source,
@@ -581,11 +582,13 @@ export function buildHighlightSegments(
   const own = lit?.chart ?? null;
   return [
     buildHighlightSegment(own, highlight, money, shape),
+    ...buildExtraSegments(own, highlight, money, shape, HIGHLIGHT_SERIES_ID),
     buildReferenceLine(own, highlight, money),
     ...alsoChartIds(charts).flatMap((id) => {
       const chart = lit?.also.find((other) => other.id === id) ?? null;
       return [
         buildHighlightSegment(chart, highlight, money, shape, `${HIGHLIGHT_SERIES_ID}:${id}`),
+        ...buildExtraSegments(chart, highlight, money, shape, `${HIGHLIGHT_SERIES_ID}:${id}`),
         buildReferenceLine(chart, highlight, money, `${HIGHLIGHT_SERIES_ID}:${id}:reference`),
       ];
     }),
@@ -662,7 +665,35 @@ export function buildHighlightSegment(
   shape: LineShape = DEFAULT_LINE_SHAPE,
   id = HIGHLIGHT_SERIES_ID,
 ) {
-  const segment = highlight?.segment;
+  return segmentSeries(chart, highlight?.segment, money, shape, id);
+}
+
+/** How many further stretches, besides `segment`, a highlight may draw on one line. */
+export const MAX_EXTRA_SEGMENTS = 3;
+
+/**
+ * A highlight's further stretches on a line, each in its own colour. A fixed number of series,
+ * empty unless used, so the ids stay the same from click to click.
+ */
+export function buildExtraSegments(
+  chart: ChartSeries | null,
+  highlight: HypothesisHighlight | null,
+  money: MoneyView = DEFAULT_MONEY,
+  shape: LineShape = DEFAULT_LINE_SHAPE,
+  idBase = HIGHLIGHT_SERIES_ID,
+) {
+  return Array.from({ length: MAX_EXTRA_SEGMENTS }, (_, index) =>
+    segmentSeries(chart, highlight?.segments?.[index], money, shape, `${idBase}:extra:${index}`),
+  );
+}
+
+function segmentSeries(
+  chart: ChartSeries | null,
+  segment: HypothesisSegment | undefined,
+  money: MoneyView,
+  shape: LineShape,
+  id: string,
+) {
   if (!chart || !segment) {
     /* On the line grid's first value axis: an axis of the bars' grid would not do. */
     return {
@@ -709,8 +740,12 @@ export function buildHighlightSegment(
     animation: false,
     symbol: 'circle',
     symbolSize: 10,
-    itemStyle: { color: HIGHLIGHT_COLOR },
-    lineStyle: { color: HIGHLIGHT_COLOR, width: 5, opacity: segment.dots ? 0 : 0.85 },
+    itemStyle: { color: segment.color ?? HIGHLIGHT_COLOR },
+    lineStyle: {
+      color: segment.color ?? HIGHLIGHT_COLOR,
+      width: 5,
+      opacity: segment.dots ? 0 : 0.85,
+    },
     tooltip: { show: false },
     data: drawn.map((point) =>
       point === null

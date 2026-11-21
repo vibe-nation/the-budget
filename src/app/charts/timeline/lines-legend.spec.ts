@@ -13,7 +13,10 @@ describe('LinesLegend', () => {
 
   const names = () => [...element.querySelectorAll('.legend-name')].map((name) => name.textContent);
   const rows = () => [...element.querySelectorAll<HTMLElement>('.legend-row')];
-  const action = (label: string) => [...element.querySelectorAll<HTMLButtonElement>('.legend-action')].find((button) => button.textContent === label)!;
+  const action = (label: string) =>
+    [...element.querySelectorAll<HTMLButtonElement>('.legend-action')].find(
+      (button) => button.textContent === label,
+    )!;
   const pick = async (...ids: string[]) => {
     fixture.componentRef.setInput('picked', new Set(ids));
     await fixture.whenStable();
@@ -21,7 +24,11 @@ describe('LinesLegend', () => {
 
   beforeEach(async () => {
     fixture = TestBed.createComponent(LinesLegend);
-    fixture.componentRef.setInput('charts', [chart('debt', 'Държавен дълг'), chart('mvr', 'Бюджет на МВР'), chart('courts', 'Бюджет на съдилищата')]);
+    fixture.componentRef.setInput('charts', [
+      chart('debt', 'Държавен дълг'),
+      chart('mvr', 'Бюджет на МВР'),
+      chart('courts', 'Бюджет на съдилищата'),
+    ]);
     fixture.componentRef.setInput('selection', { courts: false });
     element = fixture.nativeElement;
     await fixture.whenStable();

@@ -5,9 +5,17 @@ import { adjustImpreciseOverlaps, assignLanes, buildGanttCategories } from './ti
 import { BudgetPeriods, GanttGroup } from './timeline.model';
 
 const periods: BudgetPeriods = {
-  budgets: [{ year: 2026, lateByDays: 211, law: { title: 'ЗДБРБ 2026', dv: 'ДВ, бр. 69', adopted: null } }],
+  budgets: [
+    { year: 2026, lateByDays: 211, law: { title: 'ЗДБРБ 2026', dv: 'ДВ, бр. 69', adopted: null } },
+  ],
   regimes: [
-    { from: '2026-01-01', to: '2026-07-30', budgetYear: 2025, kind: 'carryover', laws: ['ДВ, бр. 1'] },
+    {
+      from: '2026-01-01',
+      to: '2026-07-30',
+      budgetYear: 2025,
+      kind: 'carryover',
+      laws: ['ДВ, бр. 1'],
+    },
     { from: '2026-07-31', to: '2026-12-31', budgetYear: 2026, kind: 'own', laws: ['ДВ, бр. 69'] },
     { from: '2027-01-01', to: '2027-12-31', budgetYear: 2027, kind: 'own', laws: [] },
   ],
@@ -71,7 +79,10 @@ describe('buildGanttCategories', () => {
       ],
     };
 
-    expect(buildGanttCategories([group])).toEqual({ labels: ['Р', '\0Р'], isGroupStart: [true, false] });
+    expect(buildGanttCategories([group])).toEqual({
+      labels: ['Р', '\0Р'],
+      isGroupStart: [true, false],
+    });
   });
 });
 
@@ -97,7 +108,11 @@ describe('adjustImpreciseOverlaps', () => {
     const group: GanttGroup = {
       name: 'Р',
       items: [
-        { name: 'a', value: ['2000-01-01', '2001-03-20'], sources: [{ name: 'източник', to: { date: '2001-03-20' } }] },
+        {
+          name: 'a',
+          value: ['2000-01-01', '2001-03-20'],
+          sources: [{ name: 'източник', to: { date: '2001-03-20' } }],
+        },
         { name: 'b', value: ['2001-03-01', '2002-01-01'], sources: uncited },
       ],
     };

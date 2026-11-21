@@ -401,6 +401,9 @@ export interface HypothesisHighlight {
   readonly bars?: readonly { readonly row: string; readonly name: string; readonly from: string }[];
   /** Two readings of the hypothesis' line, both included, and the readings between them. */
   readonly segment?: HypothesisSegment;
+  /** Further stretches drawn as `segment` is, each in its own `color`, up to
+   *  `MAX_EXTRA_SEGMENTS`. */
+  readonly segments?: readonly HypothesisSegment[];
   /** `false` leaves the hypothesis' own line off while the note is lit, with all it draws on it:
    *  the note is read on its `alsoCharts` alone. */
   readonly ownLine?: boolean;
@@ -437,6 +440,8 @@ export interface HypothesisSegment {
   readonly dots?: boolean;
   /** Readings, by date, left unmarked. */
   readonly except?: readonly string[];
+  /** The stretch's colour, red when not given. */
+  readonly color?: string;
 }
 
 export interface HypothesisBudget {

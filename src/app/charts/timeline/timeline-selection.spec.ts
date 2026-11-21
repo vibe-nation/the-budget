@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { SEL_DIMMED, SEL_NONE, SEL_RELATED, SEL_SELECTED, V_SEL, centeredZoom, paintSelection, relatedTenures } from './timeline-selection';
+import {
+  SEL_DIMMED,
+  SEL_NONE,
+  SEL_RELATED,
+  SEL_SELECTED,
+  V_SEL,
+  centeredZoom,
+  paintSelection,
+  relatedTenures,
+} from './timeline-selection';
 import { GanttBar } from './timeline.model';
 
 const bar = (id: string, name: string, group: string, from: number): GanttBar => ({
@@ -10,12 +19,22 @@ const bar = (id: string, name: string, group: string, from: number): GanttBar =>
   itemStyle: { color: '#123456' },
 });
 
-const bars = [bar('a', 'Румен Радев', 'Президент', 100), bar('b', 'Румен Радев', 'Министър-председател', 200), bar('c', 'Гълъб Донев', 'Министър-председател', 50), bar('s', '', 'Президент', 300)];
+const bars = [
+  bar('a', 'Румен Радев', 'Президент', 100),
+  bar('b', 'Румен Радев', 'Министър-председател', 200),
+  bar('c', 'Гълъб Донев', 'Министър-председател', 50),
+  bar('s', '', 'Президент', 300),
+];
 const state = (painted: readonly GanttBar[]) => painted.map((item) => item.value[V_SEL]);
 
 describe('paintSelection', () => {
   it('lights the bar, marks the same person and dims the rest', () => {
-    expect(state(paintSelection(bars, 'a'))).toEqual([SEL_SELECTED, SEL_RELATED, SEL_DIMMED, SEL_DIMMED]);
+    expect(state(paintSelection(bars, 'a'))).toEqual([
+      SEL_SELECTED,
+      SEL_RELATED,
+      SEL_DIMMED,
+      SEL_DIMMED,
+    ]);
   });
 
   it('never treats two nameless stripes as one person', () => {
@@ -32,7 +51,12 @@ describe('paintSelection', () => {
   });
 
   it('lights the bars of a highlight with the selected one, and not their namesakes', () => {
-    expect(state(paintSelection(bars, 'c', ['a']))).toEqual([SEL_SELECTED, SEL_DIMMED, SEL_SELECTED, SEL_DIMMED]);
+    expect(state(paintSelection(bars, 'c', ['a']))).toEqual([
+      SEL_SELECTED,
+      SEL_DIMMED,
+      SEL_SELECTED,
+      SEL_DIMMED,
+    ]);
   });
 
   it('reuses bars whose state did not change', () => {
@@ -71,6 +95,9 @@ describe('centeredZoom', () => {
 
   it('stops at the ends of the axis', () => {
     expect(centeredZoom({ from: 0, to: 10 }, current, axis)).toEqual({ start: 0, end: 20 });
-    expect(centeredZoom({ from: 990, to: 1000 }, { start: 0, end: 20 }, axis)).toEqual({ start: 80, end: 100 });
+    expect(centeredZoom({ from: 990, to: 1000 }, { start: 0, end: 20 }, axis)).toEqual({
+      start: 80,
+      end: 100,
+    });
   });
 });

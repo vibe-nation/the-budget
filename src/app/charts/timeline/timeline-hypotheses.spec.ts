@@ -11,6 +11,7 @@ import {
   buildHighlightSegments,
   buildReferenceLine,
   buildSourceLines,
+  buildExtraSegments,
   buildHypothesisBudgets,
   highlightBarIds,
   highlightOf,
@@ -769,19 +770,22 @@ describe('a highlight under a hypothesis', () => {
     const drawn = buildHighlightSegments(withDebt, lit, DEFAULT_MONEY, 'line') as any[];
 
     expect(lit?.also.map(({ id }) => id)).toEqual(['debt']);
+    const extras = (base: string) => [0, 1, 2].map((index) => `${base}:extra:${index}`);
     expect(drawn.map(({ id }) => id)).toEqual([
       HIGHLIGHT_SERIES_ID,
+      ...extras(HIGHLIGHT_SERIES_ID),
       `${HIGHLIGHT_SERIES_ID}:reference`,
       `${HIGHLIGHT_SERIES_ID}:debt`,
+      ...extras(`${HIGHLIGHT_SERIES_ID}:debt`),
       `${HIGHLIGHT_SERIES_ID}:debt:reference`,
     ]);
-    expect(drawn[2].data.map((item: any) => item.value)).toEqual([
+    expect(drawn[5].data.map((item: any) => item.value)).toEqual([
       ['2009-12-31', 14.6],
       ['2010-12-31', 15.3],
     ]);
     const unlit = buildHighlightSegments(withDebt, null) as any[];
     expect(unlit.map(({ id }) => id)).toEqual(drawn.map(({ id }) => id));
-    expect(unlit.map(({ data }) => data)).toEqual([[], [], [], []]);
+    expect(unlit.every(({ data }) => data.length === 0)).toBe(true);
   });
 
   it('marks the days a highlight names across both grids, and none when nothing is lit', () => {
@@ -818,5 +822,43 @@ describe('buildSourceLines', () => {
     expect(gantt.markLine.data).toHaveLength(2);
     expect(lines.markLine.label.show).toBe(false);
     expect((buildSourceLines([])[1] as any).markLine.data).toEqual([]);
+  });
+});
+
+describe('buildExtraSegments', () => {
+  it('draws each further stretch in its own colour, in a fixed number of series', () => {
+    const chart: ChartSeries = {
+      id: 'balance',
+      name: 'Салдо',
+      unit: 'percent',
+      data: [
+        { date: '2019-12-31', value: 2.2 },
+        { date: '2020-12-31', value: -3.8 },
+        { date: '2021-12-31', value: -4 },
+      ],
+    } as ChartSeries;
+    const series = buildExtraSegments(chart, {
+      text: '',
+      segments: [
+        { from: '2019-12-31', to: '2020-12-31' },
+        { from: '2020-12-31', to: '2021-12-31', color: '#1d4ed8' },
+      ],
+    }) as any[];
+
+    expect(series.map((entry) => entry.id)).toEqual([
+      'hypothesis-highlight:extra:0',
+      'hypothesis-highlight:extra:1',
+      'hypothesis-highlight:extra:2',
+    ]);
+    expect(series[0].lineStyle.color).toBe('#dc2626');
+    expect(series[1].lineStyle.color).toBe('#1d4ed8');
+    expect(series[1].data.map((item: any) => item.value)).toEqual([
+      ['2020-12-31', -3.8],
+      ['2021-12-31', -4],
+    ]);
+    expect(series[2].data).toEqual([]);
+    expect(
+      (buildExtraSegments(null, null) as any[]).every((entry) => entry.data.length === 0),
+    ).toBe(true);
   });
 });

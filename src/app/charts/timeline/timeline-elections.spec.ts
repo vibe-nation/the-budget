@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { assemblyNumber, attachElections, electionSeatsHtml, formatPercent, partyColor, seatRows } from './timeline-elections';
+import {
+  assemblyNumber,
+  attachElections,
+  electionSeatsHtml,
+  formatPercent,
+  partyColor,
+  seatRows,
+} from './timeline-elections';
 import { Election, GanttGroup } from './timeline.model';
 
 const election: Election = {
@@ -11,7 +18,13 @@ const election: Election = {
   metrics: {
     parties: [
       { name: 'Нова & Партия', votes: 40, percent: 10.5, mandates: 3 },
-      { name: 'Движение за права и свободи – ДПС', alias: 'ДПС', votes: 60, percent: 16, mandates: 4 },
+      {
+        name: 'Движение за права и свободи – ДПС',
+        alias: 'ДПС',
+        votes: 60,
+        percent: 16,
+        mandates: 4,
+      },
       { name: 'ГЕРБ-СДС', alias: 'ГЕРБ', votes: 120, percent: 32, mandates: 8 },
       { name: 'Без места', votes: 10, percent: 2 },
     ],
@@ -84,7 +97,10 @@ describe('electionSeatsHtml', () => {
   });
 
   it('escapes the party name rather than injecting it', () => {
-    const hostile: Election = { ...election, metrics: { parties: [{ name: '<img src=x>', votes: 1, percent: 1, mandates: 1 }] } };
+    const hostile: Election = {
+      ...election,
+      metrics: { parties: [{ name: '<img src=x>', votes: 1, percent: 1, mandates: 1 }] },
+    };
 
     expect(electionSeatsHtml(hostile)).not.toContain('<img');
   });

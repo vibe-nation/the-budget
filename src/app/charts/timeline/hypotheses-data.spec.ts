@@ -5,6 +5,7 @@ import charts from '../../../../public/data/charts.json';
 import hypothesesFile from '../../../../public/data/hypotheses.json';
 import roles from '../../../../public/data/roles.json';
 import { BUDGET_PERIOD_ROW, toBudgetPeriodGroup } from './budget-periods';
+import { MAX_EXTRA_SEGMENTS } from './timeline-hypotheses';
 import {
   BudgetPeriods,
   ChartSeries,
@@ -185,7 +186,18 @@ describe('public/data/hypotheses.json', () => {
         expect(own.from < own.to, id).toBe(true);
       }
       highlights.forEach(
-        ({ text, bars = [], segment, alsoCharts = [], referenceLines = [], ownLine }, index) => {
+        (
+          {
+            text,
+            bars = [],
+            segment,
+            segments = [],
+            alsoCharts = [],
+            referenceLines = [],
+            ownLine,
+          },
+          index,
+        ) => {
           const at = `${id} #${index + 1}`;
           expect(text.trim(), at).toBeTruthy();
           for (const bar of bars) {
@@ -210,6 +222,12 @@ describe('public/data/hypotheses.json', () => {
               expect(readings, `${at} ${other} to`).toContain(segment.to);
             }
           }
+          expect(segments.length <= MAX_EXTRA_SEGMENTS, `${at} segments`).toBe(true);
+          for (const extra of segments) {
+            expect(dates, `${at} segments from`).toContain(extra.from);
+            expect(dates, `${at} segments to`).toContain(extra.to);
+            expect(extra.from < extra.to, at).toBe(true);
+          }
           expect(
             ownLine !== false || alsoCharts.length > 0,
             `${at} a note off its own line needs alsoCharts`,
@@ -218,11 +236,14 @@ describe('public/data/hypotheses.json', () => {
             alsoCharts.length === 0 || segment !== undefined,
             `${at} alsoCharts need a segment`,
           ).toBe(true);
-          for (const { chartId: ref, text: said } of referenceLines) {
+          for (const { chartId: ref, text: said, from, to } of referenceLines) {
             expect([chartId, ...alsoCharts], `${at} reference line ${ref} is drawn out`).toContain(
               ref,
             );
-            expect(segment, `${at} reference line ${ref} needs a segment`).toBeDefined();
+            expect(
+              segment !== undefined || (from !== undefined && to !== undefined),
+              `${at} reference line ${ref} needs a segment or its own from and to`,
+            ).toBe(true);
             expect(said === undefined || said.trim() !== '', `${at} ${ref} text`).toBe(true);
           }
         },

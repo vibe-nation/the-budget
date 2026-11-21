@@ -10,13 +10,17 @@ describe('metricUrl', () => {
 
 describe('metricEditUrl', () => {
   it('opens the file in the editor of the repository', () => {
-    expect(metricEditUrl('mvr-budget')).toBe('https://github.com/vibe-nation/the-budget/edit/master/public/data/metrics/mvr-budget.md');
+    expect(metricEditUrl('mvr-budget')).toBe(
+      'https://github.com/vibe-nation/the-budget/edit/master/public/data/metrics/mvr-budget.md',
+    );
   });
 });
 
 describe('chartsFileUrl', () => {
   it('shows the data file in the repository', () => {
-    expect(chartsFileUrl).toBe('https://github.com/vibe-nation/the-budget/blob/master/public/data/charts.json');
+    expect(chartsFileUrl).toBe(
+      'https://github.com/vibe-nation/the-budget/blob/master/public/data/charts.json',
+    );
   });
 });
 
@@ -33,7 +37,9 @@ describe('descriptionHtml', () => {
   });
 
   it('is empty when a server answers a missing file with the page of the app', () => {
-    expect(descriptionHtml('<!doctype html>\n<html><body><app-root></app-root></body></html>')).toBe('');
+    expect(
+      descriptionHtml('<!doctype html>\n<html><body><app-root></app-root></body></html>'),
+    ).toBe('');
     expect(descriptionHtml('\n<!DOCTYPE html><html></html>')).toBe('');
   });
 });

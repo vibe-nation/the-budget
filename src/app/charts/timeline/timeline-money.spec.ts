@@ -58,7 +58,9 @@ describe('widestMoneyLabel', () => {
   it('grows as the unit shrinks', () => {
     const charts = [series('EUR', 90_000_000_000)];
 
-    expect(widestMoneyLabel(charts, { currency: 'EUR', magnitude: 1 }).length).toBeGreaterThan(widestMoneyLabel(charts, DEFAULT_MONEY).length);
+    expect(widestMoneyLabel(charts, { currency: 'EUR', magnitude: 1 }).length).toBeGreaterThan(
+      widestMoneyLabel(charts, DEFAULT_MONEY).length,
+    );
   });
 });
 
@@ -73,10 +75,15 @@ describe('buildLineSeries', () => {
 });
 
 describe('the option', () => {
-  const row: GanttGroup = { name: 'Ред', items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }] };
+  const row: GanttGroup = {
+    name: 'Ред',
+    items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }],
+  };
 
   it('carries the denomination to the axis and the series', () => {
-    const option = buildTimelineOption([row], [row], [series('EUR', 2_000_000)], [], { money: lev });
+    const option = buildTimelineOption([row], [row], [series('EUR', 2_000_000)], [], {
+      money: lev,
+    });
 
     expect((option.yAxis[2] as any).name).toBe('млн. лв.');
     expect((option.series[2] as any).data[0].value[1]).toBeCloseTo(3.91166);

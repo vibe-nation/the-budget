@@ -17,7 +17,12 @@ const QUARTER = {
   value: 1,
   change: 0,
   change_percent: 0,
-  dataset: { id: 'GOV_10Q_GGDEBT', updated: '2026-10-21T11:00:00+0200', period: '2026-Q2', status: 'p' },
+  dataset: {
+    id: 'GOV_10Q_GGDEBT',
+    updated: '2026-10-21T11:00:00+0200',
+    period: '2026-Q2',
+    status: 'p',
+  },
 };
 const withQuarter = (): ChartSeries => {
   const debt = byId('government-debt-eur');
@@ -27,9 +32,14 @@ const withQuarter = (): ChartSeries => {
     sources: [
       ...debt.sources!,
       {
-        name: { en: 'Quarterly government debt (Eurostat, euro)', bg: 'Тримесечен държавен дълг (Евростат, евро)' },
+        name: {
+          en: 'Quarterly government debt (Eurostat, euro)',
+          bg: 'Тримесечен държавен дълг (Евростат, евро)',
+        },
         dataset_id: 'GOV_10Q_GGDEBT',
-        url: ['https://ec.europa.eu/eurostat/databrowser/view/GOV_10Q_GGDEBT/default/table?lang=en'],
+        url: [
+          'https://ec.europa.eu/eurostat/databrowser/view/GOV_10Q_GGDEBT/default/table?lang=en',
+        ],
       },
     ],
   } as ChartSeries;

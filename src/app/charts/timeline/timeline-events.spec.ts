@@ -1,7 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { buildTimelineOption } from './timeline-chart-option';
-import { EVENT_GROUP, buildEventSeriesList, eventSelectionUpdate, inMenuOrder, readStoredHiddenEvents, storeHiddenEvents } from './timeline-events';
+import {
+  EVENT_GROUP,
+  buildEventSeriesList,
+  eventSelectionUpdate,
+  inMenuOrder,
+  readStoredHiddenEvents,
+  storeHiddenEvents,
+} from './timeline-events';
 import { buildLegend } from './timeline-lines';
 import { GanttGroup, TimelineEvent } from './timeline.model';
 
@@ -12,7 +19,9 @@ const event = (id: string, value: [string, string | null], name = `Име ${id}`
 });
 
 describe('buildEventSeriesList', () => {
-  const [gantt, lines] = buildEventSeriesList([event('covid', ['2020-03-13', '2022-03-30'])]) as any[];
+  const [gantt, lines] = buildEventSeriesList([
+    event('covid', ['2020-03-13', '2022-03-30']),
+  ]) as any[];
 
   it('draws one band per grid under one legend name', () => {
     expect([gantt.xAxisIndex, lines.xAxisIndex]).toEqual([0, 1]);
@@ -49,7 +58,12 @@ describe('buildEventSeriesList', () => {
   it('gives the card what it prints', () => {
     const { content } = lines.markArea.data[0][0];
 
-    expect(content).toMatchObject({ group: EVENT_GROUP, name: 'Име covid', from: Date.UTC(2020, 2, 13), to: Date.UTC(2022, 2, 30) });
+    expect(content).toMatchObject({
+      group: EVENT_GROUP,
+      name: 'Име covid',
+      from: Date.UTC(2020, 2, 13),
+      to: Date.UTC(2022, 2, 30),
+    });
     expect(content.sources[0].link).toEqual(['https://example.org']);
   });
 
@@ -102,7 +116,10 @@ describe('selected event', () => {
   });
 
   it('does not touch the other items of the same event', () => {
-    const twice: TimelineEvent = { ...day, items: [...day.items, { name: 'Друго', value: ['2010-01-01'] }] };
+    const twice: TimelineEvent = {
+      ...day,
+      items: [...day.items, { name: 'Друго', value: ['2010-01-01'] }],
+    };
     const [, lines] = buildEventSeriesList([twice], dayId) as any[];
     const [selected, other] = lines.markLine.data;
 
@@ -125,7 +142,9 @@ describe('selected event', () => {
     const bands = update.flatMap(({ markArea }) => markArea.data);
     const lines = update.flatMap(({ markLine }) => markLine.data);
 
-    expect(bands.every(([start]) => start.itemStyle.color === 'rgba(128, 128, 128, 0.2)')).toBe(true);
+    expect(bands.every(([start]) => start.itemStyle.color === 'rgba(128, 128, 128, 0.2)')).toBe(
+      true,
+    );
     expect(lines.every((item) => item.emphasis)).toBe(true);
   });
 
@@ -151,7 +170,13 @@ describe('inMenuOrder', () => {
       day('nato', '2004-03-29'),
     ];
 
-    expect(inMenuOrder(events).map(({ id }) => id)).toEqual(['nato', 'eu', 'euro', 'crisis', 'war']);
+    expect(inMenuOrder(events).map(({ id }) => id)).toEqual([
+      'nato',
+      'eu',
+      'euro',
+      'crisis',
+      'war',
+    ]);
   });
 
   it('leaves the given list as it was', () => {
@@ -198,10 +223,12 @@ describe('a single-date event', () => {
 
     expect(ganttSeries.markLine.label.show).toBe(false);
     expect(lineSeries.markLine.label.show).toBe(false);
-    expect(lineSeries.markLine.tooltip.formatter({ data: lineSeries.markLine.data[0] })).toContain('Член на ЕС');
+    expect(lineSeries.markLine.tooltip.formatter({ data: lineSeries.markLine.data[0] })).toContain(
+      'Член на ЕС',
+    );
   });
 
-  it('can leave a band\'s name off the chart and keep it in the tooltip', () => {
+  it("can leave a band's name off the chart and keep it in the tooltip", () => {
     const unlabelled: TimelineEvent = {
       id: 'covid',
       meta: { label: false, style: { itemStyle: { color: '#123456' } } },
@@ -217,7 +244,12 @@ describe('a single-date event', () => {
   it('gives the card one day', () => {
     const { content } = lines.markLine.data[0];
 
-    expect(content).toMatchObject({ group: EVENT_GROUP, name: 'Член на ЕС', from: Date.UTC(2007, 0, 1), to: Date.UTC(2007, 0, 1) });
+    expect(content).toMatchObject({
+      group: EVENT_GROUP,
+      name: 'Член на ЕС',
+      from: Date.UTC(2007, 0, 1),
+      to: Date.UTC(2007, 0, 1),
+    });
   });
 
   it('prints one date and no duration in the tooltip', () => {
@@ -255,16 +287,23 @@ describe('the legend', () => {
   });
 
   it('opens with an event off when its button was left off', () => {
-    expect(buildLegend([], undefined, events, new Set(['covid'])).selected).toEqual({ covid: false });
+    expect(buildLegend([], undefined, events, new Set(['covid'])).selected).toEqual({
+      covid: false,
+    });
   });
 
   it('takes the button over what the chart last held', () => {
-    expect(buildLegend([], { covid: true }, events, new Set(['covid'])).selected).toEqual({ covid: false });
+    expect(buildLegend([], { covid: true }, events, new Set(['covid'])).selected).toEqual({
+      covid: false,
+    });
     expect(buildLegend([], { covid: false }, events).selected).toEqual({ covid: true });
   });
 
   it('keeps the series the reader chose alongside', () => {
-    expect(buildLegend([], { 'gdp-bgn': true }, events, new Set(['covid'])).selected).toEqual({ 'gdp-bgn': true, covid: false });
+    expect(buildLegend([], { 'gdp-bgn': true }, events, new Set(['covid'])).selected).toEqual({
+      'gdp-bgn': true,
+      covid: false,
+    });
   });
 });
 
@@ -283,10 +322,18 @@ describe('the stored buttons', () => {
 });
 
 describe('the option', () => {
-  const row: GanttGroup = { name: 'Ред', items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }] };
+  const row: GanttGroup = {
+    name: 'Ред',
+    items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }],
+  };
 
   it('keeps the gantt last, where the chart looks for it', () => {
-    const option = buildTimelineOption([row], [row], [], [event('covid', ['2020-03-13', '2022-03-30'])]);
+    const option = buildTimelineOption(
+      [row],
+      [row],
+      [],
+      [event('covid', ['2020-03-13', '2022-03-30'])],
+    );
 
     expect(option.series.filter((entry: any) => entry.markArea)).toHaveLength(2);
     expect(option.series.at(-1)).toMatchObject({ type: 'custom' });

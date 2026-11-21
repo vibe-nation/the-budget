@@ -1,7 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LegendSearch, MAX_RECENT_SERIES, isListed, matchesQuery, readStoredRecent, withRecent } from './legend-search';
+import {
+  LegendSearch,
+  MAX_RECENT_SERIES,
+  isListed,
+  matchesQuery,
+  readStoredRecent,
+  withRecent,
+} from './legend-search';
 import { ChartSeries } from './timeline.model';
 
 const STORAGE_KEY = 'the-budget.recentSeries';
@@ -63,7 +70,10 @@ describe('readStoredRecent', () => {
   });
 
   it('keeps to the limit however much was stored', () => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from({ length: 9 }, (_, index) => `s${index}`)));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(Array.from({ length: 9 }, (_, index) => `s${index}`)),
+    );
     expect(readStoredRecent().length).toBe(MAX_RECENT_SERIES);
   });
 });
@@ -80,7 +90,8 @@ describe('LegendSearch', () => {
 
   const field = () => element.querySelector<HTMLInputElement>('input')!;
   const options = () => [...element.querySelectorAll<HTMLButtonElement>('[role=option]')];
-  const names = () => options().map((option) => option.querySelector('.search-option-name')?.textContent?.trim());
+  const names = () =>
+    options().map((option) => option.querySelector('.search-option-name')?.textContent?.trim());
   const list = () => element.querySelector('[role=listbox]');
   const head = () => element.querySelector('.search-list-head');
   const forget = () => element.querySelector<HTMLButtonElement>('.search-list-forget')!;
@@ -332,7 +343,9 @@ describe('LegendSearch', () => {
 
   it('shuts when the focus moves on from it', async () => {
     await open();
-    field().dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+    field().dispatchEvent(
+      new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }),
+    );
     await settle();
     expect(list()).toBeNull();
   });

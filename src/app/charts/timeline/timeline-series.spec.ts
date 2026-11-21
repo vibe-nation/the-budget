@@ -4,11 +4,22 @@ import { buildCurrentDateLine, buildGanttSeries } from './timeline-series';
 import { SEL_NONE, SEL_SELECTED, V_SEL } from './timeline-selection';
 import { GanttGroup } from './timeline.model';
 
-const group: GanttGroup = { name: 'Ред', items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }] };
+const group: GanttGroup = {
+  name: 'Ред',
+  items: [{ name: 'а', value: ['2000-01-01', '2001-01-01'] }],
+};
 
 function barHeight(rowHeight: number, selection = SEL_NONE): number {
   const { renderItem } = buildGanttSeries([group]) as any;
-  const values: Record<number, unknown> = { 0: 0, 1: 0, 2: 400, 3: '', 4: 0, 5: 0, [V_SEL]: selection };
+  const values: Record<number, unknown> = {
+    0: 0,
+    1: 0,
+    2: 400,
+    3: '',
+    4: 0,
+    5: 0,
+    [V_SEL]: selection,
+  };
   const api = {
     value: (index: number) => values[index],
     coord: ([x]: number[]) => [x, 200],
