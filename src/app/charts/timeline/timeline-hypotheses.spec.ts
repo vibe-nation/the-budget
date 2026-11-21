@@ -10,6 +10,13 @@ import {
   buildHighlightSegment,
   buildHighlightSegments,
   buildReferenceLine,
+  PICKED_REFERENCE_BAND_STYLE,
+  PICKED_REFERENCE_STYLE,
+  isReferenceSeries,
+  REFERENCE_POPOVER_HEIGHT_PX,
+  REFERENCE_POPOVER_WIDTH_PX,
+  referencePlace,
+  referenceNoteOf,
   buildSourceLines,
   buildExtraSegments,
   buildHypothesisBudgets,
@@ -137,11 +144,11 @@ describe('a drawn hypothesis', () => {
   );
   const series = hung.hypotheses![0];
 
-  it('goes by its own name, so the FactCheck table switches it apart from its line, dotted and black', () => {
+  it('goes by its own name, so the FactCheck table switches it apart from its line, thin, dashed and red', () => {
     const drawn = buildHypothesisSeries(series) as any;
 
     expect(drawn).toMatchObject({ id: 'hypothesis-surplus', name: 'hypothesis-surplus' });
-    expect(drawn.lineStyle).toMatchObject({ color: HYPOTHESIS_COLOR, type: 'dotted' });
+    expect(drawn.lineStyle).toMatchObject({ color: '#dc2626', type: 'dashed', width: 1 });
     expect(drawn.itemStyle.color).toBe(HYPOTHESIS_COLOR);
   });
 
@@ -171,39 +178,35 @@ describe('a drawn hypothesis', () => {
   it('marks the points the line does not bear out', () => {
     const drawn = buildHypothesisSeries(series) as any;
     const marked = drawn.data.filter(
-      (item: any) => item.content && !item.opening && item.symbol === 'emptyDiamond',
+      (item: any) => item.content && !item.opening && item.symbol === 'emptyCircle',
     );
 
     expect(marked.map((item: any) => item.content.date)).toEqual(['2009-12-31', '2010-12-31']);
   });
 
-  it('opens each run of years with a step and breaks where a year is missing', () => {
+  it('starts each run of years on its first reading and breaks where a year is missing', () => {
     const drawn = buildHypothesisSeries(series) as any;
 
     expect(drawn.data.map((item: any) => item.value)).toEqual([
-      ['2008-12-31', 0],
       ['2009-12-31', 0],
       ['2010-12-31', 0],
       ['2011-12-31', 0.3],
       ['2013-12-31', null],
-      ['2012-12-31', 1.6],
       ['2013-12-31', 1.6],
     ]);
   });
 
-  it('draws straight from point to point when the reader asks for lines, still from the year’s start', () => {
+  it('draws straight from point to point when the reader asks for lines, from the first reading', () => {
     const drawn = buildHypothesisSeries(series, DEFAULT_MONEY, 'line') as any;
 
     expect(drawn.step).toBeUndefined();
-    expect(drawn.data.filter((item: any) => item.opening).map((item: any) => item.value)).toEqual([
-      ['2008-12-31', 0],
-      ['2012-12-31', 1.6],
-    ]);
+    expect(drawn.data[0].value).toEqual(['2009-12-31', 0]);
+    expect(drawn.data.some((item: any) => item.opening)).toBe(false);
   });
 
   it('compares the claim with the reading in its tooltip', () => {
     const drawn = buildHypothesisSeries(series) as any;
-    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[1] });
+    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[0] });
 
     expect(html).toContain('Винаги излишък');
     expect(html).toContain('над 0%');
@@ -230,7 +233,7 @@ describe('a drawn hypothesis', () => {
     };
     const [withDated] = attachHypotheses([line], [dated]);
     const drawn = buildHypothesisSeries(withDated.hypotheses![0]) as any;
-    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[1] });
+    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[0] });
 
     expect(html).toContain('Дни в периода');
     expect(html).toContain(`Източник: Някой Някоев, bTV, ${humanDate('2025-02-07')}`);
@@ -247,7 +250,7 @@ describe('a drawn hypothesis', () => {
     };
     const [withQuote] = attachHypotheses([line], [quoted]);
     const drawn = buildHypothesisSeries(withQuote.hypotheses![0]) as any;
-    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[1] });
+    const html: string = drawn.tooltip.formatter({ marker: '', data: drawn.data[0] });
 
     expect(sourceQuote(quoted)).toEqual({
       text: 'Бюджетът е на излишък.',
@@ -512,6 +515,51 @@ describe('a hypothesis’ vertical lines', () => {
     expect(series.every(({ markLine }) => markLine.silent && !('tooltip' in markLine))).toBe(true);
   });
 
+  it('marks the day each source was published, once per day, clickable for its card', () => {
+    const sourced: Hypothesis = {
+      ...surplus(['2010-12-31']),
+      sources: [
+        { name: 'Видео', author: 'А', date: '2022-10-25', quote: 'Казано.' },
+        { name: 'Статия', author: 'Б', date: '2022-10-25' },
+        { name: 'Без дата' },
+      ],
+    };
+    const [chart] = attachHypotheses([line], [sourced]);
+    const series = buildHypothesisVerticalLines(hypothesesOf([chart])[0]);
+    const said = series.filter(({ id }) => id.includes(':sources:'));
+
+    expect(said.map(({ name, xAxisIndex }) => [name, xAxisIndex])).toEqual([
+      ['hypothesis-surplus', 0],
+      ['hypothesis-surplus', 1],
+    ]);
+    const [mark] = said[1].markLine.data as any[];
+    expect([mark.name, mark.xAxis]).toEqual([
+      `Изказване, ${shortDate('2022-10-25')}`,
+      Date.UTC(2022, 9, 25),
+    ]);
+    expect(mark.content).toMatchObject({
+      id: 'hypothesis-surplus|source|2022-10-25',
+      group: 'Изказване',
+      name: 'Видео',
+      description: sourced.statement,
+      from: Date.UTC(2022, 9, 25),
+      to: Date.UTC(2022, 9, 25),
+    });
+    expect(mark.content.sources.map(({ name }: any) => name)).toEqual(['Видео', 'Статия']);
+    /* Clicked in the line grid, only seen over the bars, as an event's day line is. */
+    expect(said.map(({ markLine }) => markLine.silent)).toEqual([true, false]);
+    expect(said[1].markLine.lineStyle).toEqual({ color: '#6b7280', type: 'dashed', width: 2 });
+    expect((said[1].markLine as any).tooltip.formatter({ data: mark })).toContain('Видео');
+  });
+
+  it('keeps its own days only seen', () => {
+    const [chart] = attachHypotheses([line], [marked]);
+    const series = buildHypothesisVerticalLines(hypothesesOf([chart])[0]);
+
+    expect(series.some(({ id }) => id.includes(':sources:'))).toBe(false);
+    expect(series.every(({ markLine }) => markLine.silent)).toBe(true);
+  });
+
   it('is part of the chart option', () => {
     const [chart] = attachHypotheses([line], [marked]);
     const row: GanttGroup = {
@@ -655,7 +703,7 @@ describe('a highlight under a hypothesis', () => {
       label: { show: false },
       lineStyle: { color: '#000000', type: 'dashed' },
     });
-    const tip = drawn.markLine.tooltip.formatter({ dataIndex: 0 });
+    const tip = drawn.markLine.tooltip.formatter({ data: drawn.markLine.data[0][0] });
     expect(tip).toContain('Разлика: +0,7%');
     expect(tip).toContain('Дефицитът намалява с 0,7%.');
     expect(buildReferenceLine(null, null).markLine.data).toEqual([]);
@@ -675,8 +723,122 @@ describe('a highlight under a hypothesis', () => {
     }) as any;
 
     expect(drawn.markLine.data).toHaveLength(2);
-    expect(drawn.markLine.tooltip.formatter({ dataIndex: 0 })).toContain('Първа.');
-    expect(drawn.markLine.tooltip.formatter({ dataIndex: 1 })).toContain('Втора.');
+    const tip = (index: number) =>
+      drawn.markLine.tooltip.formatter({ data: drawn.markLine.data[index][0] });
+    expect(tip(0)).toContain('Първа.');
+    expect(tip(1)).toContain('Втора.');
+  });
+
+  it('tells each dashed line by its own index, as ECharts drops one out of the zoom', () => {
+    const { highlight, chart } = highlightOf(charts, {
+      hypothesis: 'hypothesis-surplus',
+      index: 0,
+    })!;
+    const drawn = buildReferenceLine(chart, {
+      ...highlight,
+      referenceLines: [
+        { chartId: 'balance', text: 'Първа.' },
+        { chartId: 'balance', text: 'Втора.' },
+      ],
+    }) as any;
+
+    expect(drawn.markLine.data.map(([start]: any) => start.refIndex)).toEqual([0, 1]);
+    /* The first left out by the zoom: the second still tells its own. */
+    expect(drawn.markLine.tooltip.formatter({ dataIndex: 0, data: { refIndex: 1 } })).toContain(
+      'Втора.',
+    );
+  });
+
+  it('draws out the picked dashed line and leaves the others as they are', () => {
+    const { highlight, chart } = highlightOf(charts, {
+      hypothesis: 'hypothesis-surplus',
+      index: 0,
+    })!;
+    const lit = {
+      ...highlight,
+      referenceLines: [
+        { chartId: 'balance', text: 'Първа.' },
+        { chartId: 'balance', text: 'Втора.' },
+      ],
+    };
+    const drawn = buildReferenceLine(chart, lit, undefined, undefined, 1) as any;
+
+    const [band, first, second] = drawn.markLine.data.map(([start]: any) => start);
+    expect(drawn.markLine.data).toHaveLength(3);
+    /* The band first, under the lines, and over the picked one's ends. */
+    expect(band).toMatchObject({ refIndex: 1, lineStyle: PICKED_REFERENCE_BAND_STYLE });
+    expect(drawn.markLine.data[0].map(({ coord }: any) => coord)).toEqual(
+      drawn.markLine.data[2].map(({ coord }: any) => coord),
+    );
+    expect(first.lineStyle).toBeUndefined();
+    expect(second).toMatchObject({
+      refIndex: 1,
+      lineStyle: PICKED_REFERENCE_STYLE,
+      emphasis: { lineStyle: PICKED_REFERENCE_STYLE },
+    });
+    expect(buildReferenceLine(chart, lit).markLine.data).toHaveLength(2);
+  });
+
+  it('gives a picked dashed line its note: both ends, the change and the text', () => {
+    const found = highlightOf(charts, { hypothesis: 'hypothesis-surplus', index: 0 })!;
+    const lit = {
+      ...found,
+      highlight: {
+        ...found.highlight,
+        referenceLines: [{ chartId: 'balance', text: 'Дефицитът намалява с 0,7%.' }],
+      },
+    };
+    const note = referenceNoteOf(lit, { seriesId: `${HIGHLIGHT_SERIES_ID}:reference`, index: 0 });
+
+    expect(note).toEqual({
+      from: { date: '2009-12-31', value: -4.4 },
+      to: { date: '2010-12-31', value: -3.7 },
+      change: '+0,7%',
+      fromText: '-4,4%',
+      toText: '-3,7%',
+      text: 'Дефицитът намалява с 0,7%.',
+    });
+    expect(
+      referenceNoteOf(lit, { seriesId: `${HIGHLIGHT_SERIES_ID}:reference`, index: 1 }),
+    ).toBeNull();
+    expect(
+      referenceNoteOf(lit, { seriesId: `${HIGHLIGHT_SERIES_ID}:debt:reference`, index: 0 }),
+    ).toBeNull();
+    expect(
+      referenceNoteOf(null, { seriesId: `${HIGHLIGHT_SERIES_ID}:reference`, index: 0 }),
+    ).toBeNull();
+    expect(isReferenceSeries(`${HIGHLIGHT_SERIES_ID}:reference`)).toBe(true);
+    expect(isReferenceSeries(`${HIGHLIGHT_SERIES_ID}:debt:reference`)).toBe(true);
+    expect(isReferenceSeries(HIGHLIGHT_SERIES_ID)).toBe(false);
+    expect(isReferenceSeries('balance')).toBe(false);
+  });
+
+  it('opens a dashed line’s popover beside it, on the side with more room', () => {
+    const grid = { x: 300, width: 700 };
+    const chart = { width: 1100, height: 800 };
+    /* Near the right: left of its first end, level with it. */
+    expect(referencePlace([840, 400], [880, 600], grid, chart)).toEqual({
+      x: 828,
+      y: 400,
+      side: 'left',
+    });
+    /* Near the left: right of its last end. */
+    expect(referencePlace([320, 400], [360, 600], grid, chart)).toEqual({
+      x: 372,
+      y: 600,
+      side: 'right',
+    });
+    /* Held inside the chart, up and down and to the sides. */
+    expect(referencePlace([310, 10], [990, 790], grid, chart)).toEqual({
+      x: REFERENCE_POPOVER_WIDTH_PX,
+      y: REFERENCE_POPOVER_HEIGHT_PX / 2,
+      side: 'left',
+    });
+    expect(referencePlace([305, 10], [900, 790], { x: 300, width: 680 }, chart)).toEqual({
+      x: chart.width - REFERENCE_POPOVER_WIDTH_PX,
+      y: chart.height - REFERENCE_POPOVER_HEIGHT_PX / 2,
+      side: 'right',
+    });
   });
 
   it('draws out only the years under a stepped segment’s bound, each run opening unmarked', () => {

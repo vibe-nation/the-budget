@@ -97,6 +97,15 @@ describe('public/data/hypotheses.json', () => {
     }
   });
 
+  it('dates a source of every hypothesis, so the chart marks the day it was said', () => {
+    for (const { id, sources = [] } of data.hypotheses) {
+      expect(
+        sources.some(({ date }) => !!date),
+        id,
+      ).toBe(true);
+    }
+  });
+
   it('says either an exact value or a bound at each point, never both', () => {
     for (const { id, data: points } of data.hypotheses) {
       for (const { date, value, above, below } of points) {

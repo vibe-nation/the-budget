@@ -1,4 +1,5 @@
 import { readNames, storeNames } from './role-order';
+import { eventTooltip } from './timeline-events';
 import { humanDate, shortDate } from './timeline-format';
 import {
   DEFAULT_LINE_SHAPE,
@@ -12,6 +13,7 @@ import {
 } from './timeline-lines';
 import { DEFAULT_MONEY, MoneyView, formatNumber } from './timeline-money';
 import {
+  BarContent,
   ChartPoint,
   ChartSeries,
   Hypothesis,
@@ -301,8 +303,9 @@ function hypothesisTooltip(
 }
 
 /**
- * A hypothesis drawn beside its line: dotted and black, and switched on its own, from the
- * FactCheck table, by its own name. A point the line does not bear out is marked hollow and larger.
+ * A hypothesis drawn beside its line: thin, dashed and red, and switched on its own, from the
+ * FactCheck table, by its own name. A point the line does not bear out is marked as a larger hollow
+ * red circle.
  */
 export function buildHypothesisSeries(
   series: HypothesisSeries,
@@ -320,24 +323,18 @@ export function buildHypothesisSeries(
       content: { date: point.date, value },
       value: [point.date, value],
       ...(reading.holds === false
-        ? { symbol: 'emptyDiamond', symbolSize: 11, itemStyle: { borderWidth: 2 } }
+        ? {
+            symbol: 'emptyCircle',
+            symbolSize: 11,
+            itemStyle: { color: HIGHLIGHT_COLOR, borderColor: HIGHLIGHT_COLOR, borderWidth: 2 },
+          }
         : {}),
     };
   };
-  /* A whole-year run opens on the close of the year before its first point, as a step does on
-     the line itself, so the claim starts where its first year starts in either shape. The
-     opening is marked as its first year's point is, and shows that year in its tooltip. */
-  const opening = (at: number) => {
-    const point = series.data[at];
-    return {
-      ...item(point, at),
-      value: [`${year(point.date) - 1}${point.date.slice(4)}`, convert(point.value)],
-      opening: true,
-    };
-  };
+  /* Each run starts on its first reading, with nothing drawn before it: unlike the line itself,
+     the claim does not open on the close of the year before. */
   const data = runsOf(series, stepped).flatMap((run, index) => [
     ...(index ? [{ value: [series.data[run[0]].date, null] }] : []),
-    ...(series.meta?.wholeYear ? [opening(run[0])] : []),
     ...run.map((at) => item(series.data[at], at)),
   ]);
 
@@ -346,7 +343,7 @@ export function buildHypothesisSeries(
     name: series.id,
     label: { show: false },
     emphasis: { focus: 'series', label: { show: false } },
-    lineStyle: { color, type: 'dotted', width: 2.5 },
+    lineStyle: { color: HIGHLIGHT_COLOR, type: 'dashed', width: 1 },
     tooltip: {
       formatter: (params: any) => {
         const index = series.data.findIndex(({ date }) => date === params.data.content?.date);
@@ -426,19 +423,69 @@ const GANTT_GRID = 0;
 const LINE_GRID = 1;
 
 /**
- * The days a hypothesis marks, across both grids. They go by the hypothesis' own name, so its
- * FactCheck switch shows and hides them with its line.
+ * The days a hypothesis marks, its own and the days its sources were published, across both
+ * grids. They go by the hypothesis' own name, so its FactCheck switch shows and hides them with
+ * its line.
  */
 export function buildHypothesisVerticalLines(series: HypothesisSeries) {
   const lines = series.hypothesis.verticalLines ?? [];
-  if (!lines.length) return [];
-  return verticalLineSeries(`${series.id}:lines`, series.id, lines);
+  return [
+    ...(lines.length ? verticalLineSeries(`${series.id}:lines`, series.id, lines) : []),
+    ...sourceLineSeries(series),
+  ];
+}
+
+/** A source's day: grey and dashed, so it is not read as a budget's edge. */
+export const SOURCE_LINE_STYLE = { color: '#6b7280', type: 'dashed', width: 2 } as const;
+
+/** What the card group of a source's day reads. */
+export const SOURCE_GROUP = 'Изказване';
+
+/**
+ * The day each source was published, once however many sources share it. Clicked in the line
+ * grid, it opens a card with the sources of that day, as an event's day line does; over the bars
+ * it is only seen.
+ */
+function sourceLineSeries(series: HypothesisSeries) {
+  const sources = series.hypothesis.sources ?? [];
+  const days = [...new Set(sources.map(({ date }) => date))].filter(
+    (date): date is string => !!date,
+  );
+  if (!days.length) return [];
+  const data = days.map((date) => {
+    const said = sources.filter((source) => source.date === date);
+    const at = +new Date(date);
+    const content: BarContent = {
+      id: `${series.id}|source|${date}`,
+      group: SOURCE_GROUP,
+      name: said[0].name,
+      description: series.hypothesis.statement,
+      sources: said,
+      from: at,
+      to: at,
+    };
+    return { name: `${SOURCE_GROUP}, ${shortDate(date)}`, xAxis: at, content };
+  });
+  return verticalLineSeries(`${series.id}:sources`, series.id, data).map((drawn) => {
+    const overBars = drawn.xAxisIndex === GANTT_GRID;
+    return {
+      ...drawn,
+      markLine: {
+        ...drawn.markLine,
+        silent: overBars,
+        /* Grey and dashed, apart from the solid black days a hypothesis marks itself. */
+        lineStyle: SOURCE_LINE_STYLE,
+        emphasis: { lineStyle: { ...SOURCE_LINE_STYLE, width: 4 } },
+        ...(overBars ? {} : { tooltip: { formatter: eventTooltip } }),
+      },
+    };
+  });
 }
 
 function verticalLineSeries(
   idPrefix: string,
   name: string,
-  lines: readonly HypothesisVerticalLine[],
+  lines: readonly (HypothesisVerticalLine | { name: string; xAxis: number; content: BarContent })[],
 ) {
   return [GANTT_GRID, LINE_GRID].map((grid) => ({
     id: `${idPrefix}:${grid}`,
@@ -466,7 +513,9 @@ function verticalLineSeries(
         padding: [1, 3],
       },
       /* Epochs, as the bars' UTC days, rather than date strings ECharts reads as local midnight. */
-      data: lines.map(({ date, label }) => ({ name: label, xAxis: +new Date(date) })),
+      data: lines.map((line) =>
+        'xAxis' in line ? line : { name: line.label, xAxis: +new Date(line.date) },
+      ),
     },
   }));
 }
@@ -570,26 +619,30 @@ const alsoChartIds = (charts: readonly ChartSeries[]): string[] => [
 /**
  * The stretches a highlight draws out: on its hypothesis' line and on each of its other lines.
  * One series for every line any highlight may draw on, empty unless lit, so the set of ids stays
- * the same from click to click and a click can fill or empty them without a rebuild.
+ * the same from click to click and a click can fill or empty them without a rebuild. The reference
+ * line `picked` names is drawn out.
  */
 export function buildHighlightSegments(
   charts: readonly ChartSeries[],
   lit: LitHighlight | null,
   money: MoneyView = DEFAULT_MONEY,
   shape: LineShape = DEFAULT_LINE_SHAPE,
+  picked: ReferencePick | null = null,
 ) {
   const highlight = lit?.highlight ?? null;
   const own = lit?.chart ?? null;
+  const pickedIn = (id: string) => (picked?.seriesId === id ? picked.index : null);
   return [
     buildHighlightSegment(own, highlight, money, shape),
     ...buildExtraSegments(own, highlight, money, shape, HIGHLIGHT_SERIES_ID),
-    buildReferenceLine(own, highlight, money),
+    buildReferenceLine(own, highlight, money, OWN_REFERENCE_ID, pickedIn(OWN_REFERENCE_ID)),
     ...alsoChartIds(charts).flatMap((id) => {
       const chart = lit?.also.find((other) => other.id === id) ?? null;
+      const referenceId = alsoReferenceId(id);
       return [
         buildHighlightSegment(chart, highlight, money, shape, `${HIGHLIGHT_SERIES_ID}:${id}`),
         ...buildExtraSegments(chart, highlight, money, shape, `${HIGHLIGHT_SERIES_ID}:${id}`),
-        buildReferenceLine(chart, highlight, money, `${HIGHLIGHT_SERIES_ID}:${id}:reference`),
+        buildReferenceLine(chart, highlight, money, referenceId, pickedIn(referenceId)),
       ];
     }),
   ];
@@ -803,32 +856,135 @@ export function partsBelow(
   return out;
 }
 
+/** What a reference line tells: its two ends in the line's displayed unit, and the note's text. */
+export interface ReferenceNote {
+  readonly from: ChartPoint;
+  readonly to: ChartPoint;
+  /** The change from `from` to `to`, sign and unit included. */
+  readonly change: string;
+  /** The two readings as the chart prints them. */
+  readonly fromText: string;
+  readonly toText: string;
+  readonly text?: string;
+}
+
+/** A reference line picked on the chart: by its series and its place among that series' notes. */
+export interface ReferencePick {
+  readonly seriesId: string;
+  readonly index: number;
+}
+
+/** The reference lines a highlight draws on `chart`, in order, each over two distinct readings. */
+export function referenceNotes(
+  chart: ChartSeries | null,
+  highlight: HypothesisHighlight | null,
+  money: MoneyView = DEFAULT_MONEY,
+): ReferenceNote[] {
+  if (!chart || !highlight) return [];
+  const segment = highlight.segment;
+  const convert = displayValue(chart, money);
+  const percent = chart.unit === 'percent';
+  const reading = (value: number) => `${oneDecimal.format(value)}${percent ? '%' : ''}`;
+  return (highlight.referenceLines ?? [])
+    .filter(({ chartId }) => chartId === chart.id)
+    .flatMap(({ from = segment?.from, to = segment?.to, text }) => {
+      /* Each over its own days, or the segment's when it names none. */
+      if (!from || !to) return [];
+      const points = chart.data.filter(({ date }) => date >= from && date <= to);
+      const first = points[0];
+      const last = points.at(-1);
+      if (!first || !last || first === last) return [];
+      const start = { date: first.date, value: convert(first.value) };
+      const end = { date: last.date, value: convert(last.value) };
+      return [
+        {
+          from: start,
+          to: end,
+          /* In the line's own unit, as its readings are printed. */
+          change: `${signedChange.format(end.value - start.value)}${percent ? '%' : ''}`,
+          fromText: reading(start.value),
+          toText: reading(end.value),
+          text,
+        },
+      ];
+    });
+}
+
+/** The series id of the reference lines a highlight draws on its own line. */
+const OWN_REFERENCE_ID = `${HIGHLIGHT_SERIES_ID}:reference`;
+const alsoReferenceId = (chartId: string) => `${HIGHLIGHT_SERIES_ID}:${chartId}:reference`;
+
+/** Whether a series is one of a highlight's reference lines. */
+export const isReferenceSeries = (seriesId: unknown): seriesId is string =>
+  typeof seriesId === 'string' &&
+  seriesId.startsWith(`${HIGHLIGHT_SERIES_ID}:`) &&
+  seriesId.endsWith(':reference');
+
+/** The note of the reference line `pick` names, while its highlight is lit. */
+export function referenceNoteOf(
+  lit: LitHighlight | null,
+  pick: ReferencePick | null,
+  money: MoneyView = DEFAULT_MONEY,
+): ReferenceNote | null {
+  if (!lit || !pick) return null;
+  const chart =
+    pick.seriesId === OWN_REFERENCE_ID
+      ? lit.chart
+      : (lit.also.find(({ id }) => alsoReferenceId(id) === pick.seriesId) ?? null);
+  return referenceNotes(chart, lit.highlight, money)[pick.index] ?? null;
+}
+
+/** Where a reference line's popover stands, in the chart's pixels: beside one end of the line. */
+export interface ReferencePlace {
+  /** The point the popover's arrow touches, a gap off the line's end. */
+  readonly x: number;
+  readonly y: number;
+  /** Which side of the line the popover opens on. */
+  readonly side: 'left' | 'right';
+}
+
+/** The popover's widest and its usual height, for keeping it inside the chart. */
+export const REFERENCE_POPOVER_WIDTH_PX = 320;
+export const REFERENCE_POPOVER_HEIGHT_PX = 130;
+const REFERENCE_POPOVER_GAP_PX = 12;
+
+/**
+ * Beside the dashed line, never over it: left of its first end, or right of its last when the
+ * line grid has more room there. Held inside the chart, which may then overlap the line.
+ */
+export function referencePlace(
+  [x1, y1]: readonly [number, number],
+  [x2, y2]: readonly [number, number],
+  grid: { readonly x: number; readonly width: number },
+  chart: { readonly width: number; readonly height: number },
+): ReferencePlace {
+  const side = x1 - grid.x >= grid.x + grid.width - x2 ? 'left' : 'right';
+  const width = REFERENCE_POPOVER_WIDTH_PX;
+  const half = REFERENCE_POPOVER_HEIGHT_PX / 2;
+  const x =
+    side === 'left'
+      ? Math.max(x1 - REFERENCE_POPOVER_GAP_PX, width)
+      : Math.min(x2 + REFERENCE_POPOVER_GAP_PX, chart.width - width);
+  const y = Math.min(Math.max(side === 'left' ? y1 : y2, half), chart.height - half);
+  return { x, y, side };
+}
+
 /**
  * The reference line a highlight draws on a line, in a series of its own: the stretch is silent,
- * and a silent series silences its marks too. Always in the option, empty unless lit.
+ * and a silent series silences its marks too. Always in the option, empty unless lit. The one at
+ * `picked` is drawn out, as its popover is open.
  */
 export function buildReferenceLine(
   chart: ChartSeries | null,
   highlight: HypothesisHighlight | null,
   money: MoneyView = DEFAULT_MONEY,
-  id = `${HIGHLIGHT_SERIES_ID}:reference`,
+  id = OWN_REFERENCE_ID,
+  picked: number | null = null,
 ) {
-  const segment = highlight?.segment;
-  const references = chart
-    ? (highlight?.referenceLines ?? []).filter(({ chartId }) => chartId === chart.id)
-    : [];
   const yAxisIndex = chart
     ? (buildLineSeries(chart, money, false, HIGHLIGHT_COLOR, null) as { yAxisIndex: number })
         .yAxisIndex
     : PERCENT_AXIS;
-  /* Each over its own days, or the segment's when it names none. */
-  const spans = chart
-    ? references.flatMap(({ from = segment?.from, to = segment?.to, text }) =>
-        from && to
-          ? [{ points: chart.data.filter(({ date }) => date >= from && date <= to), text }]
-          : [],
-      )
-    : [];
   return {
     id,
     /* By its line's legend name: switched off in the legend, the line takes it along. */
@@ -837,7 +993,7 @@ export function buildReferenceLine(
     xAxisIndex: 1,
     yAxisIndex,
     data: [],
-    markLine: chart ? referenceLine(chart, spans, displayValue(chart, money)) : { data: [] },
+    markLine: referenceLine(referenceNotes(chart, highlight, money), picked),
   };
 }
 
@@ -852,37 +1008,38 @@ const signedChange = new Intl.NumberFormat('bg-BG', {
   maximumFractionDigits: 1,
 });
 
+/** A picked reference line: thicker, over a wide yellow band drawn under it. */
+export const PICKED_REFERENCE_STYLE = { color: '#000000', type: 'dashed', width: 4 } as const;
+export const PICKED_REFERENCE_BAND_STYLE = {
+  color: 'rgba(250, 204, 21, 0.6)',
+  type: 'solid',
+  width: 12,
+  cap: 'round',
+} as const;
+
 /**
- * Black dashed lines, each straight from a span's first reading to its last. Hovered, one tells
- * the change between them in the line's displayed unit, and what the note says of it.
+ * Black dashed lines, each straight from a note's first reading to its last. Hovered, one tells
+ * the change between them, and what the note says of it. Each item carries its `refIndex`:
+ * ECharts drops a mark whose end lies outside the zoom, which shifts its own `dataIndex`.
  */
-function referenceLine(
-  chart: ChartSeries,
-  spans: readonly { readonly points: readonly ChartPoint[]; readonly text?: string }[],
-  convert: (value: number) => number,
-) {
-  const percent = chart.unit === 'percent';
-  const reading = (value: number) => `${oneDecimal.format(value)}${percent ? '%' : ''}`;
-  const tips: string[] = [];
-  const data = spans.flatMap(({ points, text }) => {
-    const first = points[0];
-    const last = points.at(-1);
-    if (!first || !last || first === last) return [];
-    const from = convert(first.value);
-    const to = convert(last.value);
-    /* In the line's own unit, as its readings are printed. */
-    const change = `${signedChange.format(to - from)}${percent ? '%' : ''}`;
-    tips.push(
-      `<div style="padding:8px 12px"><b>Разлика: ${change}</b><br>` +
-        `${shortDate(first.date)}: ${reading(from)} → ${shortDate(last.date)}: ${reading(to)}` +
-        (text
-          ? `<div style="margin-top:6px;max-width:320px;white-space:normal">${escapeHtml(text)}</div>`
-          : '') +
-        `</div>`,
-    );
-    return [[{ coord: [first.date, from] }, { coord: [last.date, to] }]];
-  });
-  if (!data.length) return { data: [] };
+function referenceLine(notes: readonly ReferenceNote[], picked: number | null) {
+  const mark = ({ from, to }: ReferenceNote, refIndex: number, lineStyle: object | null) => [
+    {
+      coord: [from.date, from.value],
+      refIndex,
+      ...(lineStyle ? { lineStyle, emphasis: { lineStyle } } : {}),
+    },
+    { coord: [to.date, to.value] },
+  ];
+  if (!notes.length) return { data: [] };
+  const tip = ({ from, to, change, fromText, toText, text }: ReferenceNote) =>
+    `<div style="padding:8px 12px"><b>Разлика: ${change}</b><br>` +
+    `${shortDate(from.date)}: ${fromText} → ${shortDate(to.date)}: ${toText}` +
+    (text
+      ? `<div style="margin-top:6px;max-width:320px;white-space:normal">${escapeHtml(text)}</div>`
+      : '') +
+    `<div style="margin-top:6px;font-size:12px;color:#6b7280">Кликнете, за да остане отворено.</div>` +
+    `</div>`;
   return {
     silent: false,
     /* Over every line, the red stretch too. */
@@ -892,8 +1049,22 @@ function referenceLine(
     lineStyle: { color: '#000000', type: 'dashed', width: 2 },
     emphasis: { lineStyle: { width: 3 } },
     label: { show: false },
-    /* On the mark itself: the series' tooltip does not reach it. One tip per line. */
-    tooltip: { formatter: ({ dataIndex }: { dataIndex: number }) => tips[dataIndex] ?? '' },
-    data,
+    /* On the mark itself: the series' tooltip does not reach it. */
+    tooltip: {
+      formatter: ({ data }: { data?: { refIndex?: number } }) => {
+        const note = notes[data?.refIndex ?? -1];
+        return note ? tip(note) : '';
+      },
+    },
+    data: [
+      /* First, so drawn under every dashed line; the same `refIndex`, so a click on it is one on
+         its line. */
+      ...(picked !== null && notes[picked]
+        ? [mark(notes[picked], picked, PICKED_REFERENCE_BAND_STYLE)]
+        : []),
+      ...notes.map((note, refIndex) =>
+        mark(note, refIndex, refIndex === picked ? PICKED_REFERENCE_STYLE : null),
+      ),
+    ],
   };
 }

@@ -209,6 +209,27 @@ export interface TodayData {
   readonly entries: readonly TodayEntry[];
 }
 
+/** A figure as a ministry's statistical file prints it, such as the Ministry of Finance's monthly
+ *  fiscal reserve: no gazette stands behind it, so the file itself and a copy of it are the source. */
+export interface ReportCitation {
+  /** The file's title on the ministry's page. */
+  readonly title: string;
+  readonly publisher: string;
+  /** The day the figure stands for. */
+  readonly date: string;
+  /** The figure as the file prints it. */
+  readonly amount: number;
+  readonly amountUnit: string;
+  /** The row's label as printed. */
+  readonly row: string;
+  /** What the figure covers, where the source has changed that over the years. */
+  readonly scope?: string;
+  readonly fileUrl: string;
+  /** The copy kept in `public/`, relative to the site, for when the ministry's link moves. */
+  readonly copy: string;
+  readonly filePage: number;
+}
+
 /** One reading of a statistical series. */
 export interface ChartPoint {
   readonly date: string;
@@ -217,6 +238,11 @@ export interface ChartPoint {
   readonly change_percent?: number;
   /** The reading's own citations, for a series whose figures don't share one table. */
   readonly sources?: readonly LawCitation[];
+  /** The ministry file the reading comes from, for a series published one file a period. */
+  readonly report?: ReportCitation;
+  /** The source changed what it measures from this reading on, so the line does not join it to the
+   *  one before: the step between the two would read as a movement that never happened. */
+  readonly breakBefore?: boolean;
   /** The details behind this value: how an amendment changed it, or what is known about a jump. Kept in the data, not displayed. */
   readonly comment?: string;
   /** Where this value comes from, when that isn't the series' own dataset. */

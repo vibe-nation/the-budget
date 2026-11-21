@@ -163,7 +163,7 @@ describe('a line for a whole year', () => {
     const chart = wholeYear(1, 2);
     const drawn = buildLineSeries(chart)
       .data.slice(1)
-      .map(({ content }) => content.date);
+      .map((item) => ('content' in item ? item.content.date : null));
 
     expect(drawn).toEqual(chart.data.map(({ date }) => date));
   });
@@ -185,6 +185,42 @@ describe('a line for a whole year', () => {
     const chart = { ...wholeYear(1, 2, 3), meta: undefined };
 
     expect(pointAtTime(chart, +new Date('2021-03-01'))?.value).toBe(1);
+  });
+
+  describe('when the source changes what it measures', () => {
+    const changed: ChartSeries = {
+      ...series('a', 'EUR'),
+      data: [
+        { date: '2013-11-30', value: 1 },
+        { date: '2013-12-31', value: 2 },
+        { date: '2014-01-31', value: 5, breakBefore: true },
+        { date: '2014-02-28', value: 6 },
+      ],
+    };
+
+    it('leaves the line open between the two measures', () => {
+      expect(buildLineSeries(changed).data.map(({ value }) => value)).toEqual([
+        ['2013-11-30', 1e-9],
+        ['2013-12-31', 2e-9],
+        ['2014-01-31', null],
+        ['2014-01-31', 5e-9],
+        ['2014-02-28', 6e-9],
+      ]);
+    });
+
+    it('offers the gap to neither the pointer nor a click', () => {
+      const dates = buildLineSeries(changed).data.map((item) =>
+        'content' in item ? item.content.date : null,
+      );
+
+      expect(dates).toEqual(['2013-11-30', '2013-12-31', null, '2014-01-31', '2014-02-28']);
+    });
+
+    it('opens no gap before the first point', () => {
+      const first = { ...changed, data: changed.data.slice(2) };
+
+      expect(buildLineSeries(first).data).toHaveLength(2);
+    });
   });
 
   describe('when the reader asks for plain lines', () => {
@@ -320,6 +356,70 @@ describe('chartCard', () => {
     dataset_id: 'GOV_10DD_EDPT1',
     url: ['https://ec.europa.eu/eurostat/a', 'https://ec.europa.eu/eurostat/b'],
   };
+
+  describe('of a point from a ministry file', () => {
+    const all = charts as unknown as ChartSeries[];
+    const reserve = all.find(({ id }) => id === 'fiscal-reserve-accounts-eur')!;
+    const month = (date: string) => reserve.data.find((point) => point.date === date)!;
+
+    it('quotes the row and amount as the file prints them, with the file as the locator', () => {
+      const [cited, ...rest] = chartCard(reserve, month('2014-12-31')).sources!;
+
+      expect(rest).toEqual([]);
+      expect(cited.name).toBe('Фискален резерв по месеци към 31.12.2014 г.');
+      expect(cited.media).toBe('Министерство на финансите');
+      expect(cited.date).toBe('2014-12-31');
+      expect(cited.quote).toBe(
+        'І. Средства на фискалния резерв (ФР) по депозити**: 8117,0 млн. лв. [Фискален резерв по месеци към 31.12.2014 г.]',
+      );
+    });
+
+    it('links the ministry’s file first, on its page for a PDF, and the copy on the site second', () => {
+      expect(chartCard(reserve, month('2014-12-31')).sources![0].link).toEqual([
+        'https://www.minfin.bg/upload/15745/FRA-12-2014-BG.pdf#page=1',
+        'data/minfin/fiscal-reserve/2014-12.pdf',
+      ]);
+      expect(chartCard(reserve, month('2025-12-31')).sources![0].link).toEqual([
+        'https://www.minfin.bg/upload/63259/FRA-12-2025-BG.xlsx',
+        'data/minfin/fiscal-reserve/2025-12.xlsx',
+      ]);
+    });
+
+    it('says which scope the figure has', () => {
+      expect(chartCard(reserve, month('2014-01-31')).sources![0].comment).toContain(
+        'Закона за публичните финанси',
+      );
+    });
+
+    it('never strays from the amount the file prints', () => {
+      const reports = all.filter(({ data }) => data.some((point) => point.report));
+      const inUnits: Readonly<Record<string, number>> = {
+        'млн. лв.': 1_000_000 / 1.95583,
+        'млн. евро': 1_000_000,
+      };
+
+      expect(reports.map(({ id }) => id)).toEqual(['fiscal-reserve-accounts-eur']);
+      for (const { id, data } of reports) {
+        for (const { date, value, report } of data) {
+          const { amount, amountUnit } = report!;
+          expect(Math.abs(value - amount * inUnits[amountUnit]), `${id} ${date}`).toBeLessThan(
+            0.01,
+          );
+        }
+      }
+    });
+
+    it('starts the accounts line with the scope that has accounts, unbroken', () => {
+      const { data } = all.find(({ id }) => id === 'fiscal-reserve-accounts-eur')!;
+
+      expect(data[0].date).toBe('2014-01-31');
+      expect(data.some(({ breakBefore }) => breakBefore)).toBe(false);
+      expect(data.find(({ date }) => date === '2024-03-31')!.report).toMatchObject({
+        amount: 9977.922,
+        amountUnit: 'млн. лв.',
+      });
+    });
+  });
 
   describe('of a point that names its own source', () => {
     const budget = (charts as unknown as ChartSeries[]).find(({ id }) => id === 'mvr-budget-eur')!;
@@ -677,7 +777,7 @@ describe('buildLineSeries', () => {
     const [eur] = buildLineSeries(series('b', 'EUR', 1_000_000_000)).data;
 
     expect(lev.value[1]).toBeCloseTo(1);
-    expect(lev.content.change).toBeCloseTo(0.5);
+    expect('content' in lev && lev.content.change).toBeCloseTo(0.5);
     expect(eur.value[1]).toBe(1);
   });
 

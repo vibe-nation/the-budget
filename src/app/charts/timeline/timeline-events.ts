@@ -51,13 +51,14 @@ function eventContent(event: TimelineEvent, item: EventItem): BarContent {
   };
 }
 
-function eventTooltip(params: { data: { content: BarContent } }): string {
-  const { name, description, from, to } = params.data.content;
+/** An event's tooltip; it names the card's group, so a hypothesis' source day uses it too. */
+export function eventTooltip(params: { data: { content: BarContent } }): string {
+  const { group, name, description, from, to } = params.data.content;
   const dates = from === to ? humanDate(from) : `${humanDate(from)} — ${humanRangeEnd(to)}`;
   const desc = description ? `<div style="color:#4b5563;font-size:13px;margin-top:10px;line-height:1.5;">${description}</div>` : '';
 
   return `<div style="font-family:'Sofia Sans',sans-serif;max-width:420px;min-width:220px;border-left:4px solid #6b7280;padding:14px 16px;white-space:normal;word-wrap:break-word;">
-    <div style="margin-bottom:8px;font-size:13px;font-weight:700;color:#4b5563;">${EVENT_GROUP}</div>
+    <div style="margin-bottom:8px;font-size:13px;font-weight:700;color:#4b5563;">${group}</div>
     <div style="font-size:16px;font-weight:700;color:#0f1115;line-height:1.25;margin-bottom:10px;">${name}</div>
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
       <div style="font-size:13px;font-weight:600;color:#1f2937;">${dates}</div>

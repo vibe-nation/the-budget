@@ -2,7 +2,11 @@
 <ng-template #toolbar>
   <div class="chart-toolbar">
     @if (charts().length) {
-      <app-legend-search [charts]="charts()" [picked]="legendPicks()" (pickedChange)="pickLegend($event)" />
+      <app-legend-search
+        [charts]="charts()"
+        [picked]="legendPicks()"
+        (pickedChange)="pickLegend($event)"
+      />
     }
     <div class="toolbar-end">
       @if (eventToggles().length) {
@@ -14,7 +18,8 @@
           class="segmented-option"
           [class.is-active]="labels()"
           [attr.aria-pressed]="labels()"
-          (click)="toggleLabels()">
+          (click)="toggleLabels()"
+        >
           Покажи числата
         </button>
       </div>
@@ -25,7 +30,8 @@
             class="segmented-option"
             [class.is-active]="money().magnitude === option.value"
             [attr.aria-pressed]="money().magnitude === option.value"
-            (click)="setMagnitude(option.value)">
+            (click)="setMagnitude(option.value)"
+          >
             {{ option.label }}
           </button>
         }
@@ -37,7 +43,8 @@
             class="segmented-option"
             [class.is-active]="money().currency === option.value"
             [attr.aria-pressed]="money().currency === option.value"
-            (click)="setCurrency(option.value)">
+            (click)="setCurrency(option.value)"
+          >
             {{ option.label }}
           </button>
         }
@@ -67,7 +74,38 @@
         [initOpts]="initOpts"
         (chartInit)="onChartInit($event)"
         (chartClick)="onChartClick($event)"
-        (chartDataZoom)="onDataZoom($event)"></div>
+        (chartDataZoom)="onDataZoom($event)"
+      ></div>
+      <!-- A dashed reference line clicked: what it tells, pinned to it until closed. -->
+      @if (referenceNote(); as note) {
+        @if (referenceAt(); as at) {
+          <div
+            class="reference-popover"
+            [class.reference-popover--right]="at.side === 'right'"
+            role="dialog"
+            aria-label="Разлика по пунктирната линия"
+            [style.left.px]="at.x"
+            [style.top.px]="at.y"
+          >
+            <button
+              type="button"
+              class="reference-popover-close"
+              aria-label="Затвори"
+              (click)="closeReference()"
+            >
+              ✕
+            </button>
+            <p class="reference-popover-change">Разлика: {{ note.change }}</p>
+            <p class="reference-popover-span">
+              {{ shortDate(note.from.date) }}: {{ note.fromText }} → {{ shortDate(note.to.date) }}:
+              {{ note.toText }}
+            </p>
+            @if (note.text) {
+              <p class="reference-popover-text">{{ note.text }}</p>
+            }
+          </div>
+        }
+      }
       <!-- Beside the line grid on a wide chart, in the column the chart keeps
            free; under it on a narrow one, where the chart keeps no column. -->
       @if (charts().length) {
@@ -80,7 +118,8 @@
           (toggled)="toggleSeries($event)"
           (hovered)="hoverSeries($event)"
           (shownAll)="showAllSeries()"
-          (hiddenAll)="hideAllSeries()" />
+          (hiddenAll)="hideAllSeries()"
+        />
       }
     </div>
   } @else {
@@ -91,14 +130,26 @@
 <!-- The ✕ floats over the card's corner, pinned so it survives scrolling. -->
 <div class="detail-panel" [class.open]="cardOpen()" [inert]="!cardOpen()">
   @if (cardOpen() && card(); as content) {
-    <button type="button" class="side-panel-close side-panel-close--floating" aria-label="Затвори" (click)="closeCard()">✕</button>
+    <button
+      type="button"
+      class="side-panel-close side-panel-close--floating"
+      aria-label="Затвори"
+      (click)="closeCard()"
+    >
+      ✕
+    </button>
     <div class="detail-panel-body">
       <!-- The row leads only when the card has no head of its own: a term stripe,
            which names no one. A person's bar prints name and role in the card. -->
       @if (!content.name) {
         <span class="detail-panel-eyebrow">{{ content.group }}</span>
       }
-      <app-detail-card [content]="content" [relatedTenures]="related()" (selectTenure)="selectBar($event)" (locate)="reveal(true)" />
+      <app-detail-card
+        [content]="content"
+        [relatedTenures]="related()"
+        (selectTenure)="selectBar($event)"
+        (locate)="reveal(true)"
+      />
     </div>
   }
 </div>
@@ -114,4 +165,5 @@
   (clearedAll)="clearAll()"
   (orderReset)="resetOrder()"
   (moved)="moveRow($event)"
-  (closed)="closePanel()" />
+  (closed)="closePanel()"
+/>

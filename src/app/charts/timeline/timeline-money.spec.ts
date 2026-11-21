@@ -69,7 +69,7 @@ describe('buildLineSeries', () => {
     const [point] = buildLineSeries(series('EUR', 2_000_000), lev).data;
 
     expect(point.value[1]).toBeCloseTo(3.91166);
-    expect(point.content.change).toBeCloseTo(1.95583);
+    expect('content' in point && point.content.change).toBeCloseTo(1.95583);
     expect(buildLineSeries(series('percent', -2.9), lev).data[0].value[1]).toBe(-2.9);
   });
 });

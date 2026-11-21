@@ -78,7 +78,7 @@
    page scrolls instead. */
 .stage-canvas {
   width: 100%;
-  height: 80dvh;
+  height: 70dvh;
   min-height: 640px;
 }
 
@@ -92,4 +92,89 @@
 
 .stage-status--error {
   color: #dc2626; /* red-600 */
+}
+
+/* Over the chart, beside the dashed line it tells of: left of its first end, its arrow on the
+   right edge, or right of its last end. Stays until its ✕, Escape, or a second click on the line. */
+.reference-popover {
+  position: absolute;
+  z-index: 5;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 320px;
+  padding: 10px 34px 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 6px 24px rgba(15, 17, 21, 0.16);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  transform: translate(-100%, -50%);
+}
+
+.reference-popover--right {
+  transform: translate(0, -50%);
+}
+
+.reference-popover::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.reference-popover--right::after {
+  left: 0;
+  transform: translate(-50%, -50%) rotate(225deg);
+}
+
+.reference-popover p {
+  margin: 0;
+}
+
+.reference-popover-change {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.reference-popover-span {
+  color: var(--ink-3);
+}
+
+.reference-popover .reference-popover-text {
+  margin-top: 6px;
+  white-space: normal;
+}
+
+.reference-popover-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-4);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.reference-popover-close:hover {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.reference-popover-close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
 }

@@ -1,8 +1,26 @@
 import { readFlag, storeFlag } from './role-order';
 import { humanDate, shortDate } from './timeline-format';
-import { DEFAULT_MONEY, MoneyView, convertMoney, formatNumber, isMoney, moneySuffix } from './timeline-money';
+import {
+  DEFAULT_MONEY,
+  MoneyView,
+  convertMoney,
+  formatNumber,
+  isMoney,
+  moneySuffix,
+} from './timeline-money';
 import { eurostatGuide } from './timeline-eurostat';
-import { CardContent, CardReading, ChartExtras, ChartPoint, ChartSeries, HorizontalLine, LawCitation, Source, TimelineEvent } from './timeline.model';
+import {
+  CardContent,
+  CardReading,
+  ChartExtras,
+  ChartPoint,
+  ChartSeries,
+  HorizontalLine,
+  LawCitation,
+  ReportCitation,
+  Source,
+  TimelineEvent,
+} from './timeline.model';
 
 /** The value axes of the line grid, in `yAxis` order after the gantt's own. */
 export const PERCENT_AXIS = 1;
@@ -62,6 +80,9 @@ export const LINE_COLORS = [
   '#6d4c41',
   '#26a69a',
   '#c51162',
+  '#b5651d',
+  '#5d8aa8',
+  '#7b8f2a',
 ];
 
 /** The colour of the series at `index` of the chart list, on the chart and in the legend alike. */
@@ -76,7 +97,14 @@ export function attachPlans(charts: readonly ChartSeries[]): ChartSeries[] {
   const plans = new Map(charts.filter(isPlan).map((plan) => [plan.meta!.planOf!, plan]));
   const drawnLike = (plan: ChartSeries, { meta }: ChartSeries): ChartSeries => {
     const { axis, wholeYear, ...own } = plan.meta ?? {};
-    return { ...plan, meta: { ...own, ...(meta?.axis ? { axis: meta.axis } : {}), ...(meta?.wholeYear ? { wholeYear: true } : {}) } };
+    return {
+      ...plan,
+      meta: {
+        ...own,
+        ...(meta?.axis ? { axis: meta.axis } : {}),
+        ...(meta?.wholeYear ? { wholeYear: true } : {}),
+      },
+    };
   };
   return charts
     .filter((chart) => !isPlan(chart))
@@ -88,12 +116,20 @@ export function attachPlans(charts: readonly ChartSeries[]): ChartSeries[] {
 
 /** The series with their plans and hypotheses: everything the line grid draws. */
 export const withCompanions = (charts: readonly ChartSeries[]): ChartSeries[] =>
-  charts.flatMap((chart) => [chart, ...(chart.plan ? [chart.plan] : []), ...(chart.hypotheses ?? [])]);
+  charts.flatMap((chart) => [
+    chart,
+    ...(chart.plan ? [chart.plan] : []),
+    ...(chart.hypotheses ?? []),
+  ]);
 
 /** The series a line on the chart draws. A plan's line carries its series' name, which the legend
  *  switches by, so its own id tells the two apart. A hypothesis' line gives the series it is
  *  set against, whose reading is what a click on it asks about. */
-export function chartOfLine(charts: readonly ChartSeries[], seriesName: unknown, seriesId: unknown): ChartSeries | undefined {
+export function chartOfLine(
+  charts: readonly ChartSeries[],
+  seriesName: unknown,
+  seriesId: unknown,
+): ChartSeries | undefined {
   const chart = charts.find(({ id }) => id === seriesName);
   if (!chart) return charts.find(({ hypotheses }) => hypotheses?.some(({ id }) => id === seriesId));
   return chart.plan && chart.plan.id === seriesId ? chart.plan : chart;
@@ -114,24 +150,36 @@ export const STARTING_LINES = 4;
  *  Only the first `STARTING_LINES` open on, and of those not a part of a total. */
 export const startingLegend = (charts: readonly ChartSeries[]): LegendSelection =>
   Object.fromEntries(
-    charts.filter(({ meta }, index) => index >= STARTING_LINES || meta?.startsOff).map(({ id }) => [id, false]),
+    charts
+      .filter(({ meta }, index) => index >= STARTING_LINES || meta?.startsOff)
+      .map(({ id }) => [id, false]),
   );
 
 /** The legend with one series switched the other way. */
-export const toggledLegend = (selection: LegendSelection, id: string): LegendSelection => ({ ...selection, [id]: selection[id] === false });
+export const toggledLegend = (selection: LegendSelection, id: string): LegendSelection => ({
+  ...selection,
+  [id]: selection[id] === false,
+});
 
 /** The legend with every series on, or every series off. */
 export const legendForAll = (charts: readonly ChartSeries[], shown: boolean): LegendSelection =>
   Object.fromEntries(charts.map(({ id }) => [id, shown]));
 
 /** The legend with these series on or off and the others as they were. */
-export const legendWith = (selection: LegendSelection, charts: readonly ChartSeries[], shown: boolean): LegendSelection => ({
+export const legendWith = (
+  selection: LegendSelection,
+  charts: readonly ChartSeries[],
+  shown: boolean,
+): LegendSelection => ({
   ...selection,
   ...legendForAll(charts, shown),
 });
 
 /** The legend with only these series on, every other of `all` off. */
-export const legendOnly = (all: readonly ChartSeries[], charts: readonly ChartSeries[]): LegendSelection => ({
+export const legendOnly = (
+  all: readonly ChartSeries[],
+  charts: readonly ChartSeries[],
+): LegendSelection => ({
   ...legendForAll(all, false),
   ...legendForAll(charts, true),
 });
@@ -141,8 +189,14 @@ export const legendOnly = (all: readonly ChartSeries[], charts: readonly ChartSe
  *  one and would keep a series off that the picks no longer leave out. The
  *  reader's own switches stay apart, so they are all back once the picks are
  *  cleared. */
-export const drawnLegend = (selection: LegendSelection, charts: readonly ChartSeries[], picked: ReadonlySet<string>): LegendSelection =>
-  Object.fromEntries(charts.map(({ id }) => [id, selection[id] !== false && (!picked.size || picked.has(id))]));
+export const drawnLegend = (
+  selection: LegendSelection,
+  charts: readonly ChartSeries[],
+  picked: ReadonlySet<string>,
+): LegendSelection =>
+  Object.fromEntries(
+    charts.map(({ id }) => [id, selection[id] !== false && (!picked.size || picked.has(id))]),
+  );
 
 const LABELS_STORAGE_KEY = 'the-budget.lineLabels';
 export const readStoredLabels = (): boolean => readFlag(LABELS_STORAGE_KEY);
@@ -193,11 +247,17 @@ const CHANGE_COLORS = {
 } as const;
 
 /* A percentage's change is in points, which the relative percent beside it is not. */
-const changeSuffix = (chart: ChartSeries, suffix: string) => (chart.unit === 'percent' ? ' пр.п.' : suffix);
+const changeSuffix = (chart: ChartSeries, suffix: string) =>
+  chart.unit === 'percent' ? ' пр.п.' : suffix;
 
 const TOOLTIP_FONT = "font-family:'Sofia Sans',sans-serif;";
 
-function pointTooltip(chart: ChartSeries, suffix: string, marker: string, content: ChartPoint): string {
+function pointTooltip(
+  chart: ChartSeries,
+  suffix: string,
+  marker: string,
+  content: ChartPoint,
+): string {
   const { date, value, change = 0, change_percent: changePercent = 0 } = content;
   /* A currency stands off the amount; a percent sign hugs its number. */
   const unit = suffix.trim()
@@ -222,11 +282,13 @@ function pointTooltip(chart: ChartSeries, suffix: string, marker: string, conten
 }
 
 /* An amount per person a month is read whole: „млрд.“ would turn it into a string of zeros. */
-const seriesMoney = (chart: ChartSeries, money: MoneyView): MoneyView => (chart.meta?.axis === 'monthly' ? { ...money, magnitude: 1 } : money);
+const seriesMoney = (chart: ChartSeries, money: MoneyView): MoneyView =>
+  chart.meta?.axis === 'monthly' ? { ...money, magnitude: 1 } : money;
 
 /** How a series' stored values are drawn: money in the reader's units, anything else as published. */
 export function displayValue(chart: ChartSeries, money: MoneyView): (value: number) => number {
-  return (value) => (isMoney(chart) ? convertMoney(value, chart.unit, seriesMoney(chart, money)) : value);
+  return (value) =>
+    isMoney(chart) ? convertMoney(value, chart.unit, seriesMoney(chart, money)) : value;
 }
 
 /** The axis a series is drawn on: its unit's, unless the series asks for one of its own. */
@@ -238,15 +300,26 @@ export function valueAxisOf(chart: ChartSeries): ValueAxisName {
 
 /* A coefficient states no unit of its own: its axis names it. */
 export const unitSuffix = (chart: ChartSeries, money: MoneyView) =>
-  chart.unit === 'percent' ? '%' : chart.unit === 'coefficient' ? '' : moneySuffix(seriesMoney(chart, money));
+  chart.unit === 'percent'
+    ? '%'
+    : chart.unit === 'coefficient'
+      ? ''
+      : moneySuffix(seriesMoney(chart, money));
 
 /** Each series with what `chart-extras.json` gives it, by id. */
-export function attachChartExtras(charts: readonly ChartSeries[], extras: readonly ChartExtras[]): ChartSeries[] {
+export function attachChartExtras(
+  charts: readonly ChartSeries[],
+  extras: readonly ChartExtras[],
+): ChartSeries[] {
   const byChart = new Map(extras.map((entry) => [entry.chartId, entry]));
   return charts.map((chart) => {
     const extra = byChart.get(chart.id);
     const links = extra?.eurostatLinks;
-    const sources = links && chart.sources?.map((source) => (links[source.dataset_id] ? { ...source, url: [links[source.dataset_id]] } : source));
+    const sources =
+      links &&
+      chart.sources?.map((source) =>
+        links[source.dataset_id] ? { ...source, url: [links[source.dataset_id]] } : source,
+      );
     return { ...chart, horizontalLines: extra?.horizontalLines, ...(sources ? { sources } : {}) };
   });
 }
@@ -259,13 +332,16 @@ export interface ChartPick {
 
 /* An annual series can end on a later quarter's reading: only a point closing a
    calendar year speaks for that whole year. */
-const closesYear = (chart: ChartSeries, point: ChartPoint) => chart.dataset?.selection?.['freq']?.code === 'A' && point.date.endsWith('-12-31');
+const closesYear = (chart: ChartSeries, point: ChartPoint) =>
+  chart.dataset?.selection?.['freq']?.code === 'A' && point.date.endsWith('-12-31');
 
 /** A reading labelled by its year in an annual series, and by its date otherwise. */
 function pointReading(chart: ChartSeries, point: ChartPoint, money: MoneyView): CardReading {
   const value = `${formatNumber(displayValue(chart, money)(point.value))}${unitSuffix(chart, money)}`;
   const date = humanDate(point.date);
-  return closesYear(chart, point) ? { label: `за ${point.date.slice(0, 4)} г. —`, value, note: date } : { label: `към ${date}`, value };
+  return closesYear(chart, point)
+    ? { label: `за ${point.date.slice(0, 4)} г. —`, value, note: date }
+    : { label: `към ${date}`, value };
 }
 
 /** The file every series on the chart comes from. */
@@ -275,20 +351,32 @@ export const CHARTS_URL = 'data/charts.json';
 const metricName = (id: string) => id.replace(/-(eur|bgn|percent)$/, '');
 
 /* As the law prints it, with the decimal a budget table always shows. */
-const lawAmount = new Intl.NumberFormat('bg-BG', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const lawAmount = new Intl.NumberFormat('bg-BG', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
 /* Except a plain amount per person, which a law prints as it would be paid. */
 const lawPlainAmount = new Intl.NumberFormat('bg-BG', { maximumFractionDigits: 2 });
 const isThousands = (unit: string) => /^(хил|млн)\./.test(unit);
 
 /* Article, then whichever of paragraph, point and letter the law uses. */
 export function lawPlace({ article, paragraph, point, letter }: LawCitation): string {
-  return [`чл. ${article}`, paragraph && `ал. ${paragraph}`, point && `т. ${point}`, letter && `б. „${letter}“`].filter(Boolean).join(', ');
+  return [
+    `чл. ${article}`,
+    paragraph && `ал. ${paragraph}`,
+    point && `т. ${point}`,
+    letter && `б. „${letter}“`,
+  ]
+    .filter(Boolean)
+    .join(', ');
 }
 
-export const lawPage = ({ page, actPage }: LawCitation['gazette']) => (page ? `стр. ${page}` : `актът започва на стр. ${actPage}`);
+export const lawPage = ({ page, actPage }: LawCitation['gazette']) =>
+  page ? `стр. ${page}` : `актът започва на стр. ${actPage}`;
 
 /** The figure as the law prints it, without its unit. */
-export const lawFigure = ({ amount, amountUnit }: LawCitation) => (isThousands(amountUnit) ? lawAmount : lawPlainAmount).format(amount);
+export const lawFigure = ({ amount, amountUnit }: LawCitation) =>
+  (isThousands(amountUnit) ? lawAmount : lawPlainAmount).format(amount);
 
 /** A law citation in the card's terms: the row and amount as a quote, its place in the law as the locator. */
 function lawSource(citation: LawCitation): Source {
@@ -297,15 +385,58 @@ function lawSource(citation: LawCitation): Source {
   return {
     name: title,
     /* `#page` opens the ministry's PDF on the figure, which neither gazette link can do. */
-    link: [gazette.actUrl, gazette.issueUrl, `${fileUrl}#page=${filePage}`].filter((url): url is string => !!url),
+    link: [gazette.actUrl, gazette.issueUrl, `${fileUrl}#page=${filePage}`].filter(
+      (url): url is string => !!url,
+    ),
     media: 'Държавен вестник',
     date: gazette.date,
     quote: `${row}: ${figure} ${amountUnit} [${annex ?? lawPlace(citation)}; ${gazette.citation}, ${lawPage(gazette)}]`,
   };
 }
 
+/* A spreadsheet keeps the figure to the thousandth that its cell shows rounded. */
+const reportAmount = new Intl.NumberFormat('bg-BG', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 3,
+});
+
+/** A ministry file in the card's terms: the row and amount as a quote, the file's title as the locator,
+ *  and the copy kept on the site as a second link. */
+function reportSource({
+  title,
+  publisher,
+  date,
+  amount,
+  amountUnit,
+  row,
+  scope,
+  fileUrl,
+  copy,
+  filePage,
+}: ReportCitation): Source {
+  const page = fileUrl.toLowerCase().endsWith('.pdf') ? `#page=${filePage}` : '';
+  return {
+    name: title,
+    link: [`${fileUrl}${page}`, copy],
+    media: publisher,
+    date,
+    quote: `${row}: ${reportAmount.format(amount)} ${amountUnit} [${title}]`,
+    ...(scope ? { comment: scope } : {}),
+  };
+}
+
+/** The point's own citations, if it has any. */
+function pointSources(point: ChartPoint | null): Source[] | undefined {
+  if (point?.sources) return point.sources.map(lawSource);
+  return point?.report ? [reportSource(point.report)] : undefined;
+}
+
 /** A series as the detail card prints it: its name and sources, and the reading of the picked point. */
-export function chartCard(chart: ChartSeries, point: ChartPoint | null = null, money: MoneyView = DEFAULT_MONEY): CardContent {
+export function chartCard(
+  chart: ChartSeries,
+  point: ChartPoint | null = null,
+  money: MoneyView = DEFAULT_MONEY,
+): CardContent {
   const { id, name, sources } = chart;
   const eurostat = eurostatGuide(chart, point);
   return {
@@ -313,7 +444,8 @@ export function chartCard(chart: ChartSeries, point: ChartPoint | null = null, m
     group: '',
     name,
     metric: metricName(id),
-    sources: point?.sources?.map(lawSource) ?? sources?.map((source) => ({ name: source.name.bg, link: source.url })),
+    sources:
+      pointSources(point) ?? sources?.map((source) => ({ name: source.name.bg, link: source.url })),
     ...(point ? { reading: pointReading(chart, point, money) } : {}),
     ...(eurostat ? { eurostat } : {}),
   };
@@ -322,11 +454,18 @@ export function chartCard(chart: ChartSeries, point: ChartPoint | null = null, m
 /** The point closest to `time`: a click on the line itself reports no point of its own. */
 export function nearestPoint(points: readonly ChartPoint[], time: number): ChartPoint | null {
   const distance = (point: ChartPoint) => Math.abs(+new Date(point.date) - time);
-  return points.reduce<ChartPoint | null>((best, point) => (!best || distance(point) < distance(best) ? point : best), null);
+  return points.reduce<ChartPoint | null>(
+    (best, point) => (!best || distance(point) < distance(best) ? point : best),
+    null,
+  );
 }
 
 /** The point of the year at `time` on a stepped line, which is the one closing it; the closest otherwise. */
-export function pointAtTime(chart: ChartSeries, time: number, shape: LineShape = DEFAULT_LINE_SHAPE): ChartPoint | null {
+export function pointAtTime(
+  chart: ChartSeries,
+  time: number,
+  shape: LineShape = DEFAULT_LINE_SHAPE,
+): ChartPoint | null {
   if (!isStepped(chart, shape)) return nearestPoint(chart.data, time);
   return chart.data.find(({ date }) => +new Date(date) >= time) ?? chart.data.at(-1) ?? null;
 }
@@ -334,11 +473,17 @@ export function pointAtTime(chart: ChartSeries, time: number, shape: LineShape =
 /* A step needs somewhere to start, so a whole-year line opens on the close of the
    year before its first point, at that point's value. It is drawn and nothing more:
    the reader's points stay `chart.data`. */
-export function drawnPoints(chart: ChartSeries, shape: LineShape = DEFAULT_LINE_SHAPE): readonly ChartPoint[] {
+export function drawnPoints(
+  chart: ChartSeries,
+  shape: LineShape = DEFAULT_LINE_SHAPE,
+): readonly ChartPoint[] {
   const { data } = chart;
   const [first] = data;
   if (!isStepped(chart, shape) || !first) return data;
-  return [{ ...first, date: `${Number(first.date.slice(0, 4)) - 1}${first.date.slice(4)}` }, ...data];
+  return [
+    { ...first, date: `${Number(first.date.slice(0, 4)) - 1}${first.date.slice(4)}` },
+    ...data,
+  ];
 }
 
 /* Filled and larger than the hollow points around it. Silent, so a click on it
@@ -351,7 +496,13 @@ export function pointMark(chart: ChartSeries, point: ChartPoint, money: MoneyVie
     symbol: 'circle',
     symbolSize: 13,
     label: { show: false },
-    itemStyle: { color, borderColor: '#ffffff', borderWidth: 2.5, shadowBlur: 6, shadowColor: 'rgba(15, 17, 21, 0.45)' },
+    itemStyle: {
+      color,
+      borderColor: '#ffffff',
+      borderWidth: 2.5,
+      shadowBlur: 6,
+      shadowColor: 'rgba(15, 17, 21, 0.45)',
+    },
     data: [{ coord: [point.date, displayValue(chart, money)(point.value)] }],
   };
 }
@@ -373,7 +524,12 @@ const LINE_LABEL_STYLE = {
 /* On the series itself, so the legend switches them with it. Their own tooltip,
    since they carry no point for the series tooltip to read. Hovering a series
    line fades the others, which must not take these along. */
-function buildHorizontalLines(chart: ChartSeries, lines: readonly HorizontalLine[], convert: (value: number) => number, suffix: string) {
+function buildHorizontalLines(
+  chart: ChartSeries,
+  lines: readonly HorizontalLine[],
+  convert: (value: number) => number,
+  suffix: string,
+) {
   return {
     silent: false,
     /* Behind the series' own line, which it would otherwise cover where they meet. */
@@ -409,7 +565,7 @@ export function buildLineSeries(
   showLabels = false,
   color = LINE_COLORS[0],
   picked: ChartPoint | null = null,
-  shape: LineShape = DEFAULT_LINE_SHAPE
+  shape: LineShape = DEFAULT_LINE_SHAPE,
 ) {
   const stepped = isStepped(chart, shape);
   const convert = displayValue(chart, money);
@@ -440,7 +596,9 @@ export function buildLineSeries(
     labelLayout: { hideOverlap: true },
     itemStyle: { color },
     lineStyle: { color },
-    ...(chart.horizontalLines?.length ? { markLine: buildHorizontalLines(chart, chart.horizontalLines, convert, suffix) } : {}),
+    ...(chart.horizontalLines?.length
+      ? { markLine: buildHorizontalLines(chart, chart.horizontalLines, convert, suffix) }
+      : {}),
     ...(picked ? { markPoint: pointMark(chart, picked, money, color) } : {}),
     /* `start`, as a point is dated on the last day of its year: the line rises as
        the year opens and reaches the point flat. */
@@ -449,16 +607,21 @@ export function buildLineSeries(
     tooltip: {
       formatter: (params: any) => pointTooltip(chart, suffix, params.marker, params.data.content),
     },
-    data: drawnPoints(chart, shape).map((point, index) => ({
-      content: {
-        date: point.date,
-        value: convert(point.value),
-        change: point.change ? convert(point.change) : 0,
-        change_percent: point.change_percent ?? 0,
+    /* A point that starts a new measure is preceded by an empty one, which ECharts leaves the line
+       open across. It has no `content`, so the pointer and the labels pass over it. */
+    data: drawnPoints(chart, shape).flatMap((point, index) => [
+      ...(point.breakBefore && index ? [{ value: [point.date, null] }] : []),
+      {
+        content: {
+          date: point.date,
+          value: convert(point.value),
+          change: point.change ? convert(point.change) : 0,
+          change_percent: point.change_percent ?? 0,
+        },
+        value: [point.date, convert(point.value)],
+        ...(stepped && index === 0 ? { symbol: 'none', label: { show: false } } : {}),
       },
-      value: [point.date, convert(point.value)],
-      ...(stepped && index === 0 ? { symbol: 'none', label: { show: false } } : {}),
-    })),
+    ]),
   };
 }
 
@@ -477,7 +640,7 @@ export function buildLegend(
   charts: readonly ChartSeries[],
   selected: LegendSelection | undefined,
   events: readonly TimelineEvent[] = [],
-  hiddenEvents: ReadonlySet<string> = new Set()
+  hiddenEvents: ReadonlySet<string> = new Set(),
 ) {
   return {
     show: false,

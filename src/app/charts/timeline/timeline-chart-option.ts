@@ -14,7 +14,7 @@ import {
   valueAxisRanges,
 } from './timeline-value-axes';
 import { ChartPick, LegendSelection, LineShape, ValueAxisName, buildLegend, buildLineSeries, lineColor, valueAxisOf, withCompanions } from './timeline-lines';
-import { LitHighlight, buildHighlightLines, buildHighlightSegments, buildSourceLines, buildHypothesisBudgets, buildHypothesisSegment, buildHypothesisSeries, buildHypothesisVerticalLines, hypothesesOf, isHypothesis } from './timeline-hypotheses';
+import { LitHighlight, ReferencePick, buildHighlightLines, buildHighlightSegments, buildSourceLines, buildHypothesisBudgets, buildHypothesisSegment, buildHypothesisSeries, buildHypothesisVerticalLines, hypothesesOf, isHypothesis } from './timeline-hypotheses';
 import { DEFAULT_MONEY, MoneyView, formatNumber, moneyAxisName, widestMoneyLabel } from './timeline-money';
 import { buildCurrentDateLine, buildGanttSeries } from './timeline-series';
 import { ChartSeries, GanttGroup, Source, TimelineEvent } from './timeline.model';
@@ -142,6 +142,8 @@ export interface TimelineView {
   readonly selectedEvent?: string | null;
   /** The highlight clicked under a hypothesis, with its line: its stretch is drawn out. */
   readonly highlight?: LitHighlight | null;
+  /** The highlight's reference line whose popover is open, drawn out. */
+  readonly reference?: ReferencePick | null;
   /** The open card's sources, whose `showOnChart` ones are marked with a vertical line. */
   readonly sources?: readonly Source[];
 }
@@ -378,7 +380,7 @@ export function buildTimelineOption(
       ...charts.flatMap((chart) =>
         (chart.hypotheses ?? []).flatMap((hypothesis) => buildHypothesisSegment(hypothesis, chart, money, view.lineShape))
       ),
-      ...buildHighlightSegments(charts, view.highlight ?? null, money, view.lineShape),
+      ...buildHighlightSegments(charts, view.highlight ?? null, money, view.lineShape, view.reference ?? null),
       ...buildHighlightLines(view.highlight?.highlight ?? null),
       ...buildSourceLines(view.sources ?? []),
       buildGanttSeries(groups),

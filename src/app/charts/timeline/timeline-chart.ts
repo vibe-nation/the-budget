@@ -39,13 +39,18 @@ import { attachElections } from './timeline-elections';
 import {
   HYPOTHESES_URL,
   HighlightRef,
+  ReferencePick,
   attachHypotheses,
   buildHighlightLines,
   buildSourceLines,
   buildHighlightSegments,
   highlightBarIds,
   highlightOf,
+  isReferenceSeries,
   litLines,
+  ReferencePlace,
+  referencePlace,
+  referenceNoteOf,
   sameHighlight,
   hypothesesOf,
   hypothesisLegend,
@@ -56,6 +61,7 @@ import {
 import { eventSelectionUpdate, inMenuOrder, readStoredHiddenEvents, storeHiddenEvents } from './timeline-events';
 import { adjustImpreciseOverlaps } from './timeline-lanes';
 import { ValueAxisRanges, timeWindow, valueAxisPatches, valueAxisRanges } from './timeline-value-axes';
+import { shortDate } from './timeline-format';
 import { TimelineZoom } from './timeline-view';
 import {
   CHARTS_URL,
@@ -184,6 +190,15 @@ export class TimelineChart {
   });
   /* The note under a hypothesis last clicked: its bar is selected and its stretch drawn out. */
   protected readonly activeHighlight = signal<HighlightRef | null>(null);
+  /* The dashed reference line last clicked under the lit note: its popover stays over the chart
+     until closed, or until the note goes out. */
+  private readonly referencePick = signal<ReferencePick | null>(null);
+  protected readonly referenceNote = computed(() =>
+    referenceNoteOf(highlightOf(this.charts(), this.activeHighlight()), this.referencePick(), this.money())
+  );
+  /* Where the popover stands, in the chart's pixels; null while its line is out of the zoom. */
+  protected readonly referenceAt = signal<ReferencePlace | null>(null);
+  protected readonly shortDate = shortDate;
   protected readonly related = signal<readonly RelatedTenureRow[]>([]);
 
   protected readonly currencies = CURRENCIES;
@@ -311,6 +326,7 @@ export class TimelineChart {
       pick: this.selectedPick(),
       selectedEvent: this.selectedEntry()?.id ?? null,
       highlight: highlightOf(this.charts(), this.activeHighlight()),
+      reference: this.referencePick(),
       sources: this.cardSources(),
     });
     const gantt = option.series.at(-1) as unknown as { data: GanttBar[] };
@@ -466,6 +482,8 @@ export class TimelineChart {
     chart.getZr().on('click', (event: any) => {
       if (!event.target && this.card()) this.clearSelection();
     });
+    /* After every render, zoom and resize included, the popover follows its line. */
+    chart.on('finished', () => this.placeReference());
 
     /* The side panels push the page, so the chart's own width decides the layout
        rather than the window's. */
@@ -503,6 +521,12 @@ export class TimelineChart {
 
     if ((event.componentType === 'markArea' || event.componentType === 'markLine') && event.data?.content) {
       this.toggleEntry(event.data.content);
+      return;
+    }
+
+    /* A dashed reference line of the lit note opens its popover, not the line's card. */
+    if (event.componentType === 'markLine' && isReferenceSeries(event.seriesId) && typeof event.data?.refIndex === 'number') {
+      this.toggleReference(event.seriesId, event.data.refIndex);
       return;
     }
 
@@ -646,7 +670,7 @@ export class TimelineChart {
       this.selectBar(barId, ref);
     } else {
       this.clearSelectionState();
-      this.activeHighlight.set(ref);
+      this.setActiveHighlight(ref);
       this.paintSelected(null, null);
     }
   }
@@ -658,7 +682,7 @@ export class TimelineChart {
   }
 
   protected selectBar(id: string, highlight: HighlightRef | null = null): void {
-    this.activeHighlight.set(highlight);
+    this.setActiveHighlight(highlight);
     this.selectedEntry.set(null);
     this.selectedPick.set(null);
     this.paintSelected(id, null);
@@ -689,7 +713,7 @@ export class TimelineChart {
     series.push(...eventSelectionUpdate(this.events(), this.litEvent, eventId));
     this.litEvent = eventId;
     const lit = highlightOf(this.charts(), this.activeHighlight());
-    series.push(...buildHighlightSegments(this.charts(), lit, this.money(), this.lineShape()));
+    series.push(...this.highlightSegments(lit));
     series.push(...buildHighlightLines(lit?.highlight ?? null));
     this.chart?.setOption({ series });
   }
@@ -709,7 +733,57 @@ export class TimelineChart {
     this.selectedPick.set(null);
     this.related.set([]);
     this.cardOpen.set(false);
-    this.activeHighlight.set(null);
+    this.setActiveHighlight(null);
+  }
+
+  /* Another note draws other reference lines, so an open popover goes with the one it was on. */
+  private setActiveHighlight(ref: HighlightRef | null): void {
+    if (!sameHighlight(this.activeHighlight(), ref)) this.referencePick.set(null);
+    this.activeHighlight.set(ref);
+  }
+
+  /* A second click on the same dashed line closes its popover; on another, moves it there. */
+  private toggleReference(seriesId: string, index: number): void {
+    const open = this.referencePick();
+    if (open?.seriesId === seriesId && open.index === index) {
+      this.closeReference();
+      return;
+    }
+    this.referencePick.set({ seriesId, index });
+    this.chart?.setOption({ series: this.highlightSegments(highlightOf(this.charts(), this.activeHighlight())) });
+    this.placeReference();
+  }
+
+  protected closeReference(): void {
+    if (!this.referencePick()) return;
+    this.referencePick.set(null);
+    this.referenceAt.set(null);
+    this.chart?.setOption({ series: this.highlightSegments(highlightOf(this.charts(), this.activeHighlight())) });
+  }
+
+  private highlightSegments(lit: ReturnType<typeof highlightOf>): object[] {
+    return buildHighlightSegments(this.charts(), lit, this.money(), this.lineShape(), this.referencePick());
+  }
+
+  /* Beside its dashed line. ECharts drops a mark with an end out of the zoom, and the popover
+     goes with it until the line is back. */
+  private placeReference(): void {
+    const pick = this.referencePick();
+    const note = this.referenceNote();
+    const chart = this.chart;
+    let place: ReferencePlace | null = null;
+    if (pick && note && chart) {
+      const pixel = ({ date, value }: ChartPoint) =>
+        chart.convertToPixel({ seriesId: pick.seriesId }, [date, value]) as unknown as [number, number];
+      const [start, end] = [pixel(note.from), pixel(note.to)];
+      if (chart.containPixel({ gridIndex: 1 }, start) && chart.containPixel({ gridIndex: 1 }, end)) {
+        /* The grid's rect is not on the public API; the whole chart stands in without it. */
+        const grid = (chart as any).getModel?.().getComponent('grid', 1)?.coordinateSystem?.getRect?.() ?? { x: 0, width: chart.getWidth() };
+        place = referencePlace(start, end, grid, { width: chart.getWidth(), height: chart.getHeight() });
+      }
+    }
+    const was = this.referenceAt();
+    if (place?.x !== was?.x || place?.y !== was?.y || place?.side !== was?.side) this.referenceAt.set(place);
   }
 
   private clearSelection(): void {
@@ -721,9 +795,10 @@ export class TimelineChart {
     this.cardOpen.set(false);
   }
 
-  /* One Escape, one dismissal: the card first, then the rows menu. */
+  /* One Escape, one dismissal: a dashed line's popover first, then the card, then the rows menu. */
   protected onEscape(): void {
-    if (this.cardOpen()) this.closeCard();
+    if (this.referencePick()) this.closeReference();
+    else if (this.cardOpen()) this.closeCard();
     else this.closePanel();
   }
 
