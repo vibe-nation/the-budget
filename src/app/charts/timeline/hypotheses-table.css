@@ -1,28 +1,19 @@
+/* The header's column: as wide as it, and short of the corner on the right as it is, so the
+   table runs from under the brand to under the last button. */
 :host {
   display: block;
-  padding: 0.6rem var(--page-inset) 0;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 0.6rem calc(var(--page-inset) + var(--corner-clearance, 2.5rem)) 0 var(--page-inset);
 }
 
-/* Centred over the chart, and wide enough that a statement keeps to a line or two. */
+/* As wide as the header, so a statement keeps to a line or two. */
 .hypotheses {
   width: 100%;
-  max-width: 64rem;
-  margin-inline: auto;
   border-collapse: collapse;
   font-size: 14px;
   line-height: 1.35;
   color: var(--ink-2);
-}
-
-.hypotheses-caption {
-  caption-side: top;
-  padding-bottom: 0.25rem;
-  text-align: start;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-4);
 }
 
 .hypotheses th,
@@ -39,8 +30,9 @@
   white-space: nowrap;
 }
 
+/* A row header, but in the table's plain weight: the shown row is marked by its bar and tint. */
 .hypotheses-statement {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -55,45 +47,107 @@
   white-space: nowrap;
 }
 
-/* On a phone the author and date give way to the statement rather than widen the page. */
+/* One „виж“ a source, each on its own line when a statement has more than one. */
+.hypotheses .hypotheses-source {
+  white-space: nowrap;
+}
+
+.hypotheses-source-link {
+  display: block;
+  color: var(--ink-3);
+}
+
+/* On a phone the date give way to the statement rather than widen the page. */
 @media (max-width: 640px) {
   .hypotheses .hypotheses-meta {
     white-space: normal;
   }
 }
 
-/* The whole row is the switch; one switched off stays, faded. */
+/* The whole row is the switch. Every row reads at full strength; the one shown is marked by a
+   bar in the hypotheses' ink down its start and a tint of the same ink, so it stands apart
+   from the hover's grey and from the red of a lit note. */
 .hypotheses-row {
   cursor: pointer;
-  transition: opacity 140ms ease;
+  transition: background-color 140ms ease;
+}
+
+.hypotheses .hypotheses-statement {
+  padding-inline-start: 0.6rem;
 }
 
 .hypotheses-row:hover {
   background: var(--surface-3);
 }
 
-.hypotheses-row.is-off {
-  opacity: 0.45;
+.hypotheses-row.is-shown {
+  background: rgba(15, 17, 21, 0.06);
 }
 
-.hypotheses-check {
-  margin: 0 0.4rem 0 0;
-  vertical-align: -2px;
-  accent-color: var(--ink);
-  cursor: pointer;
+.hypotheses-row.is-shown:hover {
+  background: rgba(15, 17, 21, 0.09);
+}
+
+.hypotheses-row.is-shown .hypotheses-statement {
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+.hypotheses-row:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: -2px;
 }
 
 /* Under the table, as wide as it, the years in columns so a long run stays short. */
 .hypotheses-note {
-  max-width: 64rem;
-  margin: 0.75rem auto 0;
+  margin: 0.75rem 0 0;
   font-size: 14px;
   line-height: 1.4;
   color: var(--ink-2);
 }
 
-.hypotheses-note-title {
+/* The title with the ✕ that closes the hypothesis: the same switch as its row. */
+.hypotheses-note-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
   margin: 0 0 0.5rem;
+}
+
+.hypotheses-note-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ink-4);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.hypotheses-note-close:hover {
+  color: var(--ink);
+  background-color: var(--surface-3);
+  border-color: var(--border);
+}
+
+.hypotheses-note-close:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: 1px;
+}
+
+.hypotheses-note-title {
+  flex: 1;
+  margin: 0;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.3;
@@ -194,4 +248,24 @@
   text-decoration-color: #dc2626;
   background: rgba(220, 38, 38, 0.08);
   box-shadow: 0 0 0 1px #dc2626;
+}
+
+.hypotheses-reality {
+  margin: 0 0 0.75rem;
+}
+
+.hypotheses-reality-label {
+  font-weight: 700;
+}
+
+/* Who said it, in bold against the plain statement. */
+.hypotheses-author {
+  font-weight: 700;
+}
+
+/* On a phone the corner is hidden, and the header gives up its room: so does the table. */
+@media (max-width: 640px) {
+  :host {
+    --corner-clearance: 0rem;
+  }
 }

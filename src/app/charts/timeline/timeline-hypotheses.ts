@@ -40,15 +40,39 @@ export const readStoredShownHypotheses = (): ReadonlySet<string> =>
 export const storeShownHypotheses = (shown: ReadonlySet<string>): void =>
   storeNames(SHOWN_HYPOTHESES_STORAGE_KEY, shown);
 
+/* One hypothesis is shown at a time: each brings its own notes, highlights and lines, which
+   would mix with another's on the chart. */
+
+/** The hypotheses shown once `id` is switched: it alone if it was off, none if it was on. */
+export const switchedHypothesis = (shown: ReadonlySet<string>, id: string): ReadonlySet<string> =>
+  new Set(shown.has(id) ? [] : [id]);
+
+/** At most one of `shown`: the first in `ids`' order, for a stored set or an address naming more. */
+export function oneHypothesis(
+  shown: ReadonlySet<string>,
+  ids: readonly string[],
+): ReadonlySet<string> {
+  const first = ids.find((id) => shown.has(id));
+  return new Set(first === undefined ? [] : [first]);
+}
+
 /** The hypotheses hung on the series, in their order. */
 export const hypothesesOf = (charts: readonly ChartSeries[]): readonly HypothesisSeries[] =>
   charts.flatMap((chart) => chart.hypotheses ?? []);
 
-/** The legend entries of the hypotheses: each on only when the reader has it shown. */
+/** The legend entries of the hypotheses: each on only when the reader has it shown and, by
+ *  `lines`, its line is on. Read against its line, it goes off with it, and so do its points and
+ *  the red stretches named by it: its own, and a lit note's claim. */
 export const hypothesisLegend = (
   charts: readonly ChartSeries[],
   shown: ReadonlySet<string>,
-): LegendSelection => Object.fromEntries(hypothesesOf(charts).map(({ id }) => [id, shown.has(id)]));
+  lines: LegendSelection = {},
+): LegendSelection =>
+  Object.fromEntries(
+    charts.flatMap((chart) =>
+      (chart.hypotheses ?? []).map(({ id }) => [id, shown.has(id) && lines[chart.id] !== false]),
+    ),
+  );
 
 /** Whether a reading bears a point out: equal to its exact value, or strictly within its bounds. */
 export function holdsAt({ value, above, below }: HypothesisPoint, actual: number): boolean {
@@ -175,6 +199,25 @@ export const timestampLinks = ({
     const time = url && linkTime(url);
     return time ? [{ label: time, url, title: sourceBy(source) }] : [];
   });
+
+/** Every source's link, once an address, for the table's „виж“: titled by who is quoted there
+ *  and, for a video, the moment it opens at, „4:23“, which is also its label. */
+export function sourceLinks({
+  sources = [],
+}: {
+  readonly sources?: readonly Source[];
+}): { label: string; url: string; title: string }[] {
+  const byUrl = new Map<string, Source[]>();
+  for (const source of sources) {
+    const url = source.link?.[0];
+    if (url) byUrl.set(url, [...(byUrl.get(url) ?? []), source]);
+  }
+  return [...byUrl].map(([url, quoted]) => {
+    const time = linkTime(url);
+    const by = quoted.map(sourceBy).join('; ');
+    return { label: time ?? '', url, title: time ? `${by}, ${time}` : by };
+  });
+}
 
 /** A quote split from the locator it ends on in `[…]`. */
 const splitQuote = (quote: string): { text: string; locator: string | null } => {
@@ -360,18 +403,35 @@ export function buildHypothesisSeries(
 /* Each author and each date once: the sources of one statement share them, as a video and its
    write-up do. */
 const unique = (values: readonly (string | undefined)[]) => [...new Set(values.filter(Boolean))];
-const statedBy = ({ sources = [] }: Hypothesis) => ({
-  author: unique(sources.map(({ author }) => author)).join(', '),
+const statedBy = ({ author, sources = [] }: Hypothesis) => ({
+  /* Its own author first: its sources may quote the one it answers too. */
+  author: author ?? unique(sources.map(({ author }) => author)).join(', '),
   date: unique(sources.map(({ date }) => date))
     .map((date) => shortDate(date!))
     .join(', '),
 });
 
+/* The day a statement was first made: the earliest of its sources', ISO so it sorts as text. */
+const firstSaid = ({ sources = [] }: Hypothesis): string | undefined =>
+  sources
+    .map(({ date }) => date)
+    .filter((date): date is string => !!date)
+    .sort()[0];
+
+/* The newest statement first; one without a day after every dated one, in its own order. */
+const newestFirst = (a: HypothesisSeries, b: HypothesisSeries): number => {
+  const [da, db] = [firstSaid(a.hypothesis), firstSaid(b.hypothesis)];
+  if (da === db) return 0;
+  if (da === undefined) return 1;
+  if (db === undefined) return -1;
+  return da < db ? 1 : -1;
+};
+
 /** A hypothesis in the FactCheck table above the chart. */
 export interface HypothesisRow {
   readonly id: string;
   readonly statement: string;
-  /** The video moments the statement was made at, each a link shown after it. */
+  /** The statement's sources, a link each in the table's source column. */
   readonly links: readonly {
     readonly label: string;
     readonly url: string;
@@ -384,6 +444,9 @@ export interface HypothesisRow {
   readonly shown: boolean;
   /** The text under the table that explains its black line, a line per year. */
   readonly description: readonly string[];
+  /** The quote retold with what really happened, cut at the notes' `realityTrigger`s; empty
+   *  without one. */
+  readonly reality: readonly QuotePart[];
   /** The notes under its explanation, each clicked to point at the chart, with the
    *  moments of the videos it cites. */
   readonly highlights: readonly {
@@ -398,19 +461,25 @@ export interface HypothesisRow {
   readonly sayings: readonly Saying[];
 }
 
-/** Every hypothesis, a row each, in their order. One switched off keeps its row, so it can be
+/** Every hypothesis, a row each, the newest statement first. One switched off keeps its row, so it can be
  *  switched back on from there. */
 export const hypothesisRows = (
   charts: readonly ChartSeries[],
   shown: ReadonlySet<string>,
 ): HypothesisRow[] =>
-  hypothesesOf(charts).map(({ id, hypothesis }) => ({
+  [...hypothesesOf(charts)].sort(newestFirst).map(({ id, hypothesis }) => ({
     id,
     statement: hypothesis.statement,
-    links: timestampLinks(hypothesis),
+    links: sourceLinks(hypothesis),
     ...statedBy(hypothesis),
     shown: shown.has(id),
     description: hypothesis.description ?? [],
+    reality: hypothesis.reality
+      ? quoteParts(
+          hypothesis.reality,
+          (hypothesis.highlights ?? []).map(({ realityTrigger }) => ({ trigger: realityTrigger })),
+        )
+      : [],
     highlights: (hypothesis.highlights ?? []).map((note) => ({
       text: note.text,
       links: timestampLinks(note),
@@ -578,6 +647,8 @@ export const sameHighlight = (a: HighlightRef | null, b: HighlightRef | null): b
 /** A highlight with the line its hypothesis is read against and the other lines it draws on. */
 export interface LitHighlight {
   readonly highlight: HypothesisHighlight;
+  /** The hypothesis the highlight is under. */
+  readonly series: HypothesisSeries;
   readonly chart: ChartSeries;
   readonly also: readonly ChartSeries[];
 }
@@ -602,9 +673,9 @@ export function highlightOf(
   const highlight: HypothesisHighlight | undefined = ref.saying
     ? source?.highlight && { text: source.quote ?? '', ...source.highlight }
     : series?.hypothesis.highlights?.[ref.index];
-  if (!chart || !highlight) return null;
+  if (!chart || !series || !highlight) return null;
   const also = (highlight.alsoCharts ?? []).flatMap((id) => charts.filter((c) => c.id === id));
-  return { highlight, chart, also };
+  return { highlight, series, chart, also };
 }
 
 /** Every line some highlight draws out besides its hypothesis' own, each given its own series. */
@@ -645,28 +716,38 @@ export function buildHighlightSegments(
         buildReferenceLine(chart, highlight, money, referenceId, pickedIn(referenceId)),
       ];
     }),
+    {
+      ...segmentSeries(lit?.series ?? null, highlight?.claim, money, shape, CLAIM_SERIES_ID),
+      /* Above the hollow circle of a claim the line does not bear out. */
+      z: 11,
+    },
+    ...charts.flatMap((chart) =>
+      (chart.hypotheses ?? []).flatMap((series) =>
+        buildHypothesisSegment(series, chart, money, shape, lit?.series.id === series.id),
+      ),
+    ),
   ];
 }
 
+const CLAIM_SERIES_ID = `hypothesis-highlight:claim`;
+
 /**
  * The stretch a hypothesis draws out on its line while shown, as a lit highlight's: by the
- * hypothesis' legend name, so it comes and goes with it.
+ * hypothesis' legend name, so it comes and goes with it. Emptied while one of its notes is `lit`,
+ * so the note's own stretch stands out.
  */
 export function buildHypothesisSegment(
   series: HypothesisSeries,
   chart: ChartSeries,
   money: MoneyView = DEFAULT_MONEY,
   shape: LineShape = DEFAULT_LINE_SHAPE,
+  lit = false,
 ) {
   const segment = series.hypothesis.segment;
   if (!segment) return [];
   const highlight = { text: '', segment };
-  return [
-    {
-      ...buildHighlightSegment(chart, highlight, money, shape, `${series.id}:segment`),
-      name: series.id,
-    },
-  ];
+  const drawn = buildHighlightSegment(chart, highlight, money, shape, `${series.id}:segment`);
+  return [{ ...drawn, name: series.id, ...(lit ? { data: [] } : {}) }];
 }
 
 /** The ids the gantt gives the bars a highlight names, in its order. */

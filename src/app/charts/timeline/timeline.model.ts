@@ -392,10 +392,15 @@ export interface Hypothesis {
   readonly id: string;
   /** The claim in Bulgarian, as a reader would put it. */
   readonly statement: string;
+  /** Who made the claim. Its sources may quote others too, such as the one it answers. */
+  readonly author?: string;
   readonly chartId: string;
   readonly scope: HypothesisScope;
   /** Where the claim was made, such as a broadcast with the moment it is said. */
   readonly sources?: readonly HypothesisSource[];
+  /** The quote retold with what really happened, in the speaker's own frame, for the reader to
+   *  set beside it. */
+  readonly reality?: string;
   /** What the black line shows, a line of text per year: how the year really ended. */
   readonly description?: readonly string[];
   readonly data: readonly HypothesisPoint[];
@@ -405,7 +410,8 @@ export interface Hypothesis {
   /** Budget years shaded across the chart while the hypothesis is shown. */
   readonly budgets?: readonly HypothesisBudget[];
   /** A stretch of the line drawn out in red while the hypothesis is shown, from its first reading
-   *  to its last, as a highlight's is. */
+   *  to its last, as a highlight's is. It gives way while one of its notes is lit, so the note's
+   *  own stretch is what stands out. */
   readonly segment?: HypothesisSegment;
   /** Its own black line left undrawn, points and all; what it brings along is still drawn. */
   readonly hideLine?: boolean;
@@ -422,11 +428,17 @@ export interface HypothesisHighlight {
   /** The words of a source's quote the note answers, exactly as the quote has them. Clicked in
    *  the quote, they light the note as the note itself does. */
   readonly trigger?: string;
+  /** The words of the hypothesis' `reality` the note answers, exactly as it has them, lit and
+   *  clicked as the `trigger` is, so the quote and its retelling go in pairs. */
+  readonly realityTrigger?: string;
   /** Bars by their row, name and first day, as `roles.json` or the budget row has them. The
    *  first is the one the chart brings into view. */
   readonly bars?: readonly { readonly row: string; readonly name: string; readonly from: string }[];
   /** Two readings of the hypothesis' line, both included, and the readings between them. */
   readonly segment?: HypothesisSegment;
+  /** A stretch of the hypothesis' own line, the claim, drawn out as `segment` is on the line it
+   *  is read against, so the claim and the reading can be lit together. */
+  readonly claim?: HypothesisSegment;
   /** Further stretches drawn as `segment` is, each in its own `color`, up to
    *  `MAX_EXTRA_SEGMENTS`. */
   readonly segments?: readonly HypothesisSegment[];

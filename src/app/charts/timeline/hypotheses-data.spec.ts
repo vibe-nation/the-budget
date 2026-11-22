@@ -50,10 +50,13 @@ function termsOf(scope: HypothesisScope): (readonly [string, string])[] {
 }
 
 describe('public/data/hypotheses.json', () => {
-  it('gives every hypothesis its own id and a statement', () => {
+  it('gives every hypothesis its own id, a statement and its author', () => {
     const ids = data.hypotheses.map(({ id }) => id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const { id, statement } of data.hypotheses) expect(statement.trim(), id).toBeTruthy();
+    for (const { id, statement, author } of data.hypotheses) {
+      expect(statement.trim(), id).toBeTruthy();
+      expect(author?.trim(), `${id} author`).toBeTruthy();
+    }
   });
 
   /* A year outside the line's readings is one it does not reach yet, such as 1997 before a
@@ -82,6 +85,17 @@ describe('public/data/hypotheses.json', () => {
           quotes.some((quote) => quote.includes(trigger)),
           `${id}: „${trigger}“`,
         ).toBe(true);
+      }
+    }
+  });
+
+  /* So is a reality trigger, inside the hypothesis' retelling. */
+  it('takes each note’s reality trigger word for word from its hypothesis’ reality', () => {
+    for (const { id, reality, highlights = [] } of data.hypotheses) {
+      for (const { realityTrigger } of highlights) {
+        if (realityTrigger === undefined) continue;
+        expect(realityTrigger.trim(), id).toBe(realityTrigger);
+        expect(reality?.includes(realityTrigger), `${id}: „${realityTrigger}“`).toBe(true);
       }
     }
   });
@@ -180,6 +194,7 @@ describe('public/data/hypotheses.json', () => {
       segment: own,
       highlights: notes = [],
       sources = [],
+      data: claims,
     } of data.hypotheses) {
       /* A quote that lights the chart is held to what a note is. */
       const highlights = [
@@ -204,6 +219,7 @@ describe('public/data/hypotheses.json', () => {
             alsoCharts = [],
             referenceLines = [],
             ownLine,
+            claim,
           },
           index,
         ) => {
@@ -230,6 +246,12 @@ describe('public/data/hypotheses.json', () => {
               expect(readings, `${at} ${other} from`).toContain(segment.from);
               expect(readings, `${at} ${other} to`).toContain(segment.to);
             }
+          }
+          if (claim) {
+            const claimed = claims.map(({ date }) => date);
+            expect(claimed, `${at} claim from`).toContain(claim.from);
+            expect(claimed, `${at} claim to`).toContain(claim.to);
+            expect(claim.from <= claim.to, at).toBe(true);
           }
           expect(segments.length <= MAX_EXTRA_SEGMENTS, `${at} segments`).toBe(true);
           for (const extra of segments) {

@@ -14,7 +14,7 @@ import {
   valueAxisRanges,
 } from './timeline-value-axes';
 import { ChartPick, LegendSelection, LineShape, ValueAxisName, buildLegend, buildLineSeries, lineColor, valueAxisOf, withCompanions } from './timeline-lines';
-import { LitHighlight, ReferencePick, buildHighlightLines, buildHighlightSegments, buildSourceLines, buildHypothesisBudgets, buildHypothesisSegment, buildHypothesisSeries, buildHypothesisVerticalLines, hypothesesOf, isHypothesis } from './timeline-hypotheses';
+import { LitHighlight, ReferencePick, buildHighlightLines, buildHighlightSegments, buildSourceLines, buildHypothesisBudgets, buildHypothesisSeries, buildHypothesisVerticalLines, hypothesesOf, isHypothesis } from './timeline-hypotheses';
 import { DEFAULT_MONEY, MoneyView, formatNumber, moneyAxisName, widestMoneyLabel } from './timeline-money';
 import { buildCurrentDateLine, buildGanttSeries } from './timeline-series';
 import { ChartSeries, GanttGroup, Source, TimelineEvent } from './timeline.model';
@@ -377,9 +377,6 @@ export function buildTimelineOption(
       ),
       ...hypothesesOf(charts).flatMap(buildHypothesisBudgets),
       ...hypothesesOf(charts).flatMap(buildHypothesisVerticalLines),
-      ...charts.flatMap((chart) =>
-        (chart.hypotheses ?? []).flatMap((hypothesis) => buildHypothesisSegment(hypothesis, chart, money, view.lineShape))
-      ),
       ...buildHighlightSegments(charts, view.highlight ?? null, money, view.lineShape, view.reference ?? null),
       ...buildHighlightLines(view.highlight?.highlight ?? null),
       ...buildSourceLines(view.sources ?? []),

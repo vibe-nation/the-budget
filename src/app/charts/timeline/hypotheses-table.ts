@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
-import { HighlightRef, HypothesisRow, sameHighlight } from './timeline-hypotheses';
+import { HighlightRef, HypothesisRow, Saying, sameHighlight } from './timeline-hypotheses';
 
 /* Above the chart, the FactCheck hypotheses: what each says, who said it and when. A click on a
-   row switches its line on the chart; `TimelineChart`
-   owns which are shown. */
+   row shows its hypothesis on the chart, in place of the one shown before, or hides it;
+   `TimelineChart` owns which is shown. */
 @Component({
   selector: 'app-hypotheses-table',
   templateUrl: './hypotheses-table.html',
@@ -27,6 +27,11 @@ export class HypothesesTable {
     ),
   );
 
+  /* What a quote's „Източник“ link stands for: its medium and day, and a video's moment. */
+  protected sayingSource({ where, time }: Saying): string {
+    return [where, time].filter(Boolean).join(', ');
+  }
+
   protected isActive(hypothesis: string, index: number, saying = false): boolean {
     return sameHighlight(this.activeHighlight(), { hypothesis, index, saying });
   }
@@ -36,9 +41,16 @@ export class HypothesesTable {
     this.highlighted.emit({ hypothesis, index });
   }
 
-  /* A link opens its source, and the checkbox reports its own change: neither is a row click. */
+  /* A link opens its source: it is not a row click. */
   protected onRowClick(event: MouseEvent, id: string): void {
-    if ((event.target as HTMLElement).closest('a, input')) return;
+    if ((event.target as HTMLElement).closest('a')) return;
+    this.toggled.emit(id);
+  }
+
+  /* Enter or Space on the focused row switches it; on a link inside, Enter follows the link. */
+  protected onRowKey(event: Event, id: string): void {
+    if (event.target !== event.currentTarget) return;
+    event.preventDefault();
     this.toggled.emit(id);
   }
 }

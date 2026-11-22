@@ -56,7 +56,9 @@ import {
   hypothesisLegend,
   hypothesisRows,
   readStoredShownHypotheses,
+  oneHypothesis,
   storeShownHypotheses,
+  switchedHypothesis,
 } from './timeline-hypotheses';
 import { eventSelectionUpdate, inMenuOrder, readStoredHiddenEvents, storeHiddenEvents } from './timeline-events';
 import { adjustImpreciseOverlaps } from './timeline-lanes';
@@ -266,8 +268,11 @@ export class TimelineChart {
         this.charts.set(attachHypotheses(attachPlans(attachChartExtras(charts, chartExtras)), hypotheses.hypotheses));
         this.events.set(events);
         this.hiddenEvents.set(hiddenEventsFromUrl(this.openedWith, events, this.hiddenEvents()));
-        const hypothesisIds = hypothesesOf(this.charts()).map(({ id }) => id);
-        this.shownHypotheses.set(hypothesesFromUrl(this.openedWith, hypothesisIds, this.shownHypotheses()));
+        /* In the table's order, so of several named the top row is kept. */
+        const hypothesisIds = hypothesisRows(this.charts(), new Set()).map(({ id }) => id);
+        this.shownHypotheses.set(
+          oneHypothesis(hypothesesFromUrl(this.openedWith, hypothesisIds, this.shownHypotheses()), hypothesisIds)
+        );
         this.initRows([toBudgetPeriodGroup(periods), ...roles]);
       },
       error: (err) => this.error.set(`Данните не можаха да се заредят (${err?.status ?? 'мрежова грешка'}).`),
@@ -397,7 +402,9 @@ export class TimelineChart {
 
   /* The hypotheses ride along in the legend the chart draws, each by its row in the FactCheck table. */
   private drawn(selection: LegendSelection): LegendSelection {
-    return { ...drawnLegend(selection, this.charts(), this.legendPicks()), ...hypothesisLegend(this.charts(), this.shownHypotheses()) };
+    const lines = drawnLegend(selection, this.charts(), this.legendPicks());
+    /* Each off with its line too: the points it claims mean nothing without the line. */
+    return { ...lines, ...hypothesisLegend(this.charts(), this.shownHypotheses(), lines) };
   }
 
   /* The HTML legend owns which series are on, and sets the chart's legend
@@ -617,17 +624,18 @@ export class TimelineChart {
   }
 
   /* Through the legend, as a series switch is, since a hypothesis can widen its axis. One
-     switched on brings its line along: it is read against that line. */
+     switched on shows its line alone, since it is read against that line, and switches off
+     the hypothesis shown before: one is shown at a time. Switched off, the lines stay. */
   protected toggleHypothesis(id: string): void {
-    const shown = new Set(this.shownHypotheses());
-    const on = !shown.delete(id);
-    if (on) shown.add(id);
+    const shown = switchedHypothesis(this.shownHypotheses(), id);
+    const on = shown.has(id);
     this.shownHypotheses.set(shown);
     storeShownHypotheses(shown);
     const line = this.charts().find(({ hypotheses }) => hypotheses?.some((entry) => entry.id === id));
-    this.applyLegend(on && line ? legendWith(this.legendSelection(), [line], true) : this.legendSelection());
+    this.applyLegend(on && line ? legendOnly(this.charts(), [line]) : this.legendSelection());
     /* A hypothesis switched off takes its lit note along: its bars, stretch and days. */
-    if (!on && this.activeHighlight()?.hypothesis === id) this.clearSelection();
+    const lit = this.activeHighlight()?.hypothesis;
+    if (lit !== undefined && !shown.has(lit)) this.clearSelection();
   }
 
   private toggleEntry(content: CardContent): void {

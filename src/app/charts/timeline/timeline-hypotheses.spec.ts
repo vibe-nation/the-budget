@@ -37,6 +37,8 @@ import {
   litLines,
   partsBelow,
   sameHighlight,
+  oneHypothesis,
+  switchedHypothesis,
 } from './timeline-hypotheses';
 import { attachPlans, chartOfLine, withCompanions } from './timeline-lines';
 import { valueAxisRanges } from './timeline-value-axes';
@@ -167,6 +169,17 @@ describe('a drawn hypothesis', () => {
     expect(hypothesesOf([hung, line]).map(({ id }) => id)).toEqual(['hypothesis-surplus']);
     expect(hypothesisLegend([hung], new Set())).toEqual({ 'hypothesis-surplus': false });
     expect(hypothesisLegend([hung], new Set(['hypothesis-surplus']))).toEqual({
+      'hypothesis-surplus': true,
+    });
+  });
+
+  it('goes off in the legend with its line, its points and red stretches with it', () => {
+    const shown = new Set(['hypothesis-surplus']);
+
+    expect(hypothesisLegend([hung], shown, { balance: false })).toEqual({
+      'hypothesis-surplus': false,
+    });
+    expect(hypothesisLegend([hung], shown, { balance: true })).toEqual({
       'hypothesis-surplus': true,
     });
   });
@@ -319,6 +332,25 @@ describe('a drawn hypothesis', () => {
   });
 });
 
+describe('one hypothesis at a time', () => {
+  it('shows a hypothesis switched on alone', () => {
+    expect(switchedHypothesis(new Set(['a']), 'b')).toEqual(new Set(['b']));
+    expect(switchedHypothesis(new Set(), 'b')).toEqual(new Set(['b']));
+  });
+
+  it('shows none once the one shown is switched off', () => {
+    expect(switchedHypothesis(new Set(['b']), 'b')).toEqual(new Set());
+  });
+
+  it('keeps the first in table order of a stored set or an address that names more', () => {
+    expect(oneHypothesis(new Set(['c', 'b']), ['a', 'b', 'c'])).toEqual(new Set(['b']));
+  });
+
+  it('keeps none of those no longer on offer', () => {
+    expect(oneHypothesis(new Set(['gone']), ['a'])).toEqual(new Set());
+  });
+});
+
 describe('the FactCheck table', () => {
   const later: Hypothesis = {
     ...surplus(['2011-12-31']),
@@ -364,10 +396,65 @@ describe('the FactCheck table', () => {
     expect(row.author).toBe('Автор');
     expect(row.date).toBe(shortDate('2025-02-07'));
     expect(row.links).toEqual([
-      { label: '4:23', url: 'https://example.org/v?t=263s', title: 'Автор, bTV' },
+      { label: '4:23', url: 'https://example.org/v?t=263s', title: 'Автор, bTV, 4:23' },
+      { label: '', url: 'https://example.org/a', title: 'Автор, bTV Новините' },
     ]);
     expect(bare.description).toEqual([]);
     expect([bare.author, bare.date]).toEqual(['', '']);
+  });
+
+  it('lists the newest statement first, by the day it was first made, the undated last', () => {
+    const said = (id: string, ...dates: string[]): Hypothesis => ({
+      ...surplus(['2009-12-31']),
+      id,
+      sources: dates.map((date) => ({ name: id, date })),
+    });
+    const charts = attachHypotheses(
+      [line],
+      [
+        said('old', '2022-10-25'),
+        said('undated'),
+        said('new', '2026-06-14'),
+        said('mid', '2025-02-07', '2027-01-01'),
+      ],
+    );
+
+    expect(hypothesisRows(charts, new Set()).map(({ id }) => id)).toEqual([
+      'hypothesis-new',
+      'hypothesis-mid',
+      'hypothesis-old',
+      'hypothesis-undated',
+    ]);
+  });
+
+  it('links an address once, however many of its sources share it', () => {
+    const shared: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      sources: [
+        { name: 'Статия', author: 'Първи', media: 'БНТ', link: ['https://example.org/a'] },
+        { name: 'Статия', author: 'Втори', media: 'БНТ', link: ['https://example.org/a'] },
+        { name: 'Без връзка', author: 'Трети' },
+      ],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [shared]), new Set());
+
+    expect(row.links).toEqual([
+      { label: '', url: 'https://example.org/a', title: 'Първи, БНТ; Втори, БНТ' },
+    ]);
+  });
+
+  it('takes the statement’s own author over the people its sources quote', () => {
+    const answered: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      author: 'Петкова',
+      sources: [
+        { name: 'Брифинг', author: 'Василев' },
+        { name: 'Брифинг', author: 'Петкова' },
+      ],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [answered]), new Set());
+
+    expect(row.author).toBe('Петкова');
   });
 
   it('lists everyone who said it, in their own words, from the sources that quote them', () => {
@@ -940,6 +1027,7 @@ describe('a highlight under a hypothesis', () => {
       `${HIGHLIGHT_SERIES_ID}:debt`,
       ...extras(`${HIGHLIGHT_SERIES_ID}:debt`),
       `${HIGHLIGHT_SERIES_ID}:debt:reference`,
+      `${HIGHLIGHT_SERIES_ID}:claim`,
     ]);
     expect(drawn[5].data.map((item: any) => item.value)).toEqual([
       ['2009-12-31', 14.6],
@@ -948,6 +1036,45 @@ describe('a highlight under a hypothesis', () => {
     const unlit = buildHighlightSegments(withDebt, null) as any[];
     expect(unlit.map(({ id }) => id)).toEqual(drawn.map(({ id }) => id));
     expect(unlit.every(({ data }) => data.length === 0)).toBe(true);
+  });
+
+  it('marks its claim on the hypothesis’ own line, and lets the hypothesis’ segment give way', () => {
+    const forecast: Hypothesis = {
+      ...surplus([]),
+      id: 'forecast',
+      data: [
+        { date: '2010-12-31', value: -5.4, daysCovered: 365 },
+        { date: '2011-12-31', value: -6.6, daysCovered: 365 },
+      ],
+      segment: { from: '2010-12-31', to: '2011-12-31', dots: true },
+      highlights: [
+        {
+          text: '2010',
+          segment: { from: '2010-12-31', to: '2010-12-31', dots: true },
+          claim: { from: '2010-12-31', to: '2010-12-31', dots: true },
+        },
+      ],
+    };
+    const withForecast = attachHypotheses([line], [forecast]);
+    const byId = (series: any[], id: string) => series.find((s) => s.id === id);
+    const own = 'hypothesis-forecast:segment';
+    const claim = `${HIGHLIGHT_SERIES_ID}:claim`;
+
+    const unlit = buildHighlightSegments(withForecast, null) as any[];
+    expect(byId(unlit, claim).data).toEqual([]);
+    expect(byId(unlit, own).data.map((item: any) => item.value)).toEqual([
+      ['2010-12-31', -3.7],
+      ['2011-12-31', 0.3],
+    ]);
+
+    const lit = highlightOf(withForecast, { hypothesis: 'hypothesis-forecast', index: 0 });
+    const drawn = buildHighlightSegments(withForecast, lit) as any[];
+    expect(byId(drawn, claim).name).toBe('hypothesis-forecast');
+    expect(byId(drawn, claim).data.map((item: any) => item.value)).toEqual([['2010-12-31', -5.4]]);
+    expect(byId(drawn, own).data).toEqual([]);
+    expect(byId(drawn, HIGHLIGHT_SERIES_ID).data.map((item: any) => item.value)).toEqual([
+      ['2010-12-31', -3.7],
+    ]);
   });
 
   it('marks the days a highlight names across both grids, and none when nothing is lit', () => {
