@@ -73,5 +73,17 @@
     "eurostatLinks": {
       "ILC_DI12": "https://ec.europa.eu/eurostat/databrowser/bookmark/ca29e2f4-814e-4b31-9fe0-2b7d61771897?lang=en"
     }
+  },
+  {
+    "chartId": "eu-own-resources-eur",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/b9d0e010-10eb-439c-b767-180868b035c3?lang=en"
+    }
+  },
+  {
+    "chartId": "eu-own-resources-percent",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/05c28f85-9b83-400b-a0de-07cf54c40b57?lang=en"
+    }
   }
 ]

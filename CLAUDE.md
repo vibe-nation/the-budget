@@ -21,6 +21,7 @@ node --test .claude/skills/budget-chart/scripts/budget-series.test.mjs
 node --test .claude/skills/budget-chart/scripts/plan-series.test.mjs
 node --test .claude/skills/eurostat-extract/scripts/jsonstat.test.mjs
 python3 -m unittest discover -s .claude/skills/minfin-statistics/scripts -p '*_test.py'
+python3 -m unittest discover -s .claude/skills/eu-budget-balance/scripts -p '*_test.py'
 python3 .claude/skills/budget-chart/scripts/pdftext.py public/budget/ZDBRB-2019.pdf --find "Прокуратура"   # PDF text, see budget-chart/references/reading-pdfs.md
 ```
 
@@ -58,6 +59,7 @@ Several value axes coexist: percent, money, coefficient, inflation and monthly. 
   - `eurostat-extract`: Eurostat JSON-stat export → series, always all years. Raw whole-dataset exports that series use live in `public/data/eurostat/` and are listed in its `README.md`.
   - `budget-chart`: figures from the budget-law PDFs in `public/budget/` (catalogued in `references/state-budget-acts.json`). Every value carries a `LawCitation`: title, ДВ issue, page, член, алинея, row and column. The build script refuses a value without one. Figures from a draft (законопроект, Проект на бюджетен план) go in through its `plan-series.mjs` as a `planOf` series instead.
   - `minfin-statistics`: figures from the Ministry of Finance's statistics pages that Eurostat lacks, so far the monthly fiscal reserve. The ministry's files are kept in `public/data/minfin/`, and each point cites its file in `report` (`ReportCitation`). The reserve's scope changes in January 2014; a line spanning it marks the first point with `breakBefore`, and the line stays open there.
+  - `eu-budget-balance`: „Получено от ЕС“, what Bulgaria receives from the EU budget, NextGenerationEU included, from the European Commission's table of EU spending and revenue kept in `public/data/ec/`; Eurostat has no comparable figure. Each point adds two rows of the table and cites both in `reports`.
   - `describe-metric`: writes `public/data/metrics/<name>.md`.
   - `verify-mandates`: adds and checks office-holders in `public/data/roles.json`. It holds `scripts/dv_gazette.py`, the Държавен вестник reader that `budget-chart` uses too, and notes on the parliament.bg API.
 - **The project is self-contained.** Everything a skill needs (scripts, references, rules) lives in this repo. Don't refer to skills, files or data outside it; copy what is needed into the skill instead. External tools are `node`, `python3` (standard library) and poppler-utils (`pdftotext`, `pdfinfo`).

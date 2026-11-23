@@ -83,6 +83,7 @@ export const LINE_COLORS = [
   '#b5651d',
   '#5d8aa8',
   '#7b8f2a',
+  '#003399',
 ];
 
 /** The colour of the series at `index` of the chart list, on the chart and in the legend alike. */
@@ -410,17 +411,19 @@ function reportSource({
   amountUnit,
   row,
   scope,
+  operation,
   fileUrl,
   copy,
   filePage,
 }: ReportCitation): Source {
-  const page = fileUrl.toLowerCase().endsWith('.pdf') ? `#page=${filePage}` : '';
+  const page = fileUrl.toLowerCase().endsWith('.pdf') && filePage ? `#page=${filePage}` : '';
+  const sign = operation ? `${operation === 'add' ? '+' : '−'} ` : '';
   return {
     name: title,
     link: [`${fileUrl}${page}`, copy],
     media: publisher,
     date,
-    quote: `${row}: ${reportAmount.format(amount)} ${amountUnit} [${title}]`,
+    quote: `${sign}${row}: ${reportAmount.format(amount)} ${amountUnit} [${title}]`,
     ...(scope ? { comment: scope } : {}),
   };
 }
@@ -428,6 +431,7 @@ function reportSource({
 /** The point's own citations, if it has any. */
 function pointSources(point: ChartPoint | null): Source[] | undefined {
   if (point?.sources) return point.sources.map(lawSource);
+  if (point?.reports) return point.reports.map(reportSource);
   return point?.report ? [reportSource(point.report)] : undefined;
 }
 

@@ -224,10 +224,13 @@ export interface ReportCitation {
   readonly row: string;
   /** What the figure covers, where the source has changed that over the years. */
   readonly scope?: string;
+  /** For one of a point's several `reports`: whether its amount was added to the value or taken from it. */
+  readonly operation?: 'add' | 'subtract';
   readonly fileUrl: string;
   /** The copy kept in `public/`, relative to the site, for when the ministry's link moves. */
   readonly copy: string;
-  readonly filePage: number;
+  /** The page of a PDF; a spreadsheet has none. */
+  readonly filePage?: number;
 }
 
 /** One reading of a statistical series. */
@@ -240,6 +243,9 @@ export interface ChartPoint {
   readonly sources?: readonly LawCitation[];
   /** The ministry file the reading comes from, for a series published one file a period. */
   readonly report?: ReportCitation;
+  /** The rows of one table a reading is calculated from, for a figure no source publishes whole,
+   *  each marked with its `operation`: the value is their sum. */
+  readonly reports?: readonly ReportCitation[];
   /** The source changed what it measures from this reading on, so the line does not join it to the
    *  one before: the step between the two would read as a movement that never happened. */
   readonly breakBefore?: boolean;

@@ -30,7 +30,7 @@ import {
   toggledLegend,
 } from './timeline-lines';
 import { HIGHLIGHT_SERIES_ID, SOURCE_LINES_ID } from './timeline-hypotheses';
-import { ChartPoint, ChartSeries, GanttGroup } from './timeline.model';
+import { ChartPoint, ChartSeries, GanttGroup, ReportCitation } from './timeline.model';
 import charts from '../../../../public/data/charts.json';
 import extras from '../../../../public/data/chart-extras.json';
 
@@ -418,6 +418,64 @@ describe('chartCard', () => {
         amount: 9977.922,
         amountUnit: 'млн. лв.',
       });
+    });
+  });
+
+  describe('of a point calculated from several rows of a table', () => {
+    const row = (title: string, amount: number, operation: 'add' | 'subtract'): ReportCitation => ({
+      title: 'EU spending and revenue – Data 2000-2025, лист „2023“',
+      publisher: 'Европейска комисия',
+      date: '2023-12-31',
+      amount,
+      amountUnit: 'млн. евро',
+      row: title,
+      operation,
+      fileUrl: 'https://commission.europa.eu/document/download/x_en?filename=data.xlsx',
+      copy: 'data/ec/data.xlsx',
+    });
+    const balance: ChartSeries = {
+      id: 'calculated-eur',
+      name: 'Изчислена линия',
+      unit: 'EUR',
+      data: [
+        {
+          date: '2023-12-31',
+          value: 1_900_000_000,
+          reports: [
+            row('TOTAL EXPENDITURE', 2800, 'add'),
+            row('TOTAL Own resources', 900, 'subtract'),
+          ],
+        },
+      ],
+    };
+
+    it('cites every row, each with whether it was added or subtracted', () => {
+      const sources = chartCard(balance, balance.data[0]).sources!;
+
+      expect(sources.map(({ quote }) => quote)).toEqual([
+        '+ TOTAL EXPENDITURE: 2800,0 млн. евро [EU spending and revenue – Data 2000-2025, лист „2023“]',
+        '− TOTAL Own resources: 900,0 млн. евро [EU spending and revenue – Data 2000-2025, лист „2023“]',
+      ]);
+      expect(sources[0].link).toEqual([
+        'https://commission.europa.eu/document/download/x_en?filename=data.xlsx',
+        'data/ec/data.xlsx',
+      ]);
+    });
+
+    it('in the chart data, adds up to the value it gives', () => {
+      const calculated = (charts as unknown as ChartSeries[]).filter(({ data }) =>
+        data.some((point) => point.reports),
+      );
+
+      for (const { id, data } of calculated) {
+        for (const { date, value, reports } of data) {
+          const sum = reports!.reduce(
+            (total, { amount, operation }) => total + (operation === 'subtract' ? -amount : amount),
+            0,
+          );
+          expect(Math.abs(value - sum * 1_000_000), `${id} ${date}`).toBeLessThan(1);
+        }
+      }
     });
   });
 
