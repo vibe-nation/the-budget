@@ -8,9 +8,10 @@ import { DataZoomComponent, GridComponent, LegendComponent, MarkAreaComponent, M
 import { LabelLayout } from 'echarts/features';
 import { CanvasRenderer } from 'echarts/renderers';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
-import { forkJoin } from 'rxjs';
+import { catchError, forkJoin, of } from 'rxjs';
 
 import { NavSlot } from '../../navigation/nav-slot';
+import { PERSONS_URL } from '../../persons/persons';
 import { BUDGET_PERIOD_ROW, toBudgetPeriodGroup } from './budget-periods';
 import { DetailCard } from './detail-card';
 import { EventsMenu } from './events-menu';
@@ -91,7 +92,7 @@ import { CURRENCIES, Currency, MAGNITUDES, Magnitude, MoneyView, readStoredMoney
 import { GANTT_SERIES_ID, RelatedTenureRow, centeredZoom, paintSelection, relatedTenures } from './timeline-selection';
 import { SNAP_RADIUS_PX, SnapSeries, nearestPoint, snapCandidates } from './timeline-snap';
 import { hiddenEventsFromUrl, hypothesesFromUrl, legendFromUrl, lineShapeFromUrl, moneyFromUrl, viewParams, viewQuery } from './timeline-url';
-import { BudgetPeriods, CardContent, ChartExtras, ChartPoint, ChartSeries, Election, GanttBar, GanttGroup, HypothesesData, TimelineEvent } from './timeline.model';
+import { BudgetPeriods, CardContent, ChartExtras, ChartPoint, ChartSeries, Election, GanttBar, GanttGroup, HypothesesData, PersonEntry, TimelineEvent } from './timeline.model';
 
 // `LineChart` hosts the today line and the events: marks on empty series.
 echarts.use([CustomChart, LineChart, GridComponent, DataZoomComponent, LegendComponent, TooltipComponent, MarkAreaComponent, MarkLineComponent, MarkPointComponent, LabelLayout, CanvasRenderer]);
@@ -166,7 +167,11 @@ export class TimelineChart {
   /* Which hypotheses are on. Off until asked for: a hypothesis is not data. */
   private readonly shownHypotheses = signal(readStoredShownHypotheses());
   /* The hypotheses, in a table above the chart whose rows switch them. */
-  protected readonly hypothesisTableRows = computed(() => hypothesisRows(this.charts(), this.shownHypotheses()));
+  /* The portraits of who the hypotheses quote. */
+  private readonly persons = signal<readonly PersonEntry[]>([]);
+  protected readonly hypothesisTableRows = computed(() =>
+    hypothesisRows(this.charts(), this.shownHypotheses(), this.persons())
+  );
   private readonly names = computed(() => (this.groups() ?? []).map((group) => group.name));
   protected readonly error = signal<string | null>(null);
 
@@ -259,14 +264,17 @@ export class TimelineChart {
       elections: this.http.get<Election[]>(ELECTIONS_URL),
       events: this.http.get<TimelineEvent[]>(EVENTS_URL),
       hypotheses: this.http.get<HypothesesData>(HYPOTHESES_URL),
+      /* A face is only a help to the reader: without them the names still stand. */
+      persons: this.http.get<PersonEntry[]>(PERSONS_URL).pipe(catchError(() => of([]))),
     }).subscribe({
-      next: ({ roles, periods, charts, chartExtras, elections, events, hypotheses }) => {
+      next: ({ roles, periods, charts, chartExtras, elections, events, hypotheses, persons }) => {
         /* Before the budget row joins: its dates are the acts' own and must not
            be nudged by the resolver. */
         adjustImpreciseOverlaps(roles);
         attachElections(roles, elections);
         this.charts.set(attachHypotheses(attachPlans(attachChartExtras(charts, chartExtras)), hypotheses.hypotheses));
         this.events.set(events);
+        this.persons.set(persons);
         this.hiddenEvents.set(hiddenEventsFromUrl(this.openedWith, events, this.hiddenEvents()));
         /* In the table's order, so of several named the top row is kept. */
         const hypothesisIds = hypothesisRows(this.charts(), new Set()).map(({ id }) => id);

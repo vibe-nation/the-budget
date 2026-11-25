@@ -449,16 +449,25 @@ describe('chartCard', () => {
       ],
     };
 
-    it('cites every row, each with whether it was added or subtracted', () => {
+    it('cites the file once, with the rows it adds up and their total', () => {
       const sources = chartCard(balance, balance.data[0]).sources!;
 
       expect(sources.map(({ quote }) => quote)).toEqual([
-        '+ TOTAL EXPENDITURE: 2800,0 млн. евро [EU spending and revenue – Data 2000-2025, лист „2023“]',
-        '− TOTAL Own resources: 900,0 млн. евро [EU spending and revenue – Data 2000-2025, лист „2023“]',
+        'TOTAL EXPENDITURE (2800,0) − TOTAL Own resources (900,0) = 1900,0 млн. евро [EU spending and revenue – Data 2000-2025, лист „2023“]',
       ]);
       expect(sources[0].link).toEqual([
         'https://commission.europa.eu/document/download/x_en?filename=data.xlsx',
         'data/ec/data.xlsx',
+      ]);
+    });
+
+    it('cites rows from different files apart', () => {
+      const other = { ...row('TOTAL NGEU', 100, 'add'), fileUrl: 'https://example.org/other.xlsx' };
+      const point = { ...balance.data[0], reports: [row('TOTAL EXPENDITURE', 2800, 'add'), other] };
+
+      expect(chartCard(balance, point).sources!.map(({ quote }) => quote)).toEqual([
+        '+ TOTAL EXPENDITURE: 2800,0 млн. евро [EU spending and revenue – Data 2000-2025, лист „2023“]',
+        '+ TOTAL NGEU: 100,0 млн. евро [EU spending and revenue – Data 2000-2025, лист „2023“]',
       ]);
     });
 

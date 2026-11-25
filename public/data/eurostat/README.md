@@ -32,6 +32,16 @@
 - **Периоди с данни:** 2003 – 2025
 - **Адрес:** `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di12?format=JSON&lang=EN`
 
+## [`nama_10_gdp_jsonstat.json`](nama_10_gdp_jsonstat.json)
+
+Годишен брутен вътрешен продукт на България и основните му компоненти (производство, разходи и доходи), по мерни единици. От него е серията за реалния растеж на БВП в графиката (верижно свързани обеми, % изменение спрямо предходната година).
+
+- **Набор:** `NAMA_10_GDP`
+- **Страница:** https://ec.europa.eu/eurostat/databrowser/view/NAMA_10_GDP/default/table?lang=en
+- **Обновен от Евростат:** 2026-11-24
+- **Периоди с данни:** 1975 – 2025 (за реалния растеж на БВП: 1996 – 2025)
+- **Адрес:** `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=EN&geo=BG`
+
 ## [`prc_hicp_minr_jsonstat.json`](prc_hicp_minr_jsonstat.json)
 
 Хармонизиран индекс на потребителските цени (ХИПЦ) на България: месечни индекси и темпове на изменение по групи стоки и услуги. От него е серията за годишната инфлация в графиката.

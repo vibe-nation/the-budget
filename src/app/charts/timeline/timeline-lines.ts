@@ -84,6 +84,7 @@ export const LINE_COLORS = [
   '#5d8aa8',
   '#7b8f2a',
   '#003399',
+  '#ab47bc',
 ];
 
 /** The colour of the series at `index` of the chart list, on the chart and in the legend alike. */
@@ -428,10 +429,45 @@ function reportSource({
   };
 }
 
+/** Rows of one file as one citation: the rows with their signs and the total as the quote,
+ *  so a sum of a table's rows reads as one source rather than a lead and its context. */
+function reportsSource(rows: readonly ReportCitation[]): Source {
+  const [first] = rows;
+  const total = rows.reduce(
+    (sum, { amount, operation }) => sum + (operation === 'subtract' ? -amount : amount),
+    0,
+  );
+  const terms = rows
+    .map(({ row, amount, operation }, i) => {
+      const term = `${row} (${reportAmount.format(amount)})`;
+      if (operation === 'subtract') return `− ${term}`;
+      return i ? `+ ${term}` : term;
+    })
+    .join(' ');
+  const scopes = [...new Set(rows.flatMap(({ scope }) => (scope ? [scope] : [])))];
+  return {
+    ...reportSource(first),
+    quote: `${terms} = ${reportAmount.format(total)} ${first.amountUnit} [${first.title}]`,
+    ...(scopes.length ? { comment: scopes.join(' ') } : {}),
+  };
+}
+
+/** A point's rows grouped by the file and sheet they come from, in order. */
+function reportsByFile(reports: readonly ReportCitation[]): Source[] {
+  const files = new Map<string, ReportCitation[]>();
+  for (const report of reports) {
+    const key = `${report.fileUrl}|${report.title}`;
+    files.set(key, [...(files.get(key) ?? []), report]);
+  }
+  return [...files.values()].map((rows) =>
+    rows.length === 1 ? reportSource(rows[0]) : reportsSource(rows),
+  );
+}
+
 /** The point's own citations, if it has any. */
 function pointSources(point: ChartPoint | null): Source[] | undefined {
   if (point?.sources) return point.sources.map(lawSource);
-  if (point?.reports) return point.reports.map(reportSource);
+  if (point?.reports) return reportsByFile(point.reports);
   return point?.report ? [reportSource(point.report)] : undefined;
 }
 

@@ -95,11 +95,25 @@
             >
               ✕
             </button>
-            <p class="reference-popover-change">Разлика: {{ note.change }}</p>
-            <p class="reference-popover-span">
-              {{ shortDate(note.from.date) }}: {{ note.fromText }} → {{ shortDate(note.to.date) }}:
-              {{ note.toText }}
+            <p class="reference-popover-label">Разлика</p>
+            <p class="reference-popover-change">
+              {{ note.change }}<span class="reference-popover-unit">{{ note.unit }}</span>
             </p>
+            <!-- The two ends the dashed line joins: each day over its reading. -->
+            <dl class="reference-popover-ends">
+              <div>
+                <dt>{{ shortDate(note.from.date) }}</dt>
+                <dd>
+                  {{ note.fromText }}<span class="reference-popover-unit">{{ note.unit }}</span>
+                </dd>
+              </div>
+              <div class="reference-popover-end-to">
+                <dt>{{ shortDate(note.to.date) }}</dt>
+                <dd>
+                  {{ note.toText }}<span class="reference-popover-unit">{{ note.unit }}</span>
+                </dd>
+              </div>
+            </dl>
             @if (note.text) {
               <p class="reference-popover-text">{{ note.text }}</p>
             }

@@ -1,3 +1,4 @@
+import { Portrait, portraitOf } from '../../persons/persons';
 import { readNames, storeNames } from './role-order';
 import { eventTooltip } from './timeline-events';
 import { humanDate, shortDate } from './timeline-format';
@@ -11,7 +12,7 @@ import {
   isStepped,
   unitSuffix,
 } from './timeline-lines';
-import { DEFAULT_MONEY, MoneyView, formatNumber } from './timeline-money';
+import { DEFAULT_MONEY, MoneyView, formatNumber, isMoney, moneySuffix } from './timeline-money';
 import {
   BarContent,
   ChartPoint,
@@ -23,6 +24,7 @@ import {
   HypothesisSegment,
   HypothesisSeries,
   HypothesisVerticalLine,
+  PersonEntry,
   Source,
 } from './timeline.model';
 
@@ -262,6 +264,8 @@ export function quoteParts(
 /** One time the hypothesis was said: by whom, in their words, where and when. */
 export interface Saying {
   readonly author: string;
+  /** The author's face, or their initials; null when the source names no one. */
+  readonly portrait: Portrait | null;
   readonly text: string;
   /** The quote cut at the notes' triggers; whole, in one part, when it lights the chart itself. */
   readonly parts: readonly QuotePart[];
@@ -274,7 +278,10 @@ export interface Saying {
 }
 
 /* Each source that quotes the words: the same claim, in each speaker's own wording. */
-const sayingsOf = ({ sources = [], highlights }: Hypothesis): Saying[] =>
+const sayingsOf = (
+  { sources = [], highlights }: Hypothesis,
+  persons: readonly PersonEntry[],
+): Saying[] =>
   sources.flatMap((source, index) => {
     if (!source.quote) return [];
     const url = source.link?.[0] ?? null;
@@ -282,6 +289,7 @@ const sayingsOf = ({ sources = [], highlights }: Hypothesis): Saying[] =>
     return [
       {
         author: source.author ?? '',
+        portrait: source.author ? portraitOf(source.author, persons) : null,
         text,
         parts: source.highlight ? [{ text, highlight: null }] : quoteParts(text, highlights),
         where: [source.media, source.date && humanDate(source.date)].filter(Boolean).join(', '),
@@ -386,7 +394,13 @@ export function buildHypothesisSeries(
     name: series.id,
     label: { show: false },
     emphasis: { focus: 'series', label: { show: false } },
-    lineStyle: { color: HIGHLIGHT_COLOR, type: 'dashed', width: 1 },
+    lineStyle: {
+      color: HIGHLIGHT_COLOR,
+      type: 'dashed',
+      width: 1,
+      /* Points alone: the line is there to be hovered, but never seen. */
+      ...(series.hypothesis.pointsOnly ? { opacity: 0 } : {}),
+    },
     tooltip: {
       formatter: (params: any) => {
         const index = series.data.findIndex(({ date }) => date === params.data.content?.date);
@@ -403,13 +417,17 @@ export function buildHypothesisSeries(
 /* Each author and each date once: the sources of one statement share them, as a video and its
    write-up do. */
 const unique = (values: readonly (string | undefined)[]) => [...new Set(values.filter(Boolean))];
-const statedBy = ({ author, sources = [] }: Hypothesis) => ({
+const statedBy = ({ author, sources = [] }: Hypothesis, persons: readonly PersonEntry[]) => {
   /* Its own author first: its sources may quote the one it answers too. */
-  author: author ?? unique(sources.map(({ author }) => author)).join(', '),
-  date: unique(sources.map(({ date }) => date))
-    .map((date) => shortDate(date!))
-    .join(', '),
-});
+  const speakers = author !== undefined ? [author] : unique(sources.map(({ author }) => author));
+  return {
+    author: speakers.join(', '),
+    portraits: speakers.filter(Boolean).map((name) => portraitOf(name!, persons)),
+    date: unique(sources.map(({ date }) => date))
+      .map((date) => shortDate(date!))
+      .join(', '),
+  };
+};
 
 /* The day a statement was first made: the earliest of its sources', ISO so it sorts as text. */
 const firstSaid = ({ sources = [] }: Hypothesis): string | undefined =>
@@ -439,6 +457,8 @@ export interface HypothesisRow {
   }[];
   /** Who made the statement, and when, from its sources; empty without any. */
   readonly author: string;
+  /** The faces of who made it, one each, in the order `author` names them. */
+  readonly portraits: readonly Portrait[];
   readonly date: string;
   /** Whether its line is drawn: a click on the row switches it. */
   readonly shown: boolean;
@@ -462,16 +482,17 @@ export interface HypothesisRow {
 }
 
 /** Every hypothesis, a row each, the newest statement first. One switched off keeps its row, so it can be
- *  switched back on from there. */
+ *  switched back on from there. `persons` gives the speakers their portraits. */
 export const hypothesisRows = (
   charts: readonly ChartSeries[],
   shown: ReadonlySet<string>,
+  persons: readonly PersonEntry[] = [],
 ): HypothesisRow[] =>
   [...hypothesesOf(charts)].sort(newestFirst).map(({ id, hypothesis }) => ({
     id,
     statement: hypothesis.statement,
     links: sourceLinks(hypothesis),
-    ...statedBy(hypothesis),
+    ...statedBy(hypothesis, persons),
     shown: shown.has(id),
     description: hypothesis.description ?? [],
     reality: hypothesis.reality
@@ -484,7 +505,7 @@ export const hypothesisRows = (
       text: note.text,
       links: timestampLinks(note),
     })),
-    sayings: sayingsOf(hypothesis),
+    sayings: sayingsOf(hypothesis, persons),
   }));
 
 /* As the events' day lines: over the bars, and under the data lines in the line grid. */
@@ -941,11 +962,14 @@ export function partsBelow(
 export interface ReferenceNote {
   readonly from: ChartPoint;
   readonly to: ChartPoint;
-  /** The change from `from` to `to`, sign and unit included. */
+  /** The change from `from` to `to`, its sign always shown. */
   readonly change: string;
-  /** The two readings as the chart prints them. */
+  /** The two readings as the chart prints them. A percent keeps its `%`; money goes in `unit`. */
   readonly fromText: string;
   readonly toText: string;
+  /** The money each figure is in, in the reader's view and with its space (` млрд. евро`), set
+   *  apart so it can be printed smaller; empty for any other line. */
+  readonly unit: string;
   readonly text?: string;
 }
 
@@ -964,8 +988,11 @@ export function referenceNotes(
   if (!chart || !highlight) return [];
   const segment = highlight.segment;
   const convert = displayValue(chart, money);
-  const percent = chart.unit === 'percent';
-  const reading = (value: number) => `${oneDecimal.format(value)}${percent ? '%' : ''}`;
+  /* Percent as the chart prints it; an amount in the reader's currency and magnitude. */
+  const percent = chart.unit === 'percent' ? '%' : '';
+  const unit = isMoney(chart) ? moneySuffix(money) : '';
+  const figure = (value: number) => `${withMinus(oneDecimal.format(value))}${percent}`;
+  const reading = (value: number) => `${figure(value)}${unit}`;
   return (highlight.referenceLines ?? [])
     .filter(({ chartId }) => chartId === chart.id)
     .flatMap(({ from = segment?.from, to = segment?.to, text }) => {
@@ -982,13 +1009,29 @@ export function referenceNotes(
           from: start,
           to: end,
           /* In the line's own unit, as its readings are printed. */
-          change: `${signedChange.format(end.value - start.value)}${percent ? '%' : ''}`,
-          fromText: reading(start.value),
-          toText: reading(end.value),
-          text,
+          change: `${withMinus(signedChange.format(end.value - start.value))}${percent}`,
+          fromText: figure(start.value),
+          toText: figure(end.value),
+          unit,
+          text: text && fillReadings(text, reading, start.value, end.value),
         },
       ];
     });
+}
+
+/**
+ * A note's text with the line's own readings put in: `{from}` and `{to}` for its two ends and
+ * `{change}` for the size of the change, unsigned, as „расте с {change}“ reads. Each in the
+ * reader's unit, so an amount follows the currency and magnitude chosen.
+ */
+function fillReadings(
+  text: string,
+  reading: (value: number) => string,
+  from: number,
+  to: number,
+): string {
+  const values: Readonly<Record<string, number>> = { from, to, change: Math.abs(to - from) };
+  return text.replace(/\{(from|to|change)\}/g, (_, name: string) => reading(values[name]));
 }
 
 /** The series id of the reference lines a highlight draws on its own line. */
@@ -1026,7 +1069,7 @@ export interface ReferencePlace {
 
 /** The popover's widest and its usual height, for keeping it inside the chart. */
 export const REFERENCE_POPOVER_WIDTH_PX = 320;
-export const REFERENCE_POPOVER_HEIGHT_PX = 130;
+export const REFERENCE_POPOVER_HEIGHT_PX = 200;
 const REFERENCE_POPOVER_GAP_PX = 12;
 
 /**
@@ -1078,6 +1121,9 @@ export function buildReferenceLine(
   };
 }
 
+/** A minus sign, not a hyphen, as the chart's tooltips print one. */
+const withMinus = (text: string) => text.replace('-', '−');
+
 /** One decimal, as the chart prints readings; the change with its sign always shown. */
 const oneDecimal = new Intl.NumberFormat('bg-BG', {
   minimumFractionDigits: 1,
@@ -1088,6 +1134,35 @@ const signedChange = new Intl.NumberFormat('bg-BG', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
+
+/**
+ * A dashed line's tooltip: its popover as it opens on a click, so hovering shows what clicking
+ * keeps. The popover's styles from timeline-chart.css, inline as ECharts wants.
+ */
+function referenceTip({ from, to, change, fromText, toText, unit, text }: ReferenceNote): string {
+  const unitSmall = (size: number, color: string, weight: number) =>
+    unit
+      ? `<span style="font-size:${size}px;font-weight:${weight};letter-spacing:0;color:${color}">${unit}</span>`
+      : '';
+  const end = (date: string, figure: string) =>
+    `<div><div style="font-size:12px;color:#6b7280">${shortDate(date)}</div>` +
+    `<div style="font-size:16px;font-weight:600;color:#1f2937;font-variant-numeric:tabular-nums">` +
+    `${figure}${unitSmall(12, '#6b7280', 400)}</div></div>`;
+  const divided = 'margin-top:12px;padding-top:10px;border-top:1px solid #eef0f2';
+  return (
+    `<div style="box-sizing:border-box;width:320px;padding:14px 16px 16px;white-space:normal;line-height:1.5;color:#0f1115">` +
+    `<div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#6b7280">Разлика</div>` +
+    `<div style="font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-0.01em;font-variant-numeric:tabular-nums">` +
+    `${change}${unitSmall(14, '#4b5563', 500)}</div>` +
+    `<div style="display:grid;grid-template-columns:1fr 32px 1fr;align-items:end;${divided}">` +
+    end(from.date, fromText) +
+    `<div style="font-size:16px;line-height:24px;text-align:center;color:#6b7280">→</div>` +
+    end(to.date, toText) +
+    `</div>` +
+    (text ? `<div style="${divided};font-size:14px;color:#1f2937">${escapeHtml(text)}</div>` : '') +
+    `</div>`
+  );
+}
 
 /** A picked reference line: thicker, over a wide yellow band drawn under it. */
 export const PICKED_REFERENCE_STYLE = { color: '#000000', type: 'dashed', width: 4 } as const;
@@ -1108,19 +1183,12 @@ function referenceLine(notes: readonly ReferenceNote[], picked: number | null) {
     {
       coord: [from.date, from.value],
       refIndex,
-      ...(lineStyle ? { lineStyle, emphasis: { lineStyle } } : {}),
+      /* The picked one's popover is open: a tooltip beside it would only say it again. */
+      ...(lineStyle ? { lineStyle, emphasis: { lineStyle }, tooltip: { show: false } } : {}),
     },
     { coord: [to.date, to.value] },
   ];
   if (!notes.length) return { data: [] };
-  const tip = ({ from, to, change, fromText, toText, text }: ReferenceNote) =>
-    `<div style="padding:8px 12px"><b>Разлика: ${change}</b><br>` +
-    `${shortDate(from.date)}: ${fromText} → ${shortDate(to.date)}: ${toText}` +
-    (text
-      ? `<div style="margin-top:6px;max-width:320px;white-space:normal">${escapeHtml(text)}</div>`
-      : '') +
-    `<div style="margin-top:6px;font-size:12px;color:#6b7280">Кликнете, за да остане отворено.</div>` +
-    `</div>`;
   return {
     silent: false,
     /* Over every line, the red stretch too. */
@@ -1134,7 +1202,7 @@ function referenceLine(notes: readonly ReferenceNote[], picked: number | null) {
     tooltip: {
       formatter: ({ data }: { data?: { refIndex?: number } }) => {
         const note = notes[data?.refIndex ?? -1];
-        return note ? tip(note) : '';
+        return note ? referenceTip(note) : '';
       },
     },
     data: [

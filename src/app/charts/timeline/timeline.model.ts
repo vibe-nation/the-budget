@@ -421,6 +421,8 @@ export interface Hypothesis {
   readonly segment?: HypothesisSegment;
   /** Its own black line left undrawn, points and all; what it brings along is still drawn. */
   readonly hideLine?: boolean;
+  /** Its claimed points drawn alone, with no dashed line joining them. */
+  readonly pointsOnly?: boolean;
   /** Notes under the hypothesis, each pointing at the chart when clicked. */
   readonly highlights?: readonly HypothesisHighlight[];
 }
@@ -509,6 +511,8 @@ export interface HypothesisVerticalLine {
 /** A reference line of a highlight: on the `charts.json` line `chartId`, with what it says. */
 export interface HypothesisReferenceLine {
   readonly chartId: string;
+  /** What the line says. `{from}`, `{to}` and `{change}` (unsigned) are filled with the line's
+   *  readings in the reader's unit, so an amount follows the euro/лева toggle. */
   readonly text?: string;
   /** Two readings of the line the dashed line joins, when not the segment's first and last, so
    *  one note can draw several on the same line. */
@@ -521,6 +525,22 @@ export interface HypothesesData {
   readonly title: string;
   readonly description: string;
   readonly hypotheses: readonly Hypothesis[];
+}
+
+/**
+ * One person in `public/data/persons.json`: the portrait shown beside their name where a
+ * hypothesis quotes them. `name` is the join key and matches the `author` of a hypothesis or of
+ * its sources exactly; a namesake must never get someone else's face, so nothing is matched
+ * loosely.
+ */
+export interface PersonEntry {
+  readonly name: string;
+  /** The portrait under `public/persons/`, relative to the base href. */
+  readonly photo: string;
+  /** The file's own page, Wikimedia Commons for a freely licensed one. */
+  readonly photoSource: string;
+  /** Who took or published the photo, and its licence: the credit the licence asks for. */
+  readonly photoCredit: string;
 }
 
 /** One point of a hypothesis set against the line's reading for the same date. */

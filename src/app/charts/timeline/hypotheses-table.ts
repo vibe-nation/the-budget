@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
+import { PersonAvatar } from '../../persons/person-avatar';
 import { HighlightRef, HypothesisRow, Saying, sameHighlight } from './timeline-hypotheses';
 
 /* Above the chart, the FactCheck hypotheses: what each says, who said it and when. A click on a
@@ -9,6 +10,7 @@ import { HighlightRef, HypothesisRow, Saying, sameHighlight } from './timeline-h
   selector: 'app-hypotheses-table',
   templateUrl: './hypotheses-table.html',
   styleUrl: './hypotheses-table.css',
+  imports: [PersonAvatar],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HypothesesTable {

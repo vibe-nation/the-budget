@@ -15,7 +15,7 @@ Page: https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-bu
 
 ## The series
 
-Each year is a sum of rows of that year's sheet, cited in the point's `reports` with `operation: add`; the card prints them as „+ row: amount“, and the value is their sum, to the euro.
+Each year is a sum of rows of that year's sheet, cited in the point's `reports` with `operation: add`; the card cites the sheet once, quoting the rows and their total as „row (amount) + row (amount) = total“, and the value is that sum, to the euro.
 
 | Years | Rows |
 |---|---|

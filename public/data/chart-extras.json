@@ -85,5 +85,11 @@
     "eurostatLinks": {
       "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/05c28f85-9b83-400b-a0de-07cf54c40b57?lang=en"
     }
+  },
+  {
+    "chartId": "real-gdp-growth-percent",
+    "eurostatLinks": {
+      "NAMA_10_GDP": "https://ec.europa.eu/eurostat/databrowser/bookmark/43ccd5f4-1de7-4dec-afe9-9e4ca4775509?lang=en"
+    }
   }
 ]

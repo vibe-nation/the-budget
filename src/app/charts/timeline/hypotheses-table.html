@@ -18,10 +18,22 @@
         (keydown.space)="onRowKey($event, row.id)"
       >
         <th scope="row" class="hypotheses-statement">
-          @if (row.author) {
-            <span class="hypotheses-author">{{ row.author }}:</span>
-          }
-          {{ row.statement }}
+          <!-- The faces stand apart from the text, so a statement that wraps keeps its edge. -->
+          <div class="hypotheses-statement-body">
+            @if (row.portraits.length) {
+              <span class="hypotheses-faces">
+                @for (portrait of row.portraits; track portrait.name) {
+                  <app-person-avatar [portrait]="portrait" />
+                }
+              </span>
+            }
+            <span>
+              @if (row.author) {
+                <span class="hypotheses-author">{{ row.author }}:</span>
+              }
+              {{ row.statement }}
+            </span>
+          </div>
         </th>
         <td class="hypotheses-meta">{{ row.date || '–' }}</td>
         <td class="hypotheses-source">
@@ -65,6 +77,9 @@
       <ul class="hypotheses-sayings" aria-label="Изказвания">
         @for (saying of row.sayings; track $index) {
           <li class="hypotheses-saying">
+            @if (saying.portrait; as portrait) {
+              <app-person-avatar class="hypotheses-saying-face" [portrait]="portrait" />
+            }
             @if (saying.author) {
               <span class="hypotheses-saying-author">{{ saying.author }}:</span>
             }
@@ -122,28 +137,6 @@
         }
       </ul>
     }
-    @if (row.reality.length) {
-      <p class="hypotheses-reality">
-        <span class="hypotheses-reality-label">В действителност:</span>{{ ' ' }}
-        @for (part of row.reality; track $index) {
-          @if (part.highlight === null) {
-            <span>{{ part.text }}</span>
-          } @else {
-            <span
-              role="button"
-              tabindex="0"
-              class="hypotheses-trigger"
-              [class.is-active]="isActive(row.id, part.highlight)"
-              [attr.aria-pressed]="isActive(row.id, part.highlight)"
-              (click)="light(row.id, part.highlight)"
-              (keydown.enter)="highlighted.emit({ hypothesis: row.id, index: part.highlight })"
-              (keydown.space)="$event.preventDefault(); light(row.id, part.highlight)"
-              >{{ part.text }}</span
-            >
-          }
-        }
-      </p>
-    }
     @if (row.description.length) {
       <ul class="hypotheses-note-lines">
         @for (line of row.description; track $index) {
@@ -177,6 +170,28 @@
           </li>
         }
       </ul>
+    }
+    @if (row.reality.length) {
+      <p class="hypotheses-reality">
+        <span class="hypotheses-reality-label">В действителност:</span>{{ ' ' }}
+        @for (part of row.reality; track $index) {
+          @if (part.highlight === null) {
+            <span>{{ part.text }}</span>
+          } @else {
+            <span
+              role="button"
+              tabindex="0"
+              class="hypotheses-trigger"
+              [class.is-active]="isActive(row.id, part.highlight)"
+              [attr.aria-pressed]="isActive(row.id, part.highlight)"
+              (click)="light(row.id, part.highlight)"
+              (keydown.enter)="highlighted.emit({ hypothesis: row.id, index: part.highlight })"
+              (keydown.space)="$event.preventDefault(); light(row.id, part.highlight)"
+              >{{ part.text }}</span
+            >
+          }
+        }
+      </p>
     }
   </section>
 }

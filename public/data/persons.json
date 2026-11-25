@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Асен Василев",
+    "photo": "persons/asen-vasilev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Assen_Vassilev_of_the_presentation_of_the_2022_Budget_(cropped).jpg",
+    "photoCredit": "Министерство на финансите, CC BY 4.0"
+  },
+  {
+    "name": "Бойко Борисов",
+    "photo": "persons/boyko-borisov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:EPP_Congress_2025_Valencia_Day_1_(54484217152)_(cropped).jpg",
+    "photoCredit": "European People's Party, CC BY 2.0"
+  },
+  {
+    "name": "Людмила Петкова",
+    "photo": "persons/lyudmila-petkova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Lyudmila_Petkova_official_portrait_2024.jpg",
+    "photoCredit": "Министерски съвет на Република България, CC BY 4.0"
+  },
+  {
+    "name": "Теменужка Петкова",
+    "photo": "persons/temenuzhka-petkova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Temenuzhka_Petkova_-_Minister_of_Finance_(cropped).jpg",
+    "photoCredit": "Министерски съвет на Република България, CC BY 4.0"
+  },
+  {
+    "name": "Тошко Йорданов",
+    "photo": "persons/toshko-yordanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Toshko_Yordanov_(45NS).png",
+    "photoCredit": "Народно събрание, CC BY 2.5 BG"
+  }
+]

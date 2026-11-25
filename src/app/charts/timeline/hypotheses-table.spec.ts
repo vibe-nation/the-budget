@@ -2,7 +2,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HypothesesTable } from './hypotheses-table';
+import { Portrait } from '../../persons/persons';
 import { HypothesisRow } from './timeline-hypotheses';
+
+const yordanov: Portrait = {
+  name: 'Тошко Йорданов',
+  photo: 'persons/toshko-yordanov.jpg',
+  credit: 'Снимка: Народно събрание, CC BY 2.5 BG',
+  initials: 'ТЙ',
+};
+const borisov: Portrait = { name: 'Бойко Борисов', photo: null, credit: null, initials: 'ББ' };
 
 const rows: HypothesisRow[] = [
   {
@@ -16,6 +25,7 @@ const rows: HypothesisRow[] = [
       },
     ],
     author: 'Тошко Йорданов',
+    portraits: [yordanov],
     date: '7 фев 2025',
     shown: true,
     description: ['2010 г. завършва с −3,7% дефицит.', '2016 г. завършва с 0,3% излишък.'],
@@ -30,6 +40,7 @@ const rows: HypothesisRow[] = [
     sayings: [
       {
         author: 'Тошко Йорданов',
+        portrait: yordanov,
         text: 'Винаги сме на излишък. Бюджет 2016 завършва на излишък.',
         parts: [
           { text: 'Винаги сме на излишък. ', highlight: null },
@@ -42,6 +53,7 @@ const rows: HypothesisRow[] = [
       },
       {
         author: 'Бойко Борисов',
+        portrait: borisov,
         text: 'Бяхме на излишък.',
         parts: [{ text: 'Бяхме на излишък.', highlight: null }],
         where: 'Канал 3',
@@ -56,6 +68,7 @@ const rows: HypothesisRow[] = [
     statement: 'Без източник',
     links: [],
     author: '',
+    portraits: [],
     date: '',
     shown: false,
     description: ['2009 г. завършва с −4,4% дефицит.'],
@@ -102,6 +115,36 @@ describe('HypothesesTable', () => {
     expect(link?.title).toBe('Тошко Йорданов, bTV, 4:23');
     expect(link?.href).toBe('https://example.org/video?t=263s');
     expect(link?.target).toBe('_blank');
+  });
+
+  it('puts the face of who said it before the statement, its credit in the tooltip', () => {
+    const avatar = element.querySelector<HTMLElement>(
+      'tbody tr:first-child .hypotheses-statement app-person-avatar',
+    );
+    const img = avatar?.querySelector('img');
+
+    expect(img?.getAttribute('src')).toBe('persons/toshko-yordanov.jpg');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(avatar?.getAttribute('aria-hidden')).toBe('true');
+    expect(avatar?.title).toBe('Тошко Йорданов. Снимка: Народно събрание, CC BY 2.5 BG');
+  });
+
+  it('has no face for a statement nobody is named for', () => {
+    expect(element.querySelector('tbody tr:last-child app-person-avatar')).toBeNull();
+  });
+
+  it('gives each speaker of a quote their face, or their initials without a photo', () => {
+    const faces = [
+      ...element.querySelectorAll<HTMLElement>('.hypotheses-saying app-person-avatar'),
+    ];
+
+    expect(faces.map((face) => face.querySelector('img')?.getAttribute('src') ?? null)).toEqual([
+      'persons/toshko-yordanov.jpg',
+      null,
+    ]);
+    expect(faces[1].textContent?.trim()).toBe('ББ');
+    expect(faces[1].classList.contains('person-avatar--initials')).toBe(true);
+    expect(faces[1].hasAttribute('title')).toBe(false);
   });
 
   it('marks a row without a source with a dash', () => {
@@ -214,13 +257,15 @@ describe('HypothesesTable', () => {
       [...li.children].map((part) => part.textContent!.trim()),
     );
 
+    /* Each led by the speaker's face: none for a photo, the initials without one. */
     expect(parts).toEqual([
       [
+        '',
         'Тошко Йорданов:',
         'Винаги сме на излишък. Бюджет 2016 завършва на излишък.',
         'Източник\u00a0↗',
       ],
-      ['Бойко Борисов:', 'Бяхме на излишък.', 'Канал 3'],
+      ['ББ', 'Бойко Борисов:', 'Бяхме на излишък.', 'Канал 3'],
     ]);
   });
 

@@ -251,11 +251,32 @@
 }
 
 .hypotheses-reality {
-  margin: 0 0 0.75rem;
+  margin: 0.75rem 0 0;
 }
 
 .hypotheses-reality-label {
   font-weight: 700;
+}
+
+/* The speakers' faces at the start of the statement, the text in a column of its own beside them. */
+.hypotheses-statement-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* Several speakers overlap a little, as a group, rather than push the statement aside. */
+.hypotheses-faces {
+  display: inline-flex;
+  flex: none;
+}
+
+.hypotheses-faces app-person-avatar + app-person-avatar {
+  margin-inline-start: -0.4rem;
+}
+
+.hypotheses-saying-face {
+  margin-inline-end: 0.35rem;
 }
 
 /* Who said it, in bold against the plain statement. */

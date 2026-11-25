@@ -43,7 +43,13 @@ import {
 import { attachPlans, chartOfLine, withCompanions } from './timeline-lines';
 import { valueAxisRanges } from './timeline-value-axes';
 import { DEFAULT_MONEY } from './timeline-money';
-import { ChartSeries, GanttGroup, Hypothesis, HypothesisPoint } from './timeline.model';
+import {
+  ChartSeries,
+  GanttGroup,
+  Hypothesis,
+  HypothesisPoint,
+  PersonEntry,
+} from './timeline.model';
 
 const line: ChartSeries = {
   id: 'balance',
@@ -163,6 +169,18 @@ describe('a drawn hypothesis', () => {
 
     expect(drawn.data.length).toBeGreaterThan(0);
     expect(hidden).toMatchObject({ id: drawn.id, name: drawn.name, data: [] });
+  });
+
+  it('draws its points alone when asked, no dashed line joining them', () => {
+    const drawn = buildHypothesisSeries(series) as any;
+    const points = buildHypothesisSeries({
+      ...series,
+      hypothesis: { ...series.hypothesis, pointsOnly: true },
+    }) as any;
+
+    expect(drawn.lineStyle.opacity).toBeUndefined();
+    expect(points.lineStyle.opacity).toBe(0);
+    expect(points.data).toEqual(drawn.data);
   });
 
   it('is on in the legend only when the reader has it shown', () => {
@@ -485,6 +503,7 @@ describe('the FactCheck table', () => {
     expect(row.sayings).toEqual([
       {
         author: 'Първи',
+        portrait: { name: 'Първи', photo: null, credit: null, initials: 'П' },
         text: 'Винаги излишък.',
         parts: [{ text: 'Винаги излишък.', highlight: null }],
         where: `bTV, ${humanDate('2025-02-07')}`,
@@ -494,6 +513,7 @@ describe('the FactCheck table', () => {
       },
       {
         author: 'Втори',
+        portrait: { name: 'Втори', photo: null, credit: null, initials: 'В' },
         text: 'Почти без дефицит.',
         parts: [{ text: 'Почти без дефицит.', highlight: null }],
         where: 'Канал 3',
@@ -502,6 +522,46 @@ describe('the FactCheck table', () => {
         highlight: 2,
       },
     ]);
+  });
+
+  it('gives the speakers their portraits from persons.json, matched on the whole name', () => {
+    const persons: PersonEntry[] = [
+      {
+        name: 'Теменужка Петкова',
+        photo: 'persons/temenuzhka-petkova.jpg',
+        photoSource: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+        photoCredit: 'Министерски съвет на Република България, CC BY 4.0',
+      },
+    ];
+    const answered: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      author: 'Теменужка Петкова',
+      sources: [
+        { name: 'Видео', author: 'Теменужка Петкова', quote: 'Дефицитът е малък.' },
+        { name: 'Друго', author: 'Людмила Петкова', quote: 'Резервът е 6 млрд.' },
+      ],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [answered]), new Set(), persons);
+
+    expect(row.portraits.map(({ name, photo }) => [name, photo])).toEqual([
+      ['Теменужка Петкова', 'persons/temenuzhka-petkova.jpg'],
+    ]);
+    expect(row.sayings.map(({ portrait }) => portrait?.photo ?? null)).toEqual([
+      'persons/temenuzhka-petkova.jpg',
+      null,
+    ]);
+  });
+
+  it('has no portrait for a statement or a source that names no one', () => {
+    const unnamed: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      sources: [{ name: 'Статия', media: 'bTV', quote: 'Без автор.' }],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [unnamed]), new Set());
+
+    expect(row.author).toBe('');
+    expect(row.portraits).toEqual([]);
+    expect(row.sayings[0].portrait).toBeNull();
   });
 });
 
@@ -791,7 +851,9 @@ describe('a highlight under a hypothesis', () => {
       lineStyle: { color: '#000000', type: 'dashed' },
     });
     const tip = drawn.markLine.tooltip.formatter({ data: drawn.markLine.data[0][0] });
-    expect(tip).toContain('Разлика: +0,7%');
+    expect(tip).toContain('Разлика');
+    expect(tip).toContain('+0,7%');
+    expect(tip).toContain(shortDate('2009-12-31'));
     expect(tip).toContain('Дефицитът намалява с 0,7%.');
     expect(buildReferenceLine(null, null).markLine.data).toEqual([]);
   });
@@ -858,6 +920,9 @@ describe('a highlight under a hypothesis', () => {
       drawn.markLine.data[2].map(({ coord }: any) => coord),
     );
     expect(first.lineStyle).toBeUndefined();
+    expect(first.tooltip).toBeUndefined();
+    /* Its popover is open: no tooltip to say it twice. */
+    expect([band.tooltip, second.tooltip]).toEqual([{ show: false }, { show: false }]);
     expect(second).toMatchObject({
       refIndex: 1,
       lineStyle: PICKED_REFERENCE_STYLE,
@@ -881,8 +946,9 @@ describe('a highlight under a hypothesis', () => {
       from: { date: '2009-12-31', value: -4.4 },
       to: { date: '2010-12-31', value: -3.7 },
       change: '+0,7%',
-      fromText: '-4,4%',
-      toText: '-3,7%',
+      fromText: '−4,4%',
+      toText: '−3,7%',
+      unit: '',
       text: 'Дефицитът намалява с 0,7%.',
     });
     expect(
@@ -898,6 +964,38 @@ describe('a highlight under a hypothesis', () => {
     expect(isReferenceSeries(`${HIGHLIGHT_SERIES_ID}:debt:reference`)).toBe(true);
     expect(isReferenceSeries(HIGHLIGHT_SERIES_ID)).toBe(false);
     expect(isReferenceSeries('balance')).toBe(false);
+  });
+
+  it('tells a money line’s dashed line in the reader’s currency, its text too', () => {
+    const debt: ChartSeries = {
+      id: 'debt-eur',
+      name: 'Дълг',
+      unit: 'EUR',
+      data: [
+        { date: '2009-12-31', value: 12_300_000_000 },
+        { date: '2010-12-31', value: 17_000_000_000 },
+      ],
+    };
+    const lit = {
+      ...highlightOf(charts, { hypothesis: 'hypothesis-surplus', index: 0 })!,
+      chart: debt,
+      highlight: {
+        ...noted.highlights![0],
+        referenceLines: [{ chartId: 'debt-eur', text: 'Расте с {change}: от {from} до {to}.' }],
+      },
+    };
+    const pick = { seriesId: `${HIGHLIGHT_SERIES_ID}:reference`, index: 0 };
+
+    expect(referenceNoteOf(lit, pick, DEFAULT_MONEY)).toMatchObject({
+      change: '+4,7',
+      fromText: '12,3',
+      toText: '17,0',
+      unit: ' млрд. евро',
+      text: 'Расте с 4,7 млрд. евро: от 12,3 млрд. евро до 17,0 млрд. евро.',
+    });
+    expect(referenceNoteOf(lit, pick, { currency: 'BGN', magnitude: 1_000_000_000 })?.text).toBe(
+      'Расте с 9,2 млрд. лева: от 24,1 млрд. лева до 33,2 млрд. лева.',
+    );
   });
 
   it('opens a dashed line’s popover beside it, on the side with more room', () => {

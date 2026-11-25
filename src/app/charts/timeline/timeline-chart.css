@@ -100,16 +100,19 @@
   position: absolute;
   z-index: 5;
   box-sizing: border-box;
-  width: max-content;
-  max-width: 320px;
-  padding: 10px 34px 10px 12px;
+  /* As wide as REFERENCE_POPOVER_WIDTH_PX, which keeps it inside the chart. */
+  width: 320px;
+  max-width: calc(100vw - 2rem);
+  padding: 14px 16px 16px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--surface);
-  box-shadow: 0 6px 24px rgba(15, 17, 21, 0.16);
+  box-shadow:
+    0 1px 2px rgba(15, 17, 21, 0.06),
+    0 12px 32px rgba(15, 17, 21, 0.16);
   color: var(--ink);
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
   transform: translate(-100%, -50%);
 }
 
@@ -135,21 +138,87 @@
   transform: translate(-50%, -50%) rotate(225deg);
 }
 
-.reference-popover p {
+.reference-popover p,
+.reference-popover dl,
+.reference-popover dd {
   margin: 0;
 }
 
-.reference-popover-change {
-  font-weight: 700;
-  font-size: 14px;
+.reference-popover-label {
+  color: var(--ink-4);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.reference-popover-span {
+/* The answer first: the change, large, with its unit small beside it. */
+.reference-popover-change {
+  padding-right: 24px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.reference-popover-unit {
   color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.reference-popover-ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.reference-popover-ends dt {
+  color: var(--ink-4);
+  font-size: 12px;
+}
+
+.reference-popover-ends dd {
+  color: var(--ink-2);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.reference-popover-ends .reference-popover-unit {
+  color: var(--ink-4);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* An arrow from one end to the other, centred in the gap between them. */
+.reference-popover-end-to {
+  position: relative;
+}
+
+/* On the readings' line: as tall as a `dd`, 16px at 1.5. */
+.reference-popover-end-to::before {
+  content: '→';
+  position: absolute;
+  bottom: 0;
+  left: -32px;
+  width: 32px;
+  color: var(--ink-4);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
 }
 
 .reference-popover .reference-popover-text {
-  margin-top: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--ink-2);
   white-space: normal;
 }
 
