@@ -7,7 +7,8 @@
   --name-column: 10.5rem;
   /* The portrait beside a quote, the panel's largest face. */
   --speaker-face: 2.5rem;
-  --speaker-gap: 0.75rem;
+  /* Wide enough for the quote's bar to stand in its middle, clear of the face and of the words. */
+  --speaker-gap: 1.25rem;
   /* The red a note is lit in, as its stretch on the chart. */
   --lit: #dc2626;
   --lit-tint: rgba(220, 38, 38, 0.12);
@@ -288,11 +289,49 @@
   inset-inline-start: 0;
 }
 
+/* The quote's bar: down the gap between the face and the words, as tall as all they say. */
+.hypotheses-saying::before {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  inset-inline-start: calc(var(--speaker-face) + var(--speaker-gap) / 2 - 1px);
+  width: 2px;
+  background: var(--ink-6);
+}
+
 .hypotheses-saying-author {
   margin-inline-end: 0.3rem;
   font-size: 16px;
   font-weight: 600;
   color: var(--ink);
+}
+
+/* The words themselves in the speaker's voice: a size up, between quotation marks drawn large
+   enough to be seen before they are read. */
+.hypotheses-saying q {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.hypotheses-saying q::before,
+.hypotheses-saying q::after {
+  font-size: 1.75em;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 0;
+  color: var(--ink-4);
+}
+
+/* „ sits on the line, “ hangs from its top: each brought to the words it opens and closes. */
+.hypotheses-saying q::before {
+  margin-inline-end: 0.05em;
+  vertical-align: -0.08em;
+}
+
+.hypotheses-saying q::after {
+  margin-inline-start: 0.05em;
+  vertical-align: -0.28em;
 }
 
 .hypotheses-link {
@@ -427,7 +466,7 @@
     --inset: 0.875rem;
     --face: 2rem;
     --speaker-face: 2.25rem;
-    --speaker-gap: 0.625rem;
+    --speaker-gap: 1rem;
   }
 
   .hypotheses,

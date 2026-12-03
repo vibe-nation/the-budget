@@ -401,7 +401,7 @@ export function buildHypothesisSeries(
         ? {
             symbol: 'emptyCircle',
             symbolSize: 11,
-            itemStyle: { color: HIGHLIGHT_COLOR, borderColor: HIGHLIGHT_COLOR, borderWidth: 2 },
+            itemStyle: { color: CLAIM_COLOR, borderColor: CLAIM_COLOR, borderWidth: 2 },
           }
         : {}),
     };
@@ -419,7 +419,7 @@ export function buildHypothesisSeries(
     label: { show: false },
     emphasis: { focus: 'series', label: { show: false } },
     lineStyle: {
-      color: HIGHLIGHT_COLOR,
+      color: CLAIM_COLOR,
       type: 'dashed',
       width: 1,
       /* Points alone: the line is there to be hovered, but never seen. */
@@ -813,7 +813,11 @@ export const highlightBarIds = ({ bars = [] }: HypothesisHighlight): string[] =>
   bars.map(({ row, name, from }) => `${row}|${name}|${from}`);
 
 export const HIGHLIGHT_SERIES_ID = 'hypothesis-highlight';
+/* A stretch drawn out, and the note in the FactCheck table that names it: red, as the table's
+   `--lit`. */
 const HIGHLIGHT_COLOR = '#dc2626';
+/* The claim drawn beside its line, and a point of it the line does not bear out. */
+const CLAIM_COLOR = '#dc2626';
 
 /**
  * The days a lit highlight marks, across both grids, as a hypothesis' own. Always in the option, with no
