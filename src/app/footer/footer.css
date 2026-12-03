@@ -1,0 +1,141 @@
+/* After the footer of the sister site „Черна хроника на прехода“: a dark band
+   with the pages, the GitHub and share buttons, the star count and a note on
+   the data. The colours are Tailwind's slate and amber. */
+:host {
+  display: block;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1.5rem 1.4rem;
+  background: #1e293b;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.footer-top {
+  margin-bottom: 2.125rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-nav-link {
+  color: #cbd5e1;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.footer-nav-link:hover {
+  color: #fff;
+}
+
+.footer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.footer-round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  background: #334155;
+  color: #e2e8f0;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.footer-round-btn svg {
+  fill: currentColor;
+}
+
+.footer-round-btn:hover {
+  color: #fff;
+}
+
+.footer-github-btn:hover {
+  background: #475569;
+}
+
+.footer-facebook-btn:hover {
+  background: #1877f2;
+}
+
+.footer-github-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2rem;
+  margin-top: 1.7rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* A split button like GitHub's own: the call to action, then the count. */
+.footer-star-group {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid rgb(251 191 36 / 0.7);
+  border-radius: 9999px;
+}
+
+.footer-star-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.875rem;
+  background: rgb(251 191 36 / 0.1);
+  color: #fcd34d;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.footer-star-cta:hover {
+  background: rgb(251 191 36 / 0.2);
+  color: #fde68a;
+}
+
+.footer-star-cta svg {
+  fill: currentColor;
+}
+
+.footer-star-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border-left: 1px solid rgb(251 191 36 / 0.7);
+  color: #fff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.footer-star-count:hover {
+  background: rgb(251 191 36 / 0.1);
+}
+
+.footer-disclaimer {
+  max-width: 72rem;
+  margin: 0 auto;
+  color: #e2e8f0;
+  font-size: 1rem;
+  line-height: 1.625;
+}

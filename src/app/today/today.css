@@ -17,6 +17,12 @@ h1 {
   font-size: 17px;
 }
 
+.today-disclaimer {
+  margin: 0.6rem 0 0;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
 .today-error {
   margin: 2rem 0;
   color: var(--ink-2);

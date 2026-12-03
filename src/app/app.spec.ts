@@ -35,6 +35,18 @@ describe('App', () => {
     expect(corner?.getAttribute('aria-label')).toContain('GitHub');
   });
 
+  it('should render the footer with the pages and the repository', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const footer = (fixture.nativeElement as HTMLElement).querySelector('app-footer footer');
+    expect(footer?.querySelector('a[href$="/documentation"]')?.textContent).toContain(
+      'Документация',
+    );
+    expect(footer?.querySelector<HTMLAnchorElement>('.footer-github-btn')?.href).toBe(
+      'https://github.com/vibe-nation/the-budget',
+    );
+  });
+
   async function renderAt(url: string): Promise<HTMLElement> {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl(url);

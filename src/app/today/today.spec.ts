@@ -237,6 +237,14 @@ describe('Today', () => {
     expect(text(page.querySelector('.today-note'))).toContain('„Общо“ е сборът на институциите в таблицата, а не целият държавен бюджет.');
   });
 
+  it('says under the table that not every institution is in it', async () => {
+    const page = await open();
+
+    expect(text(page.querySelector('.today-disclaimer'))).toBe(
+      'В таблицата не са включени всички институции.',
+    );
+  });
+
   it('says that money added during the year is not in the figures', async () => {
     const page = await open();
 

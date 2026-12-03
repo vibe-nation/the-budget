@@ -16,7 +16,7 @@
   --ink-5: #9ca3af;
   --ink-6: #b9bfc6;
 
-  /* The page column, shared by the header row and the footer. */
+  /* The page column, shared by the header row and the pages. */
   --page-max: 1400px;
   --page-inset: clamp(1.25rem, 3vw, 2.25rem);
 }
@@ -27,47 +27,6 @@ body {
   color: var(--ink);
   font-family: 'Sofia Sans', sans-serif;
   overflow-x: clip;
-}
-
-/* Global because the footer sits in index.html, outside the app. It shares the
-   header's column. */
-.site-footer {
-  width: 100%;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding: 3rem var(--page-inset) 2rem;
-  text-align: center;
-}
-
-/* Keeps the line of text short and centred instead of running the page's width. */
-.site-footer-inner {
-  max-width: 36rem;
-  margin-inline: auto;
-}
-
-.site-footer a {
-  display: inline-block;
-  margin-top: 1.5rem;
-  color: var(--ink);
-}
-
-.site-footer a:hover {
-  color: var(--ink-2);
-}
-
-.site-footer-link {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.site-footer svg {
-  display: block;
-}
-
-.site-footer p {
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--ink);
 }
 
 /* The seat bar and party list of a Народно събрание bar. Global because the chart
