@@ -136,13 +136,20 @@ h1 {
 
 .today-abbr {
   margin-inline-start: 0.35rem;
-  color: var(--ink-3);
+  color: var(--abbr);
   font-size: 16px;
 }
 
 .today-source {
   color: var(--ink-3);
   font-size: 16px;
+}
+
+/* Flush with the table's right edge, as the names are with its left. */
+.today-table thead th:last-child,
+.today-table .today-source {
+  padding-inline-end: 0;
+  text-align: right;
 }
 
 .today-external {
@@ -157,12 +164,21 @@ h1 {
   stroke-linejoin: round;
 }
 
+.today-lead a,
 .today-citation-links a,
 .today-note a {
   color: inherit;
   text-underline-offset: 2px;
 }
 
+/* Tailwind takes the underline off links; without it the law would not read as one. */
+.today-lead a,
+.today-note a,
+.today-citation-links a {
+  text-decoration-line: underline;
+}
+
+.today-lead a:hover,
 .today-citation-links a:hover,
 .today-note a:hover {
   text-decoration-thickness: 2px;
@@ -313,13 +329,13 @@ h1 {
 /* A row left out stays readable, as the reader may want it back, but steps back from the rest. */
 .today-table .today-left-out th,
 .today-table .today-left-out td.today-num {
-  color: var(--ink-5);
+  color: var(--ink-4);
 }
 
 .today-table .today-left-out .today-abbr {
-  color: var(--ink-6);
+  color: var(--ink-5);
 }
 
 .today-left-out .today-bar {
-  background-color: var(--ink-6);
+  background-color: var(--ink-5);
 }

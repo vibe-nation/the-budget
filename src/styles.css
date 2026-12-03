@@ -16,6 +16,9 @@
   --ink-5: #9ca3af;
   --ink-6: #b9bfc6;
 
+  /* The one colour beside the greys: a name's short form, such as an institution's abbreviation. */
+  --abbr: #a3186b;
+
   /* The page column, shared by the header row and the pages. */
   --page-max: 1400px;
   --page-inset: clamp(1.25rem, 3vw, 2.25rem);

@@ -124,6 +124,219 @@
       "name": "Национално бюро за контрол на специалните разузнавателни средства",
       "abbr": "НБКСРС",
       "series": "nbksrs-budget-eur"
+    },
+    {
+      "name": "Министерство на отбраната",
+      "abbr": "МО",
+      "series": "defence-ministry-budget-eur"
+    },
+    {
+      "name": "Държавна комисия по сигурността на информацията",
+      "abbr": "ДКСИ",
+      "value": 10714200,
+      "sources": [
+        {
+          "title": "Закон за държавния бюджет на Република България за 2026 г.",
+          "amount": 10714.2,
+          "amountUnit": "хил. евро",
+          "article": 40,
+          "paragraph": 1,
+          "row": "II. РАЗХОДИ",
+          "column": "Сума",
+          "gazette": {
+            "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+            "issue": 69,
+            "extraordinary": false,
+            "date": "2026-07-31",
+            "page": 39,
+            "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+            "issueUrl": null
+          },
+          "file": "ZDBRB-2026.pdf",
+          "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+          "filePage": 39,
+          "checks": {
+            "file": true,
+            "gazetteAct": true,
+            "gazetteIssue": false,
+            "arithmetic": "I − II + III = 0; текущи + капиталови = II; Σ ал. 2 = II"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Комисия за отнемане на незаконно придобитото имущество",
+      "abbr": "КОНПИ",
+      "value": 7865800,
+      "sources": [
+        {
+          "title": "Закон за държавния бюджет на Република България за 2026 г.",
+          "amount": 7865.8,
+          "amountUnit": "хил. евро",
+          "article": 31,
+          "paragraph": 1,
+          "row": "II. РАЗХОДИ",
+          "column": "Сума",
+          "gazette": {
+            "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+            "issue": 69,
+            "extraordinary": false,
+            "date": "2026-07-31",
+            "page": 33,
+            "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+            "issueUrl": null
+          },
+          "file": "ZDBRB-2026.pdf",
+          "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+          "filePage": 33,
+          "checks": {
+            "file": true,
+            "gazetteAct": true,
+            "gazetteIssue": false,
+            "arithmetic": "I − II + III = 0; текущи + капиталови = II; Σ ал. 2 = II"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Комисия за защита на личните данни",
+      "abbr": "КЗЛД",
+      "value": 3346000,
+      "sources": [
+        {
+          "title": "Закон за държавния бюджет на Република България за 2026 г.",
+          "amount": 3346,
+          "amountUnit": "хил. евро",
+          "article": 30,
+          "paragraph": 1,
+          "row": "II. РАЗХОДИ",
+          "column": "Сума",
+          "gazette": {
+            "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+            "issue": 69,
+            "extraordinary": false,
+            "date": "2026-07-31",
+            "page": 33,
+            "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+            "issueUrl": null
+          },
+          "file": "ZDBRB-2026.pdf",
+          "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+          "filePage": 33,
+          "checks": {
+            "file": true,
+            "gazetteAct": true,
+            "gazetteIssue": false,
+            "arithmetic": "I − II + III = 0; текущи + капиталови = II; Σ ал. 2 = II"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Омбудсман",
+      "value": 2632600,
+      "sources": [
+        {
+          "title": "Закон за държавния бюджет на Република България за 2026 г.",
+          "amount": 2632.6,
+          "amountUnit": "хил. евро",
+          "article": 8,
+          "paragraph": 1,
+          "row": "II. РАЗХОДИ",
+          "column": "Сума",
+          "gazette": {
+            "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+            "issue": 69,
+            "extraordinary": false,
+            "date": "2026-07-31",
+            "page": 9,
+            "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+            "issueUrl": null
+          },
+          "file": "ZDBRB-2026.pdf",
+          "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+          "filePage": 9,
+          "checks": {
+            "file": true,
+            "gazetteAct": true,
+            "gazetteIssue": false,
+            "arithmetic": "I − II + III = 0; текущи + капиталови = II; Σ ал. 2 = II"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Министерство на регионалното развитие и благоустройството",
+      "abbr": "МРРБ",
+      "series": "regional-ministry-budget-eur"
+    },
+    {
+      "name": "Министерство на образованието и науката",
+      "abbr": "МОН",
+      "value": 758408400,
+      "sources": [
+        {
+          "title": "Закон за държавния бюджет на Република България за 2026 г.",
+          "amount": 758408.4,
+          "amountUnit": "хил. евро",
+          "article": 16,
+          "paragraph": 1,
+          "row": "II. РАЗХОДИ",
+          "column": "Сума",
+          "gazette": {
+            "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+            "issue": 69,
+            "extraordinary": false,
+            "date": "2026-07-31",
+            "page": 18,
+            "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+            "issueUrl": null
+          },
+          "file": "ZDBRB-2026.pdf",
+          "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+          "filePage": 18,
+          "checks": {
+            "file": true,
+            "gazetteAct": true,
+            "gazetteIssue": false,
+            "arithmetic": "I − II + III = IV; IV + V = 0; текущи + капиталови + трансфери за чужбина = II; Σ ал. 2 = II"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Министерство на здравеопазването",
+      "abbr": "МЗ",
+      "value": 646423200,
+      "sources": [
+        {
+          "title": "Закон за държавния бюджет на Република България за 2026 г.",
+          "amount": 646423.2,
+          "amountUnit": "хил. евро",
+          "article": 15,
+          "paragraph": 1,
+          "row": "II. РАЗХОДИ",
+          "column": "Сума",
+          "gazette": {
+            "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+            "issue": 69,
+            "extraordinary": false,
+            "date": "2026-07-31",
+            "page": 17,
+            "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+            "issueUrl": null
+          },
+          "file": "ZDBRB-2026.pdf",
+          "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+          "filePage": 17,
+          "checks": {
+            "file": true,
+            "gazetteAct": true,
+            "gazetteIssue": false,
+            "arithmetic": "I − II + III = IV; IV + V = 0; текущи + капиталови = II; Σ ал. 2 = II"
+          }
+        }
+      ]
     }
   ]
 }

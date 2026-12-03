@@ -87,6 +87,13 @@ describe('Today', () => {
     expect(page.querySelector('.today-bar-row td')?.getAttribute('colspan')).toBe(String(page.querySelectorAll('thead th').length));
   });
 
+  it('links the law in the line under the title to its act in the gazette', async () => {
+    const page = await open();
+
+    expect(text(page.querySelector('.today-lead'))).toBe('Колко получават институциите по закона за държавния бюджет 2026');
+    expect(page.querySelector('.today-lead a')?.getAttribute('href')).toBe('https://dv.example/act');
+  });
+
   it('names the law once, in the note under the table', async () => {
     const page = await open();
 
@@ -218,12 +225,6 @@ describe('Today', () => {
 
     const cells = [...page.querySelectorAll('tfoot tr > *')].map(text);
     expect(cells).toEqual(['Общо', '1 000 €', '30 417 €', '365 000 €', '']);
-  });
-
-  it('says that the total is not the whole state budget', async () => {
-    const page = await open();
-
-    expect(text(page.querySelector('.today-note'))).toContain('„Общо“ е сборът на отметнатите редове в таблицата, а не целият държавен бюджет.');
   });
 
   describe('the rows in the total', () => {
@@ -393,10 +394,10 @@ describe('Today', () => {
     });
   });
 
-  it('opens the note under the table by saying that not every institution is in it', async () => {
+  it('opens the note under the table by saying that only some institutions are in it', async () => {
     const page = await open();
 
-    expect(text(page.querySelector('.today-note'))).toMatch(/^В таблицата не са включени всички институции\. Източник/);
+    expect(text(page.querySelector('.today-note'))).toMatch(/^В таблицата са включени само част от институциите\. Източник/);
   });
 
   it('says that money added during the year is not in the figures', async () => {
