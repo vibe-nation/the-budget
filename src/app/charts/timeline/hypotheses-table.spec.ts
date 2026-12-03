@@ -260,19 +260,21 @@ describe('HypothesesTable', () => {
 
     /* Each led by the speaker's face: none for a photo, the initials without one. */
     expect(parts).toEqual([
-      [
-        '',
-        'Тошко Йорданов:',
-        'Винаги сме на излишък. Бюджет 2016 завършва на излишък.',
-        'Източник\u00a0↗',
-      ],
-      ['ББ', 'Бойко Борисов:', 'Бяхме на излишък.', 'Канал 3'],
+      ['', 'Тошко Йорданов:', 'Винаги сме на излишък. Бюджет 2016 завършва на излишък.'],
+      ['ББ', 'Бойко Борисов:', 'Бяхме на излишък.'],
     ]);
   });
 
-  it('links a quote’s source as „Източник“, its medium, day and moment in the tooltip', () => {
-    const link = element.querySelector<HTMLAnchorElement>('.hypotheses-saying a')!;
+  it('puts the quotes’ sources after the title, „Източник“ for a link, the medium without one', () => {
+    const heading = element.querySelector('.hypotheses-note-heading')!;
+    const link = heading.querySelector<HTMLAnchorElement>('a')!;
 
+    expect(element.querySelector('.hypotheses-saying a')).toBeNull();
+    expect(
+      [...heading.querySelectorAll('.hypotheses-note-source')].map((source) =>
+        source.textContent!.trim(),
+      ),
+    ).toEqual(['Източник\u00a0↗', 'Канал 3']);
     expect(link.title).toBe('bTV, 7 февруари 2025 г., 4:23');
     expect(link.href).toBe('https://example.org/video?t=263s');
     expect(link.target).toBe('_blank');

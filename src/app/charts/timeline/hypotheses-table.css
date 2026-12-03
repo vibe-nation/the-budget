@@ -1,30 +1,69 @@
 /* The header's column: as wide as it, and short of the corner on the right as it is, so the
    table runs from under the brand to under the last button. */
 :host {
+  /* A row's portrait, and the column of names beside it: wide enough for a first and last name,
+     so every statement starts at the same edge. */
+  --face: 1.75rem;
+  --name-column: 10.5rem;
+  /* The portrait beside a quote, the panel's largest face. */
+  --speaker-face: 2.5rem;
+  --speaker-gap: 0.75rem;
+  /* The red a note is lit in, as its stretch on the chart. */
+  --lit: #dc2626;
+  --lit-tint: rgba(220, 38, 38, 0.12);
+  --ink-tint: rgba(15, 17, 21, 0.05);
+  /* How far the rows' content and the panel's sit in from the column's edge: the faces in the
+     table and in the panel start at the same place. */
+  --inset: 1.25rem;
+
   display: block;
   max-width: var(--page-max);
   margin-inline: auto;
-  padding: 0.6rem calc(var(--page-inset) + var(--corner-clearance, 2.5rem)) 0 var(--page-inset);
+  padding: 0.5rem calc(var(--page-inset) + var(--corner-clearance, 2.5rem)) 0 var(--page-inset);
 }
 
-/* As wide as the header, so a statement keeps to a line or two. */
+/* Read by a screen reader, kept off the screen: a colon the layout already says. */
+.hypotheses-colon {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- The table ---- */
+
 .hypotheses {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.35;
   color: var(--ink-2);
 }
 
 .hypotheses th,
 .hypotheses td {
-  padding: 0.2rem 0.75rem 0.2rem 0;
+  padding: 0.25rem 1.25rem 0.25rem 0;
   border-bottom: 1px solid var(--border-soft);
   text-align: start;
-  vertical-align: top;
+  vertical-align: middle;
+}
+
+/* The same inset at both ends, so the shown row's tint frames its content evenly. */
+.hypotheses tr > :first-child {
+  padding-inline-start: var(--inset);
+}
+
+.hypotheses tr > :last-child {
+  padding-inline-end: var(--inset);
 }
 
 .hypotheses thead th {
+  padding-top: 0;
+  padding-bottom: 0.3rem;
+  border-bottom-color: var(--border);
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-4);
   white-space: nowrap;
@@ -36,14 +75,41 @@
   color: var(--ink);
 }
 
-.hypotheses-link {
-  margin-inline-start: 0.4rem;
-  font-weight: 400;
-  color: var(--ink-3);
-  white-space: nowrap;
+.hypotheses-statement-body {
+  display: grid;
+  grid-template-columns: minmax(var(--face), max-content) var(--name-column) minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: center;
+  min-height: var(--face);
+}
+
+/* Several speakers overlap a little, as a group, rather than push the statement aside. */
+.hypotheses-faces {
+  --avatar-size: var(--face);
+  grid-column: 1;
+  display: inline-flex;
+}
+
+.hypotheses-faces app-person-avatar + app-person-avatar {
+  margin-inline-start: -0.5rem;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.hypotheses-statement-body > .hypotheses-author {
+  grid-column: 2;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hypotheses-statement-text {
+  grid-column: 3;
 }
 
 .hypotheses .hypotheses-meta {
+  font-size: 14px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -54,14 +120,15 @@
 
 .hypotheses-source-link {
   display: block;
+  font-size: 14px;
   color: var(--ink-3);
 }
 
-/* On a phone the date give way to the statement rather than widen the page. */
-@media (max-width: 640px) {
-  .hypotheses .hypotheses-meta {
-    white-space: normal;
-  }
+.hypotheses-source-link:hover,
+.hypotheses-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* The whole row is the switch. Every row reads at full strength; the one shown is marked by a
@@ -72,23 +139,19 @@
   transition: background-color 140ms ease;
 }
 
-.hypotheses .hypotheses-statement {
-  padding-inline-start: 0.6rem;
-}
-
 .hypotheses-row:hover {
   background: var(--surface-3);
 }
 
 .hypotheses-row.is-shown {
-  background: rgba(15, 17, 21, 0.06);
+  background: var(--ink-tint);
 }
 
 .hypotheses-row.is-shown:hover {
-  background: rgba(15, 17, 21, 0.09);
+  background: rgba(15, 17, 21, 0.08);
 }
 
-.hypotheses-row.is-shown .hypotheses-statement {
+.hypotheses-row.is-shown > :first-child {
   box-shadow: inset 3px 0 0 var(--ink);
 }
 
@@ -97,47 +160,86 @@
   outline-offset: -2px;
 }
 
-/* Under the table, as wide as it, the years in columns so a long run stays short. */
+/* ---- The hypothesis shown: what was said, and under it what happened ---- */
+
+/* A square band of tint, no frame: it stands apart from the table by its ground alone. */
 .hypotheses-note {
-  margin: 0.75rem 0 0;
-  font-size: 14px;
-  line-height: 1.4;
+  margin: 0.6rem 0 0;
+  padding: 0.7rem var(--inset) 0.8rem;
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 1.45;
   color: var(--ink-2);
+  animation: hypotheses-note-in 180ms ease-out;
+}
+
+/* Opened from its row, it settles into place rather than appearing in one jump. */
+@keyframes hypotheses-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 /* The title with the ✕ that closes the hypothesis: the same switch as its row. */
 .hypotheses-note-head {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  margin: 0 0 0.5rem;
+  gap: 1rem;
 }
 
+/* The title runs on into its source, which stays with the title's last word. */
+.hypotheses-note-heading {
+  flex: 1;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.hypotheses-note-title {
+  display: inline;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hypotheses-note-source {
+  margin-inline-start: 0.5rem;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+.hypotheses-note-title .hypotheses-author {
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* A bare ✕, its square ground shown under the pointer. */
 .hypotheses-note-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: -0.2rem -0.45rem 0 0;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 0.4rem;
+  border: 0;
   background: transparent;
   color: var(--ink-4);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   line-height: 1;
   cursor: pointer;
   transition:
     color 0.15s,
-    background-color 0.15s,
-    border-color 0.15s;
+    background-color 0.15s;
 }
 
 .hypotheses-note-close:hover {
   color: var(--ink);
-  background-color: var(--surface-3);
-  border-color: var(--border);
+  background-color: var(--ink-tint);
 }
 
 .hypotheses-note-close:focus-visible {
@@ -145,15 +247,158 @@
   outline-offset: 1px;
 }
 
-.hypotheses-note-title {
-  flex: 1;
+/* What was said, and under it what happened, each across the panel's whole width so a line holds
+   as many words as it can. The reality keeps the quote's edge, the faces alone in the margin. */
+.hypotheses-note-body {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.hypotheses-truth {
+  margin-inline-start: calc(var(--speaker-face) + var(--speaker-gap));
+}
+
+.hypotheses-said + .hypotheses-truth {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Everyone who said it, each in their own words: one claim can have several speakers. The name
+   runs into the quote, and the face stands in the margin beside them both, so a quote that wraps
+   keeps its edge. Their sources follow the title. */
+.hypotheses-sayings {
+  display: grid;
+  gap: 0.5rem;
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
+  padding: 0;
+  list-style: none;
+}
+
+.hypotheses-saying {
+  --avatar-size: var(--speaker-face);
+  position: relative;
+  min-height: var(--speaker-face);
+  padding-inline-start: calc(var(--speaker-face) + var(--speaker-gap));
+}
+
+.hypotheses-saying > app-person-avatar {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+}
+
+.hypotheses-saying-author {
+  margin-inline-end: 0.3rem;
+  font-size: 16px;
+  font-weight: 600;
   color: var(--ink);
 }
 
+.hypotheses-link {
+  margin-inline-start: 0.4rem;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+/* The notes, in line with the quote above them: a bullet, red while the note is lit, the note,
+   and after it the moment of the video it cites. A note that wraps keeps its edge; the moment
+   stays beside its first line. */
+.hypotheses-highlights {
+  display: grid;
+  margin: 0.3rem 0 0;
+  padding: 0 0 0 calc(var(--speaker-face) + var(--speaker-gap));
+  list-style: none;
+}
+
+.hypotheses-highlights li {
+  display: flex;
+  align-items: baseline;
+}
+
+.hypotheses-highlights li::before {
+  content: '•';
+  flex: none;
+  width: 1rem;
+  color: var(--ink-4);
+}
+
+.hypotheses-highlights li:has(> .is-active)::before {
+  color: var(--lit);
+}
+
+.hypotheses-highlights li > .hypotheses-highlight {
+  min-width: 0;
+}
+
+.hypotheses-highlights li > .hypotheses-link {
+  flex: none;
+  margin-inline-start: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What lights the chart, a note or a quote's words alike, reads as plain text and shows a grey
+   tint under the pointer; the one clicked is tinted in the red its stretch is drawn in. */
+.hypotheses-highlight {
+  padding: 0.05rem 0.4rem;
+  margin-inline-start: -0.4rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.hypotheses-highlight:hover {
+  background: var(--ink-tint);
+}
+
+.hypotheses-highlight:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: 1px;
+}
+
+.hypotheses-highlight.is-active {
+  background: var(--lit-tint);
+}
+
+/* A trigger: the words of the quote a note answers. Clicked, they light that note; they wrap
+   with the quote, the tint following each line. */
+.hypotheses-trigger {
+  padding: 0 0.1rem;
+  cursor: pointer;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hypotheses-trigger:hover {
+  background: var(--ink-tint);
+}
+
+.hypotheses-trigger:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: 1px;
+}
+
+.hypotheses-trigger.is-active {
+  background: var(--lit-tint);
+}
+
+/* What happened, in the same plain weight as what was said. */
+.hypotheses-reality {
+  margin: 0;
+  color: var(--ink);
+}
+
+.hypotheses-reality-label {
+  font-weight: 700;
+}
+
+/* The years in columns, so a long run stays short. */
 .hypotheses-note-lines {
   margin: 0;
   padding: 0;
@@ -163,130 +408,110 @@
   font-variant-numeric: tabular-nums;
 }
 
+.hypotheses-reality + .hypotheses-note-lines {
+  margin-top: 0.4rem;
+}
+
 .hypotheses-note-lines li {
   break-inside: avoid;
 }
 
-/* The notes that point at the chart: each a button, the one clicked lit in the red its stretch
-   is drawn in. */
-.hypotheses-highlights {
-  margin: 0.6rem 0 0;
-  list-style: disc;
-  padding-inline-start: 1.4rem;
-}
-
-.hypotheses-highlights li + li {
-  margin-top: 0.3rem;
-}
-
-.hypotheses-highlight {
-  padding: 0.15rem 0.35rem;
-  margin-inline-start: -0.35rem;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: none;
-  font: inherit;
-  color: var(--ink);
-  text-align: start;
-  cursor: pointer;
-}
-
-.hypotheses-highlight:hover {
-  background: var(--surface-3);
-}
-
-.hypotheses-highlight.is-active {
-  border-color: #dc2626;
-  background: rgba(220, 38, 38, 0.08);
-}
-
-/* Everyone who said it, each in their own words: one claim can have several speakers. */
-.hypotheses-sayings {
-  margin: 0 0 0.6rem;
-  padding: 0;
-  list-style: none;
-}
-
-.hypotheses-saying + .hypotheses-saying {
-  margin-top: 0.25rem;
-}
-
-.hypotheses-saying-author {
-  margin-inline-end: 0.3rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.hypotheses-saying-where {
-  margin-inline-start: 0.4rem;
-  color: var(--ink-3);
-}
-
-/* A trigger: the words of the quote a note answers. Clicked, they light that note; they wrap
-   with the quote, the frame following each line. */
-.hypotheses-trigger {
-  padding: 0 0.1rem;
-  border-radius: 3px;
-  text-decoration: underline dotted;
-  text-decoration-color: var(--ink-4);
-  text-underline-offset: 3px;
-  cursor: pointer;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.hypotheses-trigger:hover {
-  background: var(--surface-3);
-}
-
-.hypotheses-trigger:focus-visible {
-  outline: 2px solid var(--ink-3);
-  outline-offset: 1px;
-}
-
-.hypotheses-trigger.is-active {
-  text-decoration-color: #dc2626;
-  background: rgba(220, 38, 38, 0.08);
-  box-shadow: 0 0 0 1px #dc2626;
-}
-
-.hypotheses-reality {
-  margin: 0.75rem 0 0;
-}
-
-.hypotheses-reality-label {
-  font-weight: 700;
-}
-
-/* The speakers' faces at the start of the statement, the text in a column of its own beside them. */
-.hypotheses-statement-body {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-/* Several speakers overlap a little, as a group, rather than push the statement aside. */
-.hypotheses-faces {
-  display: inline-flex;
-  flex: none;
-}
-
-.hypotheses-faces app-person-avatar + app-person-avatar {
-  margin-inline-start: -0.4rem;
-}
-
-.hypotheses-saying-face {
-  margin-inline-end: 0.35rem;
-}
-
-/* Who said it, in bold against the plain statement. */
-.hypotheses-author {
-  font-weight: 700;
-}
-
-/* On a phone the corner is hidden, and the header gives up its room: so does the table. */
+/* On a phone the corner is hidden, and the header gives up its room: so does the table. Three
+   columns would leave the statement a few words a line, so each row stacks instead: the name over
+   the statement beside a face as tall as both, and the date and source on a line under them, at
+   the statement's edge. The column headings, with nothing under them, are left to a screen
+   reader. */
 @media (max-width: 640px) {
   :host {
     --corner-clearance: 0rem;
+    --inset: 0.875rem;
+    --face: 2rem;
+    --speaker-face: 2.25rem;
+    --speaker-gap: 0.625rem;
+  }
+
+  .hypotheses,
+  .hypotheses tbody {
+    display: block;
+  }
+
+  .hypotheses thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hypotheses-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 1rem;
+    row-gap: 0.1rem;
+    padding: 0.45rem var(--inset);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .hypotheses .hypotheses-row > th,
+  .hypotheses .hypotheses-row > td {
+    padding: 0;
+    border: 0;
+  }
+
+  .hypotheses .hypotheses-statement {
+    grid-column: 1 / -1;
+  }
+
+  .hypotheses .hypotheses-row > .hypotheses-meta {
+    padding-inline-start: calc(var(--face) + 0.75rem);
+    font-size: 13px;
+  }
+
+  .hypotheses-source-link {
+    display: inline-block;
+    margin-inline-end: 0.75rem;
+    font-size: 13px;
+  }
+
+  .hypotheses-row.is-shown {
+    box-shadow: inset 3px 0 0 var(--ink);
+  }
+
+  .hypotheses-row.is-shown > :first-child {
+    box-shadow: none;
+  }
+
+  .hypotheses-statement-body {
+    grid-template-columns: minmax(var(--face), max-content) minmax(0, 1fr);
+    row-gap: 0.1rem;
+  }
+
+  .hypotheses-faces {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .hypotheses-statement-body > .hypotheses-author,
+  .hypotheses-statement-text {
+    grid-column: 2;
+  }
+
+  .hypotheses-highlights {
+    padding-inline-start: 0;
+  }
+
+  .hypotheses-truth {
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hypotheses-note {
+    animation: none;
+  }
+
+  .hypotheses-row,
+  .hypotheses-highlight {
+    transition: none;
   }
 }

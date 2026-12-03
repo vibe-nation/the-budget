@@ -47,9 +47,10 @@ import { Portrait } from './persons';
       object-position: center 15%;
     }
 
+    /* The initials grow with the circle they fill. */
     :host(.person-avatar--initials) {
       color: var(--ink-3);
-      font-size: 0.65rem;
+      font-size: max(0.65rem, calc(var(--avatar-size, 1.5rem) * 0.36));
       font-weight: 700;
       letter-spacing: 0.02em;
     }
