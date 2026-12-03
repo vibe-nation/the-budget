@@ -231,11 +231,15 @@ const splitQuote = (quote: string): { text: string; locator: string | null } => 
 export interface QuotePart {
   readonly text: string;
   readonly highlight: number | null;
+  /** Later notes with the very same trigger: the words are lit while any of them is. A click
+   *  still lights `highlight`. */
+  readonly sharedWith?: readonly number[];
 }
 
 /**
  * A quote cut at the notes' triggers, each where it first appears. A trigger the quote lacks, or
- * one overlapping an earlier one, is left out. The parts joined give back the quote.
+ * one overlapping an earlier one, is left out, unless it is the same words, which the earlier
+ * part then shares. The parts joined give back the quote.
  */
 export function quoteParts(
   text: string,
@@ -249,16 +253,36 @@ export function quoteParts(
     .sort((a, b) => a.at - b.at);
   const parts: QuotePart[] = [];
   let cursor = 0;
+  let last: { at: number; end: number; shared: number[] } | null = null;
   for (const { at, end, highlight } of found) {
+    if (last && at === last.at && end === last.end) last.shared.push(highlight);
     if (at < cursor) continue;
     if (at > cursor) parts.push({ text: text.slice(cursor, at), highlight: null });
-    parts.push({ text: text.slice(at, end), highlight });
+    last = { at, end, shared: [] };
+    parts.push({ text: text.slice(at, end), highlight, sharedWith: last.shared });
     cursor = end;
   }
   if (cursor < text.length || !parts.length) {
     parts.push({ text: text.slice(cursor), highlight: null });
   }
-  return parts;
+  return parts.map(({ sharedWith, ...part }) =>
+    sharedWith?.length ? { ...part, sharedWith } : part,
+  );
+}
+
+/* The retelling cut at the notes' reality triggers. A part is lit too while the note that first
+   has its note's quote trigger is, so a note split into parts lights them all. */
+function realityParts(reality: string, notes: readonly HypothesisHighlight[]): QuotePart[] {
+  return quoteParts(
+    reality,
+    notes.map(({ realityTrigger }) => ({ trigger: realityTrigger })),
+  ).map((part) => {
+    const trigger = part.highlight === null ? undefined : notes[part.highlight].trigger;
+    const owner = trigger ? notes.findIndex((note) => note.trigger === trigger) : -1;
+    return owner < 0 || owner === part.highlight
+      ? part
+      : { ...part, sharedWith: [...(part.sharedWith ?? []), owner] };
+  });
 }
 
 /** One time the hypothesis was said: by whom, in their words, where and when. */
@@ -468,9 +492,13 @@ export interface HypothesisRow {
    *  without one. */
   readonly reality: readonly QuotePart[];
   /** The notes under its explanation, each clicked to point at the chart, with the
-   *  moments of the videos it cites. */
+   *  moments of the videos it cites. A note with no text is left out; `index` is its place
+   *  among all the hypothesis' notes. */
   readonly highlights: readonly {
+    readonly index: number;
     readonly text: string;
+    /** Later notes with the same trigger, whose words it shares: it is lit while any of them is. */
+    readonly sharedWith?: readonly number[];
     readonly links: readonly {
       readonly label: string;
       readonly url: string;
@@ -496,15 +524,24 @@ export const hypothesisRows = (
     shown: shown.has(id),
     description: hypothesis.description ?? [],
     reality: hypothesis.reality
-      ? quoteParts(
-          hypothesis.reality,
-          (hypothesis.highlights ?? []).map(({ realityTrigger }) => ({ trigger: realityTrigger })),
-        )
+      ? realityParts(hypothesis.reality, hypothesis.highlights ?? [])
       : [],
-    highlights: (hypothesis.highlights ?? []).map((note) => ({
-      text: note.text,
-      links: timestampLinks(note),
-    })),
+    highlights: (hypothesis.highlights ?? []).flatMap((note, index, notes) => {
+      if (!note.text) return [];
+      const sharedWith = note.trigger
+        ? notes.flatMap(({ trigger }, other) =>
+            other > index && trigger === note.trigger ? [other] : [],
+          )
+        : [];
+      return [
+        {
+          index,
+          text: note.text,
+          links: timestampLinks(note),
+          ...(sharedWith.length ? { sharedWith } : {}),
+        },
+      ];
+    }),
     sayings: sayingsOf(hypothesis, persons),
   }));
 

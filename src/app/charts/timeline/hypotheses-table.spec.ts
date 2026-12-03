@@ -31,8 +31,9 @@ const rows: HypothesisRow[] = [
     description: ['2010 г. завършва с −3,7% дефицит.', '2016 г. завършва с 0,3% излишък.'],
     reality: [{ text: 'Бяхме на дефицит.', highlight: null }],
     highlights: [
-      { text: 'Бюджет 2010 завършва на дефицит.', links: [] },
+      { index: 0, text: 'Бюджет 2010 завършва на дефицит.', links: [] },
       {
+        index: 1,
         text: 'Бюджет 2016 завършва на излишък.',
         links: [{ label: '10:00', url: 'https://example.org/v?t=600s', title: 'Някой, Канал 3' }],
       },
@@ -73,7 +74,7 @@ const rows: HypothesisRow[] = [
     shown: false,
     description: ['2009 г. завършва с −4,4% дефицит.'],
     reality: [],
-    highlights: [{ text: 'Скрита бележка.', links: [] }],
+    highlights: [{ index: 0, text: 'Скрита бележка.', links: [] }],
     sayings: [],
   },
 ];

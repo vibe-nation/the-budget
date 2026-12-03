@@ -1,7 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
 import { PersonAvatar } from '../../persons/person-avatar';
-import { HighlightRef, HypothesisRow, Saying, sameHighlight } from './timeline-hypotheses';
+import {
+  HighlightRef,
+  HypothesisRow,
+  QuotePart,
+  Saying,
+  sameHighlight,
+} from './timeline-hypotheses';
 
 /* Above the chart, the FactCheck hypotheses: what each says, who said it and when. A click on a
    row shows its hypothesis on the chart, in place of the one shown before, or hides it;
@@ -36,6 +42,19 @@ export class HypothesesTable {
 
   protected isActive(hypothesis: string, index: number, saying = false): boolean {
     return sameHighlight(this.activeHighlight(), { hypothesis, index, saying });
+  }
+
+  /* A note is lit while it is, or a later note with its trigger. */
+  protected isNoteActive(
+    hypothesis: string,
+    { index, sharedWith = [] }: HypothesisRow['highlights'][number],
+  ): boolean {
+    return [index, ...sharedWith].some((other) => this.isActive(hypothesis, other));
+  }
+
+  /* A trigger's words are lit while its note is, or another note with the same words. */
+  protected isPartActive(hypothesis: string, { highlight, sharedWith = [] }: QuotePart): boolean {
+    return [highlight!, ...sharedWith].some((index) => this.isActive(hypothesis, index));
   }
 
   /* A note's trigger clicked in a quote: the note is lit as if it were clicked itself. */

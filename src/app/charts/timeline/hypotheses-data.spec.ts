@@ -213,6 +213,8 @@ describe('public/data/hypotheses.json', () => {
         (
           {
             text,
+            trigger,
+            realityTrigger,
             bars = [],
             segment,
             segments = [],
@@ -224,7 +226,8 @@ describe('public/data/hypotheses.json', () => {
           index,
         ) => {
           const at = `${id} #${index + 1}`;
-          expect(text.trim(), at).toBeTruthy();
+          /* A note with no text is not listed, so only a trigger can light it. */
+          expect(text?.trim() || trigger || realityTrigger, at).toBeTruthy();
           for (const bar of bars) {
             const row =
               bar.row === BUDGET_PERIOD_ROW

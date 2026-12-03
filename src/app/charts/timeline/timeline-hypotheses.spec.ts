@@ -475,6 +475,56 @@ describe('the FactCheck table', () => {
     expect(row.author).toBe('Петкова');
   });
 
+  it('leaves a note with no text out of the list but lights it from the reality', () => {
+    const retold: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      reality: 'Първо. Второ.',
+      highlights: [{ text: 'Бележка', realityTrigger: 'Първо.' }, { realityTrigger: 'Второ.' }],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [retold]), new Set());
+
+    expect(row.highlights.map(({ index, text }) => [index, text])).toEqual([[0, 'Бележка']]);
+    expect(row.reality.map(({ text, highlight }) => [text, highlight])).toEqual([
+      ['Първо.', 0],
+      [' ', null],
+      ['Второ.', 1],
+    ]);
+  });
+
+  it('lights a listed note while a hidden note with its trigger is lit', () => {
+    const shared: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      highlights: [
+        { text: 'Бележка', trigger: 'Тенденцията' },
+        { trigger: 'Тенденцията', realityTrigger: 'Първо.' },
+      ],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [shared]), new Set());
+
+    expect(row.highlights).toEqual([
+      expect.objectContaining({ index: 0, text: 'Бележка', sharedWith: [1] }),
+    ]);
+  });
+
+  it('lights each reality part of a split note while the note itself is lit', () => {
+    const split: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      reality: 'Първо. Второ.',
+      highlights: [
+        { text: 'Бележка', trigger: 'Тенденцията' },
+        { trigger: 'Тенденцията', realityTrigger: 'Първо.' },
+        { trigger: 'Тенденцията', realityTrigger: 'Второ.' },
+      ],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [split]), new Set());
+
+    expect(row.reality).toEqual([
+      { text: 'Първо.', highlight: 1, sharedWith: [0] },
+      { text: ' ', highlight: null },
+      { text: 'Второ.', highlight: 2, sharedWith: [0] },
+    ]);
+  });
+
   it('lists everyone who said it, in their own words, from the sources that quote them', () => {
     const said: Hypothesis = {
       ...surplus(['2009-12-31']),
@@ -566,6 +616,15 @@ describe('the FactCheck table', () => {
 });
 
 describe('quoteParts', () => {
+  it('lets later notes with the same trigger share its words', () => {
+    expect(
+      quoteParts('Едно. Две.', [{ trigger: 'Две.' }, { trigger: 'Две.' }, { trigger: 'Две.' }]),
+    ).toEqual([
+      { text: 'Едно. ', highlight: null },
+      { text: 'Две.', highlight: 0, sharedWith: [1, 2] },
+    ]);
+  });
+
   const quote = 'Бяхме на излишък. Малко минахме към дефицит. Това е истината.';
 
   it('keeps a quote without triggers whole', () => {

@@ -106,8 +106,8 @@
                       role="button"
                       tabindex="0"
                       class="hypotheses-trigger"
-                      [class.is-active]="isActive(row.id, part.highlight)"
-                      [attr.aria-pressed]="isActive(row.id, part.highlight)"
+                      [class.is-active]="isPartActive(row.id, part)"
+                      [attr.aria-pressed]="isPartActive(row.id, part)"
                       (click)="light(row.id, part.highlight)"
                       (keydown.enter)="
                         highlighted.emit({ hypothesis: row.id, index: part.highlight })
@@ -146,14 +146,14 @@
     }
     @if (row.highlights.length) {
       <ul class="hypotheses-highlights">
-        @for (note of row.highlights; track $index) {
+        @for (note of row.highlights; track note.index) {
           <li>
             <button
               type="button"
               class="hypotheses-highlight"
-              [class.is-active]="isActive(row.id, $index)"
-              [attr.aria-pressed]="isActive(row.id, $index)"
-              (click)="highlighted.emit({ hypothesis: row.id, index: $index })"
+              [class.is-active]="isNoteActive(row.id, note)"
+              [attr.aria-pressed]="isNoteActive(row.id, note)"
+              (click)="highlighted.emit({ hypothesis: row.id, index: note.index })"
             >
               {{ note.text }}
             </button>
@@ -182,8 +182,8 @@
               role="button"
               tabindex="0"
               class="hypotheses-trigger"
-              [class.is-active]="isActive(row.id, part.highlight)"
-              [attr.aria-pressed]="isActive(row.id, part.highlight)"
+              [class.is-active]="isPartActive(row.id, part)"
+              [attr.aria-pressed]="isPartActive(row.id, part)"
               (click)="light(row.id, part.highlight)"
               (keydown.enter)="highlighted.emit({ hypothesis: row.id, index: part.highlight })"
               (keydown.space)="$event.preventDefault(); light(row.id, part.highlight)"

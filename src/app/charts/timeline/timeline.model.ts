@@ -432,7 +432,9 @@ export interface Hypothesis {
  * rest dimmed and no card opened, and draws out the stretch of the hypothesis' line it names.
  */
 export interface HypothesisHighlight {
-  readonly text: string;
+  /** What the note says under the hypothesis. Without it the note is not listed: only its
+   *  `trigger` or `realityTrigger` lights it. */
+  readonly text?: string;
   /** The words of a source's quote the note answers, exactly as the quote has them. Clicked in
    *  the quote, they light the note as the note itself does. */
   readonly trigger?: string;
