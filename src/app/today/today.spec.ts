@@ -152,22 +152,21 @@ describe('Today', () => {
       expect(page.querySelector('.today-detail')).toBeNull();
     });
 
-    it('opens and closes on a click anywhere in the row', async () => {
+    it('opens only from its button, as a click on the row counts the row in or out', async () => {
       const page = await open();
 
       await click(rowCell(page));
-      expect(page.querySelector('.today-detail')).not.toBeNull();
 
-      await click(rowCell(page));
       expect(page.querySelector('.today-detail')).toBeNull();
     });
 
-    it('toggles once for a click on the button, which is inside the row', async () => {
+    it('opens on a click on the button, which is inside the row, without leaving the row out', async () => {
       const page = await open();
 
       await click(toggle(page));
 
       expect(toggle(page).getAttribute('aria-expanded')).toBe('true');
+      expect(page.querySelector('.today-left-out')).toBeNull();
     });
 
     it('stays open on a click inside the citation, so it can be selected', async () => {
@@ -177,16 +176,6 @@ describe('Today', () => {
       await click(page.querySelector<HTMLElement>('.today-citations li')!);
 
       expect(page.querySelector('.today-detail')).not.toBeNull();
-    });
-
-    it('leaves the row alone when the click ends a text selection', async () => {
-      const page = await open();
-      const selection = vi.spyOn(window, 'getSelection').mockReturnValue({ isCollapsed: false } as Selection);
-
-      await click(rowCell(page));
-      selection.mockRestore();
-
-      expect(page.querySelector('.today-detail')).toBeNull();
     });
 
     it('stays open when the reader changes the scale', async () => {
@@ -234,15 +223,180 @@ describe('Today', () => {
   it('says that the total is not the whole state budget', async () => {
     const page = await open();
 
-    expect(text(page.querySelector('.today-note'))).toContain('„Общо“ е сборът на институциите в таблицата, а не целият държавен бюджет.');
+    expect(text(page.querySelector('.today-note'))).toContain('„Общо“ е сборът на отметнатите редове в таблицата, а не целият държавен бюджет.');
   });
 
-  it('says under the table that not every institution is in it', async () => {
+  describe('the rows in the total', () => {
+    const judiciary: TodayData = {
+      year: 2026,
+      entries: [
+        { name: 'МВР', value: 3650, sources: [source] },
+        {
+          name: 'Съдебна власт',
+          value: 1095,
+          sources: [source],
+          parts: [
+            { name: 'Съдилища', value: 730, sources: [source] },
+            { name: 'Прокуратура', value: 365, sources: [source] },
+          ],
+        },
+      ],
+    };
+
+    const box = (page: HTMLElement, name: string) =>
+      [...page.querySelectorAll<HTMLElement>('tbody .today-row')]
+        .find((row) => text(row.querySelector('th')) === name)!
+        .querySelector<HTMLInputElement>('.today-include')!;
+    const allBox = (page: HTMLElement) => page.querySelector<HTMLInputElement>('thead .today-include')!;
+    const footer = (page: HTMLElement) => [...page.querySelectorAll('tfoot tr > *')].map(text);
+
+    async function click(target: HTMLElement): Promise<void> {
+      target.click();
+      await TestBed.inject(ApplicationRef).whenStable();
+    }
+
+    it('counts every row at first', async () => {
+      const page = await open(judiciary);
+
+      expect([...page.querySelectorAll<HTMLInputElement>('tbody .today-include')].map((input) => input.checked)).toEqual([true, true, true, true]);
+      expect(allBox(page).checked).toBe(true);
+      expect(footer(page)[0]).toBe('Общо');
+      expect(footer(page)[3]).toBe('4 745 €');
+    });
+
+    it('leaves an institution out of the total, but not out of the table', async () => {
+      const page = await open(judiciary);
+
+      await click(box(page, 'МВР'));
+
+      expect(footer(page)).toEqual(['Общо за отметнатите', '3 €', '91 €', '1 095 €', '']);
+      expect(page.querySelector('.today-left-out th')?.textContent).toContain('МВР');
+      expect(allBox(page).indeterminate).toBe(true);
+    });
+
+    it('takes a part left out off its institution', async () => {
+      const page = await open(judiciary);
+
+      await click(box(page, 'Прокуратура'));
+
+      expect(footer(page)[3]).toBe('4 380 €');
+    });
+
+    it('takes the parts away with their institution and locks their boxes', async () => {
+      const page = await open(judiciary);
+
+      await click(box(page, 'Съдебна власт'));
+
+      expect(footer(page)[3]).toBe('3 650 €');
+      expect(box(page, 'Съдилища').disabled).toBe(true);
+      expect(page.querySelectorAll('tbody .today-row.today-left-out').length).toBe(3);
+    });
+
+    const row = (page: HTMLElement, name: string) =>
+      [...page.querySelectorAll<HTMLElement>('tbody .today-row')].find((candidate) => text(candidate.querySelector('th')) === name)!;
+
+    it('leaves a row out and back in on a click anywhere in it', async () => {
+      const page = await open(judiciary);
+
+      await click(row(page, 'МВР').querySelector<HTMLElement>('.today-num')!);
+      expect(box(page, 'МВР').checked).toBe(false);
+      expect(footer(page)[3]).toBe('1 095 €');
+
+      await click(row(page, 'МВР').querySelector<HTMLElement>('.today-name')!);
+      expect(box(page, 'МВР').checked).toBe(true);
+      expect(footer(page)[3]).toBe('4 745 €');
+    });
+
+    it('toggles once for a click on the box, which is inside the row', async () => {
+      const page = await open(judiciary);
+
+      await click(box(page, 'МВР'));
+
+      expect(box(page, 'МВР').checked).toBe(false);
+      expect(footer(page)[3]).toBe('1 095 €');
+    });
+
+    it('leaves a part alone on a click on its row while its institution is out', async () => {
+      const page = await open(judiciary);
+
+      await click(box(page, 'Съдебна власт'));
+      await click(row(page, 'Съдилища').querySelector<HTMLElement>('.today-num')!);
+      await click(box(page, 'Съдебна власт'));
+
+      expect(box(page, 'Съдилища').checked).toBe(true);
+      expect(footer(page)[3]).toBe('4 745 €');
+    });
+
+    it('leaves the row alone when the click ends a text selection', async () => {
+      const page = await open(judiciary);
+      const selection = vi.spyOn(window, 'getSelection').mockReturnValue({ isCollapsed: false } as Selection);
+
+      await click(row(page, 'МВР').querySelector<HTMLElement>('.today-num')!);
+      selection.mockRestore();
+
+      expect(box(page, 'МВР').checked).toBe(true);
+    });
+
+    it('opens no source on a click on the box', async () => {
+      const page = await open(judiciary);
+
+      await click(box(page, 'МВР'));
+
+      expect(page.querySelector('.today-detail')).toBeNull();
+    });
+
+    it('names each box for assistive technology', async () => {
+      const page = await open(judiciary);
+
+      expect(box(page, 'МВР').getAttribute('aria-label')).toBe('Включи в „Общо“: МВР');
+    });
+
+    it('leaves out every institution and brings them all back from the header', async () => {
+      const page = await open(judiciary);
+
+      await click(allBox(page));
+      expect(footer(page)[3]).toBe('0 €');
+      expect(allBox(page).checked).toBe(false);
+
+      await click(allBox(page));
+      expect(footer(page)[3]).toBe('4 745 €');
+      expect(box(page, 'Прокуратура').checked).toBe(true);
+    });
+
+    it('brings back every row from the header when only some are left out', async () => {
+      const page = await open(judiciary);
+
+      await click(box(page, 'Прокуратура'));
+      await click(allBox(page));
+
+      expect(footer(page)[3]).toBe('4 745 €');
+      expect(allBox(page).checked).toBe(true);
+    });
+
+    it('remembers the rows left out on the next visit', async () => {
+      const first = await open(judiciary);
+      await click(box(first, 'Прокуратура'));
+
+      const page = await open(judiciary);
+
+      expect(box(page, 'Прокуратура').checked).toBe(false);
+      expect(footer(page)[3]).toBe('4 380 €');
+    });
+
+    it('counts every row of this year when a stored row is not in it', async () => {
+      localStorage.setItem('the-budget.today-excluded', JSON.stringify(['Закрита агенция']));
+
+      const page = await open(judiciary);
+
+      expect(allBox(page).checked).toBe(true);
+      expect(footer(page)[0]).toBe('Общо');
+    });
+  });
+
+  it('opens the note under the table by saying that not every institution is in it', async () => {
     const page = await open();
 
-    expect(text(page.querySelector('.today-disclaimer'))).toBe(
-      'В таблицата не са включени всички институции.',
-    );
+    expect(text(page.querySelector('.today-note'))).toMatch(/^В таблицата не са включени всички институции\. Източник/);
   });
 
   it('says that money added during the year is not in the figures', async () => {

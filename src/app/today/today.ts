@@ -17,9 +17,13 @@ import {
   fullCitation,
   perDay,
   perMonth,
+  readTodayExcluded,
   readTodayMagnitude,
+  rowKey,
+  rowKeys,
   sourceLabel,
   sourceLinks,
+  storeTodayExcluded,
   storeTodayMagnitude,
   toTodayRows,
   todayTotal,
@@ -31,6 +35,10 @@ const TODAY_URL = 'data/today.json';
 interface TodayCell {
   /** By position, as a name won't do for an element id. Rows keep their order when the view changes. */
   readonly id: string;
+  /** By name, for the reader's choice of what „Общо“ adds up, which has to outlive a change in order. */
+  readonly key: string;
+  /** The institution's key, on a part. */
+  readonly parentKey?: string;
   readonly name: string;
   readonly abbr?: string;
   readonly daily: string;
@@ -49,10 +57,12 @@ interface TableView {
   readonly largest: number;
 }
 
-function toCell(row: TodayRow, view: TableView, id: string): TodayCell {
+function toCell(row: TodayRow, view: TableView, id: string, parent?: TodayRow): TodayCell {
   const { year, money, largest } = view;
   return {
     id,
+    key: rowKey(row, parent),
+    parentKey: parent && rowKey(parent),
     name: row.name,
     abbr: row.abbr,
     daily: formatAmount(perDay(row.amount, year), money),
@@ -61,7 +71,7 @@ function toCell(row: TodayRow, view: TableView, id: string): TodayCell {
     barPercent: barPercent(row.amount, largest),
     sourceLabel: sourceLabel(row),
     citations: row.sources.map((source) => ({ text: fullCitation(source), links: sourceLinks(source) })),
-    parts: row.parts.map((part, index) => toCell(part, view, `${id}-${index}`)),
+    parts: row.parts.map((part, index) => toCell(part, view, `${id}-${index}`, row)),
   };
 }
 
@@ -99,10 +109,21 @@ export class Today {
     return data.rows.map((row, index) => toCell(row, view, `today-source-${index}`));
   });
 
+  /** The rows the reader left out of „Общо“, by key. It may name rows this year's table lacks. */
+  protected readonly excluded = signal<ReadonlySet<string>>(readTodayExcluded());
+
+  /** Whether „Общо“ adds up every row, none of the institutions, or something between. */
+  protected readonly selection = computed<'all' | 'none' | 'some'>(() => {
+    const rows = this.data()?.rows ?? [];
+    const excluded = this.excluded();
+    if (!rowKeys(rows).some((key) => excluded.has(key))) return 'all';
+    return rows.every((row) => excluded.has(rowKey(row))) ? 'none' : 'some';
+  });
+
   protected readonly total = computed(() => {
     const data = this.data();
     if (!data?.rows.length) return null;
-    const amount = todayTotal(data.rows);
+    const amount = todayTotal(data.rows, this.excluded());
     return {
       daily: formatAmount(perDay(amount, data.year), this.money()),
       monthly: formatAmount(perMonth(amount), this.money()),
@@ -139,11 +160,27 @@ export class Today {
     });
   }
 
-  /** The mouse's shortcut. The source button stays the way in for the keyboard and screen readers. */
-  protected toggleFromRow(id: string): void {
-    /* Dragging across a figure to copy it also ends in a click. */
-    if (window.getSelection()?.isCollapsed === false) return;
-    this.toggleSource(id);
+  /** The mouse's shortcut. The row's box stays the way in for the keyboard and screen readers. */
+  protected toggleFromRow(key: string, parentLeftOut: boolean): void {
+    /* Dragging across a figure to copy it also ends in a click. A part's box is locked while its institution is out. */
+    if (parentLeftOut || window.getSelection()?.isCollapsed === false) return;
+    this.toggleIncluded(key);
+  }
+
+  protected toggleIncluded(key: string): void {
+    this.excluded.update((excluded) => {
+      const next = new Set(excluded);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+    storeTodayExcluded(this.excluded());
+  }
+
+  /** Counts every row again or, when every row is counted, leaves out every institution. */
+  protected toggleAll(): void {
+    const rows = this.data()?.rows ?? [];
+    this.excluded.set(this.selection() === 'all' ? new Set(rows.map((row) => rowKey(row))) : new Set());
+    storeTodayExcluded(this.excluded());
   }
 
   protected setCurrency(currency: Currency): void {

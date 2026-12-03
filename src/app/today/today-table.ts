@@ -75,8 +75,42 @@ export function toTodayRows({ year, entries }: TodayData, charts: readonly Chart
   return toRows(entries, charts, year);
 }
 
-/** The institutions only: their parts are already inside them. */
-export const todayTotal = (rows: readonly TodayRow[]) => rows.reduce((sum, row) => sum + row.amount, 0);
+/** What names a row across visits: its position changes whenever the figures do. A part is named within its institution. */
+export const rowKey = (row: Pick<TodayRow, 'name'>, parent?: Pick<TodayRow, 'name'>) => (parent ? `${parent.name} / ${row.name}` : row.name);
+
+/** Every key the rows answer to, institutions and parts. */
+export const rowKeys = (rows: readonly TodayRow[]): string[] => rows.flatMap((row) => [rowKey(row), ...row.parts.map((part) => rowKey(part, row))]);
+
+/** The institutions only: their parts are already inside them. A part left out comes off its
+    institution, and an institution left out takes its parts with it. */
+export const todayTotal = (rows: readonly TodayRow[], excluded: ReadonlySet<string> = new Set()) =>
+  rows.reduce((sum, row) => {
+    if (excluded.has(rowKey(row))) return sum;
+    const removed = row.parts.filter((part) => excluded.has(rowKey(part, row)));
+    return sum + row.amount - removed.reduce((parts, part) => parts + part.amount, 0);
+  }, 0);
+
+/* The rows left out of „Общо“, by key. Those left out, not those kept, so that an institution
+   added to the page later is counted until the reader says otherwise. */
+const EXCLUDED_STORAGE_KEY = 'the-budget.today-excluded';
+
+export function readTodayExcluded(): ReadonlySet<string> {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(EXCLUDED_STORAGE_KEY) ?? '[]');
+    return new Set(Array.isArray(stored) ? stored.filter((key): key is string => typeof key === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function storeTodayExcluded(excluded: ReadonlySet<string>): void {
+  try {
+    if (excluded.size) localStorage.setItem(EXCLUDED_STORAGE_KEY, JSON.stringify([...excluded]));
+    else localStorage.removeItem(EXCLUDED_STORAGE_KEY);
+  } catch {
+    /* Lost on reload; nothing else depends on it. */
+  }
+}
 
 export const daysInYear = (year: number) => (new Date(Date.UTC(year, 1, 29)).getUTCMonth() === 1 ? 366 : 365);
 

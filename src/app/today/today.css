@@ -17,12 +17,6 @@ h1 {
   font-size: 17px;
 }
 
-.today-disclaimer {
-  margin: 0.6rem 0 0;
-  color: var(--ink-3);
-  font-size: 15px;
-}
-
 .today-error {
   margin: 2rem 0;
   color: var(--ink-2);
@@ -300,4 +294,32 @@ h1 {
 .segmented-option:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
+}
+
+/* The box that puts a row into „Общо“. Native, so that the keyboard and screen readers know it. */
+.today-include {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0 0.45rem 0 0;
+  vertical-align: -0.1em;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.today-include:disabled {
+  cursor: default;
+}
+
+/* A row left out stays readable, as the reader may want it back, but steps back from the rest. */
+.today-table .today-left-out th,
+.today-table .today-left-out td.today-num {
+  color: var(--ink-5);
+}
+
+.today-table .today-left-out .today-abbr {
+  color: var(--ink-6);
+}
+
+.today-left-out .today-bar {
+  background-color: var(--ink-6);
 }

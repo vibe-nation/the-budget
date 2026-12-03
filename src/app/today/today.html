@@ -32,8 +32,31 @@
 
 <ng-template #row let-cell let-isPart="isPart">
   @let isOpen = openSources().has(cell.id);
-  <tr class="today-row" [class.today-part]="isPart" (click)="toggleFromRow(cell.id)">
+  @let isIncluded = !excluded().has(cell.key);
+  @let parentLeftOut = isPart && excluded().has(cell.parentKey);
+  <tr
+    class="today-row"
+    [class.today-part]="isPart"
+    [class.today-left-out]="!isIncluded || parentLeftOut"
+    (click)="toggleFromRow(cell.key, parentLeftOut)"
+  >
     <th scope="row" class="today-name">
+      <input
+        type="checkbox"
+        class="today-include"
+        [checked]="isIncluded"
+        [disabled]="parentLeftOut"
+        [attr.aria-label]="'Включи в „Общо“: ' + cell.name"
+        [title]="
+          parentLeftOut
+            ? 'Институцията не е включена в „Общо“'
+            : isIncluded
+              ? 'Извади от „Общо“'
+              : 'Включи в „Общо“'
+        "
+        (click)="$event.stopPropagation()"
+        (change)="toggleIncluded(cell.key)"
+      />
       {{ cell.name }}
       @if (cell.abbr) {
         <span class="today-abbr">{{ cell.abbr }}</span>
@@ -58,7 +81,12 @@
       </button>
     </td>
   </tr>
-  <tr class="today-bar-row" [class.today-part]="isPart" aria-hidden="true">
+  <tr
+    class="today-bar-row"
+    [class.today-part]="isPart"
+    [class.today-left-out]="!isIncluded || parentLeftOut"
+    aria-hidden="true"
+  >
     <td colspan="5"><span class="today-bar" [style.--today-bar]="cell.barPercent"></span></td>
   </tr>
   @if (isOpen) {
@@ -107,7 +135,20 @@
       <table class="today-table">
         <thead>
           <tr>
-            <th scope="col">Институция</th>
+            <th scope="col">
+              <input
+                type="checkbox"
+                class="today-include"
+                [checked]="selection() === 'all'"
+                [indeterminate]="selection() === 'some'"
+                aria-label="Включи всички в „Общо“"
+                [title]="
+                  selection() === 'all' ? 'Извади всички от „Общо“' : 'Включи всички в „Общо“'
+                "
+                (change)="toggleAll()"
+              />
+              Институция
+            </th>
             <th scope="col" class="today-num">На ден</th>
             <th scope="col" class="today-num">На месец</th>
             <th scope="col" class="today-num">За {{ year }} г.</th>
@@ -131,7 +172,9 @@
         @if (total(); as total) {
           <tfoot>
             <tr>
-              <th scope="row" class="today-name">Общо</th>
+              <th scope="row" class="today-name">
+                {{ selection() === 'all' ? 'Общо' : 'Общо за отметнатите' }}
+              </th>
               <td class="today-num">{{ total.daily }}</td>
               <td class="today-num">{{ total.monthly }}</td>
               <td class="today-num">{{ total.total }}</td>
@@ -142,9 +185,8 @@
       </table>
     </div>
 
-    <p class="today-disclaimer">В таблицата не са включени всички институции.</p>
-
     <p class="today-note">
+      В таблицата не са включени всички институции.
       @if (law(); as law) {
         Източник, освен където е посочено друго:
         @if (law.gazette.actUrl; as actUrl) {
@@ -156,11 +198,10 @@
         }
         Страниците са от броя на „Държавен вестник“.
       }
-      „Общо“ е сборът на институциите в таблицата, а не целият държавен бюджет. Допълнителните
+      „Общо“ е сборът на отметнатите редове в таблицата, а не целият държавен бюджет. Допълнителните
       средства, отпуснати през годината с постановления на Министерския съвет, не са включени. „На
       месец“ е годишната сума, разделена на 12, а „На ден“ — на {{ days() }} дни. Левовете са по
-      фиксирания курс 1 евро = 1,95583 лв. Чертите под редовете показват годишните суми в един
-      мащаб.
+      фиксирания курс 1 евро = 1,95583 лв.
     </p>
   }
 </div>

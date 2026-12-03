@@ -9,9 +9,12 @@ import {
   fullCitation,
   perDay,
   perMonth,
+  readTodayExcluded,
   readTodayMagnitude,
+  rowKeys,
   sourceLabel,
   sourceLinks,
+  storeTodayExcluded,
   storeTodayMagnitude,
   toTodayRows,
   todayTotal,
@@ -126,6 +129,67 @@ describe('todayTotal', () => {
     };
 
     expect(todayTotal(toTodayRows(data, []))).toBe(130);
+  });
+
+  const withParts: TodayData = {
+    year: 2026,
+    entries: [
+      { name: 'МВР', value: 100, sources: [citation()] },
+      {
+        name: 'Съдебна власт',
+        value: 30,
+        sources: [citation()],
+        parts: [
+          { name: 'Съдилища', value: 20, sources: [citation()] },
+          { name: 'Прокуратура', value: 10, sources: [citation()] },
+        ],
+      },
+    ],
+  };
+
+  it('leaves out an institution the reader left out', () => {
+    expect(todayTotal(toTodayRows(withParts, []), new Set(['МВР']))).toBe(30);
+  });
+
+  it('takes a part left out off its institution', () => {
+    expect(todayTotal(toTodayRows(withParts, []), new Set(['Съдебна власт / Прокуратура']))).toBe(120);
+  });
+
+  it('takes the parts away with their institution, without subtracting them twice', () => {
+    expect(todayTotal(toTodayRows(withParts, []), new Set(['Съдебна власт', 'Съдебна власт / Прокуратура']))).toBe(100);
+  });
+
+  it('ignores a key that names no row', () => {
+    expect(todayTotal(toTodayRows(withParts, []), new Set(['Закрита агенция']))).toBe(130);
+  });
+
+  it('names a part within its institution', () => {
+    expect(rowKeys(toTodayRows(withParts, []))).toEqual(['МВР', 'Съдебна власт', 'Съдебна власт / Съдилища', 'Съдебна власт / Прокуратура']);
+  });
+});
+
+describe('the stored rows left out', () => {
+  afterEach(() => localStorage.clear());
+
+  it('comes back as it was stored', () => {
+    storeTodayExcluded(new Set(['МВР', 'Съдебна власт / Прокуратура']));
+
+    expect([...readTodayExcluded()]).toEqual(['МВР', 'Съдебна власт / Прокуратура']);
+  });
+
+  it('is cleared when every row is counted again', () => {
+    storeTodayExcluded(new Set(['МВР']));
+    storeTodayExcluded(new Set());
+
+    expect(localStorage.getItem('the-budget.today-excluded')).toBeNull();
+  });
+
+  it('counts every row when what is stored cannot be read', () => {
+    localStorage.setItem('the-budget.today-excluded', '{not json');
+    expect(readTodayExcluded().size).toBe(0);
+
+    localStorage.setItem('the-budget.today-excluded', '{"МВР": true}');
+    expect(readTodayExcluded().size).toBe(0);
   });
 });
 
