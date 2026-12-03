@@ -3,6 +3,7 @@ import 'moment/locale/bg';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import { buildTimelineOption } from './timeline-chart-option';
+import { DEFAULT_MONEY } from './timeline-money';
 import {
   COEFFICIENT_AXIS,
   INFLATION_AXIS,
@@ -126,7 +127,9 @@ describe('a line for a whole year', () => {
   });
 
   it('rises at the start of the year and runs flat to the point closing it', () => {
-    expect(buildLineSeries(wholeYear(1, 2))).toMatchObject({ step: 'start' });
+    expect(
+      buildLineSeries(wholeYear(1, 2), DEFAULT_MONEY, false, LINE_COLORS[0], null, 'step'),
+    ).toMatchObject({ step: 'start' });
   });
 
   it('leaves a line of readings sloped', () => {
@@ -134,7 +137,14 @@ describe('a line for a whole year', () => {
   });
 
   it('opens a year before its first point, so the first year is drawn too', () => {
-    const { data } = buildLineSeries(wholeYear(1, 2));
+    const { data } = buildLineSeries(
+      wholeYear(1, 2),
+      DEFAULT_MONEY,
+      false,
+      LINE_COLORS[0],
+      null,
+      'step',
+    );
 
     expect(data.map(({ value }) => value)).toEqual([
       ['2019-12-31', 1],
@@ -144,11 +154,15 @@ describe('a line for a whole year', () => {
   });
 
   it('shows neither a mark nor a label at that opening', () => {
-    expect(buildLineSeries(wholeYear(1, 2)).data[0]).toMatchObject({
+    expect(
+      buildLineSeries(wholeYear(1, 2), DEFAULT_MONEY, false, LINE_COLORS[0], null, 'step').data[0],
+    ).toMatchObject({
       symbol: 'none',
       label: { show: false },
     });
-    expect(buildLineSeries(wholeYear(1, 2)).data[1]).not.toHaveProperty('symbol');
+    expect(
+      buildLineSeries(wholeYear(1, 2), DEFAULT_MONEY, false, LINE_COLORS[0], null, 'step').data[1],
+    ).not.toHaveProperty('symbol');
   });
 
   it('adds no opening to a line of readings', () => {
@@ -156,12 +170,14 @@ describe('a line for a whole year', () => {
   });
 
   it('draws nothing for a series without points', () => {
-    expect(buildLineSeries(wholeYear()).data).toEqual([]);
+    expect(
+      buildLineSeries(wholeYear(), DEFAULT_MONEY, false, LINE_COLORS[0], null, 'step').data,
+    ).toEqual([]);
   });
 
   it('names the point each item draws, which a click looks up by date', () => {
     const chart = wholeYear(1, 2);
-    const drawn = buildLineSeries(chart)
+    const drawn = buildLineSeries(chart, DEFAULT_MONEY, false, LINE_COLORS[0], null, 'step')
       .data.slice(1)
       .map((item) => ('content' in item ? item.content.date : null));
 
@@ -169,22 +185,22 @@ describe('a line for a whole year', () => {
   });
 
   it('answers a click on a year with that year, even early in it', () => {
-    expect(pointAtTime(wholeYear(1, 2, 3), +new Date('2021-03-01'))?.value).toBe(2);
-    expect(pointAtTime(wholeYear(1, 2, 3), +new Date('2021-11-01'))?.value).toBe(2);
+    expect(pointAtTime(wholeYear(1, 2, 3), +new Date('2021-03-01'), 'step')?.value).toBe(2);
+    expect(pointAtTime(wholeYear(1, 2, 3), +new Date('2021-11-01'), 'step')?.value).toBe(2);
   });
 
   it('answers a click on the opening year with the first point', () => {
-    expect(pointAtTime(wholeYear(1, 2), +new Date('2020-03-01'))?.value).toBe(1);
+    expect(pointAtTime(wholeYear(1, 2), +new Date('2020-03-01'), 'step')?.value).toBe(1);
   });
 
   it('keeps to the last point past the end of the line', () => {
-    expect(pointAtTime(wholeYear(1, 2), +new Date('2040-01-01'))?.value).toBe(2);
+    expect(pointAtTime(wholeYear(1, 2), +new Date('2040-01-01'), 'step')?.value).toBe(2);
   });
 
   it('leaves a click on a line of readings to the nearest point', () => {
     const chart = { ...wholeYear(1, 2, 3), meta: undefined };
 
-    expect(pointAtTime(chart, +new Date('2021-03-01'))?.value).toBe(1);
+    expect(pointAtTime(chart, +new Date('2021-03-01'), 'step')?.value).toBe(1);
   });
 
   describe('when the source changes what it measures', () => {

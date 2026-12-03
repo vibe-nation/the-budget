@@ -206,7 +206,7 @@ export const storeLabels = (shown: boolean): void => storeFlag(LABELS_STORAGE_KE
 
 /** How a whole-year line is drawn: held flat across its year, or straight from point to point. */
 export type LineShape = 'step' | 'line';
-export const DEFAULT_LINE_SHAPE: LineShape = 'step';
+export const DEFAULT_LINE_SHAPE: LineShape = 'line';
 
 const LINE_SHAPE_STORAGE_KEY = 'the-budget.lineShape';
 
@@ -214,7 +214,8 @@ const LINE_SHAPE_STORAGE_KEY = 'the-budget.lineShape';
    current values: either way the default stands. */
 export function readStoredLineShape(): LineShape {
   try {
-    return localStorage.getItem(LINE_SHAPE_STORAGE_KEY) === 'line' ? 'line' : DEFAULT_LINE_SHAPE;
+    const stored = localStorage.getItem(LINE_SHAPE_STORAGE_KEY);
+    return stored === 'step' || stored === 'line' ? stored : DEFAULT_LINE_SHAPE;
   } catch {
     return DEFAULT_LINE_SHAPE;
   }

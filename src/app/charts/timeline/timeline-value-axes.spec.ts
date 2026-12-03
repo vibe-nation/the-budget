@@ -49,7 +49,7 @@ describe('valueAxisRanges', () => {
 
     it('counts the level at the edge of the view, which is the next point, not a slope towards it', () => {
       expect(
-        valueAxisRanges([held(1, 100)], DEFAULT_MONEY, undefined, upToMid2011).percent?.max,
+        valueAxisRanges([held(1, 100)], DEFAULT_MONEY, undefined, upToMid2011, 'step').percent?.max,
       ).toBe(100);
     });
 
@@ -66,7 +66,8 @@ describe('valueAxisRanges', () => {
       const inFirstYear = { from: Date.UTC(2010, 1, 1), to: Date.UTC(2010, 5, 1) };
 
       expect(
-        valueAxisRanges([held(50, 100)], DEFAULT_MONEY, undefined, inFirstYear).percent?.max,
+        valueAxisRanges([held(50, 100)], DEFAULT_MONEY, undefined, inFirstYear, 'step').percent
+          ?.max,
       ).toBe(50);
     });
 

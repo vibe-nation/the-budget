@@ -64,8 +64,8 @@ describe('SettingsDialog', () => {
 describe('the stored line shape', () => {
   afterEach(() => localStorage.clear());
 
-  it('opens on steps', () => {
-    expect(readStoredLineShape()).toBe('step');
+  it('opens on plain lines', () => {
+    expect(readStoredLineShape()).toBe('line');
   });
 
   it('keeps the reader’s choice', () => {
@@ -74,9 +74,15 @@ describe('the stored line shape', () => {
     expect(readStoredLineShape()).toBe('line');
   });
 
-  it('falls back to steps on a value it does not know', () => {
-    localStorage.setItem('the-budget.lineShape', '"curve"');
+  it('keeps steps when the reader chose them', () => {
+    storeLineShape('step');
 
     expect(readStoredLineShape()).toBe('step');
+  });
+
+  it('falls back to plain lines on a value it does not know', () => {
+    localStorage.setItem('the-budget.lineShape', '"curve"');
+
+    expect(readStoredLineShape()).toBe('line');
   });
 });

@@ -18,7 +18,6 @@ import { EventsMenu } from './events-menu';
 import { HypothesesTable } from './hypotheses-table';
 import { LegendSearch, isListed } from './legend-search';
 import { LinesLegend } from './lines-legend';
-import { SettingsDialog } from './settings-dialog';
 import {
   RoleOrder,
   applyOrder,
@@ -69,6 +68,7 @@ import { TimelineZoom } from './timeline-view';
 import {
   CHARTS_URL,
   ChartPick,
+  DEFAULT_LINE_SHAPE,
   LegendSelection,
   LineShape,
   attachChartExtras,
@@ -82,10 +82,8 @@ import {
   pointAtTime,
   pointMark,
   readStoredLabels,
-  readStoredLineShape,
   startingLegend,
   storeLabels,
-  storeLineShape,
   toggledLegend,
 } from './timeline-lines';
 import { CURRENCIES, Currency, MAGNITUDES, Magnitude, MoneyView, readStoredMoney, storeMoney } from './timeline-money';
@@ -127,7 +125,7 @@ const DEFAULT_SELECTED_ROWS: readonly string[] = DEFAULT_ROW_ORDER.slice(0, 7);
 
 @Component({
   selector: 'app-timeline-chart',
-  imports: [NgxEchartsDirective, RolesPanel, DetailCard, EventsMenu, HypothesesTable, LegendSearch, LinesLegend, SettingsDialog],
+  imports: [NgxEchartsDirective, RolesPanel, DetailCard, EventsMenu, HypothesesTable, LegendSearch, LinesLegend],
   providers: [provideEchartsCore({ echarts })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './timeline-chart.html',
@@ -212,7 +210,11 @@ export class TimelineChart {
   protected readonly magnitudes = MAGNITUDES;
   protected readonly money = signal<MoneyView>(moneyFromUrl(this.openedWith, readStoredMoney()));
   protected readonly labels = signal(readStoredLabels());
-  protected readonly lineShape = signal<LineShape>(lineShapeFromUrl(this.openedWith, readStoredLineShape()));
+  protected readonly lineShape = signal<LineShape>(
+    /* The Настройки button is hidden, so a shape stored before it went would hold with no way
+       to change it: only a link's `shape` overrides the default. */
+    lineShapeFromUrl(this.openedWith, DEFAULT_LINE_SHAPE),
+  );
 
   protected readonly narrow = signal(typeof window !== 'undefined' && window.innerWidth < NARROW_WIDTH_PX);
 
@@ -597,12 +599,6 @@ export class TimelineChart {
   protected toggleLabels(): void {
     this.labels.update((shown) => !shown);
     storeLabels(this.labels());
-  }
-
-  protected setLineShape(shape: LineShape): void {
-    if (shape === this.lineShape()) return;
-    this.lineShape.set(shape);
-    storeLineShape(shape);
   }
 
   protected setCurrency(currency: Currency): void {
