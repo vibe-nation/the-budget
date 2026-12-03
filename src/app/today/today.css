@@ -51,8 +51,9 @@ h1 {
 .today-table thead th {
   padding: 0.15rem 0.5rem;
   border-bottom: 1px solid var(--ink-5);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
   text-align: left;
 }
 
