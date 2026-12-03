@@ -252,17 +252,12 @@
    as many words as it can. The reality keeps the quote's edge, the faces alone in the margin. */
 .hypotheses-note-body {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.9rem;
   margin-top: 0.5rem;
 }
 
 .hypotheses-truth {
   margin-inline-start: calc(var(--speaker-face) + var(--speaker-gap));
-}
-
-.hypotheses-said + .hypotheses-truth {
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--border);
 }
 
 /* Everyone who said it, each in their own words: one claim can have several speakers. The name
@@ -287,17 +282,6 @@
   position: absolute;
   top: 0;
   inset-inline-start: 0;
-}
-
-/* The quote's bar: down the gap between the face and the words, as tall as all they say. */
-.hypotheses-saying::before {
-  content: '';
-  position: absolute;
-  top: 0.15rem;
-  bottom: 0.15rem;
-  inset-inline-start: calc(var(--speaker-face) + var(--speaker-gap) / 2 - 1px);
-  width: 2px;
-  background: var(--ink-6);
 }
 
 .hypotheses-saying-author {
@@ -345,8 +329,9 @@
 /* The notes, in line with the quote above them: a bullet, red while the note is lit, the note,
    and after it the moment of the video it cites. A note that wraps keeps its edge; the moment
    stays beside its first line. */
+/* Hidden for now. */
 .hypotheses-highlights {
-  display: grid;
+  display: none;
   margin: 0.3rem 0 0;
   padding: 0 0 0 calc(var(--speaker-face) + var(--speaker-gap));
   list-style: none;
@@ -376,6 +361,53 @@
   flex: none;
   margin-inline-start: 0.5rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* In a quote the text's own space sets the link apart from the words before it. */
+/* A sign alone, in the colour of the names' short forms: play for a video's moment, a chart for
+   a data source. Its tooltip tells what it opens. */
+.hypotheses-quote-link {
+  color: var(--abbr);
+  position: relative;
+  margin-inline-start: 0;
+  margin-inline-end: 0.3em;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Hovered or focused, a quote's link tells at once what it opens: a video's moment over who
+   said it, or a source's name over its medium, as the line's panel names it. */
+.hypotheses-quote-link:hover {
+  color: color-mix(in srgb, var(--abbr) 70%, white);
+}
+
+/* The sign sits on the text's middle, as a letter would. */
+.hypotheses-quote-link svg {
+  display: inline-block;
+  vertical-align: -0.32em;
+}
+
+.hypotheses-quote-link[data-tip]:is(:hover, :focus-visible)::after {
+  content: attr(data-tip);
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(100% + 6px);
+  z-index: 20;
+  width: max-content;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--ink-4) 40%, transparent);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  color: var(--ink);
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.4;
+  /* Each line whole: the name as the panel gives it, the medium under it. */
+  white-space: pre;
+  text-decoration: none;
+  pointer-events: none;
 }
 
 /* What lights the chart, a note or a quote's words alike, reads as plain text and shows a grey

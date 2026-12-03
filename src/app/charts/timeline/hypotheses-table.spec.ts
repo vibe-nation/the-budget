@@ -35,7 +35,9 @@ const rows: HypothesisRow[] = [
       {
         index: 1,
         text: 'Бюджет 2016 завършва на излишък.',
-        links: [{ label: '10:00', url: 'https://example.org/v?t=600s', title: 'Някой, Канал 3' }],
+        links: [
+          { label: '10:00', url: 'https://example.org/v?t=600s', title: '10:00\nНякой, Канал 3' },
+        ],
       },
     ],
     sayings: [
@@ -269,7 +271,7 @@ describe('HypothesesTable', () => {
     const heading = element.querySelector('.hypotheses-note-heading')!;
     const link = heading.querySelector<HTMLAnchorElement>('a')!;
 
-    expect(element.querySelector('.hypotheses-saying a')).toBeNull();
+    expect(element.querySelector('.hypotheses-saying a:not(.hypotheses-quote-link)')).toBeNull();
     expect(
       [...heading.querySelectorAll('.hypotheses-note-source')].map((source) =>
         source.textContent!.trim(),
@@ -313,6 +315,8 @@ describe('HypothesesTable', () => {
       const quote = element.querySelector('.hypotheses-saying q')!;
 
       expect(quote.textContent).toBe('Винаги сме на излишък. Бюджет 2016 завършва на излишък.');
+      expect(quote.querySelector('a')!.href).toBe('https://example.org/v?t=600s');
+      expect(quote.querySelector('a')!.getAttribute('aria-label')).toBe('10:00');
       expect(element.querySelectorAll('.hypotheses-trigger').length).toBe(1);
       expect(trigger().textContent).toBe('Бюджет 2016 завършва на излишък.');
       expect(trigger().getAttribute('role')).toBe('button');

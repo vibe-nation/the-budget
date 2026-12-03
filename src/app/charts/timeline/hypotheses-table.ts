@@ -1,4 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import {
+  LucideChartLine,
+  LucideDynamicIcon,
+  LucidePlay,
+  provideLucideIcons,
+} from '@lucide/angular';
 
 import { PersonAvatar } from '../../persons/person-avatar';
 import {
@@ -16,7 +22,8 @@ import {
   selector: 'app-hypotheses-table',
   templateUrl: './hypotheses-table.html',
   styleUrl: './hypotheses-table.css',
-  imports: [PersonAvatar],
+  imports: [PersonAvatar, LucideDynamicIcon],
+  providers: [provideLucideIcons(LucidePlay, LucideChartLine)],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HypothesesTable {
@@ -55,6 +62,18 @@ export class HypothesesTable {
   /* A trigger's words are lit while its note is, or another note with the same words. */
   protected isPartActive(hypothesis: string, { highlight, sharedWith = [] }: QuotePart): boolean {
     return [highlight!, ...sharedWith].some((index) => this.isActive(hypothesis, index));
+  }
+
+  /* The sources of a trigger's notes, shown after its words in the quote. */
+  protected partLinks(
+    row: HypothesisRow,
+    { highlight, sharedWith = [] }: QuotePart,
+  ): HypothesisRow['highlights'][number]['links'] {
+    const indexes = [highlight, ...sharedWith];
+    const links = row.highlights
+      .filter((note) => indexes.includes(note.index))
+      .flatMap((note) => note.links);
+    return links.filter((link, i) => links.findIndex((other) => other.url === link.url) === i);
   }
 
   /* A note's trigger clicked in a quote: the note is lit as if it were clicked itself. */

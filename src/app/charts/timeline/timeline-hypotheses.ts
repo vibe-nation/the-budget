@@ -189,8 +189,8 @@ export function linkTime(url: string): string | null {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }
 
-/** The links that open a video at a moment, named by the moment, „4:23“, and titled by who
- *  said it there: a hypothesis can be said by more than one person. */
+/** The links that open a video at a moment, named by the moment, „4:23“, and titled by the
+ *  moment over who said it there: a hypothesis can be said by more than one person. */
 export const timestampLinks = ({
   sources = [],
 }: {
@@ -199,7 +199,7 @@ export const timestampLinks = ({
   sources.flatMap((source) => {
     const url = source.link?.[0];
     const time = url && linkTime(url);
-    return time ? [{ label: time, url, title: sourceBy(source) }] : [];
+    return time ? [{ label: time, url, title: `${time}\n${sourceBy(source)}` }] : [];
   });
 
 /** Every source's link, once an address, for the table's „виж“: titled by who is quoted there
@@ -270,18 +270,41 @@ export function quoteParts(
   );
 }
 
+/** A stretch of the retelling, with the sources of what it says, when its note gives any. */
+export interface RealityPart extends QuotePart {
+  readonly links?: readonly {
+    readonly label: string;
+    readonly url: string;
+    readonly title: string;
+  }[];
+}
+
+/** A note's `realitySources`, each linked as „източник“, titled by the source's name over its
+ *  medium, as the line's panel names its source. */
+export const realityLinks = ({
+  realitySources = [],
+}: Pick<HypothesisHighlight, 'realitySources'>): { label: string; url: string; title: string }[] =>
+  realitySources.flatMap((source) => {
+    const url = source.link?.[0];
+    return url
+      ? [{ label: 'източник', url, title: [source.name, source.media].filter(Boolean).join('\n') }]
+      : [];
+  });
+
 /* The retelling cut at the notes' reality triggers. A part is lit too while the note that first
    has its note's quote trigger is, so a note split into parts lights them all. */
-function realityParts(reality: string, notes: readonly HypothesisHighlight[]): QuotePart[] {
+function realityParts(reality: string, notes: readonly HypothesisHighlight[]): RealityPart[] {
   return quoteParts(
     reality,
     notes.map(({ realityTrigger }) => ({ trigger: realityTrigger })),
   ).map((part) => {
     const trigger = part.highlight === null ? undefined : notes[part.highlight].trigger;
     const owner = trigger ? notes.findIndex((note) => note.trigger === trigger) : -1;
+    const links = part.highlight === null ? [] : realityLinks(notes[part.highlight]);
+    const sourced = links.length ? { ...part, links } : part;
     return owner < 0 || owner === part.highlight
-      ? part
-      : { ...part, sharedWith: [...(part.sharedWith ?? []), owner] };
+      ? sourced
+      : { ...sourced, sharedWith: [...(part.sharedWith ?? []), owner] };
   });
 }
 
@@ -490,7 +513,7 @@ export interface HypothesisRow {
   readonly description: readonly string[];
   /** The quote retold with what really happened, cut at the notes' `realityTrigger`s; empty
    *  without one. */
-  readonly reality: readonly QuotePart[];
+  readonly reality: readonly RealityPart[];
   /** The notes under its explanation, each clicked to point at the chart, with the
    *  moments of the videos it cites. A note with no text is left out; `index` is its place
    *  among all the hypothesis' notes. */

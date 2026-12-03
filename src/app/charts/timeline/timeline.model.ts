@@ -457,6 +457,9 @@ export interface HypothesisHighlight {
   readonly ownLine?: boolean;
   /** Where what the note says comes from, linked after it. */
   readonly sources?: readonly Source[];
+  /** Where the words of `reality` its `realityTrigger` names come from, such as a Eurostat view,
+   *  each linked as „[източник]“ before them. */
+  readonly realitySources?: readonly Source[];
   /** Other lines, by `charts.json` id, drawn out over the same segment and switched on with the
    *  note. */
   readonly alsoCharts?: readonly string[];

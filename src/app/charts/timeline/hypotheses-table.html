@@ -133,6 +133,18 @@
                         @if (part.highlight === null) {
                           <span>{{ part.text }}</span>
                         } @else {
+                          @for (link of partLinks(row, part); track link.url) {
+                            <a
+                              class="hypotheses-link hypotheses-quote-link"
+                              [href]="link.url"
+                              [attr.data-tip]="link.title"
+                              [attr.aria-description]="link.title"
+                              target="_blank"
+                              rel="noopener"
+                              [attr.aria-label]="link.label"
+                              ><svg lucideIcon="play" [size]="17" aria-hidden="true"
+                            /></a>
+                          }
                           <span
                             role="button"
                             tabindex="0"
@@ -193,6 +205,18 @@
                 @if (part.highlight === null) {
                   <span>{{ part.text }}</span>
                 } @else {
+                  @for (link of part.links ?? []; track link.url) {
+                    <a
+                      class="hypotheses-link hypotheses-quote-link"
+                      [href]="link.url"
+                      [attr.data-tip]="link.title"
+                      [attr.aria-description]="link.title"
+                      target="_blank"
+                      rel="noopener"
+                      [attr.aria-label]="link.label"
+                      ><svg lucideIcon="chart-line" [size]="17" aria-hidden="true"
+                    /></a>
+                  }
                   <span
                     role="button"
                     tabindex="0"

@@ -32,6 +32,7 @@ import {
   hypothesisValue,
   pointClaim,
   quoteParts,
+  realityLinks,
   linkTime,
   sourceQuote,
   litLines,
@@ -612,6 +613,22 @@ describe('the FactCheck table', () => {
     expect(row.author).toBe('');
     expect(row.portraits).toEqual([]);
     expect(row.sayings[0].portrait).toBeNull();
+  });
+});
+
+describe('realityLinks', () => {
+  it('links each reality source with a link as „източник“, titled by its name over its medium', () => {
+    expect(
+      realityLinks({
+        realitySources: [
+          { name: 'Дефицит (Евростат)', media: 'Евростат', link: ['https://example.org/view'] },
+          { name: 'Без връзка' },
+        ],
+      }),
+    ).toEqual([
+      { label: 'източник', url: 'https://example.org/view', title: 'Дефицит (Евростат)\nЕвростат' },
+    ]);
+    expect(realityLinks({})).toEqual([]);
   });
 });
 
