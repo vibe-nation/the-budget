@@ -11,7 +11,7 @@
   --speaker-gap: 1.25rem;
   /* The red a note is lit in, as its stretch on the chart. */
   --lit: #dc2626;
-  --lit-tint: rgba(220, 38, 38, 0.12);
+  --lit-tint: rgba(220, 38, 38, 0.2);
   --ink-tint: rgba(15, 17, 21, 0.05);
   /* How far the rows' content and the panel's sit in from the column's edge: the faces in the
      table and in the panel start at the same place. */
@@ -405,11 +405,14 @@
   background: var(--lit-tint);
 }
 
-/* A trigger: the words of the quote a note answers. Clicked, they light that note; they wrap
-   with the quote, the tint following each line. */
+/* A trigger: the words of the quote a note answers, marked by a faint dotted underline that turns
+   red while lit. Clicked, they light that note; they wrap with the quote, the tint following
+   each line. */
 .hypotheses-trigger {
   padding: 0 0.1rem;
   cursor: pointer;
+  text-decoration: underline dotted 1px color-mix(in srgb, var(--ink-3) 55%, transparent);
+  text-underline-offset: 3px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -425,6 +428,7 @@
 
 .hypotheses-trigger.is-active {
   background: var(--lit-tint);
+  text-decoration-color: color-mix(in srgb, var(--lit) 70%, transparent);
 }
 
 /* What happened, in the same plain weight as what was said. */
