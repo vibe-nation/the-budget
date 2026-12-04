@@ -197,6 +197,7 @@ const DEFAULT_ROW_ORDER: RoleOrder = [
   'Министър-председател',
   BUDGET_PERIOD_ROW,
   'Министър на финансите',
+  'Заместник-министри на финансите',
   'Председател на комисия по бюджет и финанси',
   'Председател на Народното събрание',
   'Председател на Сметната палата',
@@ -204,8 +205,11 @@ const DEFAULT_ROW_ORDER: RoleOrder = [
   'Директор на Българска Банка за Развитие',
 ];
 
-/* The rows a first visit shows. The rest are in the panel, switched off. */
-const DEFAULT_SELECTED_ROWS: readonly string[] = DEFAULT_ROW_ORDER.slice(0, 7);
+/* The rows a first visit shows. The rest are in the panel, switched off. The
+   deputy finance ministers stay off: several lanes at once would crowd the opening view. */
+const DEFAULT_SELECTED_ROWS: readonly string[] = DEFAULT_ROW_ORDER.slice(0, 8).filter(
+  (name) => name !== 'Заместник-министри на финансите',
+);
 
 @Component({
   selector: 'app-timeline-chart',
