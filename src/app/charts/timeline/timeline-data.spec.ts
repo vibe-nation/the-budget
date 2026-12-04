@@ -43,6 +43,19 @@ describe('toBudgetPeriodGroup', () => {
     expect(carried.sources?.some((s) => s.name === 'Бюджетно салдо')).toBe(false);
   });
 
+  it('links the annual law to its act in the gazette', () => {
+    const url = 'https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041';
+    const linked: BudgetPeriods = {
+      ...periods,
+      budgets: [{ ...periods.budgets[0], law: { ...periods.budgets[0].law, url } }],
+    };
+    const [law] = toBudgetPeriodGroup(linked).items[1].sources ?? [];
+
+    expect(law.link).toEqual([url]);
+    expect(law.media).toBe('Държавен вестник');
+    expect(toBudgetPeriodGroup(periods).items[1].sources?.[0].link).toBeUndefined();
+  });
+
   it('never states an adoption date the law did not yield', () => {
     expect(toBudgetPeriodGroup(periods).items[1].description).toContain('не е установена');
   });

@@ -23,11 +23,18 @@ function adoptionLine(entry: BudgetPeriodYear): string {
   return `${passed}; обн. ${dv}`;
 }
 
-/* A law is cited by the gazette that promulgated it: that gives it force. The
-   annual laws have no web link in the data, so they cite the issue alone. */
+/* A law is cited by the gazette that promulgated it: that gives it force. An
+   annual law's `url` is its act or issue on dv.parliament.bg, the gazette
+   itself, so the publisher stays named either way. */
 function annualLawSource(law: BudgetPeriodLaw): Source {
   const clause = law.inForceFromVerified && law.inForceReference ? ` · клаузата за влизане в сила: ${law.inForceReference}` : '';
-  return { name: law.title, media: 'Държавен вестник', date: law.promulgated, comment: `${law.dv}${clause}` };
+  return {
+    name: law.title,
+    ...(law.url ? { link: [law.url] } : {}),
+    media: 'Държавен вестник',
+    date: law.promulgated,
+    comment: `${law.dv}${clause}`,
+  };
 }
 
 /** Only the gazette citation is certain, so the link is whatever copy the data has. */
