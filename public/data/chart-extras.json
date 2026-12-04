@@ -97,5 +97,23 @@
     "eurostatLinks": {
       "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/26b5ac9c-877f-46a8-bfe6-4cf72cf9a215?lang=en"
     }
+  },
+  {
+    "chartId": "government-social-benefits-percent",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/395b0f8f-adb7-42ba-bd1b-608f7b02225a?lang=en"
+    }
+  },
+  {
+    "chartId": "government-revenue-percent",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/cf9e8ff2-432c-4a37-9be3-f4fe05eb8934?lang=en"
+    }
+  },
+  {
+    "chartId": "government-investment-percent",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/4708bcb9-4406-41e6-9735-57551bb8d8ce?lang=en"
+    }
   }
 ]
