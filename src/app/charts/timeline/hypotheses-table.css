@@ -285,10 +285,10 @@
   color: var(--ink);
 }
 
-/* The words themselves in the speaker's voice: a size up, between quotation marks drawn large
-   enough to be seen before they are read. */
+/* The words themselves in the speaker's voice, the size of what happened below them, between
+   quotation marks drawn large enough to be seen before they are read. */
 .hypotheses-saying q {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink);
 }
 
