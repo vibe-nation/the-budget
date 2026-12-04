@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { legendGroups, readFoldedGroups, storeFoldedGroups } from './legend-groups';
+import { legendGroups, readOpenGroups, storeOpenGroups } from './legend-groups';
 import { LegendSelection } from './timeline-lines';
 import { ChartSeries } from './timeline.model';
 
@@ -22,8 +22,9 @@ const FOLDED_MARKS = 6;
 /* The line grid's legend, drawn in HTML beside it rather than by ECharts: one
    name to a line, from the top of the chart down, scrolling once the series
    outnumber the lines that fit. The names stand under the headings
-   `chart-extras.json` gives them; a reader can fold a group away, and the
-   folded heading still shows the marks of its lines that are on. It holds no
+   `chart-extras.json` gives them. A first visit opens only the default groups
+   (`DEFAULT_OPEN_GROUPS`); a reader opens and folds the rest, and a folded
+   heading still shows the marks of its lines that are on. It holds no
    state of the chart — the chart's legend component still owns which series is
    on, and `TimelineChart` switches it through actions. The search narrows this
    list to the names that hold its text, and opens the groups they are in;
@@ -49,12 +50,12 @@ export class LinesLegend {
   /** Every line switched off. */
   readonly cleared = output<void>();
 
-  private readonly folded = signal(readFoldedGroups());
+  private readonly openGroups = signal(readOpenGroups());
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly injector = inject(Injector);
 
   protected readonly groups = computed(() =>
-    legendGroups(this.charts(), this.selection(), this.query(), this.folded()),
+    legendGroups(this.charts(), this.selection(), this.query(), this.openGroups()),
   );
 
   /** The lines on, listed by the search or not: none leaves nothing to clear. */
@@ -72,10 +73,10 @@ export class LinesLegend {
      below the last row for it, and taken back as the reader scrolls up. */
   protected toggleFold(name: string, head: HTMLElement): void {
     const before = head.getBoundingClientRect().top;
-    const folded = new Set(this.folded());
-    if (!folded.delete(name)) folded.add(name);
-    this.folded.set(folded);
-    storeFoldedGroups(folded);
+    const open = new Set(this.openGroups());
+    if (!open.delete(name)) open.add(name);
+    this.openGroups.set(open);
+    storeOpenGroups(open);
     afterNextRender(
       () => {
         const list = this.list().nativeElement;

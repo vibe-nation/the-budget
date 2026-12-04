@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { legendGroups, OTHER_GROUP, readFoldedGroups, storeFoldedGroups } from './legend-groups';
+import {
+  DEFAULT_OPEN_GROUPS,
+  legendGroups,
+  OTHER_GROUP,
+  readOpenGroups,
+  storeOpenGroups,
+} from './legend-groups';
 import { attachChartExtras, attachPlans, lineColor } from './timeline-lines';
 import { ChartExtras, ChartSeries } from './timeline.model';
 import charts from '../../../../public/data/charts.json';
@@ -49,14 +55,19 @@ describe('legendGroups', () => {
     expect(state.shownColors).toEqual([lineColor(3)]);
   });
 
-  it('folds the groups the reader folded, but opens them all to a search', () => {
-    const folded = new Set(['Държавни показатели']);
-    expect(legendGroups(CHARTS, {}, '', folded).map((group) => group.folded)).toEqual([
+  it('folds the groups not open, but opens them all to a search', () => {
+    const open = new Set(['Държавни показатели']);
+    expect(legendGroups(CHARTS, {}, '', open).map((group) => group.folded)).toEqual([
+      false,
       true,
-      false,
-      false,
+      true,
     ]);
-    expect(legendGroups(CHARTS, {}, 'дълг', folded)[0].folded).toBe(false);
+    expect(legendGroups(CHARTS, {}, 'бюджет', open)[0].folded).toBe(false);
+  });
+
+  it('never folds the unnamed group, which has no heading to open it by', () => {
+    const plain = [chart('a', 'А'), chart('b', 'Б')];
+    expect(legendGroups(plain, {}, '', new Set())[0].folded).toBe(false);
   });
 });
 
@@ -67,17 +78,29 @@ describe('the groups of chart-extras.json', () => {
   });
 });
 
-describe('the folded groups', () => {
+describe('the open groups', () => {
   afterEach(() => localStorage.clear());
 
-  it('are kept between visits', () => {
-    storeFoldedGroups(new Set(['Съдебна власт']));
-    expect([...readFoldedGroups()]).toEqual(['Съдебна власт']);
+  it('are only Държавни показатели on a first visit', () => {
+    expect([...readOpenGroups()]).toEqual(['Държавни показатели']);
+    expect(DEFAULT_OPEN_GROUPS).toEqual(new Set(['Държавни показатели']));
   });
 
-  it('are none when nothing, or something else, was kept', () => {
-    expect(readFoldedGroups().size).toBe(0);
-    localStorage.setItem('the-budget.legendFolded', '{"broken"');
-    expect(readFoldedGroups().size).toBe(0);
+  it('are kept between visits, none open included', () => {
+    storeOpenGroups(new Set(['Съдебна власт']));
+    expect([...readOpenGroups()]).toEqual(['Съдебна власт']);
+    storeOpenGroups(new Set());
+    expect(readOpenGroups().size).toBe(0);
+  });
+
+  it('are the default ones when something else was kept', () => {
+    localStorage.setItem('the-budget.legendOpen', '{"broken"');
+    expect([...readOpenGroups()]).toEqual(['Държавни показатели']);
+  });
+
+  it('drop what the folded groups were kept under before', () => {
+    localStorage.setItem('the-budget.legendFolded', '["Съдебна власт"]');
+    storeOpenGroups(new Set());
+    expect(localStorage.getItem('the-budget.legendFolded')).toBeNull();
   });
 });

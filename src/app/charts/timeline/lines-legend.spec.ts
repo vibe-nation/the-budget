@@ -95,30 +95,41 @@ describe('LinesLegend', () => {
 
     afterEach(() => localStorage.clear());
 
-    it('heads each group with its name, over its series', () => {
+    it('heads each group with its name', () => {
       expect(heads()).toEqual(['Държавни показатели', 'Бюджети на институции']);
-      expect(names()).toEqual(['Държавен дълг', 'Бюджет на МВР', 'Бюджет на съдилищата']);
     });
 
-    it('folds a group away and keeps the marks of its lines that are on', async () => {
-      fold(1).click();
-      await fixture.whenStable();
+    it('opens only Държавни показатели on a first visit', () => {
+      expect(fold(0).getAttribute('aria-expanded')).toBe('true');
       expect(fold(1).getAttribute('aria-expanded')).toBe('false');
       expect(names()).toEqual(['Държавен дълг']);
+    });
+
+    it('keeps the marks of the lines that are on beside a folded group', () => {
       const marks = [...element.querySelectorAll<HTMLElement>('.group-mark')];
       expect(marks.map((mark) => mark.style.getPropertyValue('--mark'))).toEqual([lineColor(1)]);
     });
 
-    it('remembers a folded group', async () => {
-      fold(0).click();
+    it('opens a folded group, and folds it again', async () => {
+      fold(1).click();
       await fixture.whenStable();
-      expect(JSON.parse(localStorage.getItem('the-budget.legendFolded')!)).toEqual([
-        'Държавни показатели',
+      expect(fold(1).getAttribute('aria-expanded')).toBe('true');
+      expect(names()).toEqual(['Държавен дълг', 'Бюджет на МВР', 'Бюджет на съдилищата']);
+      fold(1).click();
+      await fixture.whenStable();
+      expect(names()).toEqual(['Държавен дълг']);
+    });
+
+    it('remembers the groups open', async () => {
+      fold(0).click();
+      fold(1).click();
+      await fixture.whenStable();
+      expect(JSON.parse(localStorage.getItem('the-budget.legendOpen')!)).toEqual([
+        'Бюджети на институции',
       ]);
     });
 
     it('opens a folded group to a search, and keeps the fold still meanwhile', async () => {
-      fold(1).click();
       await search('съдилища');
       expect(names()).toEqual(['Бюджет на съдилищата']);
       expect(fold(0).disabled).toBe(true);

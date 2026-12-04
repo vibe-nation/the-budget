@@ -18,7 +18,7 @@ export interface LegendGroup {
   readonly rows: readonly LegendRow[];
   /** The colours of the group's lines that are on, the search aside: shown on a folded heading. */
   readonly shownColors: readonly string[];
-  /** Folded by the reader, and nothing searched: a search opens every group it finds rows in. */
+  /** Not open, and nothing searched: a search opens every group it finds rows in. */
   readonly folded: boolean;
 }
 
@@ -35,7 +35,7 @@ export function legendGroups(
   charts: readonly ChartSeries[],
   selection: LegendSelection,
   query: string,
-  folded: ReadonlySet<string>,
+  open: ReadonlySet<string>,
 ): LegendGroup[] {
   const grouped = charts.some((chart) => chart.group);
   const members = new Map<string, { chart: ChartSeries; index: number }[]>();
@@ -60,34 +60,40 @@ export function legendGroups(
         name,
         rows: all.filter((row) => matchesQuery(row.name, query)),
         shownColors: all.filter(({ shown }) => shown).map(({ color }) => color),
-        folded: !searching && folded.has(name),
+        /* The unnamed group has no heading to open it by. */
+        folded: !searching && name !== '' && !open.has(name),
       };
     })
     .filter((group) => group.rows.length);
 }
 
-const FOLDED_STORAGE_KEY = 'the-budget.legendFolded';
+/** The groups open on a first visit; the rest start folded, so the legend opens short. */
+export const DEFAULT_OPEN_GROUPS: ReadonlySet<string> = new Set(['Държавни показатели']);
 
-/* The groups the reader folded, by heading. Those folded, not those open, so that a group
-   added later opens until the reader folds it. */
-export function readFoldedGroups(): ReadonlySet<string> {
+const OPEN_STORAGE_KEY = 'the-budget.legendOpen';
+/* Kept the folded groups before the legend opened with most of them folded. */
+const OLD_FOLDED_STORAGE_KEY = 'the-budget.legendFolded';
+
+/* The groups open, by heading: those the reader left open, or the default ones on a first
+   visit. Those open, not those folded, so that a group added later starts folded too. */
+export function readOpenGroups(): ReadonlySet<string> {
   try {
-    const stored: unknown = JSON.parse(localStorage.getItem(FOLDED_STORAGE_KEY) ?? '[]');
-    return new Set(
-      Array.isArray(stored)
-        ? stored.filter((name): name is string => typeof name === 'string')
-        : [],
-    );
+    const kept = localStorage.getItem(OPEN_STORAGE_KEY);
+    if (kept === null) return DEFAULT_OPEN_GROUPS;
+    const stored: unknown = JSON.parse(kept);
+    return Array.isArray(stored)
+      ? new Set(stored.filter((name): name is string => typeof name === 'string'))
+      : DEFAULT_OPEN_GROUPS;
   } catch {
-    return new Set();
+    return DEFAULT_OPEN_GROUPS;
   }
 }
 
-export function storeFoldedGroups(folded: ReadonlySet<string>): void {
+export function storeOpenGroups(open: ReadonlySet<string>): void {
   try {
-    if (folded.size) localStorage.setItem(FOLDED_STORAGE_KEY, JSON.stringify([...folded]));
-    else localStorage.removeItem(FOLDED_STORAGE_KEY);
+    localStorage.setItem(OPEN_STORAGE_KEY, JSON.stringify([...open]));
+    localStorage.removeItem(OLD_FOLDED_STORAGE_KEY);
   } catch {
-    /* Lost on reload; the groups open again. */
+    /* Lost on reload; the default groups open again. */
   }
 }

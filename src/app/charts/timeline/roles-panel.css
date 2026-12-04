@@ -61,7 +61,7 @@ body:has(.roles-panel.open) {
 .side-panel-title {
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.005em;
@@ -121,7 +121,7 @@ body:has(.roles-panel.open) {
 .roles-panel-action {
   padding: 0.25rem 0.45rem;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
 }

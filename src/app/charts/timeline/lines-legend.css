@@ -88,10 +88,12 @@
   margin: 0;
 }
 
-/* Groups part by the same space, folded or not, so that folding one moves
-   nothing above it. */
+/* Groups part by the same space and a hairline, folded or not, so that folding
+   one moves nothing above it and each group reads as its own block. */
 .legend-group + .legend-group {
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border);
 }
 
 .legend-rows {
@@ -130,7 +132,7 @@
   align-items: center;
   flex: 1 1 auto;
   min-width: 0;
-  padding: 0.3rem 0.4rem;
+  padding: 0.15rem 0.4rem;
   border: none;
   border-radius: 6px;
   background: transparent;
@@ -157,7 +159,7 @@
 
 .group-chevron {
   justify-self: center;
-  color: var(--ink-4);
+  color: var(--ink-3);
   transform: rotate(90deg);
   transition: transform 160ms ease;
 }
@@ -165,7 +167,7 @@
 .group-chevron path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -179,12 +181,14 @@
   color: var(--ink-6);
 }
 
+/* Bold and a size up from the rows: a heading over them, not one more row. The
+   legend's width is measured in this type (`LEGEND_GROUP_FONT` in
+   `timeline-chart-option.ts`). */
 .group-name {
   overflow: hidden;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: 0.01em;
   color: var(--ink);
   white-space: nowrap;
   text-overflow: ellipsis;

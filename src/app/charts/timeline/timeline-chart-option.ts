@@ -40,7 +40,7 @@ const LEGEND_MIN_PX = 160;
 /* A group's heading: its name in the heading's type, after the same chrome as a
    row's name, and after it a folded group's marks (six points and a count), as
    `lines-legend.css` sets them. */
-const LEGEND_GROUP_FONT = `700 13px "${FONT}"`;
+const LEGEND_GROUP_FONT = `700 15px "${FONT}"`;
 const LEGEND_GROUP_TAIL_PX = 64;
 /* Air between the grid's right edge and the legend beside it. */
 const LEGEND_GAP_PX = 20;
@@ -53,11 +53,11 @@ const VALUE_AXIS_FONT = `12px "${FONT}"`;
 /* What a value axis takes across besides its figures: ECharts' margin between the
    line and the figures, and the space before the next axis out. */
 const VALUE_AXIS_CHROME_PX = 28;
-/* Where the bars end and the lines begin, in percent of the chart, for a 35/63
+/* Where the bars end and the lines begin, in percent of the chart, for a 36/62
    split in the lines' favour. The gap need only hold the top half of the value
    axes' top figures: the gantt has no date labels, and the axes no names. */
-const GANTT_BOTTOM_PCT = 65;
-const LINES_TOP_PCT = 37;
+const GANTT_BOTTOM_PCT = 64;
+const LINES_TOP_PCT = 38;
 /* The narrow chart's row names: the full ones would take most of a phone's width
    from the bars. A row missing here keeps its name. */
 const SHORT_ROW_LABELS: Readonly<Record<string, string>> = {
