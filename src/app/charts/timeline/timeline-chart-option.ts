@@ -34,13 +34,13 @@ const GRID_TOP_PX = 4;
    its chrome: the panel's and the row's padding, the mark and the gap after it,
    as `lines-legend.css` sets them, and some room for a scrollbar that takes
    width, as a classic one does. */
-const LEGEND_FONT = `400 14px "${FONT}"`;
+const LEGEND_FONT = `400 14.5px "${FONT}"`;
 const LEGEND_CHROME_PX = 80;
 const LEGEND_MIN_PX = 160;
 /* A group's heading: its name in the heading's type, after the same chrome as a
    row's name, and after it a folded group's marks (six points and a count), as
    `lines-legend.css` sets them. */
-const LEGEND_GROUP_FONT = `700 15px "${FONT}"`;
+const LEGEND_GROUP_FONT = `700 15.5px "${FONT}"`;
 const LEGEND_GROUP_TAIL_PX = 64;
 /* Air between the grid's right edge and the legend beside it. */
 const LEGEND_GAP_PX = 20;

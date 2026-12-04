@@ -1,5 +1,5 @@
 import { matchesQuery } from './legend-search';
-import { LegendSelection, lineColor } from './timeline-lines';
+import { institutionName, LegendSelection, lineColor } from './timeline-lines';
 import { ChartSeries } from './timeline.model';
 
 /** One row of the legend: a series, by name. */
@@ -8,6 +8,8 @@ export interface LegendRow {
   readonly name: string;
   readonly color: string;
   readonly shown: boolean;
+  /** The full name of the institution the line is about, for its tooltip. */
+  readonly fullName?: string;
 }
 
 /** A heading of the legend and the rows under it. */
@@ -25,9 +27,27 @@ export interface LegendGroup {
 /** The heading of the series no group claims. */
 export const OTHER_GROUP = 'Други';
 
+/** The order of the legend's headings. A group not listed follows them, in the order its first
+ *  series comes in `charts.json`, so a new group shows up without being registered here. */
+export const GROUP_ORDER: readonly string[] = [
+  'Държавни показатели',
+  'Съдебна власт',
+  'Силови структури',
+  'Бюджети на институции',
+  'Социални показатели',
+  'Здравеопазване',
+  'Европейски съюз',
+];
+
+/* A group's place: its index in GROUP_ORDER, the unlisted ones after, „Други“ last. */
+const groupRank = (name: string): number => {
+  const listed = GROUP_ORDER.indexOf(name);
+  return name === OTHER_GROUP ? GROUP_ORDER.length + 1 : listed < 0 ? GROUP_ORDER.length : listed;
+};
+
 /**
- * The legend's groups, in the order their first series comes in `charts.json`, with the series
- * of no group last under „Други“. Every row keeps the colour of its place in `charts`, which the
+ * The legend's groups, in GROUP_ORDER, then the unlisted ones in the order their first series
+ * comes in `charts.json`, with the series of no group last under „Други“. Every row keeps the colour of its place in `charts`, which the
  * chart draws its line in. Groups the search finds nothing in are left out. With no group named
  * at all the whole list is one group without a heading (`name` empty).
  */
@@ -43,10 +63,8 @@ export function legendGroups(
     const name = grouped ? (chart.group ?? OTHER_GROUP) : '';
     members.set(name, [...(members.get(name) ?? []), { chart, index }]);
   });
-  /* „Други“ last, wherever its first series stands. */
-  const names = [...members.keys()].sort(
-    (a, b) => Number(a === OTHER_GROUP) - Number(b === OTHER_GROUP),
-  );
+  /* A stable sort keeps the unlisted groups in the order of their first series. */
+  const names = [...members.keys()].sort((a, b) => groupRank(a) - groupRank(b));
   const searching = query.trim() !== '';
   return names
     .map((name) => {
@@ -55,6 +73,7 @@ export function legendGroups(
         name: chart.name,
         color: lineColor(index),
         shown: selection[chart.id] !== false,
+        fullName: institutionName(chart),
       }));
       return {
         name,

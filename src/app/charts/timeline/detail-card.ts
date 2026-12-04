@@ -61,9 +61,10 @@ export class DetailCard {
     return name && name !== group ? name : '';
   });
 
+  /** Under the name: a holder's office, or the institution a budget line is about. */
   readonly roleUnderName = computed(() => {
-    const { group, status } = this.content();
-    return this.headName() ? roleLabel(group, status) : '';
+    const { group, status, institution } = this.content();
+    return this.headName() ? (institution ?? roleLabel(group, status)) : '';
   });
 
   /** What the date row prints; a series spans no dates of its own. */

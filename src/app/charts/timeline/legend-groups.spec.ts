@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import {
   DEFAULT_OPEN_GROUPS,
+  GROUP_ORDER,
   legendGroups,
   OTHER_GROUP,
   readOpenGroups,
@@ -31,6 +32,45 @@ describe('legendGroups', () => {
       ['Държавни показатели', ['debt', 'deficit']],
       ['Бюджети на институции', ['mvr', 'courts']],
       [OTHER_GROUP, ['loose']],
+    ]);
+  });
+
+  it('puts the groups in GROUP_ORDER, whatever their first series, and the rest after them', () => {
+    const mixed = [
+      chart('fresh', 'Нова група', 'Нова'),
+      chart('eu', 'Вноска в бюджета на ЕС', 'Европейски съюз'),
+      chart('loose', 'Нова линия'),
+      chart('courts', 'Бюджет на съдилищата', 'Съдебна власт'),
+      chart('debt', 'Държавен дълг', 'Държавни показатели'),
+    ];
+    expect(names(legendGroups(mixed, {}, '', new Set())).map(([name]) => name)).toEqual([
+      'Държавни показатели',
+      'Съдебна власт',
+      'Европейски съюз',
+      'Нова',
+      OTHER_GROUP,
+    ]);
+  });
+
+  it('gives a row the full name of its institution, and none to a line about no institution', () => {
+    const named = [
+      {
+        ...chart('mvr', 'Бюджет на МВР', 'Силови структури'),
+        dataset: {
+          selection: {
+            institution: {
+              code: 'MVR',
+              label: { en: 'Ministry of Interior', bg: 'Министерство на вътрешните работи' },
+            },
+          },
+        },
+      } as ChartSeries,
+      chart('debt', 'Държавен дълг', 'Държавни показатели'),
+    ];
+    const rows = legendGroups(named, {}, '', new Set()).flatMap((group) => group.rows);
+    expect(rows.map(({ id, fullName }) => [id, fullName])).toEqual([
+      ['debt', undefined],
+      ['mvr', 'Министерство на вътрешните работи'],
     ]);
   });
 
@@ -75,6 +115,30 @@ describe('the groups of chart-extras.json', () => {
   it('give every series of the legend a group', () => {
     const series = attachPlans(attachChartExtras(charts as ChartSeries[], extras as ChartExtras[]));
     expect(series.filter((entry) => !entry.group).map(({ id }) => id)).toEqual([]);
+  });
+});
+
+describe('the legend of the chart', () => {
+  it('lists its groups in the agreed order', () => {
+    const series = attachPlans(attachChartExtras(charts as ChartSeries[], extras as ChartExtras[]));
+    expect(legendGroups(series, {}, '', new Set()).map(({ name }) => name)).toEqual([
+      'Държавни показатели',
+      'Съдебна власт',
+      'Силови структури',
+      'Бюджети на институции',
+      'Социални показатели',
+      'Здравеопазване',
+      'Европейски съюз',
+    ]);
+    expect(GROUP_ORDER).toEqual([
+      'Държавни показатели',
+      'Съдебна власт',
+      'Силови структури',
+      'Бюджети на институции',
+      'Социални показатели',
+      'Здравеопазване',
+      'Европейски съюз',
+    ]);
   });
 });
 

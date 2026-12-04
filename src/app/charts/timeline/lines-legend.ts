@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { LucideDynamicIcon, LucideX, provideLucideIcons } from '@lucide/angular';
 
 import { legendGroups, readOpenGroups, storeOpenGroups } from './legend-groups';
 import { LegendSelection } from './timeline-lines';
@@ -34,6 +35,8 @@ const FOLDED_MARKS = 6;
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lines-legend.html',
   styleUrl: './lines-legend.css',
+  imports: [LucideDynamicIcon],
+  providers: [provideLucideIcons(LucideX)],
   host: { '[class.is-narrow]': 'narrow()' },
 })
 export class LinesLegend {

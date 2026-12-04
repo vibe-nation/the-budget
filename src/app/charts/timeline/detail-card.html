@@ -9,7 +9,7 @@
         }
       </h3>
       @if (roleUnderName(); as role) {
-        <p class="dcb-role">{{ role }}</p>
+        <p class="dcb-role" [class.is-institution]="!!content().institution">{{ role }}</p>
       }
     </div>
   }

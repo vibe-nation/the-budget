@@ -34,19 +34,22 @@
   margin: 0 0 0.25rem 0.25rem;
 }
 
-/* Quiet until there is something to clear. */
+/* Quiet until there is something to clear: a round icon of the search field's
+   height, so the two read as one row. */
 .legend-clear {
   appearance: none;
+  position: relative;
   flex: none;
-  padding: 0.2rem 0.4rem;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--ink-5);
+  border-radius: 50%;
+  background: var(--surface);
   color: var(--ink-3);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
   cursor: pointer;
   transition:
     color 140ms ease,
@@ -66,6 +69,28 @@
 .legend-clear:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
+}
+
+/* Its name, shown at once on hover or focus, under the button and kept inside
+   the panel's right edge. */
+.legend-clear[data-tip]:is(:hover, :focus-visible)::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: max-content;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--ink-4) 40%, transparent);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* The panel's flex remainder and its only scrolling region: the groups, one
@@ -186,7 +211,7 @@
    `timeline-chart-option.ts`). */
 .group-name {
   overflow: hidden;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.3;
   color: var(--ink);
@@ -232,19 +257,20 @@
 }
 
 .legend-empty {
-  padding: 0.28rem 0.4rem;
+  padding: 0.3rem 0.4rem;
   color: var(--ink-4);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .legend-row {
   appearance: none;
+  position: relative;
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
   column-gap: 0.5rem;
   align-items: center;
   width: 100%;
-  padding: 0.28rem 0.4rem;
+  padding: 0.3rem 0.4rem;
   border: none;
   border-radius: 6px;
   background: transparent;
@@ -283,9 +309,47 @@
   stroke-width: 2;
 }
 
+/* The full name of a row's institution, under the row and in from its name,
+   after a short pause so it doesn't flicker while the pointer runs down the
+   list. It wraps inside the list's width, which scrolls and would cut it. */
+.legend-row[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 2px);
+  left: calc(0.4rem + 22px + 0.5rem);
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100% - 22px - 1.4rem);
+  padding: 0.35rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--ink-4) 40%, transparent);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 120ms ease,
+    visibility 0s linear 120ms;
+}
+
+.legend-row[data-tip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 120ms ease 350ms,
+    visibility 0s linear 350ms;
+}
+
 /* One line each, whole: the column is measured to the longest name. */
 .legend-name {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 400;
   line-height: 1.3;
   color: var(--ink-2);

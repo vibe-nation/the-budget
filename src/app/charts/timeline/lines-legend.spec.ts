@@ -31,6 +31,29 @@ describe('LinesLegend', () => {
     await fixture.whenStable();
   });
 
+  it("shows the full name of a row's institution in its tooltip", async () => {
+    fixture.componentRef.setInput('charts', [
+      chart('debt', 'Държавен дълг'),
+      {
+        ...chart('mvr', 'Бюджет на МВР'),
+        dataset: {
+          selection: {
+            institution: {
+              code: 'MVR',
+              label: { en: 'Ministry of Interior', bg: 'Министерство на вътрешните работи' },
+            },
+          },
+        },
+      } as ChartSeries,
+    ]);
+    await fixture.whenStable();
+    const [debt, mvr] = rows();
+    expect(mvr.dataset['tip']).toBe('Министерство на вътрешните работи');
+    expect(mvr.getAttribute('aria-description')).toBe('Министерство на вътрешните работи');
+    expect(debt.dataset['tip']).toBeUndefined();
+    expect(debt.title).toBe('Скрий от графиката');
+  });
+
   it('lists every series with nothing searched', () => {
     expect(names().length).toBe(3);
   });
@@ -57,8 +80,14 @@ describe('LinesLegend', () => {
 
   it('offers to clear while a line is on, even one the search leaves out', async () => {
     await search('съдилища');
-    expect(clear().textContent?.trim()).toBe('Изчисти');
     expect(clear().disabled).toBe(false);
+  });
+
+  it('shows the clear button as an icon, named and explained by its tooltip', () => {
+    expect(clear().textContent?.trim()).toBe('');
+    expect(clear().querySelector('svg')).not.toBeNull();
+    expect(clear().getAttribute('aria-label')).toBe('Скрий всички линии от графиката');
+    expect(clear().dataset['tip']).toBe('Скрий всички линии от графиката');
   });
 
   it('asks to clear every line from its button', () => {

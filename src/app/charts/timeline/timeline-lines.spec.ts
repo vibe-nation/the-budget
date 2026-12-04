@@ -19,6 +19,7 @@ import {
   chartColor,
   chartOfLine,
   drawnLegend,
+  institutionName,
   legendForAll,
   legendOnly,
   legendWith,
@@ -346,6 +347,21 @@ describe('a horizontal line', () => {
   });
 });
 
+describe('institutionName', () => {
+  const all = charts as unknown as ChartSeries[];
+  const byId = (id: string) => all.find((chart) => chart.id === id)!;
+
+  it('gives the full name of the institution a budget line is about', () => {
+    expect(institutionName(byId('dans-budget-eur'))).toBe(
+      'Държавна агенция „Национална сигурност“',
+    );
+  });
+
+  it('gives none for a line about no institution', () => {
+    expect(institutionName(byId('gini-coefficient'))).toBeUndefined();
+  });
+});
+
 describe('chartCard', () => {
   /* `main.ts` sets the locale for the app; a spec does not run it. */
   beforeAll(() => moment.locale('bg'));
@@ -356,6 +372,21 @@ describe('chartCard', () => {
     dataset_id: 'GOV_10DD_EDPT1',
     url: ['https://ec.europa.eu/eurostat/a', 'https://ec.europa.eu/eurostat/b'],
   };
+
+  describe("of an institution's line", () => {
+    const all = charts as unknown as ChartSeries[];
+    const byId = (id: string) => all.find((chart) => chart.id === id)!;
+
+    it("names the institution in full under the line's name", () => {
+      expect(chartCard(byId('mvr-budget-eur')).institution).toBe(
+        'Министерство на вътрешните работи',
+      );
+    });
+
+    it("names none for a line that is no institution's", () => {
+      expect(chartCard(byId('government-debt-eur')).institution).toBeUndefined();
+    });
+  });
 
   describe('of a point from a ministry file', () => {
     const all = charts as unknown as ChartSeries[];
@@ -860,6 +891,25 @@ describe('buildLineSeries', () => {
       const line = buildLineSeries(chart) as any;
       return line.tooltip.formatter({ data: line.data[0], marker: '' }) as string;
     };
+
+    it("names the institution in full under the line's name, and nothing for other lines", () => {
+      const mvr = {
+        ...series('a', 'EUR', 2_000_000_000),
+        name: 'Бюджет на МВР',
+        dataset: {
+          selection: {
+            institution: {
+              code: 'MVR',
+              label: { en: 'Ministry of Interior', bg: 'Министерство на вътрешните работи' },
+            },
+          },
+        },
+      };
+
+      expect(tooltip(mvr)).toContain('data-institution');
+      expect(tooltip(mvr)).toContain('Министерство на вътрешните работи');
+      expect(tooltip(series('a', 'EUR', 2_000_000_000))).not.toContain('data-institution');
+    });
 
     it('marks a rise as up, with the arrow, the signed amount and the percent', () => {
       const html = tooltip(series('a', 'EUR', 2_000_000_000));

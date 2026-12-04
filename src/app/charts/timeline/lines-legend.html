@@ -2,14 +2,16 @@
      and the button that turns every line off, whether the search lists it or not. -->
 <div class="legend-top">
   <ng-content />
+  <!-- An icon beside the search, with its name in the tooltip and for screen readers. -->
   <button
     type="button"
     class="legend-clear"
     [disabled]="!shownCount()"
-    title="Скрий всички линии от графиката"
+    aria-label="Скрий всички линии от графиката"
+    data-tip="Скрий всички линии от графиката"
     (click)="cleared.emit()"
   >
-    Изчисти
+    <svg lucideIcon="x" [size]="22" aria-hidden="true"></svg>
   </button>
 </div>
 
@@ -65,7 +67,11 @@
                 [class.is-off]="!row.shown"
                 [style.--mark]="row.color"
                 [attr.aria-pressed]="row.shown"
-                [title]="row.shown ? 'Скрий от графиката' : 'Покажи на графиката'"
+                [attr.title]="
+                  row.fullName ? null : row.shown ? 'Скрий от графиката' : 'Покажи на графиката'
+                "
+                [attr.data-tip]="row.fullName ?? null"
+                [attr.aria-description]="row.fullName ?? null"
                 (click)="toggled.emit(row.id)"
                 (mouseenter)="hovered.emit(row.id)"
                 (mouseleave)="hovered.emit(null)"

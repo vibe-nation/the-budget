@@ -67,6 +67,11 @@
   line-height: 1.3;
 }
 
+/* A budget line's institution reads as part of its name, not as a muted office. */
+.dcb-role.is-institution {
+  color: var(--dcb-ink);
+}
+
 /* The picked point of a series, ruled off from the name as the date row is. */
 .dcb-reading {
   display: flex;
@@ -96,7 +101,7 @@
 .dcb-reading-note {
   margin-inline-start: auto;
   font-size: 0.94rem;
-  color: var(--dcb-ink-3);
+  color: var(--dcb-ink);
   white-space: nowrap;
 }
 

@@ -98,6 +98,8 @@ export type CardContent = Omit<BarContent, 'from' | 'to'> &
     readonly reading?: CardReading;
     /** The name of the series' description in `public/data/metrics`. */
     readonly metric?: string;
+    /** The institution a budget line is about, named in full under the line's name. */
+    readonly institution?: string;
     /** What to pick on Eurostat's page to see the series. */
     readonly eurostat?: EurostatGuide;
   };

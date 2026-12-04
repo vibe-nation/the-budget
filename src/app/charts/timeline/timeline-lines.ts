@@ -252,6 +252,11 @@ const CHANGE_COLORS = {
 const changeSuffix = (chart: ChartSeries, suffix: string) =>
   chart.unit === 'percent' ? ' пр.п.' : suffix;
 
+/** The full name of the institution a line is about, as `charts.json` records it for a budget
+ *  line („Министерство на вътрешните работи“ for „Бюджет на МВР“); none for any other line. */
+export const institutionName = (chart: ChartSeries): string | undefined =>
+  chart.dataset?.selection?.['institution']?.label?.bg;
+
 const TOOLTIP_FONT = "font-family:'Sofia Sans',sans-serif;";
 
 function pointTooltip(
@@ -261,9 +266,10 @@ function pointTooltip(
   content: ChartPoint,
 ): string {
   const { date, value, change = 0, change_percent: changePercent = 0 } = content;
+  const institution = institutionName(chart);
   /* A currency stands off the amount; a percent sign hugs its number. */
   const unit = suffix.trim()
-    ? `<span style="font-size:14px;font-weight:600;color:#475569;margin-left:${suffix.startsWith(' ') ? 4 : 1}px;">${suffix.trim()}</span>`
+    ? `<span style="font-size:16px;font-weight:600;color:#475569;margin-left:${suffix.startsWith(' ') ? 4 : 1}px;">${suffix.trim()}</span>`
     : '';
   const direction = change > 0 ? 'up' : change < 0 ? 'down' : null;
   const band = direction
@@ -275,9 +281,10 @@ function pointTooltip(
 
   return `<div style="${TOOLTIP_FONT}max-width:420px;min-width:220px;padding:12px 0 ${direction ? 0 : 13}px;white-space:normal;word-wrap:break-word;line-height:1.3;">
       <div style="font-size:14px;font-weight:700;color:#0f1115;padding:0 14px;">${marker}${chart.name}</div>
+      ${institution ? `<div data-institution style="font-size:15px;font-weight:500;color:#0f1115;margin-top:3px;padding:0 14px;">${institution}</div>` : ''}
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:8px;padding:0 14px;">
         <div style="font-size:22px;font-weight:800;color:#0f1115;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;">${tooltipNumber(value)}${unit}</div>
-        <div style="font-size:13px;color:#64748b;white-space:nowrap;">${shortDate(date)}</div>
+        <div style="font-size:15px;color:#0f1115;white-space:nowrap;">${shortDate(date)}</div>
       </div>
       ${band}
     </div>`;
@@ -489,6 +496,7 @@ export function chartCard(
     group: '',
     name,
     metric: metricName(id),
+    ...(institutionName(chart) ? { institution: institutionName(chart) } : {}),
     sources:
       pointSources(point) ?? sources?.map((source) => ({ name: source.name.bg, link: source.url })),
     ...(point ? { reading: pointReading(chart, point, money) } : {}),
