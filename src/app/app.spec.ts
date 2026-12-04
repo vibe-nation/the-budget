@@ -70,7 +70,7 @@ describe('App', () => {
   it('should link the current year from the header', async () => {
     const compiled = await renderAt('/documentation');
     const link = compiled.querySelector<HTMLAnchorElement>('.site-header a[href$="/today"]');
-    expect(link?.textContent).toContain('Днес');
+    expect(link?.textContent).toContain('Колко плати днес');
   });
 
   it('should show the current year in place of the chart and its toolbar', async () => {
