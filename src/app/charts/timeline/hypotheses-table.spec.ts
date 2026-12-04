@@ -47,7 +47,17 @@ const rows: HypothesisRow[] = [
         text: 'Винаги сме на излишък. Бюджет 2016 завършва на излишък.',
         parts: [
           { text: 'Винаги сме на излишък. ', highlight: null },
-          { text: 'Бюджет 2016 завършва на излишък.', highlight: 1 },
+          {
+            text: 'Бюджет 2016 завършва на излишък.',
+            highlight: 1,
+            links: [
+              {
+                label: '10:00',
+                url: 'https://example.org/v?t=600s',
+                title: '10:00\nНякой, Канал 3',
+              },
+            ],
+          },
         ],
         where: 'bTV, 7 февруари 2025 г.',
         url: 'https://example.org/video?t=263s',
@@ -100,24 +110,9 @@ describe('HypothesesTable', () => {
     expect(element.querySelector('table')?.getAttribute('aria-label')).toBe('Хипотези');
   });
 
-  it('has the statement, its author in front, the date and the source', () => {
-    expect(texts('thead th')).toEqual(['Хипотеза', 'Дата', 'Източник']);
+  it('has the statement, its author in front, and the date', () => {
+    expect(texts('thead th')).toEqual(['Хипотеза', 'Дата']);
     expect(texts('tbody tr:first-child .hypotheses-meta')).toEqual(['7 фев 2025']);
-  });
-
-  it('links the source in its own column, „виж“ titled by who said it and the moment', () => {
-    const statement = element.querySelector('.hypotheses-statement');
-    const link = element.querySelector<HTMLAnchorElement>(
-      'tbody tr:first-child .hypotheses-source a',
-    );
-
-    expect(statement?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
-      'Тошко Йорданов: Винаги излишък',
-    );
-    expect(link?.textContent?.trim()).toBe('виж\u00a0↗');
-    expect(link?.title).toBe('Тошко Йорданов, bTV, 4:23');
-    expect(link?.href).toBe('https://example.org/video?t=263s');
-    expect(link?.target).toBe('_blank');
   });
 
   it('puts the face of who said it before the statement, its credit in the tooltip', () => {
@@ -148,10 +143,6 @@ describe('HypothesesTable', () => {
     expect(faces[1].textContent?.trim()).toBe('ББ');
     expect(faces[1].classList.contains('person-avatar--initials')).toBe(true);
     expect(faces[1].hasAttribute('title')).toBe(false);
-  });
-
-  it('marks a row without a source with a dash', () => {
-    expect(texts('tbody tr:last-child .hypotheses-source')).toEqual(['–']);
   });
 
   it('leaves out a missing author and marks a missing date with a dash', () => {
@@ -203,14 +194,6 @@ describe('HypothesesTable', () => {
 
       expect(toggled).toHaveBeenCalledExactlyOnceWith('hypothesis-surplus');
     });
-
-    it('leaves it as it is when a source link is followed', () => {
-      const link = row(0).querySelector<HTMLAnchorElement>('a')!;
-      link.addEventListener('click', (event) => event.preventDefault());
-      link.click();
-
-      expect(toggled).not.toHaveBeenCalled();
-    });
   });
 
   it('explains under the table the black line of each hypothesis switched on, a line a year', () => {
@@ -243,7 +226,37 @@ describe('HypothesesTable', () => {
     fixture.componentInstance.highlighted.subscribe((ref) => emitted.push(ref));
     element.querySelector<HTMLElement>('.hypotheses-reality .hypotheses-trigger')!.click();
 
-    expect(emitted).toEqual([{ hypothesis: rows[0].id, index: 0 }]);
+    expect(emitted).toEqual([{ hypothesis: rows[0].id, index: 0, reality: true }]);
+  });
+
+  it('lights a part of the retelling that shares its quote words only from the quote', () => {
+    fixture.componentRef.setInput('rows', [
+      {
+        ...rows[0],
+        reality: [
+          { text: 'Дългът расте', highlight: 0 },
+          { text: ', ', highlight: null },
+          { text: 'а като дял не', highlight: 1, sharedWith: [0] },
+        ],
+      },
+      rows[1],
+    ]);
+    const lit = () =>
+      [...element.querySelectorAll('.hypotheses-reality .hypotheses-trigger.is-active')].map(
+        (part) => part.textContent,
+      );
+
+    fixture.componentRef.setInput('activeHighlight', { hypothesis: rows[0].id, index: 0 });
+    fixture.detectChanges();
+    expect(lit()).toEqual(['Дългът расте', 'а като дял не']);
+
+    fixture.componentRef.setInput('activeHighlight', {
+      hypothesis: rows[0].id,
+      index: 0,
+      reality: true,
+    });
+    fixture.detectChanges();
+    expect(lit()).toEqual(['Дългът расте']);
   });
 
   it('retells the quote with what really happened, when the hypothesis has it', () => {
@@ -267,9 +280,16 @@ describe('HypothesesTable', () => {
     ]);
   });
 
+  it('links the title where it was said', () => {
+    const link = element.querySelector<HTMLAnchorElement>('.hypotheses-note-title a')!;
+
+    expect(link.textContent!.trim()).toBe('Винаги излишък');
+    expect(link.href).toBe('https://example.org/video?t=263s');
+  });
+
   it('puts the quotes’ sources after the title, „Източник“ for a link, the medium without one', () => {
     const heading = element.querySelector('.hypotheses-note-heading')!;
-    const link = heading.querySelector<HTMLAnchorElement>('a')!;
+    const link = heading.querySelector<HTMLAnchorElement>('a.hypotheses-note-source')!;
 
     expect(element.querySelector('.hypotheses-saying a:not(.hypotheses-quote-link)')).toBeNull();
     expect(

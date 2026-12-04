@@ -670,7 +670,7 @@ export class TimelineChart {
      are lit, without a card, those whose rows are shown. */
   protected toggleHighlight(ref: HighlightRef): void {
     const active = this.activeHighlight();
-    if (sameHighlight(active, ref)) {
+    if (sameHighlight(active, ref) && !active?.reality === !ref.reality) {
       this.clearSelection();
       return;
     }

@@ -47,6 +47,11 @@ export class HypothesesTable {
     return [where, time].filter(Boolean).join(', ');
   }
 
+  /* The title links where it was said: the first saying with a link. */
+  protected statementUrl(row: { sayings: readonly Saying[] }): string | null | undefined {
+    return row.sayings.find((saying) => saying.url)?.url;
+  }
+
   protected isActive(hypothesis: string, index: number, saying = false): boolean {
     return sameHighlight(this.activeHighlight(), { hypothesis, index, saying });
   }
@@ -64,16 +69,20 @@ export class HypothesesTable {
     return [highlight!, ...sharedWith].some((index) => this.isActive(hypothesis, index));
   }
 
-  /* The sources of a trigger's notes, shown after its words in the quote. */
-  protected partLinks(
-    row: HypothesisRow,
+  /* A part of the retelling is lit while its note is. It lights along with the note that owns its
+     quote's words only when that note is lit from elsewhere than the retelling, so each part of the
+     retelling clicked lights itself alone. */
+  protected isRealityActive(
+    hypothesis: string,
     { highlight, sharedWith = [] }: QuotePart,
-  ): HypothesisRow['highlights'][number]['links'] {
-    const indexes = [highlight, ...sharedWith];
-    const links = row.highlights
-      .filter((note) => indexes.includes(note.index))
-      .flatMap((note) => note.links);
-    return links.filter((link, i) => links.findIndex((other) => other.url === link.url) === i);
+  ): boolean {
+    const shared = this.activeHighlight()?.reality ? [] : sharedWith;
+    return [highlight!, ...shared].some((index) => this.isActive(hypothesis, index));
+  }
+
+  /* A note's words clicked in the retelling: the note is lit, and only those words with it. */
+  protected lightReality(hypothesis: string, index: number): void {
+    this.highlighted.emit({ hypothesis, index, reality: true });
   }
 
   /* A note's trigger clicked in a quote: the note is lit as if it were clicked itself. */

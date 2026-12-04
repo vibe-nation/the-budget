@@ -47,11 +47,11 @@ const VALUE_AXIS_FONT = `12px "${FONT}"`;
 /* What a value axis takes across besides its figures: ECharts' margin between the
    line and the figures, and the space before the next axis out. */
 const VALUE_AXIS_CHROME_PX = 28;
-/* Where the bars end and the lines begin, in percent of the chart, for a 40/60
+/* Where the bars end and the lines begin, in percent of the chart, for a 32/68
    split in the lines' favour: the gap is the gantt's own date labels and the
    value axes' names. */
-const GANTT_BOTTOM_PCT = 64;
-const LINES_TOP_PCT = 42;
+const GANTT_BOTTOM_PCT = 72;
+const LINES_TOP_PCT = 34;
 /* The narrow chart's row names: the full ones would take most of a phone's width
    from the bars. A row missing here keeps its name. */
 const SHORT_ROW_LABELS: Readonly<Record<string, string>> = {

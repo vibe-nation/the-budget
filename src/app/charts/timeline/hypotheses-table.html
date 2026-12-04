@@ -3,7 +3,6 @@
     <tr>
       <th scope="col">Хипотеза</th>
       <th scope="col">Дата</th>
-      <th scope="col">Източник</th>
     </tr>
   </thead>
   <tbody>
@@ -38,20 +37,6 @@
           </div>
         </th>
         <td class="hypotheses-meta">{{ row.date || '–' }}</td>
-        <td class="hypotheses-source">
-          @for (link of row.links; track link.url) {
-            <a
-              class="hypotheses-source-link"
-              [href]="link.url"
-              [title]="link.title"
-              target="_blank"
-              rel="noopener"
-              >виж&nbsp;↗</a
-            >
-          } @empty {
-            –
-          }
-        </td>
       </tr>
     }
   </tbody>
@@ -67,7 +52,14 @@
           @if (row.author) {
             <span class="hypotheses-author">{{ row.author }}:</span>
           }
-          {{ row.statement }}
+          {{ ' ' }}
+          @if (statementUrl(row); as url) {
+            <a class="hypotheses-statement-link" [href]="url" target="_blank" rel="noopener">{{
+              row.statement
+            }}</a>
+          } @else {
+            {{ row.statement }}
+          }
         </h3>
         @for (saying of row.sayings; track $index) {
           @if (saying.url) {
@@ -133,7 +125,7 @@
                         @if (part.highlight === null) {
                           <span>{{ part.text }}</span>
                         } @else {
-                          @for (link of partLinks(row, part); track link.url) {
+                          @for (link of part.links ?? []; track link.url) {
                             <a
                               class="hypotheses-link hypotheses-quote-link"
                               [href]="link.url"
@@ -221,13 +213,11 @@
                     role="button"
                     tabindex="0"
                     class="hypotheses-trigger"
-                    [class.is-active]="isPartActive(row.id, part)"
-                    [attr.aria-pressed]="isPartActive(row.id, part)"
-                    (click)="light(row.id, part.highlight)"
-                    (keydown.enter)="
-                      highlighted.emit({ hypothesis: row.id, index: part.highlight })
-                    "
-                    (keydown.space)="$event.preventDefault(); light(row.id, part.highlight)"
+                    [class.is-active]="isRealityActive(row.id, part)"
+                    [attr.aria-pressed]="isRealityActive(row.id, part)"
+                    (click)="lightReality(row.id, part.highlight)"
+                    (keydown.enter)="lightReality(row.id, part.highlight)"
+                    (keydown.space)="$event.preventDefault(); lightReality(row.id, part.highlight)"
                     >{{ part.text }}</span
                   >
                 }

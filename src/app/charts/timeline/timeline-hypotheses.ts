@@ -314,14 +314,28 @@ export interface Saying {
   /** The author's face, or their initials; null when the source names no one. */
   readonly portrait: Portrait | null;
   readonly text: string;
-  /** The quote cut at the notes' triggers; whole, in one part, when it lights the chart itself. */
-  readonly parts: readonly QuotePart[];
+  /** The quote cut at the notes' triggers, each with the video moments of its notes; whole, in
+   *  one part, when it lights the chart itself. */
+  readonly parts: readonly RealityPart[];
   /** „Канал 3, 7 февруари 2025 г.“: the medium and the day, whichever are known. */
   readonly where: string;
   readonly url: string | null;
   readonly time: string | null;
   /** Its source's place among the hypothesis' sources, when its quote lights the chart. */
   readonly highlight: number | null;
+}
+
+/* The quote cut at the notes' triggers, each part followed by the video moments of the notes it
+   lights, once a moment. A note with no text of its own, read only from the quote, links too. */
+function quoteLinked(text: string, notes: readonly HypothesisHighlight[] = []): RealityPart[] {
+  return quoteParts(text, notes).map((part) => {
+    if (part.highlight === null) return part;
+    const all = [part.highlight, ...(part.sharedWith ?? [])].flatMap((index) =>
+      timestampLinks(notes[index]),
+    );
+    const links = all.filter((link, i) => all.findIndex((other) => other.url === link.url) === i);
+    return links.length ? { ...part, links } : part;
+  });
 }
 
 /* Each source that quotes the words: the same claim, in each speaker's own wording. */
@@ -338,7 +352,7 @@ const sayingsOf = (
         author: source.author ?? '',
         portrait: source.author ? portraitOf(source.author, persons) : null,
         text,
-        parts: source.highlight ? [{ text, highlight: null }] : quoteParts(text, highlights),
+        parts: source.highlight ? [{ text, highlight: null }] : quoteLinked(text, highlights),
         where: [source.media, source.date && humanDate(source.date)].filter(Boolean).join(', '),
         url,
         time: url && linkTime(url),
@@ -719,6 +733,9 @@ export interface HighlightRef {
   /** Of the notes, or with `saying`, of the sources, whose quote lights the chart. */
   readonly index: number;
   readonly saying?: boolean;
+  /** Clicked in the retelling: the note's words alone are lit there, not the other notes' words
+   *  that answer the same quote. */
+  readonly reality?: boolean;
 }
 
 /** Whether two refs name the same note or quote. */

@@ -575,6 +575,34 @@ describe('the FactCheck table', () => {
     ]);
   });
 
+  it("links a quote part to its notes' video moments, a note without text of its own too", () => {
+    const said: Hypothesis = {
+      ...surplus(['2009-12-31']),
+      sources: [{ name: 'Видео', author: 'Първи', quote: 'Винаги излишък. И дългът расте.' }],
+      highlights: [
+        {
+          text: 'Излишък',
+          trigger: 'Винаги излишък.',
+          sources: [{ name: 'Видео', link: ['https://example.org/v?t=263s'] }],
+        },
+        {
+          trigger: 'И дългът расте.',
+          sources: [{ name: 'Видео', link: ['https://example.org/v?t=293s'] }],
+        },
+      ],
+    };
+    const [row] = hypothesisRows(attachHypotheses([line], [said]), new Set());
+
+    expect(row.highlights.map(({ index }) => index)).toEqual([0]);
+    expect(
+      row.sayings[0].parts.map(({ text, links = [] }) => [text, links.map(({ url }) => url)]),
+    ).toEqual([
+      ['Винаги излишък.', ['https://example.org/v?t=263s']],
+      [' ', []],
+      ['И дългът расте.', ['https://example.org/v?t=293s']],
+    ]);
+  });
+
   it('gives the speakers their portraits from persons.json, matched on the whole name', () => {
     const persons: PersonEntry[] = [
       {
