@@ -73,5 +73,11 @@ class TheCommissionFile(unittest.TestCase):
             self.assertEqual(p['value'], round(sum(r['amount'] for r in p['reports']) * 1_000_000), year)
 
 
+class Writing(unittest.TestCase):
+    def test_writes_a_whole_float_as_the_js_scripts_do(self):
+        charts = [{'data': [{'value': 8117.0, 'change': -57.5, 'reports': [{'amount': 3.0}]}], 'flag': True}]
+        self.assertEqual(ob.to_json(charts), '[{"data": [{"value": 8117, "change": -57.5, "reports": [{"amount": 3}]}], "flag": true}]')
+
+
 if __name__ == '__main__':
     unittest.main()

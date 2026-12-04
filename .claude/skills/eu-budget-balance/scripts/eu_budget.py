@@ -200,6 +200,22 @@ def merge(charts, new):
     return charts + [new]
 
 
+def js_numbers(value):
+    """`value` with every whole float made an int, so a number reads as the JS scripts write it: 8117, never 8117.0."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, dict):
+        return {key: js_numbers(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [js_numbers(item) for item in value]
+    return value
+
+
+def to_json(charts, indent=None):
+    """charts.json's text, in the number format every other script that writes it uses."""
+    return json.dumps(js_numbers(charts), ensure_ascii=False, indent=indent)
+
+
 def main(argv):
     points = build_points(read_sheets(FILE))
     for p in points:
@@ -211,7 +227,7 @@ def main(argv):
     with open(CHARTS, encoding='utf-8') as handle:
         charts = json.load(handle)
     with open(CHARTS, 'w', encoding='utf-8') as handle:
-        json.dump(merge(charts, series(points)), handle, ensure_ascii=False, indent=2)
+        handle.write(to_json(merge(charts, series(points)), indent=2))
         handle.write('\n')
     print(f'Wrote {SERIES_ID} to public/data/charts.json. Run: npx prettier --write public/data/charts.json')
     return 0
