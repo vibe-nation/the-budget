@@ -1,12 +1,12 @@
 import * as echarts from 'echarts/core';
 import moment from 'moment';
 
-import { stringToColor } from './timeline-colors';
+import { holderColors, lightShade, stringToColor } from './timeline-colors';
 import { electionTooltipHtml } from './timeline-elections';
-import { humanDate, humanDateDiff, humanRangeEnd } from './timeline-format';
+import { humanDate, humanDateDiff, humanRangeEnd, roleLabel } from './timeline-format';
 import { assignLanes, laneCount } from './timeline-lanes';
 import { GANTT_SERIES_ID, SEL_DIMMED, SEL_NONE, SEL_RELATED, SEL_SELECTED, V_SEL } from './timeline-selection';
-import { GanttBar, GanttGroup, GanttTerm } from './timeline.model';
+import { GanttBar, GanttGroup, GanttItem, GanttTerm } from './timeline.model';
 
 const MIN_LANE_HEIGHT_FOR_LABEL = 12;
 /* With few rows shown each has a tall slot, and a bar filling it stops reading
@@ -18,6 +18,9 @@ const CLICKED_LANE_GROWTH = 1.225;
    hovering a bar lifts its rects above any sibling at z2 0 — the opaque bar then
    paints over its own name. The label sits clear of that lift. */
 const LABEL_Z2 = 5;
+/* Slot of a light-shaded bar's full colour, which outlines it so the pale fill
+   still stands out on an event band; empty for every other bar. */
+const V_EDGE = 7;
 const textWidthCache = new Map<string, number>();
 /* How strongly time not yet served is painted. */
 const FUTURE_OPACITY = 0.25;
@@ -83,13 +86,24 @@ function mandateHatch(color: string, hover = false): unknown {
   return pattern;
 }
 
-export function buildGanttSeries(groups: readonly GanttGroup[]) {
+/**
+ * @param colors Each name's colour, from `holderColors` over every row on offer
+ *   so that hiding a row recolours nothing. A bar's own `color` wins.
+ */
+export function buildGanttSeries(
+  groups: readonly GanttGroup[],
+  colors: ReadonlyMap<string, string> = holderColors(groups),
+) {
+  const ownColor = (item: GanttItem) => item.color ?? colors.get(item.name) ?? stringToColor(item.name);
   const data: GanttBar[] = [];
   const now = Date.now();
   let baseIndex = 0;
 
   groups.forEach((group) => {
     const lanes = assignLanes(group.items);
+    const isLight = (item: GanttItem) => !!item.status && !!group.lightStatuses?.includes(item.status);
+    const colorOf = (item: GanttItem) => (isLight(item) ? lightShade(ownColor(item)) : ownColor(item));
+    const edgeOf = (item: GanttItem) => (isLight(item) ? ownColor(item) : '');
 
     group.items.forEach((item, idx) => {
       const from = new Date(item.value[0]).getTime();
@@ -100,6 +114,7 @@ export function buildGanttSeries(groups: readonly GanttGroup[]) {
         content: {
           id: `${group.name}|${item.name}|${item.value[0]}`,
           group: group.name,
+          ...(isLight(item) ? { status: item.status } : {}),
           title: item.title,
           name: item.name,
           description: item.description,
@@ -110,8 +125,8 @@ export function buildGanttSeries(groups: readonly GanttGroup[]) {
           to,
         },
         name: item.name,
-        value: [baseIndex + lanes[idx], from, to, item.name, isOngoing ? 1 : 0, 0, SEL_NONE],
-        itemStyle: { color: item.color ?? stringToColor(item.name) },
+        value: [baseIndex + lanes[idx], from, to, item.name, isOngoing ? 1 : 0, 0, SEL_NONE, edgeOf(item)],
+        itemStyle: { color: colorOf(item) },
       });
     });
 
@@ -142,8 +157,8 @@ export function buildGanttSeries(groups: readonly GanttGroup[]) {
           to: termTo,
         },
         name: '',
-        value: [baseIndex + lanes[holderIdx], now, termTo, '', 0, 1, SEL_NONE],
-        itemStyle: { color: holder.color ?? stringToColor(holder.name) },
+        value: [baseIndex + lanes[holderIdx], now, termTo, '', 0, 1, SEL_NONE, edgeOf(holder)],
+        itemStyle: { color: colorOf(holder) },
       });
     }
 
@@ -237,8 +252,9 @@ function renderBar(params: any, api: any) {
   const futureOpacity = isLit ? 0.55 : FUTURE_OPACITY * dimFactor;
   /* The clicked bar has to stay findable among a whole career lit at once, so it
      alone gets the ink ring and the shadow beneath it. */
-  const pastStroke = isClicked ? '#0f172a' : isLit ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.22)';
-  const futureStroke = isClicked ? 'rgba(15,23,42,0.6)' : isLit ? 'rgba(0,0,0,0.28)' : 'rgba(0,0,0,0.1)';
+  const edge = String(api.value(V_EDGE) ?? '');
+  const pastStroke = isClicked ? '#0f172a' : edge || (isLit ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.22)');
+  const futureStroke = isClicked ? 'rgba(15,23,42,0.6)' : edge || (isLit ? 'rgba(0,0,0,0.28)' : 'rgba(0,0,0,0.1)');
   const lineWidth = isClicked ? 2 : 1;
   const clickedShadow = isClicked ? { shadowBlur: 7, shadowColor: 'rgba(15,23,42,0.45)', shadowOffsetY: 1 } : null;
 
@@ -350,11 +366,11 @@ function timeRangeLabel(params: any): string {
   const lawTitle =
     c.title && c.title !== title && !c.election ? `<div style="color:#4b5563;font-size:13px;margin-top:10px;line-height:1.5;">${c.title}</div>` : '';
   const desc = c.description ? `<div style="color:#4b5563;font-size:13px;margin-top:10px;line-height:1.5;">${c.description}</div>` : '';
-  const comment = c.comment ? `<div style="color:#4b5563;font-size:13px;font-style:italic;margin-top:8px;line-height:1.5;">${c.comment}</div>` : '';
+  const comment = c.comment ? `<div style="color:#4b5563;font-size:13px;margin-top:8px;line-height:1.5;">${c.comment}</div>` : '';
   const election = c.election ? electionTooltipHtml(c.election) : '';
 
   return `<div style="font-family:'Sofia Sans',sans-serif;max-width:420px;min-width:220px;border-left:4px solid ${fill};padding:14px 16px;white-space:normal;word-wrap:break-word;">
-    <div style="margin-bottom:8px;font-size:13px;font-weight:700;color:#4b5563;">${c.group}</div>
+    <div style="margin-bottom:8px;font-size:13px;font-weight:700;color:#4b5563;">${roleLabel(c.group, c.status)}</div>
     <div style="font-size:16px;font-weight:700;color:#0f1115;line-height:1.25;margin-bottom:10px;">${title}</div>
     <div style="height:1px;background:#f4f5f7;margin-bottom:10px;"></div>
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">

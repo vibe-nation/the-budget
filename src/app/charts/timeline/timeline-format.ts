@@ -64,3 +64,8 @@ export function fullDuration(parts: DurationParts): string {
 export function humanDateDiff(from: string | number, to: string | number): string {
   return durationWords(durationParts(from, to));
 }
+
+/** „Министър-председател · Служебен“: the row, with the capacity the post was held in. */
+export function roleLabel(group: string, status?: string): string {
+  return status ? `${group} · ${status[0].toLocaleUpperCase('bg')}${status.slice(1)}` : group;
+}

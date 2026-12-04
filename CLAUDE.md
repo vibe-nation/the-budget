@@ -33,7 +33,7 @@ The "HTMLCanvasElement's getContext() not implemented" lines in test output are 
 
 | File | Becomes |
 |---|---|
-| `roles.json` | Gantt rows of office-holders (`GanttGroup` → `GanttItem` bars, with optional `mandate` terms) |
+| `roles.json` | Gantt rows of office-holders (`GanttGroup` → `GanttItem` bars, with optional `mandate` terms). A person's colour comes from `holderColors` (`timeline-colors.ts`), unlike the two people before and after them in each row; `colorShift: n` on every bar of a person passes over n fitting colours when theirs reads badly. A group's `lightStatuses` (so far `["служебен"]` on Министър-председател and Министър на финансите) draws bars of those `status`es in a light shade of the holder's colour |
 | `budget-periods.json` | The synthetic „Бюджет в сила“ row (`budget-periods.ts`), own law vs. carried-over regimes |
 | `elections.json` | Attached to Народно събрание bars by `assembly` number (`timeline-elections.ts`) |
 | `events.json` | Bands and lines across both grids (`timeline-events.ts`) |

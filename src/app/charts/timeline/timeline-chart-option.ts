@@ -1,5 +1,6 @@
 import moment from 'moment';
 
+import { holderColors } from './timeline-colors';
 import { buildEventSeriesList } from './timeline-events';
 import { buildGanttCategories } from './timeline-lanes';
 import { INITIAL_VIEW_FROM, TimelineZoom } from './timeline-view';
@@ -380,7 +381,7 @@ export function buildTimelineOption(
       ...buildHighlightSegments(charts, view.highlight ?? null, money, view.lineShape, view.reference ?? null),
       ...buildHighlightLines(view.highlight?.highlight ?? null),
       ...buildSourceLines(view.sources ?? []),
-      buildGanttSeries(groups),
+      buildGanttSeries(groups, holderColors(allGroups)),
     ],
     textStyle: { fontFamily: FONT, fontSize: 14 },
   };

@@ -1,3 +1,4 @@
+import { roleLabel } from './timeline-format';
 import { BarContent, GanttBar } from './timeline.model';
 
 export const GANTT_SERIES_ID = 'gantt-roles';
@@ -60,7 +61,7 @@ export function relatedTenures(bars: readonly GanttBar[], selectedId: string): R
     .filter((bar) => personOf(bar) === person)
     .map((bar) => ({
       id: bar.content.id,
-      role: bar.content.group,
+      role: roleLabel(bar.content.group, bar.content.status),
       from: bar.content.from,
       to: bar.content.to,
       color: bar.itemStyle.color,

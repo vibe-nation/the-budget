@@ -16,7 +16,7 @@ import {
 import { MetricDescription, chartsFileUrl, descriptionHtml, metricEditUrl, metricUrl } from './metric-description';
 import { SourceKind, SourceRow, toSourceRow } from './source-row';
 import { electionSources, formatPercent, formatVotes, SeatRow, seatRows, totalSeats } from './timeline-elections';
-import { fullDuration, durationParts, sumDurations } from './timeline-format';
+import { fullDuration, durationParts, roleLabel, sumDurations } from './timeline-format';
 import { DateAgoPipe, HumanDatePipe } from './timeline-pipes';
 import { RelatedTenureRow } from './timeline-selection';
 import { CardContent, Election } from './timeline.model';
@@ -61,7 +61,10 @@ export class DetailCard {
     return name && name !== group ? name : '';
   });
 
-  readonly roleUnderName = computed(() => (this.headName() ? this.content().group : ''));
+  readonly roleUnderName = computed(() => {
+    const { group, status } = this.content();
+    return this.headName() ? roleLabel(group, status) : '';
+  });
 
   /** What the date row prints; a series spans no dates of its own. */
   readonly span = computed(() => {

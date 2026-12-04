@@ -23,8 +23,16 @@ export interface GanttItem {
   readonly value: [string, string | null];
   readonly description?: string;
   readonly comment?: string;
-  /** Overrides the colour hashed from `name`, for rows that are a deliberate scale. */
+  /** The capacity the post is held in, in the law's words: `служебен`, `и.ф.`, `и.д.`. */
+  readonly status?: string;
+  /** Overrides the colour `holderColors` gives `name`, for rows that are a deliberate scale. */
   readonly color?: string;
+  /**
+   * Passes over that many of the colours that would fit this person and takes the
+   * next, when the one they get reads badly. Every bar of the person carries the
+   * same value.
+   */
+  readonly colorShift?: number;
   /** The election that returned a Народно събрание bar, hung on it at load. */
   election?: Election;
   readonly sources?: readonly Source[];
@@ -63,6 +71,8 @@ export interface BarContent {
   /** Row, name and start day: the same person can hold the same office twice. */
   readonly id: string;
   readonly group: string;
+  /** The capacity the post was held in, when the row sets it apart (`lightStatuses`). */
+  readonly status?: string;
   readonly title?: string;
   /** The office-holder; empty for a rest-of-term stripe. */
   readonly name: string;
@@ -132,6 +142,12 @@ export interface GanttGroup {
   readonly description?: string;
   readonly items: GanttItem[];
   readonly mandate?: readonly GanttTerm[];
+  /**
+   * The `status`es whose bars this row draws in a light shade of the holder's
+   * colour, as the budget row draws a carried-over budget: `["служебен"]` sets
+   * caretaker cabinets apart from elected ones.
+   */
+  readonly lightStatuses?: readonly string[];
 }
 
 /** One period of an event. A `null` end is an event still running. */
