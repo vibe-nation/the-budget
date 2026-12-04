@@ -2,6 +2,7 @@
   {
     "chartId": "government-deficit-and-surplus-eur",
     "group": "Държавни показатели",
+    "fill": true,
     "horizontalLines": [
       {
         "value": 0,
@@ -16,6 +17,7 @@
   {
     "chartId": "government-deficit-and-surplus-percent",
     "group": "Държавни показатели",
+    "fill": true,
     "horizontalLines": [
       {
         "value": 0,
@@ -146,99 +148,123 @@
   },
   {
     "chartId": "mvr-budget-eur",
-    "group": "Силови структури"
+    "group": "Силови структури",
+    "perDay": true
   },
   {
     "chartId": "nso-budget-eur",
-    "group": "Силови структури"
+    "group": "Силови структури",
+    "perDay": true
   },
   {
     "chartId": "dans-budget-eur",
-    "group": "Силови структури"
+    "group": "Силови структури",
+    "perDay": true
   },
   {
     "chartId": "nzok-budget-eur",
-    "group": "Здравеопазване"
+    "group": "Здравеопазване",
+    "perDay": true
   },
   {
     "chartId": "judiciary-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "vss-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "inspectorate-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "vks-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "vas-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "courts-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "prosecution-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "national-investigation-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "investigation-services-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "nij-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "justice-ministry-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "dato-budget-eur",
-    "group": "Силови структури"
+    "group": "Силови структури",
+    "perDay": true
   },
   {
     "chartId": "parliament-budget-eur",
-    "group": "Бюджети на институции"
+    "group": "Бюджети на институции",
+    "perDay": true
   },
   {
     "chartId": "dar-budget-eur",
-    "group": "Силови структури"
+    "group": "Силови структури",
+    "perDay": true
   },
   {
     "chartId": "audit-office-budget-eur",
-    "group": "Бюджети на институции"
+    "group": "Бюджети на институции",
+    "perDay": true
   },
   {
     "chartId": "fsc-budget-eur",
-    "group": "Бюджети на институции"
+    "group": "Бюджети на институции",
+    "perDay": true
   },
   {
     "chartId": "constitutional-court-budget-eur",
-    "group": "Съдебна власт"
+    "group": "Съдебна власт",
+    "perDay": true
   },
   {
     "chartId": "nbksrs-budget-eur",
-    "group": "Бюджети на институции"
+    "group": "Бюджети на институции",
+    "perDay": true
   },
   {
     "chartId": "defence-ministry-budget-eur",
-    "group": "Силови структури"
+    "group": "Силови структури",
+    "perDay": true
   },
   {
     "chartId": "regional-ministry-budget-eur",
-    "group": "Бюджети на институции"
+    "group": "Бюджети на институции",
+    "perDay": true
   },
   {
     "chartId": "bdz-subsidy-eur",
@@ -246,7 +272,8 @@
   },
   {
     "chartId": "agriculture-ministry-budget-eur",
-    "group": "Бюджети на институции"
+    "group": "Бюджети на институции",
+    "perDay": true
   },
   {
     "chartId": "fiscal-reserve-accounts-eur",

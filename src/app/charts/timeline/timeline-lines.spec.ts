@@ -3,7 +3,7 @@ import 'moment/locale/bg';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import { buildTimelineOption } from './timeline-chart-option';
-import { DEFAULT_MONEY } from './timeline-money';
+import { DEFAULT_MONEY, formatNumber } from './timeline-money';
 import {
   COEFFICIENT_AXIS,
   INFLATION_AXIS,
@@ -13,6 +13,8 @@ import {
   PERCENT_AXIS,
   attachChartExtras,
   attachPlans,
+  FILL_OPACITY,
+  perDayAmount,
   buildLegend,
   buildLineSeries,
   chartCard,
@@ -278,6 +280,16 @@ describe('a monthly amount on the card', () => {
 describe('attachChartExtras', () => {
   const line = { value: -3, color: 'red', width: 2 };
 
+  it('marks a series filled only when its entry says so', () => {
+    const [filled, plain] = attachChartExtras(
+      [series('a', 'percent'), series('b', 'percent')],
+      [{ chartId: 'a', fill: true }, { chartId: 'b' }],
+    );
+
+    expect(filled.fill).toBe(true);
+    expect(plain.fill).toBeUndefined();
+  });
+
   it('gives a series the lines listed under its id, and no other', () => {
     const [listed, other] = attachChartExtras(
       [series('a', 'percent'), series('b', 'percent')],
@@ -359,6 +371,63 @@ describe('institutionName', () => {
 
   it('gives none for a line about no institution', () => {
     expect(institutionName(byId('gini-coefficient'))).toBeUndefined();
+  });
+});
+
+describe('perDayAmount', () => {
+  const yearly = (date: string, value: number): ChartPoint => ({ date, value }) as ChartPoint;
+
+  const units = { currency: 'EUR', magnitude: 1 } as const;
+  const millions = { currency: 'EUR', magnitude: 1_000_000 } as const;
+
+  it('spreads the year over its days, leap years included', () => {
+    const chart = { ...series('a', 'EUR'), perDay: true };
+    expect(perDayAmount(chart, yearly('2025-12-31', 365_000_000), units)).toBe(
+      `${formatNumber(1_000_000)} евро`,
+    );
+    expect(perDayAmount(chart, yearly('2024-12-31', 366_000_000), units)).toBe(
+      `${formatNumber(1_000_000)} евро`,
+    );
+  });
+
+  it('states the amount in the reader’s scale', () => {
+    const chart = { ...series('a', 'EUR'), perDay: true };
+    expect(perDayAmount(chart, yearly('2025-12-31', 365_000_000), millions)).toBe('1 млн. евро');
+  });
+
+  it('keeps three significant digits of a figure under one', () => {
+    const chart = { ...series('a', 'EUR'), perDay: true };
+    expect(perDayAmount(chart, yearly('2025-12-31', 68_208_893.41), DEFAULT_MONEY)).toBe(
+      '0,000187 млрд. евро',
+    );
+  });
+
+  it('converts to the reader’s currency', () => {
+    const chart = { ...series('a', 'BGN'), perDay: true };
+    expect(
+      perDayAmount(chart, yearly('2025-12-31', 365_000), { currency: 'EUR', magnitude: 1 }),
+    ).toBe(`${formatNumber(1000 / 1.95583)} евро`);
+  });
+
+  it('says nothing for a series without the key, or one that is not money', () => {
+    expect(perDayAmount(series('a', 'EUR'), yearly('2025-12-31', 1), DEFAULT_MONEY)).toBeNull();
+    expect(
+      perDayAmount(
+        { ...series('b', 'percent'), perDay: true },
+        yearly('2025-12-31', 1),
+        DEFAULT_MONEY,
+      ),
+    ).toBeNull();
+  });
+
+  it('reaches the card and the tooltip', () => {
+    const chart = { ...series('a', 'EUR'), perDay: true };
+    const point = yearly('2025-12-31', 365_000_000);
+    expect(chartCard(chart, point, units).reading?.perDay).toBe(`${formatNumber(1_000_000)} евро`);
+    const drawn = buildLineSeries({ ...chart, data: [point] }, units);
+    const html = drawn.tooltip.formatter({ marker: '', data: drawn.data.at(-1) });
+    expect(html).toContain('data-per-day');
+    expect(html).toContain(formatNumber(1_000_000));
   });
 });
 
@@ -836,6 +905,14 @@ describe('the point mark', () => {
 });
 
 describe('buildLineSeries', () => {
+  it('shades the area under a filled line in its colour, and no other', () => {
+    expect(
+      buildLineSeries({ ...series('a', 'percent'), fill: true }, undefined, false, '#d50032')
+        .areaStyle,
+    ).toEqual({ color: '#d50032', opacity: FILL_OPACITY });
+    expect(buildLineSeries(series('b', 'percent')).areaStyle).toBeUndefined();
+  });
+
   it('reports a click on the line, not only on its points', () => {
     expect(buildLineSeries(series('a', 'percent')).triggerEvent).toBe('line');
   });

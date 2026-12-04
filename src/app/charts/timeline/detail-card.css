@@ -14,7 +14,7 @@
    value — keep them in step. */
 .dcb {
   padding: 0 1rem 2rem;
-  font-family: "Sofia Sans", sans-serif;
+  font-family: 'Sofia Sans', sans-serif;
   color: var(--dcb-ink-2);
 }
 
@@ -26,8 +26,9 @@
    citations) are left out — a cell reading "1 ↗" is noise, and the chip already
    reads as a control — and so is the quote's block link, whose arrow would land
    on a line of its own under the quote; the title beneath carries the entry's. */
-.dcb a[target=_blank]:not(.dcb-src-mirror-link):not(.dcb-cite-chip):not(.dcb-excerpt-link)::after {
-  content: "";
+.dcb
+  a[target='_blank']:not(.dcb-src-mirror-link):not(.dcb-cite-chip):not(.dcb-excerpt-link)::after {
+  content: '';
   display: inline-block;
   width: 0.85em;
   height: 0.85em;
@@ -35,7 +36,8 @@
   vertical-align: -0.08em;
   background-color: currentColor;
   opacity: 0.7;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+    center/contain no-repeat;
 }
 
 .dcb-name {
@@ -103,6 +105,19 @@
   font-size: 0.94rem;
   color: var(--dcb-ink);
   white-space: nowrap;
+}
+
+/* Its own line under the reading: the day's average is a gloss on the year's figure. */
+.dcb-reading-day {
+  flex-basis: 100%;
+  font-size: 0.98rem;
+  color: var(--dcb-ink-2);
+}
+
+.dcb-reading-day strong {
+  font-weight: 700;
+  color: var(--dcb-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .dcb-meta {
@@ -292,7 +307,7 @@
 }
 
 .dcb-tenure::before {
-  content: "";
+  content: '';
   grid-column: 1;
   grid-row: 1;
   align-self: center;
@@ -389,7 +404,9 @@
   font-weight: 600;
   text-decoration: none;
   line-height: 1;
-  transition: color 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .dcb-cite-chip:hover {
@@ -709,22 +726,22 @@
   --src-tint: #e2e8f0;
 }
 
-.dcb-src[data-kind=official] {
+.dcb-src[data-kind='official'] {
   --src-accent: #2d5a9e;
   --src-tint: #dbe6f3;
 }
 
-.dcb-src[data-kind=video] {
+.dcb-src[data-kind='video'] {
   --src-accent: #b91c1c;
   --src-tint: #fee2e2;
 }
 
-.dcb-src[data-kind=pdf] {
+.dcb-src[data-kind='pdf'] {
   --src-accent: #e8141c;
   --src-tint: transparent;
 }
 
-.dcb-src[data-kind=document] {
+.dcb-src[data-kind='document'] {
   --src-accent: #0f766e;
   --src-tint: #d3ede8;
 }
@@ -888,7 +905,9 @@
   color: var(--dcb-ink-3);
   text-decoration: none;
   font-variant-numeric: tabular-nums;
-  transition: color 0.15s, background-color 0.15s;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
 }
 
 .dcb-src-mirror-link:hover {
@@ -950,7 +969,7 @@
 /* Real quotation marks, „…“ as Bulgarian sets them, drawn by the <q> element so
    they are not copied along with the text. */
 .dcb-quote-text {
-  quotes: "„" "“";
+  quotes: '„' '“';
   font-size: 0.98rem;
   line-height: 1.5;
   font-weight: 450;

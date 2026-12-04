@@ -90,6 +90,8 @@ export interface CardReading {
   readonly value: string;
   /** Printed at the far end of the row: the date of a reading labelled by its year. */
   readonly note?: string;
+  /** The average a day of a yearly amount, for a series with `perDay`. */
+  readonly perDay?: string;
 }
 
 /** What the detail card prints: a bar or an event, or a series, which has no span of its own. */
@@ -292,6 +294,10 @@ export interface ChartExtras {
   readonly horizontalLines?: readonly HorizontalLine[];
   /** A saved Eurostat view with the series' options set, by dataset code; it replaces that source's link. */
   readonly eurostatLinks?: Readonly<Record<string, string>>;
+  /** Shades the area between the line and zero in a light tint of its colour. */
+  readonly fill?: boolean;
+  /** Adds the average a day, the year's amount over its days, to a yearly money series' readings. */
+  readonly perDay?: boolean;
 }
 
 /** A dataset behind a series, as `public/data/charts.json` cites it. */
@@ -342,6 +348,10 @@ export interface ChartSeries {
   readonly horizontalLines?: readonly HorizontalLine[];
   /** The legend's group, from `chart-extras.json`; a series without one is listed under „Други“. */
   readonly group?: string;
+  /** From `chart-extras.json`: the area between the line and zero is shaded. */
+  readonly fill?: boolean;
+  /** From `chart-extras.json`: each reading also states the average a day of its year. */
+  readonly perDay?: boolean;
   /** The series whose `meta.planOf` names this one, hung on it at load. */
   readonly plan?: ChartSeries;
   /** The hypotheses of `hypotheses.json` that name this series, hung on it at load. */

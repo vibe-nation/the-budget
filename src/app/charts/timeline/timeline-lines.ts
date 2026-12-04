@@ -43,7 +43,7 @@ const AXIS_INDEX: Readonly<Record<ValueAxisName, number>> = {
    event bands: every event added would recolour all the lines. */
 export const LINE_COLORS = [
   '#0ca8df',
-  '#ffd10a',
+  '#d50032',
   '#fb628b',
   '#785db0',
   '#1e6fe0',
@@ -264,6 +264,7 @@ function pointTooltip(
   suffix: string,
   marker: string,
   content: ChartPoint,
+  perDay: string | null = null,
 ): string {
   const { date, value, change = 0, change_percent: changePercent = 0 } = content;
   const institution = institutionName(chart);
@@ -280,12 +281,13 @@ function pointTooltip(
     : '';
 
   return `<div style="${TOOLTIP_FONT}max-width:420px;min-width:220px;padding:12px 0 ${direction ? 0 : 13}px;white-space:normal;word-wrap:break-word;line-height:1.3;">
-      <div style="font-size:14px;font-weight:700;color:#0f1115;padding:0 14px;">${marker}${chart.name}</div>
+      <div style="font-size:16px;font-weight:700;color:#0f1115;padding:0 14px;">${marker}${chart.name}</div>
       ${institution ? `<div data-institution style="font-size:15px;font-weight:500;color:#0f1115;margin-top:3px;padding:0 14px;">${institution}</div>` : ''}
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:8px;padding:0 14px;">
         <div style="font-size:22px;font-weight:800;color:#0f1115;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;">${tooltipNumber(value)}${unit}</div>
         <div style="font-size:15px;color:#0f1115;white-space:nowrap;">${shortDate(date)}</div>
       </div>
+      ${perDay ? `<div data-per-day style="font-size:16px;color:#475569;margin-top:4px;padding:0 14px;">средно <span style="font-weight:700;color:#0f1115;font-variant-numeric:tabular-nums;">${perDay}</span> на ден</div>` : ''}
       ${band}
     </div>`;
 }
@@ -333,6 +335,8 @@ export function attachChartExtras(
       ...chart,
       horizontalLines: extra?.horizontalLines,
       ...(extra?.group ? { group: extra.group } : {}),
+      ...(extra?.fill ? { fill: true } : {}),
+      ...(extra?.perDay ? { perDay: true } : {}),
       ...(sources ? { sources } : {}),
     };
   });
@@ -353,9 +357,35 @@ const closesYear = (chart: ChartSeries, point: ChartPoint) =>
 function pointReading(chart: ChartSeries, point: ChartPoint, money: MoneyView): CardReading {
   const value = `${formatNumber(displayValue(chart, money)(point.value))}${unitSuffix(chart, money)}`;
   const date = humanDate(point.date);
-  return closesYear(chart, point)
-    ? { label: `за ${point.date.slice(0, 4)} г. —`, value, note: date }
-    : { label: `към ${date}`, value };
+  const daily = perDayAmount(chart, point, money);
+  return {
+    ...(closesYear(chart, point)
+      ? { label: `за ${point.date.slice(0, 4)} г. —`, value, note: date }
+      : { label: `към ${date}`, value }),
+    ...(daily ? { perDay: daily } : {}),
+  };
+}
+
+const smallAmount = new Intl.NumberFormat('bg-BG', { maximumSignificantDigits: 3 });
+
+const daysInYear = (year: number) =>
+  (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
+
+/**
+ * The year's amount spread evenly over its days, in the reader's currency and scale. A day's
+ * share of a year is small, so a figure under one keeps three significant digits rather than
+ * rounding to nothing. Null for a series without `perDay`, or one that is not money.
+ */
+export function perDayAmount(
+  chart: ChartSeries,
+  point: ChartPoint,
+  money: MoneyView,
+): string | null {
+  if (!chart.perDay || !isMoney(chart)) return null;
+  const days = daysInYear(Number(point.date.slice(0, 4)));
+  const daily = convertMoney(point.value, chart.unit, money) / days;
+  const figure = Math.abs(daily) < 1 ? smallAmount.format(daily) : formatNumber(daily);
+  return `${figure}${moneySuffix(money)}`;
 }
 
 /** The file every series on the chart comes from. */
@@ -610,6 +640,9 @@ function buildHorizontalLines(
   };
 }
 
+/** How strongly a `fill` series shades its area: light enough to read the lines behind it. */
+export const FILL_OPACITY = 0.07;
+
 /* Laws before 2026 are in leva and the debt series is in euro, so everything is
    brought to one denomination: a line mixing the two would misstate the scale. */
 export function buildLineSeries(
@@ -649,6 +682,9 @@ export function buildLineSeries(
     labelLayout: { hideOverlap: true },
     itemStyle: { color },
     lineStyle: { color },
+    /* ECharts' `auto` origin shades towards zero when the axis spans it, so a deficit
+       hangs below the axis and a surplus stands above it. */
+    ...(chart.fill ? { areaStyle: { color, opacity: FILL_OPACITY } } : {}),
     ...(chart.horizontalLines?.length
       ? { markLine: buildHorizontalLines(chart, chart.horizontalLines, convert, suffix) }
       : {}),
@@ -658,7 +694,8 @@ export function buildLineSeries(
     ...(stepped ? { step: 'start' } : {}),
     ...chart.meta?.style,
     tooltip: {
-      formatter: (params: any) => pointTooltip(chart, suffix, params.marker, params.data.content),
+      formatter: (params: any) =>
+        pointTooltip(chart, suffix, params.marker, params.data.content, params.data.perDay ?? null),
     },
     /* A point that starts a new measure is preceded by an empty one, which ECharts leaves the line
        open across. It has no `content`, so the pointer and the labels pass over it. */
@@ -672,6 +709,7 @@ export function buildLineSeries(
           change_percent: point.change_percent ?? 0,
         },
         value: [point.date, convert(point.value)],
+        ...(chart.perDay ? { perDay: perDayAmount(chart, point, money) } : {}),
         ...(stepped && index === 0 ? { symbol: 'none', label: { show: false } } : {}),
       },
     ]),
