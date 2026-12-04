@@ -248,6 +248,12 @@
   margin-inline-start: calc(var(--speaker-face) + var(--speaker-gap));
 }
 
+/* A thin rule between what was said and what happened. */
+* + .hypotheses-truth {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
 /* Everyone who said it, each in their own words: one claim can have several speakers. The name
    runs into the quote, and the face stands in the margin beside them both, so a quote that wraps
    keeps its edge. Their sources follow the title. */
