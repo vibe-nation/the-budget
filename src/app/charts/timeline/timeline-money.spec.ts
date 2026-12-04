@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { buildTimelineOption } from './timeline-chart-option';
+import { buildTimelineOption, valueAxisLayout } from './timeline-chart-option';
 import { buildLineSeries } from './timeline-lines';
 import {
   DEFAULT_MONEY,
@@ -85,12 +85,13 @@ describe('the option', () => {
       money: lev,
     });
 
-    expect((option.yAxis[2] as any).name).toBe('млн. лв.');
+    const moneyAxis = option.yAxis[2] as any;
+    expect(moneyAxis.axisLabel.formatter(moneyAxis.max)).toMatch(/ млн\. лв\.$/);
     expect((option.series[2] as any).data[0].value[1]).toBeCloseTo(3.91166);
   });
 
   it('opens on billions of euro', () => {
-    expect((buildTimelineOption([row], [row]).yAxis[2] as any).name).toBe('млрд. евро');
+    expect(valueAxisLayout([], DEFAULT_MONEY).units.money).toBe('млрд. евро');
   });
 });
 

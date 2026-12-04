@@ -349,29 +349,32 @@ describe('a monthly amount', () => {
     ).toBe(false);
   });
 
-  it('lifts a name a line only where it would run into the one beside it', () => {
-    const range = { min: 0, max: 10, interval: 2 };
-    /* Axes 50 px apart: two 70 px names collide, a 10 px one clears either. */
+  it('puts the unit after the top figure only', () => {
     const layout = {
       widths: { percent: 50, money: 50, coefficient: 50, inflation: 50, monthly: 50 },
-      names: { percent: 10, money: 70, coefficient: 70, inflation: 10, monthly: 70 },
+      units: {
+        percent: '%',
+        money: 'млрд. €',
+        coefficient: 'коеф.',
+        inflation: '% ХИПЦ',
+        monthly: 'евро/мес.',
+      },
     };
-    const all = valueAxisPatches(
-      { percent: range, money: range, coefficient: range, inflation: range, monthly: range },
+    const { percent, coefficient } = valueAxisPatches(
+      {
+        percent: { min: -4, max: 4, interval: 2 },
+        money: null,
+        coefficient: { min: -0.2, max: 0.2, interval: 0.1 },
+        inflation: null,
+        monthly: null,
+      },
       layout,
     );
 
-    expect(
-      [all.percent, all.money, all.coefficient, all.inflation, all.monthly].map(
-        ({ nameGap }) => nameGap,
-      ),
-    ).toEqual([8, 8, 22, 8, 8]);
-    expect(
-      valueAxisPatches(
-        { percent: null, money: range, coefficient: null, inflation: null, monthly: range },
-        layout,
-      ).monthly.nameGap,
-    ).toBe(22);
+    expect([-4, 0, 2, 4].map(percent.axisLabel.formatter)).toEqual(['-4', '0', '2', '4 %']);
+    /* A tick ECharts lays a rounding error off the max is still the top one. */
+    expect(coefficient.axisLabel.formatter(0.1 + 0.1 + 0.0000000001)).toBe('0,2 коеф.');
+    expect(coefficient.axisLabel.formatter(-0.1)).toBe('');
   });
 });
 

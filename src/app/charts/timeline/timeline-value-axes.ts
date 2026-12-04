@@ -1,6 +1,6 @@
 import { INITIAL_VIEW_FROM, TimelineZoom } from './timeline-view';
 import { DEFAULT_LINE_SHAPE, LegendSelection, LineShape, ValueAxisName, displayValue, drawnPoints, isStepped, valueAxisOf, withCompanions } from './timeline-lines';
-import { MoneyView } from './timeline-money';
+import { MoneyView, formatNumber } from './timeline-money';
 import { ChartSeries } from './timeline.model';
 
 /* ECharts ranges each value axis on its own, and `alignTicks` matches the axes'
@@ -41,25 +41,23 @@ const EPSILON = 1e-9;
    this order. An axis switched off gives its place to the next. */
 export const VALUE_AXIS_ORDER: readonly ValueAxisName[] = ['percent', 'money', 'coefficient', 'inflation', 'monthly'];
 
-/** Per axis, in px: the room it takes across, figures and space, and its name's width. */
+/** Per axis: the room it takes across in px, figures and space, and the unit its top figure carries. */
 export interface ValueAxisLayout {
   readonly widths: Readonly<Record<ValueAxisName, number>>;
-  readonly names: Readonly<Record<ValueAxisName, number>>;
+  readonly units: Readonly<Record<ValueAxisName, string>>;
 }
 
 /* The widths that hold when nothing can be measured: the money axis' figures
    vary with the reader's units, the others' stay short. */
 export const DEFAULT_AXIS_LAYOUT: ValueAxisLayout = {
   widths: { percent: 52, money: 52, coefficient: 44, inflation: 44, monthly: 52 },
-  names: { percent: 0, money: 0, coefficient: 0, inflation: 0, monthly: 0 },
+  units: { percent: '', money: '', coefficient: '', inflation: '', monthly: '' },
 };
 
-/* An axis' name stands this far over its top, centred on the axis line. A name
-   wider than the room between two axes would run into its neighbour's, so it goes
-   a line higher. */
-export const AXIS_NAME_GAP_PX = 8;
-const AXIS_NAME_LIFT_PX = 14;
-const AXIS_NAME_SPACE_PX = 6;
+/* Their ranges run below zero only to keep the zeros level: they have no values there. */
+const NON_NEGATIVE_AXES: ReadonlySet<ValueAxisName> = new Set(['coefficient', 'monthly']);
+/* A tick ECharts lays at min + n × interval may miss the max by a rounding error. */
+const TOP_TICK_TOLERANCE = 1e-6;
 
 /** The time span a zoom shows; before the reader zooms, the opening view. */
 export function timeWindow(zoom: TimelineZoom | undefined, axis: { readonly min: number; readonly max: number }): TimeWindow {
@@ -147,38 +145,37 @@ export function valueAxisRanges(
   };
 }
 
-/** An axis as the ranges place it: shown or not, how far out from the grid, how high its name. */
+/** An axis as the ranges place it: shown or not, how far out from the grid, and its figures. */
 export interface ValueAxisPatch extends Partial<AxisRange> {
   readonly show: boolean;
   readonly offset: number;
-  readonly nameGap: number;
   readonly splitLine: { readonly show: boolean };
+  readonly axisLabel: { readonly formatter: (value: number) => string };
 }
 
-/* What of the axes follows the ranges. The gridlines hang on the first axis that
-   is on. A name goes on the lowest line where it clears the last name there. */
+/** An axis' figures: the top one carries the unit, in place of a name over the axis. */
+export function valueAxisFormatter(axis: ValueAxisName, unit: string, range: AxisRange | null): (value: number) => string {
+  return (value) => {
+    if (NON_NEGATIVE_AXES.has(axis) && value < 0) return '';
+    const top = range && unit && Math.abs(value - range.max) < range.interval * TOP_TICK_TOLERANCE;
+    return top ? `${formatNumber(value)} ${unit}` : formatNumber(value);
+  };
+}
+
+/* What of the axes follows the ranges. The gridlines hang on the first axis that is on. */
 export function valueAxisPatches(ranges: ValueAxisRanges, layout: ValueAxisLayout = DEFAULT_AXIS_LAYOUT): Record<ValueAxisName, ValueAxisPatch> {
   const patches = {} as Record<ValueAxisName, ValueAxisPatch>;
-  const lastNameOnLine: { centre: number; width: number }[] = [];
   let offset = 0;
   let gridlines = false;
 
   for (const axis of VALUE_AXIS_ORDER) {
     const range = ranges[axis];
+    const axisLabel = { formatter: valueAxisFormatter(axis, layout.units[axis], range) };
     if (!range) {
-      patches[axis] = { show: false, offset, nameGap: AXIS_NAME_GAP_PX, splitLine: { show: false } };
+      patches[axis] = { show: false, offset, splitLine: { show: false }, axisLabel };
       continue;
     }
-    const width = layout.names[axis];
-    const clears = (line: number) => {
-      const last = lastNameOnLine[line];
-      return !last || offset - last.centre >= (last.width + width) / 2 + AXIS_NAME_SPACE_PX;
-    };
-    let line = 0;
-    while (!clears(line)) line++;
-    lastNameOnLine[line] = { centre: offset, width };
-
-    patches[axis] = { ...range, show: true, offset, nameGap: AXIS_NAME_GAP_PX + line * AXIS_NAME_LIFT_PX, splitLine: { show: !gridlines } };
+    patches[axis] = { ...range, show: true, offset, splitLine: { show: !gridlines }, axisLabel };
     gridlines = true;
     offset += layout.widths[axis];
   }
@@ -191,5 +188,5 @@ export function valueAxesReach(axes: readonly ValueAxisName[], layout: ValueAxis
   const outer = present.at(-1);
   if (!outer) return 0;
   const offset = present.slice(0, -1).reduce((sum, axis) => sum + layout.widths[axis], 0);
-  return offset + Math.max(layout.widths[outer], layout.names[outer] / 2);
+  return offset + layout.widths[outer];
 }

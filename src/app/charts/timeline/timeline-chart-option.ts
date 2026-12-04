@@ -5,7 +5,6 @@ import { buildEventSeriesList } from './timeline-events';
 import { buildGanttCategories } from './timeline-lanes';
 import { INITIAL_VIEW_FROM, TimelineZoom } from './timeline-view';
 import {
-  AXIS_NAME_GAP_PX,
   DEFAULT_AXIS_LAYOUT,
   VALUE_AXIS_ORDER,
   ValueAxisLayout,
@@ -49,16 +48,16 @@ const LEGEND_GAP_PX = 20;
    the bars: a phone, or a laptop with the card open. */
 export const NARROW_WIDTH_PX = 1000;
 const NARROW_RIGHT_PX = 24;
-/* A value axis' figures and name, as `valueAxisCommon` sets them. */
+/* A value axis' figures, as `valueAxisCommon` sets them. */
 const VALUE_AXIS_FONT = `12px "${FONT}"`;
 /* What a value axis takes across besides its figures: ECharts' margin between the
    line and the figures, and the space before the next axis out. */
 const VALUE_AXIS_CHROME_PX = 28;
-/* Where the bars end and the lines begin, in percent of the chart, for a 32/68
-   split in the lines' favour: the gap is the gantt's own date labels and the
-   value axes' names. */
-const GANTT_BOTTOM_PCT = 72;
-const LINES_TOP_PCT = 34;
+/* Where the bars end and the lines begin, in percent of the chart, for a 35/63
+   split in the lines' favour. The gap need only hold the top half of the value
+   axes' top figures: the gantt has no date labels, and the axes no names. */
+const GANTT_BOTTOM_PCT = 65;
+const LINES_TOP_PCT = 37;
 /* The narrow chart's row names: the full ones would take most of a phone's width
    from the bars. A row missing here keeps its name. */
 const SHORT_ROW_LABELS: Readonly<Record<string, string>> = {
@@ -103,26 +102,38 @@ export function gridRight(charts: readonly ChartSeries[], narrow: boolean): numb
   return narrow ? NARROW_RIGHT_PX : legendColumnWidth(charts) + LEGEND_GAP_PX;
 }
 
-/** The value axes' names, in the reader's units. */
+/** The value axes' units, after their top figures: short, as each widens its axis. */
 export function valueAxisNames(money: MoneyView): Readonly<Record<ValueAxisName, string>> {
   return {
     percent: '%',
     money: moneyAxisName(money),
-    coefficient: 'коефициент',
-    inflation: 'инфлация, %',
-    monthly: `${moneyAxisName({ ...money, magnitude: 1 })}/месец`,
+    coefficient: 'коеф.',
+    inflation: '% ХИПЦ',
+    monthly: `${moneyAxisName({ ...money, magnitude: 1 })}/мес.`,
   };
 }
 
-/* Only the money axis' figures are measured: they run from „40“ in billions to
-   eleven digits in units. The others' stay short. */
+/* The widest top figure each axis may show, its unit after it. The money axis'
+   run from „40“ in billions to eleven digits in units, so they are measured. */
+const TOP_FIGURES: Readonly<Record<Exclude<ValueAxisName, 'money'>, string>> = {
+  percent: '100',
+  coefficient: '0,45',
+  inflation: '1 000',
+  monthly: '10 000',
+};
+
+/* Each axis is as wide as its widest figure: the top one, which carries the unit,
+   or the default's room for the rest. */
 export function valueAxisLayout(charts: readonly ChartSeries[], money: MoneyView): ValueAxisLayout {
-  const names = valueAxisNames(money);
-  const moneyFigures = measureMaxLabelWidth([widestMoneyLabel(charts, money)], VALUE_AXIS_FONT);
-  return {
-    widths: { ...DEFAULT_AXIS_LAYOUT.widths, money: Math.max(DEFAULT_AXIS_LAYOUT.widths.money, moneyFigures + VALUE_AXIS_CHROME_PX) },
-    names: Object.fromEntries(VALUE_AXIS_ORDER.map((axis) => [axis, measureMaxLabelWidth([names[axis]], VALUE_AXIS_FONT)])) as Record<ValueAxisName, number>,
-  };
+  const units = valueAxisNames(money);
+  const tops = { ...TOP_FIGURES, money: widestMoneyLabel(charts, money) };
+  const widths = Object.fromEntries(
+    VALUE_AXIS_ORDER.map((axis) => [
+      axis,
+      Math.max(DEFAULT_AXIS_LAYOUT.widths[axis], measureMaxLabelWidth([`${tops[axis]} ${units[axis]}`], VALUE_AXIS_FONT) + VALUE_AXIS_CHROME_PX),
+    ])
+  ) as Record<ValueAxisName, number>;
+  return { widths, units };
 }
 
 /* A little past the last date anywhere in the data. Taken from every row, not
@@ -182,7 +193,6 @@ export function buildTimelineOption(
   const narrow = view.narrow ?? false;
   const money = view.money ?? DEFAULT_MONEY;
   const layout = valueAxisLayout(charts, money);
-  const names = valueAxisNames(money);
   const ranges = valueAxisRanges(charts, money, view.legend, timeWindow(view.zoom, { min: +new Date(min), max: +new Date(max) }), view.lineShape);
   const {
     percent: percentAxis,
@@ -258,9 +268,6 @@ export function buildTimelineOption(
     type: 'value',
     gridIndex: 1,
     position: 'left',
-    nameLocation: 'end',
-    nameGap: AXIS_NAME_GAP_PX,
-    nameTextStyle: { fontFamily: FONT, fontSize: 12, color: '#6b7280' },
     axisLine: { show: true, lineStyle: { color: '#d1d5db' } },
     axisLabel: { fontFamily: FONT, fontSize: 12, color: '#6b7280', formatter: formatNumber },
     axisPointer: { show: false },
@@ -310,7 +317,8 @@ export function buildTimelineOption(
       },
     ],
     xAxis: [
-      { ...xAxisCommon, gridIndex: 0 },
+      /* The dates are read under the lines' grid only. */
+      { ...xAxisCommon, gridIndex: 0, axisLabel: { ...xAxisCommon.axisLabel, show: false } },
       /* Under the lines (`z: 2`), which the pointer would otherwise cut through. */
       { ...xAxisCommon, gridIndex: 1, axisPointer: { ...xAxisCommon.axisPointer, z: 1 } },
     ],
@@ -340,36 +348,31 @@ export function buildTimelineOption(
       {
         ...valueAxisCommon,
         ...percentAxis,
-        name: names.percent,
+        axisLabel: { ...valueAxisCommon.axisLabel, ...percentAxis.axisLabel },
         splitLine: { ...percentAxis.splitLine, lineStyle: { color: '#e5e7eb' } },
       },
       {
         ...valueAxisCommon,
         ...moneyAxis,
-        name: names.money,
+        axisLabel: { ...valueAxisCommon.axisLabel, ...moneyAxis.axisLabel },
         splitLine: { ...moneyAxis.splitLine, lineStyle: { color: '#e5e7eb' } },
       },
       {
         ...valueAxisCommon,
         ...coefficientAxis,
-        name: names.coefficient,
-        /* The range runs below zero to keep the axes' zeros level, and a coefficient
-           has no values there. */
-        axisLabel: { ...valueAxisCommon.axisLabel, formatter: (value: number) => (value < 0 ? '' : formatNumber(value)) },
+        axisLabel: { ...valueAxisCommon.axisLabel, ...coefficientAxis.axisLabel },
         splitLine: { ...coefficientAxis.splitLine, lineStyle: { color: '#e5e7eb' } },
       },
       {
         ...valueAxisCommon,
         ...inflationAxis,
-        name: names.inflation,
+        axisLabel: { ...valueAxisCommon.axisLabel, ...inflationAxis.axisLabel },
         splitLine: { ...inflationAxis.splitLine, lineStyle: { color: '#e5e7eb' } },
       },
       {
         ...valueAxisCommon,
         ...monthlyAxis,
-        name: names.monthly,
-        /* As on the coefficient axis: the range runs below zero only to keep the zeros level. */
-        axisLabel: { ...valueAxisCommon.axisLabel, formatter: (value: number) => (value < 0 ? '' : formatNumber(value)) },
+        axisLabel: { ...valueAxisCommon.axisLabel, ...monthlyAxis.axisLabel },
         splitLine: { ...monthlyAxis.splitLine, lineStyle: { color: '#e5e7eb' } },
       },
     ],
