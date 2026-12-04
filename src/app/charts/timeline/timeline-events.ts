@@ -25,7 +25,18 @@ const DAY_LINE_HOVER_WIDTH = 4;
 const DAY_LINE_SELECTED_WIDTH = 5;
 const BAND_SELECTED_FILL_ALPHA = 0.34;
 
-export const readStoredHiddenEvents = (): ReadonlySet<string> => new Set(readNames(HIDDEN_EVENTS_STORAGE_KEY));
+/** The events, by id, a first visit opens with on. */
+export const STARTING_EVENTS: readonly string[] = ['covid', 'anti-corruption-protests-2020', 'war-russia-ukraine'];
+
+/** The hidden events as the reader left them, or null on a first visit. */
+export function readStoredHiddenEvents(): ReadonlySet<string> | null {
+  const names = readNames(HIDDEN_EVENTS_STORAGE_KEY);
+  return names && new Set(names);
+}
+
+/** What a first visit hides: every event but `STARTING_EVENTS`. */
+export const startingHiddenEvents = (events: readonly TimelineEvent[]): ReadonlySet<string> =>
+  new Set(events.map(({ id }) => id).filter((id) => !STARTING_EVENTS.includes(id)));
 export const storeHiddenEvents = (hidden: ReadonlySet<string>): void => storeNames(HIDDEN_EVENTS_STORAGE_KEY, hidden);
 
 const isSingleDay = (item: EventItem): boolean => item.value.length === 1;

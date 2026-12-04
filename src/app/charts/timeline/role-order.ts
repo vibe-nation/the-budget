@@ -81,11 +81,13 @@ export const storeOrder = (order: RoleOrder): void => storeNames(ORDER_STORAGE_K
 export const readStoredSelection = (): readonly string[] | null => readNames(SELECTION_STORAGE_KEY);
 export const storeSelection = (selected: ReadonlySet<string>): void => storeNames(SELECTION_STORAGE_KEY, selected);
 
-export function readFlag(key: string): boolean {
+/** A stored flag, or `fallback` when none is stored or storage is unavailable. */
+export function readFlag(key: string, fallback = false): boolean {
   try {
-    return localStorage.getItem(key) === 'true';
+    const stored = localStorage.getItem(key);
+    return stored === null ? fallback : stored === 'true';
   } catch {
-    return false;
+    return fallback;
   }
 }
 

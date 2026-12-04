@@ -7,6 +7,7 @@ import {
   eventSelectionUpdate,
   inMenuOrder,
   readStoredHiddenEvents,
+  startingHiddenEvents,
   storeHiddenEvents,
 } from './timeline-events';
 import { buildLegend } from './timeline-lines';
@@ -310,14 +311,22 @@ describe('the legend', () => {
 describe('the stored buttons', () => {
   afterEach(() => localStorage.clear());
 
-  it('open with every event on', () => {
-    expect(readStoredHiddenEvents().size).toBe(0);
+  it('have nothing stored on a first visit, which shows only the starting events', () => {
+    const events = [
+      'covid',
+      'bulgaria-eu',
+      'war-russia-ukraine',
+      'anti-corruption-protests-2020',
+    ].map((id) => ({ id }) as TimelineEvent);
+
+    expect(readStoredHiddenEvents()).toBeNull();
+    expect([...startingHiddenEvents(events)]).toEqual(['bulgaria-eu']);
   });
 
   it('come back as they were left', () => {
     storeHiddenEvents(new Set(['covid']));
 
-    expect([...readStoredHiddenEvents()]).toEqual(['covid']);
+    expect([...readStoredHiddenEvents()!]).toEqual(['covid']);
   });
 });
 

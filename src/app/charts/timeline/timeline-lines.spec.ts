@@ -57,27 +57,11 @@ describe('the lines on offer', () => {
     expect(new Set(LINE_COLORS).size).toBe(LINE_COLORS.length);
   });
 
-  it('open with only the first four lines on', () => {
+  it('open with only the deficit as a share of GDP on', () => {
     const starting = startingLegend(all);
     const on = all.filter(({ id }) => starting[id] !== false).map(({ id }) => id);
 
-    expect(on).toEqual(all.slice(0, 4).map(({ id }) => id));
-    expect(starting['mvr-budget-eur']).toBe(false);
-    expect(starting['prosecution-budget-eur']).toBe(false);
-  });
-
-  it('keep a part of a total off even among the first four', () => {
-    const series = (id: string, startsOff = false) =>
-      ({ id, meta: { startsOff } }) as unknown as ChartSeries;
-    const starting = startingLegend([
-      series('a'),
-      series('b', true),
-      series('c'),
-      series('d'),
-      series('e'),
-    ]);
-
-    expect(starting).toEqual({ b: false, e: false });
+    expect(on).toEqual(['government-deficit-and-surplus-percent']);
   });
 
   it('end the investigators in 2009, the last year the law lists them apart', () => {
@@ -963,10 +947,10 @@ describe('the number labels', () => {
     expect((option.series[2] as any).label.show).toBe(true);
   });
 
-  it('come back as they were left', () => {
-    expect(readStoredLabels()).toBe(false);
-    storeLabels(true);
+  it('come back as they were left, shown until turned off', () => {
     expect(readStoredLabels()).toBe(true);
+    storeLabels(false);
+    expect(readStoredLabels()).toBe(false);
   });
 });
 

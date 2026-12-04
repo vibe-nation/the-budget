@@ -145,15 +145,15 @@ export function chartColor(charts: readonly ChartSeries[], chart: ChartSeries): 
 /** Which series the legend has on, by series id. */
 export type LegendSelection = Readonly<Record<string, boolean>>;
 
-/** How many series, from the top of the chart list, the legend opens with on. */
-export const STARTING_LINES = 4;
+/** The series, by id, the legend opens with on. */
+export const STARTING_LINES: readonly string[] = ['government-deficit-and-surplus-percent'];
 
 /** The legend before the reader has touched it: a series not named here is on.
- *  Only the first `STARTING_LINES` open on, and of those not a part of a total. */
+ *  Only `STARTING_LINES` open on, and of those not a part of a total. */
 export const startingLegend = (charts: readonly ChartSeries[]): LegendSelection =>
   Object.fromEntries(
     charts
-      .filter(({ meta }, index) => index >= STARTING_LINES || meta?.startsOff)
+      .filter(({ id, meta }) => !STARTING_LINES.includes(id) || meta?.startsOff)
       .map(({ id }) => [id, false]),
   );
 
@@ -201,7 +201,8 @@ export const drawnLegend = (
   );
 
 const LABELS_STORAGE_KEY = 'the-budget.lineLabels';
-export const readStoredLabels = (): boolean => readFlag(LABELS_STORAGE_KEY);
+/* The numbers show until the reader turns them off. */
+export const readStoredLabels = (): boolean => readFlag(LABELS_STORAGE_KEY, true);
 export const storeLabels = (shown: boolean): void => storeFlag(LABELS_STORAGE_KEY, shown);
 
 /** How a whole-year line is drawn: held flat across its year, or straight from point to point. */

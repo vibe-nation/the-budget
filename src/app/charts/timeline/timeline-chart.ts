@@ -90,6 +90,7 @@ import {
   eventSelectionUpdate,
   inMenuOrder,
   readStoredHiddenEvents,
+  startingHiddenEvents,
   storeHiddenEvents,
 } from './timeline-events';
 import { adjustImpreciseOverlaps } from './timeline-lanes';
@@ -247,7 +248,8 @@ export class TimelineChart {
     this.charts().filter((chart) => isListed(this.legendPicks(), chart.id)),
   );
   private readonly events = signal<readonly TimelineEvent[]>([]);
-  private readonly hiddenEvents = signal(readStoredHiddenEvents());
+  private readonly storedHiddenEvents = readStoredHiddenEvents();
+  private readonly hiddenEvents = signal<ReadonlySet<string>>(this.storedHiddenEvents ?? new Set());
   protected readonly eventToggles = computed(() =>
     inMenuOrder(this.events()).map(({ id, items, meta }) => ({
       id,
@@ -398,7 +400,13 @@ export class TimelineChart {
         );
         this.events.set(events);
         this.persons.set(persons);
-        this.hiddenEvents.set(hiddenEventsFromUrl(this.openedWith, events, this.hiddenEvents()));
+        this.hiddenEvents.set(
+          hiddenEventsFromUrl(
+            this.openedWith,
+            events,
+            this.storedHiddenEvents ?? startingHiddenEvents(events),
+          ),
+        );
         /* In the table's order, so of several named the top row is kept. */
         const hypothesisIds = hypothesisRows(this.charts(), new Set()).map(({ id }) => id);
         this.shownHypotheses.set(
