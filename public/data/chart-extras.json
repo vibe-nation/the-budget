@@ -167,6 +167,11 @@
     "perDay": true
   },
   {
+    "chartId": "health-ministry-budget-eur",
+    "group": "Здравеопазване",
+    "perDay": true
+  },
+  {
     "chartId": "judiciary-budget-eur",
     "group": "Съдебна власт",
     "perDay": true

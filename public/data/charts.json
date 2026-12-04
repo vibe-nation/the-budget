@@ -36500,5 +36500,1131 @@
         "change_percent": 43.04
       }
     ]
+  },
+  {
+    "id": "health-ministry-budget-eur",
+    "name": "Бюджет на Министерството на здравеопазването",
+    "sources": [
+      {
+        "name": {
+          "en": "State Budget Acts of the Republic of Bulgaria, 2000–2026 (adopted expenditure, State Gazette)",
+          "bg": "Закони за държавния бюджет на Република България, 2000–2026 г. (приети разходи, „Държавен вестник“)"
+        },
+        "dataset_id": "ZDBRB",
+        "url": ["https://dv.parliament.bg/DVWeb/broeveList.faces", "https://www.minfin.bg/bg/247"]
+      }
+    ],
+    "dataset": {
+      "id": "ZDBRB",
+      "label": {
+        "en": "State Budget Act",
+        "bg": "Закон за държавния бюджет"
+      },
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        },
+        "institution": {
+          "code": "MZDR",
+          "label": {
+            "en": "Ministry of Health",
+            "bg": "Министерство на здравеопазването"
+          }
+        },
+        "indicator": {
+          "code": "EXPENDITURE",
+          "label": {
+            "en": "Adopted expenditure",
+            "bg": "Приети разходи"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "wholeYear": true
+    },
+    "data": [
+      {
+        "date": "2000-12-31",
+        "value": 139151204.35,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2000 г.",
+            "file": "ZDBRB-2000--DV-br-1-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false",
+            "amount": 272156.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 1 от 4.01.2000 г.",
+              "issue": 1,
+              "extraordinary": false,
+              "date": "2000-01-04",
+              "page": 2,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "5. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 2,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (25 757,9 + 246 398,2 = 272 156,1)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2001-12-31",
+        "value": 188924293.01,
+        "change": 49773088.66,
+        "change_percent": 30.34,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2001 г.",
+            "file": "ZDBRB-2001--DV-br-108-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false",
+            "amount": 369503.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2000 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2000-12-29",
+              "page": 3,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "5. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия + финансиране = 0 (30 012,0 − 369 503,8 + 322 691,8 + 16 800,0 = 0,0); колона „Трансфери“ за реда е празна"
+            }
+          }
+        ],
+        "comment": "Ръст от 272 156,1 на 369 503,8 хил. лв. (+97 347,7, +35,8%) спрямо 2000 г. По чл. 4, ал. 1 приходите на министерството растат от 25 757,9 на 30 012,0 хил. лв., а субсидията от централния бюджет от 246 398,2 на 322 691,8 хил. лв.; за 2001 г. редът има и финансиране от 16 800,0 хил. лв., каквото за 2000 г. няма. Причината не е потвърдена."
+      },
+      {
+        "date": "2002-12-31",
+        "value": 250587576.63,
+        "change": 61663283.62,
+        "change_percent": 28.06,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2002 г.",
+            "file": "ZDBRB-2002.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2877/zakon_za_budgeta_2002.pdf",
+            "amount": 490106.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 111 от 28.12.2001 г.",
+              "issue": 111,
+              "extraordinary": false,
+              "date": "2001-12-28",
+              "page": 10,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142390&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "11. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = превишение/дефицит (16 251,1 − 490 106,7 + 440 460,9 = −33 394,7); дефицит + финансиране = 0 (−33 394,7 + 33 394,7)"
+            }
+          }
+        ],
+        "comment": "Ръст от 369 503,8 на 490 106,7 хил. лв. (+120 602,9, +32,6%) спрямо 2001 г. По чл. 4, ал. 1 приходите на министерството намаляват от 30 012,0 на 16 251,1 хил. лв., а субсидията от централния бюджет расте от 322 691,8 на 440 460,9 хил. лв.; дефицитът от 33 394,7 хил. лв. е покрит с финансиране (16 800,0 хил. лв. финансиране през 2001 г.). Причината не е потвърдена."
+      },
+      {
+        "date": "2003-12-31",
+        "value": 249888078.21,
+        "change": -699498.42,
+        "change_percent": -0.28,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2003 г.",
+            "file": "ZDBRB-2003.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2878/LBUDGET.pdf",
+            "amount": 488738.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 120 от 29.12.2002 г.",
+              "issue": 120,
+              "extraordinary": false,
+              "date": "2002-12-29",
+              "page": 4,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142392&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "11. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = превишение/дефицит (16 500,0 − 488 738,6 + 455 495,6 = −16 743,0); дефицит + финансиране = 0 (−16 743,0 + 16 743,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2004-12-31",
+        "value": 289547966.85,
+        "change": 39659888.64,
+        "change_percent": 14.7,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2004 г.",
+            "file": "ZDBRB-2004.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2879/BUDGET20.pdf",
+            "amount": 566306.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 114 от 30.12.2003 г.",
+              "issue": 114,
+              "extraordinary": false,
+              "date": "2003-12-30",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=124338",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124554&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "11. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = 18 500,0 − 566 306,6 + 499 470,4 = −48 336,2 при отпечатан дефицит −48 336,3 (разлика 0,1 от закръгляване в закона, същата в ДВ, бр. 114 от 2003 г., стр. 5; сборът на колона „Разходи“ по редовете е 4 875 678,0 при отпечатано „Всичко“ 4 875 677,9); дефицит + финансиране = 0 (−48 336,3 + 48 336,3)"
+            }
+          }
+        ],
+        "comment": "Ръст от 488 738,6 на 566 306,6 хил. лв. (+77 568,0, +15,9%) спрямо 2003 г. По чл. 5, ал. 1 приходите растат от 16 500,0 на 18 500,0 хил. лв., субсидията от централния бюджет от 455 495,6 на 499 470,4 хил. лв., а дефицитът, покрит с финансиране, от 16 743,0 на 48 336,3 хил. лв. Причината не е потвърдена."
+      },
+      {
+        "date": "2005-12-31",
+        "value": 300637325.33,
+        "change": 11089358.48,
+        "change_percent": 3.76,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2005 г.",
+            "file": "ZDBRB-2005.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2880/Budjet_zakon2005.pdf",
+            "amount": 587995.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 115 от 30.12.2004 г.",
+              "issue": 115,
+              "extraordinary": false,
+              "date": "2004-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=18017",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "11. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = превишение/дефицит (24 315,0 − 587 995,5 + 538 914,6 = −24 765,9); дефицит + финансиране = 0 (−24 765,9 + 24 765,9); колона „Трансфери“ за реда е празна"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2006-12-31",
+        "value": 207351201.28,
+        "change": -93286124.05,
+        "change_percent": -36.73,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2006 г.",
+            "file": "ZDBRB-2006.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2881/DB-2006+g+ot+NS-1.pdf",
+            "amount": 405543.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 105 от 29.12.2005 г.",
+              "issue": 105,
+              "extraordinary": false,
+              "date": "2005-12-29",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=1224",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81295&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "11. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + субсидия = 25 315,0 − 405 543,7 + 359 523,9 = −20 704,8 при отпечатан дефицит −20 704,9 (разлика 0,1 от закръгляване в закона, същата в ДВ, бр. 105 от 2005 г., стр. 5); дефицит + финансиране = 0 (−20 704,9 + 20 704,9); колона „Трансфери“ за реда е празна"
+            }
+          }
+        ],
+        "comment": "Спад от 587 995,5 на 405 543,7 хил. лв. (−182 451,8, −31,0%) спрямо 2005 г. По чл. 5, ал. 1 приходите растат от 24 315,0 на 25 315,0 хил. лв., а субсидията от централния бюджет намалява от 538 914,6 на 359 523,9 хил. лв.; дефицитът е 20 704,9 хил. лв. (24 765,9 хил. лв. за 2005 г.). Законът за 2005 г. (§ 62, ал. 1, ДВ, бр. 115 от 2004 г., стр. 22) предвижда всички болници, субсидирани от бюджета на министерството до края на 2004 г., да се субсидират и през 2005 г. по договор, а законът за 2006 г. (§ 64, ал. 1, ДВ, бр. 105 от 2005 г., стр. 21) им дава само изравнителна субсидия през първото тримесечие на 2006 г. за дейностите по договорите до края на 2005 г. Законът не свързва тази промяна със сумата и не посочва причината за спада; тя не е потвърдена."
+      },
+      {
+        "date": "2007-12-31",
+        "value": 262989370.24,
+        "change": 55638168.96,
+        "change_percent": 23.66,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2007 г.",
+            "file": "ZDBRB-2007.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2882/Zakon+2007+DV108.pdf",
+            "amount": 514362.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2006 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2006-12-29",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3060",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77130&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "11. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = 23 729,0 − 514 362,5 − 4 000,0 + 472 694,2 = −21 939,3 при отпечатан дефицит −21 939,4 (разлика 0,1 от закръгляване в закона); дефицит + финансиране = 0 (−21 939,4 + 21 939,4); Σ прил. № 2, раздел VII = разходи (68 812,3 + 334 536,4 + 98 269,9 + 12 743,9 = 514 362,5)"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2007 г.",
+            "file": "ZDBRB-2007.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2882/Zakon+2007+DV108.pdf",
+            "amount": 514362.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2006 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2006-12-29",
+              "page": 26,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3060",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77130&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 5, ал. 3",
+            "article": 5,
+            "paragraph": 3,
+            "row": "VII. Разходи по бюджета на Министерството на здравеопазването за 2007 г. по политики — Общо",
+            "column": "Разходи",
+            "filePage": 26,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики = Общо (68 812,3 + 334 536,4 + 98 269,9 + 12 743,9 = 514 362,5)"
+            }
+          }
+        ],
+        "comment": "Ръст от 405 543,7 на 514 362,5 хил. лв. (+108 818,8, +26,8%) спрямо 2006 г. По чл. 5, ал. 1 приходите намаляват от 25 315,0 на 23 729,0 хил. лв., субсидията от централния бюджет расте от 359 523,9 на 472 694,2 хил. лв., а трансферите са −4 000,0 хил. лв. (за 2006 г. няма); дефицитът е 21 939,4 хил. лв. (20 704,9 хил. лв. за 2006 г.). От 2007 г. законът разпределя разходите и по политики (приложение № 2, раздел VII), но за 2006 г. такова разпределение няма, затова не може да се каже коя политика расте. Причината не е потвърдена."
+      },
+      {
+        "date": "2008-12-31",
+        "value": 302076867.62,
+        "change": 39087497.38,
+        "change_percent": 13.83,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 590811,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 31,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "10. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = 0 (26 650,0 − 590 811,0 − 4 700,0 + 568 861,0 = 0,0); Σ прил. № 2, раздел VII = разходи (70 423,9 + 329 742,9 + 156 479,9 + 34 164,3 = 590 811,0)"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 590811,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 54,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 6, ал. 3",
+            "article": 6,
+            "paragraph": 3,
+            "row": "VII. Разходи по бюджета на Министерството на здравеопазването за 2008 г. — Общо",
+            "column": "Разходи",
+            "filePage": 27,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики и програми = Общо (70 423,9 + 329 742,9 + 156 479,9 + 34 164,3 = 590 811,0)"
+            }
+          }
+        ],
+        "note": "Сумата в закона не е изменяна. С Решение на Народното събрание за одобряване на допълнителни бюджетни кредити по Консолидираната фискална програма за 2008 г. (ДВ, бр. 89 от 14.10.2008 г.) по бюджета на министерството са одобрени допълнителни кредити до 80 000,0 хил. лв. за политиката в областта на диагностиката и лечението (приложение № 1, раздел IV, стр. 4) и още до 30 000,0 хил. лв. при условие, че излишъкът по консолидираната фискална програма надхвърли 3% от БВП (приложение № 2, раздел III, стр. 6).",
+        "comment": "Ръст от 514 362,5 на 590 811,0 хил. лв. (+76 448,5, +14,9%) спрямо 2007 г. По приложение № 2 политиката в областта на лекарствените продукти и медицинските изделия расте от 98 269,9 на 156 479,9 хил. лв. (+58 210,0), програмата „Администрация“ от 12 743,9 на 34 164,3 хил. лв. (+21 420,4), политиката за промоция, превенция и контрол на общественото здраве от 68 812,3 на 70 423,9 хил. лв., а политиката в областта на диагностиката и лечението намалява от 334 536,4 на 329 742,9 хил. лв. По чл. 6, ал. 1 субсидията от централния бюджет расте от 472 694,2 на 568 861,0 хил. лв., а редът вече няма дефицит. Причината не е потвърдена."
+      },
+      {
+        "date": "2009-12-31",
+        "value": 329662956.39,
+        "change": 27586088.77,
+        "change_percent": 8.73,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 644764.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "10. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи − разходи + трансфери + субсидия = 0 (36 100,0 − 644 764,7 − 33 300,0 + 641 964,7 = 0,0); Σ прил. № 2, раздел VIII = разходи (88 069,0 + 375 965,5 + 148 295,3 + 32 434,9 = 644 764,7)"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 644764.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 33,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "annex": "Приложение № 2 към чл. 6, ал. 3",
+            "article": 6,
+            "paragraph": 3,
+            "row": "VIII. Разходи по бюджета на Министерството на здравеопазването за 2009 г. — Общо",
+            "column": "Разходи",
+            "filePage": 32,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "Σ политики и програми = Общо (88 069,0 + 375 965,5 + 148 295,3 + 32 434,9 = 644 764,7)"
+            }
+          }
+        ],
+        "note": "Сумата в закона не е изменяна. Отделно § 88, ал. 1 от преходните и заключителните разпоредби на закона (ДВ, бр. 110 от 2008 г., стр. 29) позволява на министерството да разходва до 10 млн. лв. неусвоени средства от 2008 г. по програма „Ин витро“ над общите разходи по чл. 6, ал. 1, т. 10."
+      },
+      {
+        "date": "2010-12-31",
+        "value": 291484740.49,
+        "change": -38178215.9,
+        "change_percent": -12.29,
+        "sources": [
+          {
+            "title": "Закон за изменение и допълнение на Закона за държавния бюджет на Република България за 2010 г.",
+            "file": "ZIDZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8206/ZID+2010.pdf",
+            "amount": 570094.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 56 от 23.07.2010 г.",
+              "issue": 56,
+              "extraordinary": false,
+              "date": "2010-07-23",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=34857",
+              "issueUrl": null
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "10 Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "приходи + трансфери (нето) + субсидия = разходи (40 000,0 − 15 800,0 + 545 894,6 = 570 094,6); Σ изменено прил. № 2, раздел VІІІ (§ 10, стр. 19) = разходи (70 439,6 + 342 289,8 + 143 832,0 + 13 533,2 = 570 094,6)"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2010 г.",
+            "file": "ZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/7558/ZDB+2010.pdf",
+            "amount": 704094.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 15.12.2009 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2009-12-15",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=27579",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=84713&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "10. Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери (нето) + субсидия = разходи (40 000,0 − 2 800,0 + 666 894,6 = 704 094,6); Σ прил. № 2, раздел VІІІ (стр. 38) = разходи (83 983,1 + 458 269,6 + 144 692,5 + 17 149,4 = 704 094,6)"
+            }
+          }
+        ],
+        "comment": "Приетата сума от 704 094,6 хил. лв. (ДВ, бр. 99 от 15.12.2009 г., чл. 6, ал. 1, ред 10, стр. 7) е изменена на 570 094,6 хил. лв. с § 4, т. 1 от Закона за изменение и допълнение на Закона за държавния бюджет за 2010 г. (ДВ, бр. 56 от 23.07.2010 г., стр. 4–5). Намалението е 134 000,0 хил. лв.: приходите остават 40 000,0 хил. лв., трансферите (нето) стават от −2 800,0 на −15 800,0 хил. лв., а субсидията от централния бюджет пада от 666 894,6 на 545 894,6 хил. лв. Със същия закон (§ 1, стр. 3) трансферът от министерството за НЗОК по чл. 1, ал. 2, т. 1.3.1 расте от 4 500,0 на 17 500,0 хил. лв. Със § 10 (стр. 19) приложение № 2 е изменено: политиката в областта на промоцията, превенцията и контрола на общественото здраве пада от 83 983,1 на 70 439,6, на диагностиката и лечението – от 458 269,6 на 342 289,8, на лекарствените продукти и медицинските изделия – от 144 692,5 на 143 832,0, а програма „Администрация“ – от 17 149,4 на 13 533,2 хил. лв."
+      },
+      {
+        "date": "2011-12-31",
+        "value": 364039819.41,
+        "change": 72555078.92,
+        "change_percent": 22.14,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2011 г.",
+            "file": "ZDBRB-2011.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8842/2011.pdf",
+            "amount": 712000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 17.12.2010 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2010-12-17",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41460",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=96065&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "10 Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери (нето) + субсидия = разходи (40 000,0 + 324 200,0 + 347 800,0 = 712 000,0); Σ прил. № 2, раздел VІІІ (стр. 37) = разходи (117 706,5 + 408 728,6 + 161 633,3 + 23 931,6 = 712 000,0)"
+            }
+          }
+        ],
+        "comment": "Разходите растат от 570 094,6 (изменения закон за 2010 г.) на 712 000,0 хил. лв. (+141 905,4 хил. лв., +24,9%). Приходите остават 40 000,0 хил. лв., трансферите (нето) стават от −15 800,0 на +324 200,0 хил. лв., а субсидията от централния бюджет пада от 545 894,6 на 347 800,0 хил. лв. По чл. 1, ал. 2, раздел ІІІ, т. 2.2.2 (стр. 4) Националната здравноосигурителна каса предоставя на министерството 340 000,0 хил. лв.; в закона за 2010 г. такъв ред няма. По приложение № 2, раздел VІІІ (стр. 37) политиката в областта на промоцията, превенцията и контрола на общественото здраве расте от 70 439,6 на 117 706,5, на диагностиката и лечението – от 342 289,8 на 408 728,6, на лекарствените продукти и медицинските изделия – от 143 832,0 на 161 633,3, а програма „Администрация“ – от 13 533,2 на 23 931,6 хил. лв. Причината не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2012-12-31",
+        "value": 239379189.4,
+        "change": -124660630.01,
+        "change_percent": -41.32,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2012 г.",
+            "file": "ZDBRB-2012.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/10270/ZDB+2012+-+DV99.pdf",
+            "amount": 468185,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 16.12.2011 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2011-12-16",
+              "page": 28,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=59467",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=113175&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "10 Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери (нето) + субсидия = разходи (40 000,0 + 96 300,0 + 331 885,0 = 468 185,0); Σ прил. № 2, раздел VІІІ (стр. 60) = разходи (94 416,2 + 334 841,9 + 16 126,6 + 22 800,3 = 468 185,0)"
+            }
+          }
+        ],
+        "comment": "Разходите падат от 712 000,0 на 468 185,0 хил. лв. (−243 815,0 хил. лв., −34,2%). Приходите остават 40 000,0 хил. лв., трансферите (нето) падат от 324 200,0 на 96 300,0 хил. лв., а субсидията от централния бюджет – от 347 800,0 на 331 885,0 хил. лв. Сумата, която Националната здравноосигурителна каса предоставя на министерството по чл. 1, ал. 2, раздел ІІІ, т. 2.2.2, пада от 340 000,0 на 100 000,0 хил. лв. (стр. 24). По приложение № 2, раздел VІІІ (стр. 60) политиката в областта на лекарствените продукти и медицинските изделия пада от 161 633,3 на 16 126,6, на диагностиката и лечението – от 408 728,6 на 334 841,9, на промоцията, превенцията и контрола на общественото здраве – от 117 706,5 на 94 416,2, а програма „Администрация“ – от 23 931,6 на 22 800,3 хил. лв. Причината не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2013-12-31",
+        "value": 188250001.28,
+        "change": -51129188.12,
+        "change_percent": -23.91,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2013 г.",
+            "file": "ZDBRB-2013.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/11810/ZDB+2013-DV+102.pdf",
+            "amount": 368185,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 21.12.2012 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2012-12-21",
+              "page": 8,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=71189",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124988&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "10 Министерство на здравеопазването",
+            "column": "Разходи",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + трансфери (нето) + субсидия = разходи (45 000,0 − 3 700,0 + 326 885,0 = 368 185,0); Σ прил. № 2, раздел VІІІ (стр. 38) = разходи (58 633,2 + 275 874,9 + 16 026,6 + 17 650,3 = 368 185,0)"
+            }
+          }
+        ],
+        "comment": "Разходите падат от 468 185,0 на 368 185,0 хил. лв. (−100 000,0 хил. лв., −21,4%). Приходите растат от 40 000,0 на 45 000,0 хил. лв., трансферите (нето) стават от +96 300,0 на −3 700,0 хил. лв., а субсидията от централния бюджет пада от 331 885,0 на 326 885,0 хил. лв. В чл. 1, ал. 2, раздел ІІІ, т. 2 (стр. 4) вече няма ред за средства от Националната здравноосигурителна каса за министерството (по закона за 2012 г. – 100 000,0 хил. лв.). По приложение № 2, раздел VІІІ (стр. 38) политиката в областта на промоцията, превенцията и контрола на общественото здраве пада от 94 416,2 на 58 633,2, на диагностиката и лечението – от 334 841,9 на 275 874,9, на лекарствените продукти и медицинските изделия – от 16 126,6 на 16 026,6, а програма „Администрация“ – от 22 800,3 на 17 650,3 хил. лв. Причината не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2014-12-31",
+        "value": 198423175.84,
+        "change": 10173174.56,
+        "change_percent": 5.26,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2014 г.",
+            "file": "ZDBRB-2014.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/13667/ZAKON_za_dyrjavniq_budjet_na_Republika_Bylgariq_za_2014.pdf",
+            "amount": 388082,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 109 от 20.12.2013 г.",
+              "issue": 109,
+              "extraordinary": false,
+              "date": "2013-12-20",
+              "page": 21,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=81175",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142327&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 14,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (42 000,0 − 388 082,0 + 346 082,0 = 0); текущи + капиталови = II (373 082,0 + 15 000,0); III = III.1 + III.2 (359 482,0 − 13 400,0); Σ ал. 2 = II (66 630,4 + 282 352,0 + 15 973,0 + 23 126,6 = 388 082,0)"
+            }
+          }
+        ],
+        "note": "ДВ, бр. 67 от 12.08.2014 г. (ЗИД на Закона за бюджета на НЗОК за 2014 г., § 3, т. 2, стр. 2) пренаписва чл. 55: разходите по чл. 4–46 се утвърждават в размер 90 на сто. По приложение № 7а (стр. 3) сумата по чл. 55, ал. 2 за Министерството на здравеопазването е 37 919 100 лв., от които 18 515 000 лв. (т. 1) отиват като допълнителен трансфер за НЗОК чрез намаление на бюджетното взаимоотношение, а останалите се предоставят, ако дефицитът по държавния бюджет не бъде превишен. Сумата в чл. 15 не се променя. ДВ, бр. 98 от 28.11.2014 г. (ЗИД на ЗДБРБ за 2014 г., § 1, т. 6, стр. 14) създава чл. 1, ал. 7, т. 3: до 24 200,0 хил. лв. от резерва за структурни и допълнителни фискални мерки за Министерството на здравеопазването; чл. 15 не се променя."
+      },
+      {
+        "date": "2015-12-31",
+        "value": 222524350.28,
+        "change": 24101174.44,
+        "change_percent": 11.45,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2015 г.",
+            "file": "ZDBRB-2015.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/15568/Zakon+za+durjaven+budget+2015.pdf",
+            "amount": 435219.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 107 от 24.12.2014 г.",
+              "issue": 107,
+              "extraordinary": false,
+              "date": "2014-12-24",
+              "page": 37,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=90900",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165335&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 16,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (42 000,0 − 435 219,8 + 393 219,8 = 0); текущи + капиталови = II (420 219,8 + 15 000,0); III = III.1 + III.2 (417 219,8 − 24 000,0); Σ ал. 2 = II (83 120,9 + 317 266,1 + 24 611,6 + 10 221,2 = 435 219,8)"
+            }
+          }
+        ],
+        "note": "§ 10 от преходните и заключителните разпоредби на Закона за държавния бюджет за 2016 г. (ДВ, бр. 96 от 2015 г., стр. 54) не променя чл. 15, ал. 1, но създава чл. 1, ал. 5, т. 6, с която от резерва за 2015 г. се разпределят до 2 000,0 хил. лв. за персонал на Министерството на здравеопазването, и заменя в чл. 15, ал. 4 сумата за персонал без центровете за спешна медицинска помощ, държавните психиатрични болници и центровете за трансфузионна хематология от 59 776,4 на 61 776,4 хил. лв."
+      },
+      {
+        "date": "2016-12-31",
+        "value": 223200022.5,
+        "change": 675672.22,
+        "change_percent": 0.3,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2016 г.",
+            "file": "ZDBRB-2016.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/17315/ZDB2016.pdf",
+            "amount": 436541.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 96 (извънреден) от 9.12.2015 г.",
+              "issue": 96,
+              "extraordinary": true,
+              "date": "2015-12-09",
+              "page": 13,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99252",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=203078&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 13,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (42 000,0 − 436 541,3 + 394 541,3 = 0); текущи + капиталови = II (421 541,3 + 15 000,0); III = III.1 + III.2 (418 541,3 − 24 000,0); Σ ал. 2 = II (70 780,7 + 328 962,8 + 24 862,2 + 11 935,6 = 436 541,3)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2017-12-31",
+        "value": 234605103.72,
+        "change": 11405081.22,
+        "change_percent": 4.98,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2017 г.",
+            "file": "ZDBRB-2017.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/19036/Zakon+DBRB+2017.pdf",
+            "amount": 458847.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 9.12.2016 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2016-12-09",
+              "page": 50,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109996",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 15,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (40 000,0 − 458 847,7 + 418 847,7 = 0); текущи + капиталови = II (443 847,7 + 15 000,0); III = III.1 + III.2 (442 847,7 − 24 000,0); Σ ал. 2 = II (69 145,0 + 344 612,5 + 27 931,1 + 17 159,1 = 458 847,7)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2018-12-31",
+        "value": 253214338.67,
+        "change": 18609234.95,
+        "change_percent": 7.63,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2018 г.",
+            "file": "ZDBRB-2018.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/35940/ZDB2018.pdf",
+            "amount": 495244.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 12.12.2017 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2017-12-12",
+              "page": 33,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120521",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=284100&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 16,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (40 000,0 − 495 244,2 + 455 244,2 = 0); Σ приходи = I (31 260,0 + 6 400,0 + 2 500,0 − 160,0); текущи + капиталови = II (483 344,2 + 11 900,0); III = III.1 + III.2 (479 244,2 − 24 000,0); Σ ал. 2 = II (92 249,8 + 355 716,6 + 27 963,2 + 19 314,6 = 495 244,2)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2019-12-31",
+        "value": 280482403.89,
+        "change": 27268065.22,
+        "change_percent": 10.22,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2019 г.",
+            "file": "ZDBRB-2019.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/39412/ZDBRB+2019.pdf",
+            "amount": 548575.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 103 (извънреден) от 13.12.2018 г.",
+              "issue": 103,
+              "extraordinary": true,
+              "date": "2018-12-13",
+              "page": 11,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132563",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326980&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 11,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "37 500,0 − 548 575,9 + 511 075,9 = 0,0 (IV); IV + V = 0; 528 675,9 + 19 900,0 = 548 575,9; 101 125,0 + 392 658,5 + 34 397,8 + 20 394,6 = 548 575,9 (ал. 2); Σ приходи = 37 500,0; 554 075,9 − 43 000,0 = 511 075,9 (III)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2020-12-31",
+        "value": 338501761.4,
+        "change": 58019357.51,
+        "change_percent": 18.75,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2020 г.",
+            "file": "ZDBRB-2020.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/45899/Zakon+Budget+2020.pdf",
+            "amount": 662051.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 100 от 20.12.2019 г.",
+              "issue": 100,
+              "extraordinary": false,
+              "date": "2019-12-20",
+              "page": 18,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143562",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=368368&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 18,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "37 500,0 − 662 051,9 + 668 051,9 = 43 500,0 (IV); 43 500,0 + (−43 500,0) = 0; 640 096,5 + 21 955,4 = 662 051,9; 104 155,3 + 494 042,0 + 35 313,6 + 28 541,0 = 662 051,9 (ал. 2); Σ приходи = 37 500,0; 748 301,9 − 80 250,0 = 668 051,9 (III)"
+            }
+          }
+        ],
+        "comment": "Разходите растат от 548 575,9 на 662 051,9 хил. лв. (+113 476,0 хил. лв., +20,7%). Персоналът расте от 245 964,3 на 282 043,1 хил. лв. (+36 078,8 хил. лв.), а субсидиите и другите текущи трансфери – от 104 126,0 на 173 337,4 хил. лв. (+69 211,4 хил. лв.). По ал. 2 политиката в областта на диагностиката и лечението расте от 392 658,5 на 494 042,0 хил. лв. От 2020 г. таблицата по чл. 15, ал. 1 включва Българския червен кръст (4 700,0 хил. лв. текущи и 1 000,0 хил. лв. капиталови трансфери), който в закона за 2019 г. е в чл. 49 сред субсидиите от централния бюджет (4 200,0 и 1 000,0 хил. лв., стр. 30–31). Причината за ръста не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2021-12-31",
+        "value": 400843631.6,
+        "change": 62341870.2,
+        "change_percent": 16.86,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2021 г.",
+            "file": "ZDBRB-2021.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/46095/ZDB+2021.pdf",
+            "amount": 783982,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 104 от 8.12.2020 г.",
+              "issue": 104,
+              "extraordinary": false,
+              "date": "2020-12-08",
+              "page": 18,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154110",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414666&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 17,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "37 500,0 − 783 982,0 + 796 482,0 = 50 000,0 (IV); 50 000,0 + (−50 000,0) = 0; 747 126,6 + 36 855,4 = 783 982,0; 144 455,3 + 572 225,1 + 37 133,1 + 30 168,5 = 783 982,0 (ал. 2); Σ приходи = 37 500,0; 876 732,0 − 80 250,0 = 796 482,0 (III)"
+            }
+          }
+        ],
+        "note": "Законът за изменение и допълнение (ДВ, бр. 77 от 2021 г., § 1, т. 5, нова ал. 5, т. 4 на чл. 1, стр. 14) не променя чл. 15, но разпределя от резерва по чл. 1, ал. 2, раздел II, т. 5.4 до 224 035,6 хил. лв. на Министерството на здравеопазването за допълнителни количества ваксини срещу COVID-19, подкрепа на персонала на първа линия, лекарствени продукти за лечение на COVID-19 и резерв от лекарствени продукти за лечебните заведения.",
+        "comment": "Разходите растат от 662 051,9 на 783 982,0 хил. лв. (+121 930,1 хил. лв., +18,4%). Персоналът расте от 282 043,1 на 332 082,8 хил. лв. (+50 039,7 хил. лв.), субсидиите и другите текущи трансфери за нефинансови предприятия – от 168 637,4 на 217 497,4 хил. лв. (+48 860,0 хил. лв.), а капиталовите разходи – от 21 955,4 на 36 855,4 хил. лв. По ал. 2 политиката в областта на промоцията, превенцията и контрола на общественото здраве расте от 104 155,3 на 144 455,3 хил. лв., а тази в областта на диагностиката и лечението – от 494 042,0 на 572 225,1 хил. лв. Причината за ръста не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2022-12-31",
+        "value": 422122781.63,
+        "change": 21279150.03,
+        "change_percent": 5.17,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2022 г.",
+            "file": "ZDBRB-2022.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/51091/18_22-ZDBRB-2022.pdf",
+            "amount": 825600.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 18 от 4.03.2022 г.",
+              "issue": 18,
+              "extraordinary": false,
+              "date": "2022-03-04",
+              "page": 50,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=170229",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false"
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 22,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "37 500,0 − 825 600,4 + 819 377,3 = 31 276,9 (IV); 31 276,9 + (−33 500,0 + 2 223,1) = 0; 788 545,0 + 37 055,4 = 825 600,4; 153 386,7 + 604 450,2 + 37 179,2 + 30 584,3 = 825 600,4 (ал. 2); Σ приходи = 37 500,0; 922 797,9 − 103 420,6 = 819 377,3 (III)"
+            }
+          }
+        ],
+        "note": "Законът за изменение и допълнение (ДВ, бр. 52 от 2022 г., § 1, нова т. 3.6 на чл. 1, ал. 5, стр. 6) не променя чл. 15, но приема в централния бюджет 56 248,8 хил. лв. за увеличение на трудовите възнаграждения на медицинския персонал в здравните и лечебните заведения, чиито ръководители са второстепенни разпоредители с бюджет към министъра на здравеопазването, и в здравните кабинети в детските градини, училищата и детските ясли. Законът не разделя сумата между тях."
+      },
+      {
+        "date": "2023-12-31",
+        "value": 470684773.22,
+        "change": 48561991.59,
+        "change_percent": 10.88,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2023 г.",
+            "file": "ZDBRB-2023.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/55662/ZDBRB2023%2C+DB.66.pdf",
+            "amount": 920579.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 66 от 1.08.2023 г.",
+              "issue": 66,
+              "extraordinary": false,
+              "date": "2023-08-01",
+              "page": 81,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=198020",
+              "issueUrl": null
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 20,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "39 285,0 − 920 579,4 + 879 111,3 = −2 183,1 (IV); −2 183,1 + 2 183,1 = 0; 887 766,8 + 32 812,6 = 920 579,4; 158 462,2 + 690 412,1 + 38 101,0 + 33 604,1 = 920 579,4 (ал. 2); Σ приходи = 39 285,0; 1 029 243,9 − 150 132,6 = 879 111,3 (III)"
+            }
+          }
+        ],
+        "note": "Извън чл. 15 законът приема в централния бюджет (чл. 1, ал. 5, т. 3.4, стр. 65) 30 000,0 хил. лв. за увеличение на възнагражденията на персонала в системата на Министерството на здравеопазването – за центровете за спешна медицинска помощ и регионалните здравни инспекции, считано от 1 август 2023 г., и за дължимите средства за социално-битово и културно обслужване на персонала. Тези средства не са в сумата по чл. 15."
+      },
+      {
+        "date": "2024-12-31",
+        "value": 541316678.85,
+        "change": 70631905.63,
+        "change_percent": 13.96,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2024 г.",
+            "file": "ZDBRB-2024.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/57073/ZDB2024.pdf",
+            "amount": 1058723.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 (извънреден) от 30.12.2023 г.",
+              "issue": 108,
+              "extraordinary": true,
+              "date": "2023-12-30",
+              "page": 20,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
+              "issueUrl": null
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 20,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "39 285,0 − 1 058 723,4 + 1 019 073,8 = −364,6 (IV); −364,6 + 364,6 = 0; 1 058 723,4 + 0,0 = 1 058 723,4; 183 673,3 + 788 093,4 + 48 475,9 + 38 480,8 = 1 058 723,4 (ал. 2); Σ приходи = 39 285,0; 1 194 690,7 − 175 616,9 = 1 019 073,8 (III)"
+            }
+          }
+        ],
+        "comment": "Разходите растат от 920 579,4 на 1 058 723,4 хил. лв. (+138 144,0 хил. лв., +15,0%). Персоналът расте от 443 613,3 на 514 628,6 хил. лв. (+71 015,3 хил. лв.), субсидиите и другите текущи трансфери – от 255 131,3 на 317 631,3 хил. лв. (+62 500,0 хил. лв.), а редът „Капиталови разходи“ е 0,0 (за 2023 г. – 32 812,6 хил. лв.). По ал. 2 политиката в областта на диагностиката и лечението расте от 690 412,1 на 788 093,4 хил. лв. По чл. 106, ал. 1 и 2 (стр. 75) капиталовите разходи по консолидираната фискална програма за 2024 г. са с лимит до 9 994 003,7 хил. лв., а Министерският съвет одобрява допълнителни разходи/трансфери за капиталови разходи по бюджетите на първостепенните разпоредители с бюджет в рамките на този лимит; в приложение № 2 към чл. 106, ал. 5 (стр. 91–92) министерството е отговорна институция за проекти с прогнозни капиталови разходи за 2024 г. Причината за ръста не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2025-12-31",
+        "value": 615507636.14,
+        "change": 74190957.29,
+        "change_percent": 12.83,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2025 г.",
+            "file": "ZDBRB-2025.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/60901/ZDBRB+2025.pdf",
+            "amount": 1203828.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 26 (извънреден) от 27.03.2025 г.",
+              "issue": 26,
+              "extraordinary": true,
+              "date": "2025-03-27",
+              "page": 14,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
+              "issueUrl": null
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 14,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "42 935,3 − 1 203 828,3 + 1 157 403,7 = −3 489,3 (IV); −3 489,3 + 3 489,3 = 0; 1 126 627,3 + 77 201,0 = 1 203 828,3; 178 912,7 + 929 558,4 + 50 181,0 + 45 176,2 = 1 203 828,3 (ал. 2); Σ приходи = 42 935,3; 1 341 136,0 − 183 732,3 = 1 157 403,7 (III)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "value": 646423200,
+        "change": 30915563.86,
+        "change_percent": 4.9,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2026 г.",
+            "file": "ZDBRB-2026.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+            "amount": 646423.2,
+            "amountUnit": "хил. евро",
+            "gazette": {
+              "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+              "issue": 69,
+              "extraordinary": false,
+              "date": "2026-07-31",
+              "page": 17,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+              "issueUrl": null
+            },
+            "article": 15,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 17,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "22 236,5 − 646 423,2 + 621 983,8 = −2 202,9 (IV); −2 202,9 + 2 202,9 = 0; 617 718,2 + 28 705,0 = 646 423,2; 91 268,3 + 506 645,0 + 26 084,0 + 22 425,9 = 646 423,2 (ал. 2); Σ приходи = 22 236,5; 718 213,3 − 96 229,5 = 621 983,8 (III)"
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

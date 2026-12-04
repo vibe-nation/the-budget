@@ -637,7 +637,7 @@ describe('chartCard', () => {
         data.some((point) => point.sources),
       );
 
-      expect(lawSeries).toHaveLength(29);
+      expect(lawSeries).toHaveLength(30);
       const inUnits: Readonly<Record<string, number>> = {
         'лв.': 1 / 1.95583,
         'хил. лв.': 1_000 / 1.95583,
