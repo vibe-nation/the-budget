@@ -285,6 +285,8 @@ export interface HorizontalLine {
 /** One entry of `public/data/chart-extras.json`: what a series brings along when it is on. */
 export interface ChartExtras {
   readonly chartId: string;
+  /** The legend's group the series is listed under, by its Bulgarian heading. */
+  readonly group?: string;
   readonly horizontalLines?: readonly HorizontalLine[];
   /** A saved Eurostat view with the series' options set, by dataset code; it replaces that source's link. */
   readonly eurostatLinks?: Readonly<Record<string, string>>;
@@ -336,6 +338,8 @@ export interface ChartSeries {
   readonly data: readonly ChartPoint[];
   /** From `chart-extras.json`, which is kept apart so that regenerating the series leaves it alone. */
   readonly horizontalLines?: readonly HorizontalLine[];
+  /** The legend's group, from `chart-extras.json`; a series without one is listed under „Други“. */
+  readonly group?: string;
   /** The series whose `meta.planOf` names this one, hung on it at load. */
   readonly plan?: ChartSeries;
   /** The hypotheses of `hypotheses.json` that name this series, hung on it at load. */

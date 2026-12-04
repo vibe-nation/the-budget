@@ -33,10 +33,16 @@ const GRID_TOP_PX = 4;
    left and right edges for a date to line up across the two. The legend itself
    is HTML laid over this column, as wide as its longest name on one line plus
    its chrome: the panel's and the row's padding, the mark and the gap after it,
-   as `lines-legend.css` sets them. */
+   as `lines-legend.css` sets them, and some room for a scrollbar that takes
+   width, as a classic one does. */
 const LEGEND_FONT = `400 14px "${FONT}"`;
-const LEGEND_CHROME_PX = 66;
+const LEGEND_CHROME_PX = 80;
 const LEGEND_MIN_PX = 160;
+/* A group's heading: its name in the heading's type, after the same chrome as a
+   row's name, and after it a folded group's marks (six points and a count), as
+   `lines-legend.css` sets them. */
+const LEGEND_GROUP_FONT = `700 13px "${FONT}"`;
+const LEGEND_GROUP_TAIL_PX = 64;
 /* Air between the grid's right edge and the legend beside it. */
 const LEGEND_GAP_PX = 20;
 /* Below this chart width the legend runs under the chart, leaving the width to
@@ -86,7 +92,10 @@ function measureMaxLabelWidth(labels: readonly string[], font = `${AXIS_LABEL_FO
 
 /** What the legend column takes from the chart's right, for these series' names. */
 export function legendColumnWidth(charts: readonly ChartSeries[]): number {
-  return Math.max(LEGEND_MIN_PX, measureMaxLabelWidth(charts.map((chart) => chart.name), LEGEND_FONT) + LEGEND_CHROME_PX);
+  const names = measureMaxLabelWidth(charts.map((chart) => chart.name), LEGEND_FONT);
+  const groups = charts.flatMap(({ group }) => (group ? [group] : []));
+  const headings = groups.length ? measureMaxLabelWidth(groups, LEGEND_GROUP_FONT) + LEGEND_GROUP_TAIL_PX : 0;
+  return Math.max(LEGEND_MIN_PX, Math.max(names, headings) + LEGEND_CHROME_PX);
 }
 
 /** Both grids' right edge: the legend's column beside them, or a margin where the legend runs under. */

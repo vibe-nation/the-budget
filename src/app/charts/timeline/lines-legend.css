@@ -68,29 +68,159 @@
   outline-offset: 1px;
 }
 
-/* The panel's flex remainder and its only scrolling region. */
+/* The panel's flex remainder and its only scrolling region: the groups, one
+   under the other in both layouts. */
 .legend-list {
   list-style: none;
   flex: 1 1 auto;
   min-height: 0;
   margin: 0.25rem 0 0;
   padding: 0;
+  overflow-x: hidden;
   overflow-y: auto;
+}
+
+:host(.is-narrow) .legend-list {
+  overflow: visible;
+}
+
+.legend-group {
+  margin: 0;
+}
+
+/* Groups part by the same space, folded or not, so that folding one moves
+   nothing above it. */
+.legend-group + .legend-group {
+  margin-top: 0.5rem;
+}
+
+.legend-rows {
+  list-style: none;
+  margin: 1px 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 1px;
 }
 
 /* Each row as wide as its name, wrapping onto as many lines as needed. */
-:host(.is-narrow) .legend-list {
+:host(.is-narrow) .legend-rows {
   flex-direction: row;
   flex-wrap: wrap;
   gap: 1px 0.25rem;
-  overflow: visible;
 }
 
 :host(.is-narrow) .legend-row {
   width: auto;
+}
+
+/* The heading: the fold over the whole width. The chevron sits in the rows' mark column, so the group's name lines up with
+   the names under it. */
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.group-fold {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 22px auto minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.group-fold:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.group-fold:disabled {
+  cursor: default;
+}
+
+.group-fold:focus-visible {
+  outline: none;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.group-chevron {
+  justify-self: center;
+  color: var(--ink-4);
+  transform: rotate(90deg);
+  transition: transform 160ms ease;
+}
+
+.group-chevron path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-folded .group-chevron {
+  transform: none;
+}
+
+/* A search opens every group it finds rows in: the fold has nothing to do. */
+.group-fold:disabled .group-chevron {
+  color: var(--ink-6);
+}
+
+.group-name {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* A folded group's lines that are on, by colour: each the round point of its
+   line, so the reader can tell which are still drawn. */
+.group-marks {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.group-mark {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mark);
+}
+
+.group-more {
+  margin-left: 1px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-4);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .legend-item {
@@ -175,6 +305,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .legend-clear,
+  .group-fold,
+  .group-chevron,
   .legend-row,
   .legend-mark,
   .legend-name {

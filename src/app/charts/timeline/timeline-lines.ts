@@ -322,7 +322,12 @@ export function attachChartExtras(
       chart.sources?.map((source) =>
         links[source.dataset_id] ? { ...source, url: [links[source.dataset_id]] } : source,
       );
-    return { ...chart, horizontalLines: extra?.horizontalLines, ...(sources ? { sources } : {}) };
+    return {
+      ...chart,
+      horizontalLines: extra?.horizontalLines,
+      ...(extra?.group ? { group: extra.group } : {}),
+      ...(sources ? { sources } : {}),
+    };
   });
 }
 

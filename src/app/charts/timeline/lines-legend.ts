@@ -1,23 +1,33 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 
-import { matchesQuery } from './legend-search';
-import { LegendSelection, lineColor } from './timeline-lines';
+import { legendGroups, readFoldedGroups, storeFoldedGroups } from './legend-groups';
+import { LegendSelection } from './timeline-lines';
 import { ChartSeries } from './timeline.model';
 
-/** One row of the legend: a series, by name. */
-export interface LegendRow {
-  readonly id: string;
-  readonly name: string;
-  readonly color: string;
-  readonly shown: boolean;
-}
+/** A folded heading shows at most this many of its lines' marks, then counts the rest. */
+const FOLDED_MARKS = 6;
 
 /* The line grid's legend, drawn in HTML beside it rather than by ECharts: one
    name to a line, from the top of the chart down, scrolling once the series
-   outnumber the lines that fit. It holds no state — the chart's legend
-   component still owns which series is on, and `TimelineChart` switches it
-   through actions. The search narrows this list to the names that hold its
-   text; every series keeps its own colour. */
+   outnumber the lines that fit. The names stand under the headings
+   `chart-extras.json` gives them; a reader can fold a group away, and the
+   folded heading still shows the marks of its lines that are on. It holds no
+   state of the chart — the chart's legend component still owns which series is
+   on, and `TimelineChart` switches it through actions. The search narrows this
+   list to the names that hold its text, and opens the groups they are in;
+   every series keeps its own colour. */
 @Component({
   selector: 'app-lines-legend',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,21 +49,71 @@ export class LinesLegend {
   /** Every line switched off. */
   readonly cleared = output<void>();
 
-  protected readonly rows = computed<readonly LegendRow[]>(() => {
-    const selection = this.selection();
-    return this.charts()
-      .map((chart, index) => ({
-        id: chart.id,
-        name: chart.name,
-        color: lineColor(index),
-        shown: selection[chart.id] !== false,
-      }))
-      .filter((row) => matchesQuery(row.name, this.query()));
-  });
+  private readonly folded = signal(readFoldedGroups());
+  private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
+  private readonly injector = inject(Injector);
+
+  protected readonly groups = computed(() =>
+    legendGroups(this.charts(), this.selection(), this.query(), this.folded()),
+  );
 
   /** The lines on, listed by the search or not: none leaves nothing to clear. */
   protected readonly shownCount = computed(() => {
     const selection = this.selection();
     return this.charts().filter((chart) => selection[chart.id] !== false).length;
   });
+
+  protected readonly foldedMarks = FOLDED_MARKS;
+
+  /* The heading clicked stays under the pointer. Folding a group near the end of
+     a scrolled list shortens it, and the browser pulls the scroll back, which
+     would drop the heading and put another row under the next click. The list
+     scrolls by as much as the heading moved; where it cannot, room is made
+     below the last row for it, and taken back as the reader scrolls up. */
+  protected toggleFold(name: string, head: HTMLElement): void {
+    const before = head.getBoundingClientRect().top;
+    const folded = new Set(this.folded());
+    if (!folded.delete(name)) folded.add(name);
+    this.folded.set(folded);
+    storeFoldedGroups(folded);
+    afterNextRender(
+      () => {
+        const list = this.list().nativeElement;
+        const scroller = this.narrow() ? document.scrollingElement : list;
+        if (!scroller) return;
+        const target = scroller.scrollTop + head.getBoundingClientRect().top - before;
+        if (!this.narrow()) {
+          const rows = list.scrollHeight - this.room(list);
+          this.setRoom(list, target + list.clientHeight - rows);
+        }
+        scroller.scrollTop = target;
+      },
+      { injector: this.injector },
+    );
+  }
+
+  /** The room made below the rows, in pixels. */
+  private room(list: HTMLElement): number {
+    return parseFloat(list.style.paddingBottom) || 0;
+  }
+
+  /* Only as much room as the view still reaches into: what lies below it goes
+     unseen, so nothing on screen moves. */
+  protected trimRoom(): void {
+    const list = this.list().nativeElement;
+    const room = this.room(list);
+    if (!room) return;
+    const rows = list.scrollHeight - room;
+    const needed = list.scrollTop + list.clientHeight - rows;
+    if (needed < room) this.setRoom(list, needed);
+  }
+
+  private setRoom(list: HTMLElement, px: number): void {
+    list.style.paddingBottom = px > 0.5 ? `${Math.ceil(px)}px` : '';
+  }
+
+  /** The heading's list, for `aria-controls`: headings are unique, their index is enough. */
+  protected listId(index: number): string {
+    return `legend-group-${index}`;
+  }
 }

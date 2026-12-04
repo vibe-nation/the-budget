@@ -38,7 +38,7 @@ The two debt series hold only year-end points. Don't add a later quarter's readi
 
 ## A new line in the app
 
-A new series on the chart needs its explanation for the side panel. If `public/data/metrics/` has no file for it, use the `describe-metric` skill, and name the file in the report.
+A new series on the chart needs its explanation for the side panel. If `public/data/metrics/` has no file for it, use the `describe-metric` skill, and name the file in the report. It also needs its legend `group` in `public/data/chart-extras.json`, one of the headings already used there.
 
 ## Saved Eurostat views
 

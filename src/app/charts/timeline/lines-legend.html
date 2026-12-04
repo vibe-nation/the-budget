@@ -13,29 +13,82 @@
   </button>
 </div>
 
-<ul class="legend-list" role="list">
-  @for (row of rows(); track row.id) {
-    <li class="legend-item">
-      <button
-        type="button"
-        class="legend-row"
-        [class.is-off]="!row.shown"
-        [style.--mark]="row.color"
-        [attr.aria-pressed]="row.shown"
-        [title]="row.shown ? 'Скрий от графиката' : 'Покажи на графиката'"
-        (click)="toggled.emit(row.id)"
-        (mouseenter)="hovered.emit(row.id)"
-        (mouseleave)="hovered.emit(null)"
-        (focus)="hovered.emit(row.id)"
-        (blur)="hovered.emit(null)"
-      >
-        <!-- The series' own mark: its line through one of its hollow points. -->
-        <svg class="legend-mark" viewBox="0 0 22 12" width="22" height="12" aria-hidden="true">
-          <line x1="1" y1="6" x2="21" y2="6" />
-          <circle cx="11" cy="6" r="2.8" />
-        </svg>
-        <span class="legend-name">{{ row.name }}</span>
-      </button>
+<ul #list class="legend-list" role="list" (scroll)="trimRoom()">
+  @for (group of groups(); track group.name; let index = $index) {
+    <li class="legend-group" [class.is-folded]="group.folded">
+      @if (group.name) {
+        <div #head class="group-head">
+          <!-- The fold, and while folded the marks of the group's lines that are on,
+               so a line switched on is never out of sight. -->
+          <button
+            type="button"
+            class="group-fold"
+            [attr.aria-expanded]="!group.folded"
+            [attr.aria-controls]="listId(index)"
+            [disabled]="query().trim() !== ''"
+            [title]="group.folded ? 'Разгъни групата' : 'Сгъни групата'"
+            (click)="toggleFold(group.name, head)"
+          >
+            <svg
+              class="group-chevron"
+              viewBox="0 0 12 12"
+              width="12"
+              height="12"
+              aria-hidden="true"
+            >
+              <path d="M4.5 2.5 8 6l-3.5 3.5" />
+            </svg>
+            <span class="group-name">{{ group.name }}</span>
+            @if (group.folded && group.shownColors.length) {
+              <span class="group-marks">
+                @for (color of group.shownColors.slice(0, foldedMarks); track $index) {
+                  <span class="group-mark" [style.--mark]="color" aria-hidden="true"></span>
+                }
+                @if (group.shownColors.length > foldedMarks) {
+                  <span class="group-more" aria-hidden="true"
+                    >+{{ group.shownColors.length - foldedMarks }}</span
+                  >
+                }
+                <span class="visually-hidden">, включени: {{ group.shownColors.length }}</span>
+              </span>
+            }
+          </button>
+        </div>
+      }
+      @if (!group.folded) {
+        <ul class="legend-rows" role="list" [id]="listId(index)">
+          @for (row of group.rows; track row.id) {
+            <li class="legend-item">
+              <button
+                type="button"
+                class="legend-row"
+                [class.is-off]="!row.shown"
+                [style.--mark]="row.color"
+                [attr.aria-pressed]="row.shown"
+                [title]="row.shown ? 'Скрий от графиката' : 'Покажи на графиката'"
+                (click)="toggled.emit(row.id)"
+                (mouseenter)="hovered.emit(row.id)"
+                (mouseleave)="hovered.emit(null)"
+                (focus)="hovered.emit(row.id)"
+                (blur)="hovered.emit(null)"
+              >
+                <!-- The series' own mark: its line through one of its hollow points. -->
+                <svg
+                  class="legend-mark"
+                  viewBox="0 0 22 12"
+                  width="22"
+                  height="12"
+                  aria-hidden="true"
+                >
+                  <line x1="1" y1="6" x2="21" y2="6" />
+                  <circle cx="11" cy="6" r="2.8" />
+                </svg>
+                <span class="legend-name">{{ row.name }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
     </li>
   } @empty {
     <li class="legend-empty">Няма показател с такова име.</li>

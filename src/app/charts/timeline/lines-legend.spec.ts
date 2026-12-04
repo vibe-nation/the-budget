@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { LinesLegend } from './lines-legend';
 import { lineColor } from './timeline-lines';
 import { ChartSeries } from './timeline.model';
 
-const chart = (id: string, name: string) => ({ id, name }) as ChartSeries;
+const chart = (id: string, name: string, group?: string) => ({ id, name, group }) as ChartSeries;
 
 describe('LinesLegend', () => {
   let fixture: ComponentFixture<LinesLegend>;
@@ -72,5 +72,60 @@ describe('LinesLegend', () => {
     fixture.componentRef.setInput('selection', { debt: false, mvr: false, courts: false });
     await fixture.whenStable();
     expect(clear().disabled).toBe(true);
+  });
+
+  describe('with groups', () => {
+    const heads = () =>
+      [...element.querySelectorAll('.group-name')].map((name) => name.textContent?.trim());
+    const fold = (index: number) =>
+      element.querySelectorAll<HTMLButtonElement>('.group-fold')[index];
+
+    beforeEach(async () => {
+      localStorage.clear();
+      fixture = TestBed.createComponent(LinesLegend);
+      fixture.componentRef.setInput('charts', [
+        chart('debt', 'Държавен дълг', 'Държавни показатели'),
+        chart('mvr', 'Бюджет на МВР', 'Бюджети на институции'),
+        chart('courts', 'Бюджет на съдилищата', 'Бюджети на институции'),
+      ]);
+      fixture.componentRef.setInput('selection', { courts: false });
+      element = fixture.nativeElement;
+      await fixture.whenStable();
+    });
+
+    afterEach(() => localStorage.clear());
+
+    it('heads each group with its name, over its series', () => {
+      expect(heads()).toEqual(['Държавни показатели', 'Бюджети на институции']);
+      expect(names()).toEqual(['Държавен дълг', 'Бюджет на МВР', 'Бюджет на съдилищата']);
+    });
+
+    it('folds a group away and keeps the marks of its lines that are on', async () => {
+      fold(1).click();
+      await fixture.whenStable();
+      expect(fold(1).getAttribute('aria-expanded')).toBe('false');
+      expect(names()).toEqual(['Държавен дълг']);
+      const marks = [...element.querySelectorAll<HTMLElement>('.group-mark')];
+      expect(marks.map((mark) => mark.style.getPropertyValue('--mark'))).toEqual([lineColor(1)]);
+    });
+
+    it('remembers a folded group', async () => {
+      fold(0).click();
+      await fixture.whenStable();
+      expect(JSON.parse(localStorage.getItem('the-budget.legendFolded')!)).toEqual([
+        'Държавни показатели',
+      ]);
+    });
+
+    it('opens a folded group to a search, and keeps the fold still meanwhile', async () => {
+      fold(1).click();
+      await search('съдилища');
+      expect(names()).toEqual(['Бюджет на съдилищата']);
+      expect(fold(0).disabled).toBe(true);
+    });
+
+    it('offers no switch for a whole group', () => {
+      expect(element.querySelector('.group-switch')).toBeNull();
+    });
   });
 });
