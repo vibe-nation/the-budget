@@ -49,7 +49,8 @@ const LEGEND_GAP_PX = 20;
 export const NARROW_WIDTH_PX = 1000;
 const NARROW_RIGHT_PX = 24;
 /* A value axis' figures, as `valueAxisCommon` sets them. */
-const VALUE_AXIS_FONT = `12px "${FONT}"`;
+const VALUE_AXIS_FONT_PX = 13;
+const VALUE_AXIS_FONT = `${VALUE_AXIS_FONT_PX}px "${FONT}"`;
 /* What a value axis takes across besides its figures: ECharts' margin between the
    line and the figures, and the space before the next axis out. */
 const VALUE_AXIS_CHROME_PX = 28;
@@ -223,7 +224,7 @@ export function buildTimelineOption(
       show: true,
       hideOverlap: true,
       fontFamily: FONT,
-      fontSize: 11.5,
+      fontSize: 13,
       color: '#6b7280',
       formatter: (value: number) => {
         const d = new Date(value);
@@ -269,7 +270,7 @@ export function buildTimelineOption(
     gridIndex: 1,
     position: 'left',
     axisLine: { show: true, lineStyle: { color: '#d1d5db' } },
-    axisLabel: { fontFamily: FONT, fontSize: 12, color: '#6b7280', formatter: formatNumber },
+    axisLabel: { fontFamily: FONT, fontSize: VALUE_AXIS_FONT_PX, color: '#6b7280', formatter: formatNumber },
     axisPointer: { show: false },
   };
 

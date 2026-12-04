@@ -641,7 +641,7 @@ export function buildLineSeries(
       show: showLabels,
       position: 'top',
       fontFamily: 'Sofia Sans',
-      fontSize: 12,
+      fontSize: 13.5,
       formatter: (params: any) => formatLabel(params.data.content.value),
     },
     /* Lines run close together, and long figures reach their neighbours: what
