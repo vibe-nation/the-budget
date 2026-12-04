@@ -1,12 +1,9 @@
-<!-- Rendered in the site header, through NavSlot. -->
+<!-- Rendered in the site header, through NavSlot. The search stands here only
+     while the legend runs under the chart; beside it, it heads the legend. -->
 <ng-template #toolbar>
   <div class="chart-toolbar">
-    @if (charts().length) {
-      <app-legend-search
-        [charts]="charts()"
-        [picked]="legendPicks()"
-        (pickedChange)="pickLegend($event)"
-      />
+    @if (charts().length && narrow()) {
+      <app-legend-search [charts]="charts()" [(query)]="legendQuery" />
     }
     <div class="toolbar-end">
       @if (eventToggles().length) {
@@ -101,14 +98,17 @@
         <app-lines-legend
           [charts]="charts()"
           [selection]="legendSelection()"
-          [picked]="legendPicks()"
+          [query]="legendQuery()"
           [narrow]="narrow()"
           [style.width.px]="narrow() ? null : legendColumnPx()"
           (toggled)="toggleSeries($event)"
           (hovered)="hoverSeries($event)"
-          (shownAll)="showAllSeries()"
-          (hiddenAll)="hideAllSeries()"
-        />
+          (cleared)="clearSeries()"
+        >
+          @if (!narrow()) {
+            <app-legend-search docked [charts]="charts()" [(query)]="legendQuery" />
+          }
+        </app-lines-legend>
       }
     </div>
   } @else {

@@ -1,9 +1,16 @@
-<div class="legend-head">
-  <span class="legend-title">Показатели</span>
-  <div class="legend-head-actions">
-    <button type="button" class="legend-action" [disabled]="!hiddenCount()" title="Покажи линиите от списъка" (click)="shownAll.emit()">всички</button>
-    <button type="button" class="legend-action" [disabled]="!shownCount()" title="Скрий линиите от списъка" (click)="hiddenAll.emit()">никоя</button>
-  </div>
+<!-- One row: the search, when the chart sets it here, over the rows it narrows,
+     and the button that turns every line off, whether the search lists it or not. -->
+<div class="legend-top">
+  <ng-content />
+  <button
+    type="button"
+    class="legend-clear"
+    [disabled]="!shownCount()"
+    title="Скрий всички линии от графиката"
+    (click)="cleared.emit()"
+  >
+    Изчисти
+  </button>
 </div>
 
 <ul class="legend-list" role="list">
@@ -20,7 +27,8 @@
         (mouseenter)="hovered.emit(row.id)"
         (mouseleave)="hovered.emit(null)"
         (focus)="hovered.emit(row.id)"
-        (blur)="hovered.emit(null)">
+        (blur)="hovered.emit(null)"
+      >
         <!-- The series' own mark: its line through one of its hollow points. -->
         <svg class="legend-mark" viewBox="0 0 22 12" width="22" height="12" aria-hidden="true">
           <line x1="1" y1="6" x2="21" y2="6" />
@@ -29,5 +37,7 @@
         <span class="legend-name">{{ row.name }}</span>
       </button>
     </li>
+  } @empty {
+    <li class="legend-empty">Няма показател с такова име.</li>
   }
 </ul>

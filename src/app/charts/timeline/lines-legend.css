@@ -23,35 +23,21 @@
   padding: 0.25rem var(--page-inset) 0;
 }
 
-.legend-head {
+/* The search and the clear button side by side; the button keeps to the right
+   when the search stands in the header instead. */
+.legend-top {
   display: flex;
   flex: none;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0 0.5rem 0.35rem;
-  border-bottom: 1px solid var(--border-soft);
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin: 0 0 0.25rem 0.25rem;
 }
 
-.legend-title {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-}
-
-/* The pair the institutions panel has: one switches every row on, one off, and
-   each sits greyed while it has nothing to do. */
-.legend-head-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.1rem;
-  margin-inline-end: -0.4rem;
-}
-
-.legend-action {
+/* Quiet until there is something to clear. */
+.legend-clear {
   appearance: none;
+  flex: none;
   padding: 0.2rem 0.4rem;
   border: none;
   border-radius: 6px;
@@ -67,17 +53,17 @@
     background-color 140ms ease;
 }
 
-.legend-action:hover:not(:disabled) {
+.legend-clear:hover:not(:disabled) {
   color: var(--ink);
   background: var(--surface-3);
 }
 
-.legend-action:disabled {
+.legend-clear:disabled {
   color: var(--ink-6);
   cursor: default;
 }
 
-.legend-action:focus-visible {
+.legend-clear:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
@@ -109,6 +95,12 @@
 
 .legend-item {
   margin: 0;
+}
+
+.legend-empty {
+  padding: 0.28rem 0.4rem;
+  color: var(--ink-4);
+  font-size: 13px;
 }
 
 .legend-row {
@@ -182,7 +174,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .legend-action,
+  .legend-clear,
   .legend-row,
   .legend-mark,
   .legend-name {

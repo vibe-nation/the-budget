@@ -35,7 +35,7 @@ import { BUDGET_PERIOD_ROW, toBudgetPeriodGroup } from './budget-periods';
 import { DetailCard } from './detail-card';
 import { EventsMenu } from './events-menu';
 import { HypothesesTable } from './hypotheses-table';
-import { LegendSearch, isListed } from './legend-search';
+import { LegendSearch } from './legend-search';
 import { LinesLegend } from './lines-legend';
 import {
   RoleOrder,
@@ -241,16 +241,13 @@ export class TimelineChart {
   private readonly groups = signal<readonly GanttGroup[] | null>(null);
   protected readonly charts = signal<readonly ChartSeries[]>([]);
   /* Which series the reader has on. The HTML legend reads it; the chart draws it
-     narrowed to the search's picks (`drawnLegend`), and its legend component is
-     never drawn. */
+     (`drawnLegend`), and its legend component is never drawn. */
   protected readonly legendSelection = signal<LegendSelection>({});
   protected readonly legendColumnPx = computed(() => legendColumnWidth(this.charts()));
   /* Measured text, so worked out once per set of series and units, not on every zoom. */
   private readonly axisLayout = computed(() => valueAxisLayout(this.charts(), this.money()));
-  protected readonly legendPicks = signal<ReadonlySet<string>>(new Set());
-  private readonly legendListed = computed(() =>
-    this.charts().filter((chart) => isListed(this.legendPicks(), chart.id)),
-  );
+  /* The search's text, which narrows the legend's rows; the lines stay as they are. */
+  protected readonly legendQuery = signal('');
   private readonly events = signal<readonly TimelineEvent[]>([]);
   private readonly storedHiddenEvents = readStoredHiddenEvents();
   private readonly hiddenEvents = signal<ReadonlySet<string>>(this.storedHiddenEvents ?? new Set());
@@ -547,30 +544,14 @@ export class TimelineChart {
     this.applyLegend(toggledLegend(this.legendSelection(), id));
   }
 
-  /* The legend's two switches reach the rows it lists, so the search can pick out
-     the series they apply to. */
-  protected showAllSeries(): void {
-    this.applyLegend(legendWith(this.legendSelection(), this.legendListed(), true));
-  }
-
-  protected hideAllSeries(): void {
-    this.applyLegend(legendWith(this.legendSelection(), this.legendListed(), false));
-  }
-
-  /* A pick narrows the chart as well as the legend: the series it leaves out are
-     drawn off until the picks are cleared, their switches untouched. A series
-     just picked is switched on, since picking it is asking to see it. A row can
-     leave the list from under the pointer, and takes its `mouseleave` with it;
-     `applyLegend` clears the highlight it would leave behind. */
-  protected pickLegend(picks: ReadonlySet<string>): void {
-    const added = this.charts().filter(({ id }) => picks.has(id) && !this.legendPicks().has(id));
-    this.legendPicks.set(picks);
-    this.applyLegend(legendWith(this.legendSelection(), added, true));
+  /* Every line off, whatever the search lists. */
+  protected clearSeries(): void {
+    this.applyLegend(legendWith(this.legendSelection(), this.charts(), false));
   }
 
   /* The hypotheses ride along in the legend the chart draws, each by its row in the FactCheck table. */
   private drawn(selection: LegendSelection): LegendSelection {
-    const lines = drawnLegend(selection, this.charts(), this.legendPicks());
+    const lines = drawnLegend(selection, this.charts());
     /* Each off with its line too: the points it claims mean nothing without the line. */
     return { ...lines, ...hypothesisLegend(this.charts(), this.shownHypotheses(), lines) };
   }
@@ -637,8 +618,8 @@ export class TimelineChart {
 
   /* A rebuild replaces the whole option, so what the reader set on the chart
      itself has to be read back and carried over: the zoom. The legend is the
-     reader's own as this component holds it, since the chart's is narrowed to
-     the search's picks. */
+     reader's own as this component holds it, since the chart's carries the
+     hypotheses' entries too. */
   private currentView(): TimelineView {
     const option = this.chart?.getOption() as { dataZoom?: TimelineZoom[] } | undefined;
     const zoom = option?.dataZoom?.[0];

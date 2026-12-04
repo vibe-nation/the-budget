@@ -1008,23 +1008,9 @@ describe('a switch on the legend', () => {
 
 describe('the legend the chart draws', () => {
   const all = [series('a', 'percent'), series('b', 'percent'), series('c', 'percent')];
-  const selection = { a: true, c: false };
 
-  it("is the reader's own with nothing picked in the search, naming every series", () => {
-    expect(drawnLegend(selection, all, new Set())).toEqual({ a: true, b: true, c: false });
-  });
-
-  it('draws the series the search leaves out off', () => {
-    expect(drawnLegend(selection, all, new Set(['a']))).toEqual({ a: true, b: false, c: false });
-  });
-
-  it('leaves a picked series as the reader switched it', () => {
-    expect(drawnLegend(selection, all, new Set(['c']))).toEqual({ a: false, b: false, c: false });
-  });
-
-  it("keeps the reader's switches apart", () => {
-    drawnLegend(selection, all, new Set(['a']));
-    expect(selection).toEqual({ a: true, c: false });
+  it("is the reader's own, naming every series", () => {
+    expect(drawnLegend({ a: true, c: false }, all)).toEqual({ a: true, b: true, c: false });
   });
 });
 

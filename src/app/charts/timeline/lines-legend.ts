@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
-import { isListed } from './legend-search';
+import { matchesQuery } from './legend-search';
 import { LegendSelection, lineColor } from './timeline-lines';
 import { ChartSeries } from './timeline.model';
 
@@ -16,8 +16,8 @@ export interface LegendRow {
    name to a line, from the top of the chart down, scrolling once the series
    outnumber the lines that fit. It holds no state — the chart's legend
    component still owns which series is on, and `TimelineChart` switches it
-   through actions. A pick in the search narrows this list, and `TimelineChart`
-   draws the series it leaves out off; every series keeps its own colour. */
+   through actions. The search narrows this list to the names that hold its
+   text; every series keeps its own colour. */
 @Component({
   selector: 'app-lines-legend',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,16 +28,16 @@ export interface LegendRow {
 export class LinesLegend {
   readonly charts = input.required<readonly ChartSeries[]>();
   readonly selection = input.required<LegendSelection>();
-  /** The series picked in the search, to list alone; none lists them all. */
-  readonly picked = input<ReadonlySet<string>>(new Set());
+  /** The search's text: only the series whose names hold it are listed. */
+  readonly query = input('');
   /** Under the chart instead of beside it. */
   readonly narrow = input(false);
 
   readonly toggled = output<string>();
   /** The row under the pointer, or `null` once it has left. */
   readonly hovered = output<string | null>();
-  readonly shownAll = output<void>();
-  readonly hiddenAll = output<void>();
+  /** Every line switched off. */
+  readonly cleared = output<void>();
 
   protected readonly rows = computed<readonly LegendRow[]>(() => {
     const selection = this.selection();
@@ -48,9 +48,12 @@ export class LinesLegend {
         color: lineColor(index),
         shown: selection[chart.id] !== false,
       }))
-      .filter((row) => isListed(this.picked(), row.id));
+      .filter((row) => matchesQuery(row.name, this.query()));
   });
 
-  protected readonly hiddenCount = computed(() => this.rows().filter((row) => !row.shown).length);
-  protected readonly shownCount = computed(() => this.rows().length - this.hiddenCount());
+  /** The lines on, listed by the search or not: none leaves nothing to clear. */
+  protected readonly shownCount = computed(() => {
+    const selection = this.selection();
+    return this.charts().filter((chart) => selection[chart.id] !== false).length;
+  });
 }

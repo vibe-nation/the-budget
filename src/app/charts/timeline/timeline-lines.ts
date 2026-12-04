@@ -190,19 +190,13 @@ export const legendOnly = (
   ...legendForAll(charts, true),
 });
 
-/** The legend the chart draws: the reader's, with every series the search leaves out
- *  off. It names every series, since ECharts merges a legend update into the last
- *  one and would keep a series off that the picks no longer leave out. The
- *  reader's own switches stay apart, so they are all back once the picks are
- *  cleared. */
+/** The legend the chart draws: the reader's, naming every series, since ECharts
+ *  merges a legend update into the last one and would keep a series as it was
+ *  that the update leaves out. */
 export const drawnLegend = (
   selection: LegendSelection,
   charts: readonly ChartSeries[],
-  picked: ReadonlySet<string>,
-): LegendSelection =>
-  Object.fromEntries(
-    charts.map(({ id }) => [id, selection[id] !== false && (!picked.size || picked.has(id))]),
-  );
+): LegendSelection => Object.fromEntries(charts.map(({ id }) => [id, selection[id] !== false]));
 
 const LABELS_STORAGE_KEY = 'the-budget.lineLabels';
 /* The numbers show until the reader turns them off. */
