@@ -27,9 +27,9 @@ const names = (groups: ReturnType<typeof legendGroups>) =>
   groups.map((group) => [group.name, group.rows.map(({ id }) => id)]);
 
 describe('legendGroups', () => {
-  it('orders the groups by their first series, each keeping its series in order, and „Други“ last', () => {
+  it('orders the groups by their first series, each with its series by name, and „Други“ last', () => {
     expect(names(legendGroups(CHARTS, {}, '', new Set()))).toEqual([
-      ['Държавни показатели', ['debt', 'deficit']],
+      ['Държавни показатели', ['deficit', 'debt']],
       ['Бюджети на институции', ['mvr', 'courts']],
       [OTHER_GROUP, ['loose']],
     ]);
@@ -76,7 +76,16 @@ describe('legendGroups', () => {
 
   it('keeps every row in the colour of its place in the series, as the chart draws it', () => {
     const [state] = legendGroups(CHARTS, {}, '', new Set());
-    expect(state.rows.map(({ color }) => color)).toEqual([lineColor(0), lineColor(3)]);
+    expect(state.rows.map(({ color }) => color)).toEqual([lineColor(3), lineColor(0)]);
+  });
+
+  it('orders the rows by name in Bulgarian, case aside', () => {
+    const mixed = [
+      chart('b', 'брутен дълг', 'Г'),
+      chart('a', 'Агенция', 'Г'),
+      chart('c', 'ВВП', 'Г'),
+    ];
+    expect(names(legendGroups(mixed, {}, '', new Set()))).toEqual([['Г', ['a', 'b', 'c']]]);
   });
 
   it('lists the whole list under one unnamed group when no series has a group', () => {

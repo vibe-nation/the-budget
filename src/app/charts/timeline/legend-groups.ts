@@ -45,9 +45,13 @@ const groupRank = (name: string): number => {
   return name === OTHER_GROUP ? GROUP_ORDER.length + 1 : listed < 0 ? GROUP_ORDER.length : listed;
 };
 
+/* Rows by name, in the Bulgarian alphabet, capitals and small letters alike. */
+const byName = new Intl.Collator('bg', { sensitivity: 'base', numeric: true });
+
 /**
  * The legend's groups, in GROUP_ORDER, then the unlisted ones in the order their first series
- * comes in `charts.json`, with the series of no group last under „Други“. Every row keeps the colour of its place in `charts`, which the
+ * comes in `charts.json`, with the series of no group last under „Други“. A group lists its rows
+ * by name. Every row keeps the colour of its place in `charts`, which the
  * chart draws its line in. Groups the search finds nothing in are left out. With no group named
  * at all the whole list is one group without a heading (`name` empty).
  */
@@ -68,13 +72,16 @@ export function legendGroups(
   const searching = query.trim() !== '';
   return names
     .map((name) => {
-      const all = members.get(name)!.map(({ chart, index }): LegendRow => ({
-        id: chart.id,
-        name: chart.name,
-        color: lineColor(index),
-        shown: selection[chart.id] !== false,
-        fullName: institutionName(chart),
-      }));
+      const all = members
+        .get(name)!
+        .map(({ chart, index }): LegendRow => ({
+          id: chart.id,
+          name: chart.name,
+          color: lineColor(index),
+          shown: selection[chart.id] !== false,
+          fullName: institutionName(chart),
+        }))
+        .sort((a, b) => byName.compare(a.name, b.name));
       return {
         name,
         rows: all.filter((row) => matchesQuery(row.name, query)),

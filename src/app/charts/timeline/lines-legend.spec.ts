@@ -47,7 +47,7 @@ describe('LinesLegend', () => {
       } as ChartSeries,
     ]);
     await fixture.whenStable();
-    const [debt, mvr] = rows();
+    const [mvr, debt] = rows();
     expect(mvr.dataset['tip']).toBe('Министерство на вътрешните работи');
     expect(mvr.getAttribute('aria-description')).toBe('Министерство на вътрешните работи');
     expect(debt.dataset['tip']).toBeUndefined();
