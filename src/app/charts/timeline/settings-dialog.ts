@@ -1,10 +1,6 @@
 import { Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { Segmented, SegmentedOption } from '../../segmented/segmented';
 import { LineShape } from './timeline-lines';
-
-interface ShapeOption {
-  readonly value: LineShape;
-  readonly label: string;
-}
 
 /* The toolbar's gear and the modal it opens. A native <dialog>: showModal()
    puts it in the top layer over the header and chart, traps focus and closes
@@ -13,6 +9,7 @@ interface ShapeOption {
   selector: 'app-settings-dialog',
   templateUrl: './settings-dialog.html',
   styleUrl: './settings-dialog.css',
+  imports: [Segmented],
 })
 export class SettingsDialog {
   readonly lineShape = input.required<LineShape>();
@@ -20,7 +17,7 @@ export class SettingsDialog {
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
-  protected readonly shapes: readonly ShapeOption[] = [
+  protected readonly shapes: readonly SegmentedOption<LineShape>[] = [
     { value: 'step', label: 'Стъпала' },
     { value: 'line', label: 'Линия' },
   ];

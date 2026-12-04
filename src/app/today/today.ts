@@ -4,7 +4,16 @@ import { Component, TemplateRef, computed, effect, inject, signal, viewChild } f
 import { forkJoin } from 'rxjs';
 
 import { CHARTS_URL } from '../charts/timeline/timeline-lines';
-import { CURRENCIES, Currency, MAGNITUDES, Magnitude, MoneyView, readStoredMoney, storeMoney } from '../charts/timeline/timeline-money';
+import {
+  CURRENCIES,
+  Currency,
+  MAGNITUDES,
+  Magnitude,
+  MoneyView,
+  readStoredMoney,
+  storeMoney,
+} from '../charts/timeline/timeline-money';
+import { Segmented } from '../segmented/segmented';
 import { ChartSeries, TodayData } from '../charts/timeline/timeline.model';
 import { NavSlot } from '../navigation/nav-slot';
 import {
@@ -70,14 +79,17 @@ function toCell(row: TodayRow, view: TableView, id: string, parent?: TodayRow): 
     total: formatYearAmount(row.amount, money),
     barPercent: barPercent(row.amount, largest),
     sourceLabel: sourceLabel(row),
-    citations: row.sources.map((source) => ({ text: fullCitation(source), links: sourceLinks(source) })),
+    citations: row.sources.map((source) => ({
+      text: fullCitation(source),
+      links: sourceLinks(source),
+    })),
     parts: row.parts.map((part, index) => toCell(part, view, `${id}-${index}`, row)),
   };
 }
 
 @Component({
   selector: 'app-today',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, Segmented],
   templateUrl: './today.html',
   styleUrl: './today.css',
 })
@@ -90,9 +102,15 @@ export class Today {
   protected readonly magnitudes = MAGNITUDES;
 
   /* The currency is the reader's across the site. The scale is this page's own. */
-  protected readonly money = signal<MoneyView>({ currency: readStoredMoney().currency, magnitude: readTodayMagnitude() });
+  protected readonly money = signal<MoneyView>({
+    currency: readStoredMoney().currency,
+    magnitude: readTodayMagnitude(),
+  });
 
-  private readonly data = signal<{ readonly year: number; readonly rows: readonly TodayRow[] } | null>(null);
+  private readonly data = signal<{
+    readonly year: number;
+    readonly rows: readonly TodayRow[];
+  } | null>(null);
   protected readonly error = signal<string | null>(null);
 
   protected readonly year = computed(() => this.data()?.year ?? null);
@@ -105,7 +123,11 @@ export class Today {
     const data = this.data();
     if (!data) return [];
     /* The rows come largest first. */
-    const view: TableView = { year: data.year, money: this.money(), largest: data.rows[0]?.amount ?? 0 };
+    const view: TableView = {
+      year: data.year,
+      money: this.money(),
+      largest: data.rows[0]?.amount ?? 0,
+    };
     return data.rows.map((row, index) => toCell(row, view, `today-source-${index}`));
   });
 
@@ -132,7 +154,9 @@ export class Today {
   });
 
   /** The act most rows cite, which the note names once so the rows need not. */
-  protected readonly law = computed(() => this.data()?.rows.find((row) => !row.lawShort)?.sources[0] ?? null);
+  protected readonly law = computed(
+    () => this.data()?.rows.find((row) => !row.lawShort)?.sources[0] ?? null,
+  );
 
   /** The ids of the rows whose full source is showing. */
   protected readonly openSources = signal<ReadonlySet<string>>(new Set());
@@ -147,8 +171,10 @@ export class Today {
       today: this.http.get<TodayData>(TODAY_URL),
       charts: this.http.get<ChartSeries[]>(CHARTS_URL),
     }).subscribe({
-      next: ({ today, charts }) => this.data.set({ year: today.year, rows: toTodayRows(today, charts) }),
-      error: (err) => this.error.set(`Данните не можаха да се заредят (${err?.status ?? 'мрежова грешка'}).`),
+      next: ({ today, charts }) =>
+        this.data.set({ year: today.year, rows: toTodayRows(today, charts) }),
+      error: (err) =>
+        this.error.set(`Данните не можаха да се заредят (${err?.status ?? 'мрежова грешка'}).`),
     });
   }
 
@@ -179,7 +205,9 @@ export class Today {
   /** Counts every row again or, when every row is counted, leaves out every institution. */
   protected toggleAll(): void {
     const rows = this.data()?.rows ?? [];
-    this.excluded.set(this.selection() === 'all' ? new Set(rows.map((row) => rowKey(row))) : new Set());
+    this.excluded.set(
+      this.selection() === 'all' ? new Set(rows.map((row) => rowKey(row))) : new Set(),
+    );
     storeTodayExcluded(this.excluded());
   }
 

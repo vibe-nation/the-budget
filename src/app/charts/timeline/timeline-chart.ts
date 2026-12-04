@@ -1,10 +1,29 @@
 import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, DestroyRef, TemplateRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  TemplateRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 
 import * as echarts from 'echarts/core';
 import { CustomChart, LineChart } from 'echarts/charts';
-import { DataZoomComponent, GridComponent, LegendComponent, MarkAreaComponent, MarkLineComponent, MarkPointComponent, TooltipComponent } from 'echarts/components';
+import {
+  DataZoomComponent,
+  GridComponent,
+  LegendComponent,
+  MarkAreaComponent,
+  MarkLineComponent,
+  MarkPointComponent,
+  TooltipComponent,
+} from 'echarts/components';
 import { LabelLayout } from 'echarts/features';
 import { CanvasRenderer } from 'echarts/renderers';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
@@ -34,7 +53,14 @@ import {
   storeSelection,
 } from './role-order';
 import { RoleMove, RoleRow, RolesPanel } from './roles-panel';
-import { NARROW_WIDTH_PX, TimelineOption, TimelineView, buildTimelineOption, legendColumnWidth, valueAxisLayout } from './timeline-chart-option';
+import {
+  NARROW_WIDTH_PX,
+  TimelineOption,
+  TimelineView,
+  buildTimelineOption,
+  legendColumnWidth,
+  valueAxisLayout,
+} from './timeline-chart-option';
 import { attachElections } from './timeline-elections';
 import {
   HYPOTHESES_URL,
@@ -60,9 +86,19 @@ import {
   storeShownHypotheses,
   switchedHypothesis,
 } from './timeline-hypotheses';
-import { eventSelectionUpdate, inMenuOrder, readStoredHiddenEvents, storeHiddenEvents } from './timeline-events';
+import {
+  eventSelectionUpdate,
+  inMenuOrder,
+  readStoredHiddenEvents,
+  storeHiddenEvents,
+} from './timeline-events';
 import { adjustImpreciseOverlaps } from './timeline-lanes';
-import { ValueAxisRanges, timeWindow, valueAxisPatches, valueAxisRanges } from './timeline-value-axes';
+import {
+  ValueAxisRanges,
+  timeWindow,
+  valueAxisPatches,
+  valueAxisRanges,
+} from './timeline-value-axes';
 import { shortDate } from './timeline-format';
 import { TimelineZoom } from './timeline-view';
 import {
@@ -86,14 +122,61 @@ import {
   storeLabels,
   toggledLegend,
 } from './timeline-lines';
-import { CURRENCIES, Currency, MAGNITUDES, Magnitude, MoneyView, readStoredMoney, storeMoney } from './timeline-money';
-import { GANTT_SERIES_ID, RelatedTenureRow, centeredZoom, paintSelection, relatedTenures } from './timeline-selection';
+import {
+  CURRENCIES,
+  Currency,
+  MAGNITUDES,
+  Magnitude,
+  MoneyView,
+  readStoredMoney,
+  storeMoney,
+} from './timeline-money';
+import { Segmented, SegmentedOption } from '../../segmented/segmented';
+import {
+  GANTT_SERIES_ID,
+  RelatedTenureRow,
+  centeredZoom,
+  paintSelection,
+  relatedTenures,
+} from './timeline-selection';
 import { SNAP_RADIUS_PX, SnapSeries, nearestPoint, snapCandidates } from './timeline-snap';
-import { hiddenEventsFromUrl, hypothesesFromUrl, legendFromUrl, lineShapeFromUrl, moneyFromUrl, viewParams, viewQuery } from './timeline-url';
-import { BudgetPeriods, CardContent, ChartExtras, ChartPoint, ChartSeries, Election, GanttBar, GanttGroup, HypothesesData, PersonEntry, TimelineEvent } from './timeline.model';
+import {
+  hiddenEventsFromUrl,
+  hypothesesFromUrl,
+  legendFromUrl,
+  lineShapeFromUrl,
+  moneyFromUrl,
+  viewParams,
+  viewQuery,
+} from './timeline-url';
+import {
+  BudgetPeriods,
+  CardContent,
+  ChartExtras,
+  ChartPoint,
+  ChartSeries,
+  Election,
+  GanttBar,
+  GanttGroup,
+  HypothesesData,
+  PersonEntry,
+  TimelineEvent,
+} from './timeline.model';
 
 // `LineChart` hosts the today line and the events: marks on empty series.
-echarts.use([CustomChart, LineChart, GridComponent, DataZoomComponent, LegendComponent, TooltipComponent, MarkAreaComponent, MarkLineComponent, MarkPointComponent, LabelLayout, CanvasRenderer]);
+echarts.use([
+  CustomChart,
+  LineChart,
+  GridComponent,
+  DataZoomComponent,
+  LegendComponent,
+  TooltipComponent,
+  MarkAreaComponent,
+  MarkLineComponent,
+  MarkPointComponent,
+  LabelLayout,
+  CanvasRenderer,
+]);
 
 const ROLES_URL = 'data/roles.json';
 const BUDGET_PERIODS_URL = 'data/budget-periods.json';
@@ -125,7 +208,16 @@ const DEFAULT_SELECTED_ROWS: readonly string[] = DEFAULT_ROW_ORDER.slice(0, 7);
 
 @Component({
   selector: 'app-timeline-chart',
-  imports: [NgxEchartsDirective, RolesPanel, DetailCard, EventsMenu, HypothesesTable, LegendSearch, LinesLegend],
+  imports: [
+    NgxEchartsDirective,
+    RolesPanel,
+    DetailCard,
+    EventsMenu,
+    HypothesesTable,
+    LegendSearch,
+    LinesLegend,
+    Segmented,
+  ],
   providers: [provideEchartsCore({ echarts })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './timeline-chart.html',
@@ -151,7 +243,9 @@ export class TimelineChart {
   /* Measured text, so worked out once per set of series and units, not on every zoom. */
   private readonly axisLayout = computed(() => valueAxisLayout(this.charts(), this.money()));
   protected readonly legendPicks = signal<ReadonlySet<string>>(new Set());
-  private readonly legendListed = computed(() => this.charts().filter((chart) => isListed(this.legendPicks(), chart.id)));
+  private readonly legendListed = computed(() =>
+    this.charts().filter((chart) => isListed(this.legendPicks(), chart.id)),
+  );
   private readonly events = signal<readonly TimelineEvent[]>([]);
   private readonly hiddenEvents = signal(readStoredHiddenEvents());
   protected readonly eventToggles = computed(() =>
@@ -160,7 +254,7 @@ export class TimelineChart {
       label: items[0].name,
       color: meta.style.itemStyle.color,
       shown: !this.hiddenEvents().has(id),
-    }))
+    })),
   );
   /* Which hypotheses are on. Off until asked for: a hypothesis is not data. */
   private readonly shownHypotheses = signal(readStoredShownHypotheses());
@@ -168,7 +262,7 @@ export class TimelineChart {
   /* The portraits of who the hypotheses quote. */
   private readonly persons = signal<readonly PersonEntry[]>([]);
   protected readonly hypothesisTableRows = computed(() =>
-    hypothesisRows(this.charts(), this.shownHypotheses(), this.persons())
+    hypothesisRows(this.charts(), this.shownHypotheses(), this.persons()),
   );
   private readonly names = computed(() => (this.groups() ?? []).map((group) => group.name));
   protected readonly error = signal<string | null>(null);
@@ -186,20 +280,29 @@ export class TimelineChart {
   protected readonly selectedPick = signal<ChartPick | null>(null);
   protected readonly card = computed<CardContent | null>(() => {
     const pick = this.selectedPick();
-    return pick ? chartCard(pick.chart, pick.point, this.money()) : (this.selectedEntry() ?? this.selectedBar()?.content ?? null);
+    return pick
+      ? chartCard(pick.chart, pick.point, this.money())
+      : (this.selectedEntry() ?? this.selectedBar()?.content ?? null);
   });
   protected readonly cardOpen = signal(false);
   /* The sources of the card showing, which may mark their days on the chart. */
-  private readonly cardSources = computed(() => (this.cardOpen() ? (this.card()?.sources ?? []) : []), {
-    equal: (a, b) => a.length === b.length && a.every((source, i) => source === b[i]),
-  });
+  private readonly cardSources = computed(
+    () => (this.cardOpen() ? (this.card()?.sources ?? []) : []),
+    {
+      equal: (a, b) => a.length === b.length && a.every((source, i) => source === b[i]),
+    },
+  );
   /* The note under a hypothesis last clicked: its bar is selected and its stretch drawn out. */
   protected readonly activeHighlight = signal<HighlightRef | null>(null);
   /* The dashed reference line last clicked under the lit note: its popover stays over the chart
      until closed, or until the note goes out. */
   private readonly referencePick = signal<ReferencePick | null>(null);
   protected readonly referenceNote = computed(() =>
-    referenceNoteOf(highlightOf(this.charts(), this.activeHighlight()), this.referencePick(), this.money())
+    referenceNoteOf(
+      highlightOf(this.charts(), this.activeHighlight()),
+      this.referencePick(),
+      this.money(),
+    ),
   );
   /* Where the popover stands, in the chart's pixels; null while its line is out of the zoom. */
   protected readonly referenceAt = signal<ReferencePlace | null>(null);
@@ -208,6 +311,10 @@ export class TimelineChart {
 
   protected readonly currencies = CURRENCIES;
   protected readonly magnitudes = MAGNITUDES;
+  /* One option: lit while the numbers show, a click switches them. */
+  protected readonly labelOptions: readonly SegmentedOption<boolean>[] = [
+    { value: true, label: 'Покажи числата' },
+  ];
   protected readonly money = signal<MoneyView>(moneyFromUrl(this.openedWith, readStoredMoney()));
   protected readonly labels = signal(readStoredLabels());
   protected readonly lineShape = signal<LineShape>(
@@ -216,15 +323,24 @@ export class TimelineChart {
     lineShapeFromUrl(this.openedWith, DEFAULT_LINE_SHAPE),
   );
 
-  protected readonly narrow = signal(typeof window !== 'undefined' && window.innerWidth < NARROW_WIDTH_PX);
+  protected readonly narrow = signal(
+    typeof window !== 'undefined' && window.innerWidth < NARROW_WIDTH_PX,
+  );
 
   private readonly orderedGroups = computed(() => applyOrder(this.groups() ?? [], this.order()));
-  private readonly visibleGroups = computed(() => this.orderedGroups().filter((group) => this.selected().has(group.name)));
+  private readonly visibleGroups = computed(() =>
+    this.orderedGroups().filter((group) => this.selected().has(group.name)),
+  );
 
   protected readonly rows = computed<readonly RoleRow[]>(() =>
-    this.orderedGroups().map((group) => ({ name: group.name, description: group.description ?? group.name }))
+    this.orderedGroups().map((group) => ({
+      name: group.name,
+      description: group.description ?? group.name,
+    })),
   );
-  protected readonly isDefaultOrder = computed(() => ordersEqual(this.order(), this.defaultOrder()));
+  protected readonly isDefaultOrder = computed(() =>
+    ordersEqual(this.order(), this.defaultOrder()),
+  );
   private readonly defaultOrder = computed(() => reconcileOrder(this.names(), DEFAULT_ROW_ORDER));
 
   protected readonly initOpts = { renderer: 'canvas' as const };
@@ -274,18 +390,27 @@ export class TimelineChart {
            be nudged by the resolver. */
         adjustImpreciseOverlaps(roles);
         attachElections(roles, elections);
-        this.charts.set(attachHypotheses(attachPlans(attachChartExtras(charts, chartExtras)), hypotheses.hypotheses));
+        this.charts.set(
+          attachHypotheses(
+            attachPlans(attachChartExtras(charts, chartExtras)),
+            hypotheses.hypotheses,
+          ),
+        );
         this.events.set(events);
         this.persons.set(persons);
         this.hiddenEvents.set(hiddenEventsFromUrl(this.openedWith, events, this.hiddenEvents()));
         /* In the table's order, so of several named the top row is kept. */
         const hypothesisIds = hypothesisRows(this.charts(), new Set()).map(({ id }) => id);
         this.shownHypotheses.set(
-          oneHypothesis(hypothesesFromUrl(this.openedWith, hypothesisIds, this.shownHypotheses()), hypothesisIds)
+          oneHypothesis(
+            hypothesesFromUrl(this.openedWith, hypothesisIds, this.shownHypotheses()),
+            hypothesisIds,
+          ),
         );
         this.initRows([toBudgetPeriodGroup(periods), ...roles]);
       },
-      error: (err) => this.error.set(`Данните не можаха да се заредят (${err?.status ?? 'мрежова грешка'}).`),
+      error: (err) =>
+        this.error.set(`Данните не можаха да се заредят (${err?.status ?? 'мрежова грешка'}).`),
     });
 
     effect(() => {
@@ -312,7 +437,15 @@ export class TimelineChart {
       const factcheck = hypothesesOf(this.charts())
         .map(({ id }) => id)
         .filter((id) => this.shownHypotheses().has(id));
-      const query = viewQuery(this.charts(), this.legendSelection(), this.events(), this.hiddenEvents(), this.money(), this.lineShape(), factcheck);
+      const query = viewQuery(
+        this.charts(),
+        this.legendSelection(),
+        this.events(),
+        this.hiddenEvents(),
+        this.money(),
+        this.lineShape(),
+        factcheck,
+      );
       this.location.replaceState('/', query, this.location.getState());
     });
   }
@@ -323,7 +456,7 @@ export class TimelineChart {
     narrow: boolean,
     money: MoneyView,
     labels: boolean,
-    lineShape: LineShape
+    lineShape: LineShape,
   ): void {
     const view = this.currentView();
     const legend = view.legend ?? {};
@@ -356,7 +489,10 @@ export class TimelineChart {
     this.bars = gantt.data;
     this.axis = { min: +new Date(option.xAxis[0].min), max: +new Date(option.xAxis[0].max) };
     this.rangesDrawn = JSON.stringify(this.valueRanges());
-    this.snapSeries = snapCandidates(option.series, [...this.charts(), ...hypothesesOf(this.charts())].map((chart) => chart.id));
+    this.snapSeries = snapCandidates(
+      option.series,
+      [...this.charts(), ...hypothesesOf(this.charts())].map((chart) => chart.id),
+    );
     if (kept) this.showBar(id);
 
     if (!this.chart) {
@@ -368,13 +504,23 @@ export class TimelineChart {
   }
 
   private valueRanges(): ValueAxisRanges {
-    return valueAxisRanges(this.charts(), this.money(), this.legendShown, timeWindow(this.zoomShown, this.axis), this.lineShape());
+    return valueAxisRanges(
+      this.charts(),
+      this.money(),
+      this.legendShown,
+      timeWindow(this.zoomShown, this.axis),
+      this.lineShape(),
+    );
   }
 
   /* The zoom has already rendered the chart by the time this runs, so moving the
      axes here would render it a second time on the same wheel tick. The axes
      follow once per `VALUE_AXES_SETTLE_MS` instead, and after the last tick. */
-  protected onDataZoom(event: { start?: number; end?: number; batch?: readonly TimelineZoom[] }): void {
+  protected onDataZoom(event: {
+    start?: number;
+    end?: number;
+    batch?: readonly TimelineZoom[];
+  }): void {
     const { start, end } = event.batch?.[0] ?? event;
     if (start === undefined || end === undefined) return;
     this.zoomShown = { start, end };
@@ -451,12 +597,21 @@ export class TimelineChart {
     const drawn = JSON.stringify(ranges);
     if (drawn === this.rangesDrawn) return null;
     this.rangesDrawn = drawn;
-    const { percent, money, coefficient, inflation, monthly } = valueAxisPatches(ranges, this.axisLayout());
+    const { percent, money, coefficient, inflation, monthly } = valueAxisPatches(
+      ranges,
+      this.axisLayout(),
+    );
     return [{}, percent, money, coefficient, inflation, monthly];
   }
 
   private initRows(groups: readonly GanttGroup[]): void {
-    const ordered = applyOrder(groups, reconcileOrder(groups.map((group) => group.name), DEFAULT_ROW_ORDER));
+    const ordered = applyOrder(
+      groups,
+      reconcileOrder(
+        groups.map((group) => group.name),
+        DEFAULT_ROW_ORDER,
+      ),
+    );
     const names = ordered.map((group) => group.name);
     const selected = restoreSelection(names, readStoredSelection(), DEFAULT_SELECTED_ROWS);
 
@@ -475,12 +630,18 @@ export class TimelineChart {
   private currentView(): TimelineView {
     const option = this.chart?.getOption() as { dataZoom?: TimelineZoom[] } | undefined;
     const zoom = option?.dataZoom?.[0];
-    return { zoom: zoom ? { start: zoom.start, end: zoom.end } : undefined, legend: this.chart ? this.legendSelection() : legendFromUrl(this.openedWith, this.charts(), startingLegend(this.charts())) };
+    return {
+      zoom: zoom ? { start: zoom.start, end: zoom.end } : undefined,
+      legend: this.chart
+        ? this.legendSelection()
+        : legendFromUrl(this.openedWith, this.charts(), startingLegend(this.charts())),
+    };
   }
 
   protected onChartInit(chart: echarts.EChartsType): void {
     this.chart = chart;
-    const isRowLabel = (params: any) => params?.componentType === 'yAxis' && params.targetType === 'axisLabel';
+    const isRowLabel = (params: any) =>
+      params?.componentType === 'yAxis' && params.targetType === 'axisLabel';
 
     chart.on('mouseover', (params: any) => {
       if (isRowLabel(params)) this.setLabelHover(params.event?.target);
@@ -492,9 +653,11 @@ export class TimelineChart {
     /* ECharts adds its own move handler on its first render, after this one, and
        it would put the pointer back under the cursor; a microtask runs once every
        handler of the move is done, so the re-aim at a point within reach stands. */
-    chart.getZr().on('mousemove', ({ offsetX, offsetY }: { offsetX: number; offsetY: number }) =>
-      queueMicrotask(() => this.snapPointer(offsetX, offsetY))
-    );
+    chart
+      .getZr()
+      .on('mousemove', ({ offsetX, offsetY }: { offsetX: number; offsetY: number }) =>
+        queueMicrotask(() => this.snapPointer(offsetX, offsetY)),
+      );
     /* A click on nothing at all is how a reader lets go of the selection. */
     chart.getZr().on('click', (event: any) => {
       if (!event.target && this.card()) this.clearSelection();
@@ -504,7 +667,9 @@ export class TimelineChart {
 
     /* The side panels push the page, so the chart's own width decides the layout
        rather than the window's. */
-    const observer = new ResizeObserver(([entry]) => this.narrow.set(entry.contentRect.width < NARROW_WIDTH_PX));
+    const observer = new ResizeObserver(([entry]) =>
+      this.narrow.set(entry.contentRect.width < NARROW_WIDTH_PX),
+    );
     observer.observe(chart.getDom());
     this.destroyRef.onDestroy(() => {
       observer.disconnect();
@@ -530,19 +695,30 @@ export class TimelineChart {
 
   protected onChartClick(event: any): void {
     /* A click on a row label opens the panel at that row. */
-    if (event.componentType === 'yAxis' && event.targetType === 'axisLabel' && typeof event.value === 'string') {
+    if (
+      event.componentType === 'yAxis' &&
+      event.targetType === 'axisLabel' &&
+      typeof event.value === 'string'
+    ) {
       this.setPanelOpen(true);
       this.focusedRole.set(event.value.replace('\0', ''));
       return;
     }
 
-    if ((event.componentType === 'markArea' || event.componentType === 'markLine') && event.data?.content) {
+    if (
+      (event.componentType === 'markArea' || event.componentType === 'markLine') &&
+      event.data?.content
+    ) {
       this.toggleEntry(event.data.content);
       return;
     }
 
     /* A dashed reference line of the lit note opens its popover, not the line's card. */
-    if (event.componentType === 'markLine' && isReferenceSeries(event.seriesId) && typeof event.data?.refIndex === 'number') {
+    if (
+      event.componentType === 'markLine' &&
+      isReferenceSeries(event.seriesId) &&
+      typeof event.data?.refIndex === 'number'
+    ) {
       this.toggleReference(event.seriesId, event.data.refIndex);
       return;
     }
@@ -566,13 +742,18 @@ export class TimelineChart {
   private snapPointer(x: number, y: number): void {
     const chart = this.chart;
     if (!chart || !chart.containPixel({ gridIndex: 1 }, [x, y])) return;
-    const timeAt = (px: number) => chart.convertFromPixel({ xAxisIndex: 1 }, px) as unknown as number;
+    const timeAt = (px: number) =>
+      chart.convertFromPixel({ xAxisIndex: 1 }, px) as unknown as number;
     const found = nearestPoint(
       this.snapSeries,
       (id) => this.legendShown?.[id] !== false,
       [x, y],
       [timeAt(x - SNAP_RADIUS_PX), timeAt(x + SNAP_RADIUS_PX)],
-      (seriesIndex, value) => chart.convertToPixel({ seriesIndex }, value as [string, number]) as unknown as [number, number]
+      (seriesIndex, value) =>
+        chart.convertToPixel({ seriesIndex }, value as [string, number]) as unknown as [
+          number,
+          number,
+        ],
     );
     if (!found) return;
     /* A pointer update ends by hiding the tooltip, as this axis raises none of its
@@ -582,7 +763,12 @@ export class TimelineChart {
     const dispatchAction = (payload: { type: string }) => {
       if (payload.type !== 'hideTip') chart.dispatchAction(payload);
     };
-    chart.dispatchAction({ type: 'updateAxisPointer', seriesIndex: found.seriesIndex, dataIndex: found.dataIndex, dispatchAction });
+    chart.dispatchAction({
+      type: 'updateAxisPointer',
+      seriesIndex: found.seriesIndex,
+      dataIndex: found.dataIndex,
+      dispatchAction,
+    });
   }
 
   /* A point reports its item, whose date finds it: an index would count a line's
@@ -590,9 +776,13 @@ export class TimelineChart {
      stands in. A level has no point to report. */
   private clickedPoint(chart: ChartSeries, event: any): ChartPoint | null {
     if (event.componentType !== 'series') return null;
-    if (event.dataIndex !== undefined) return chart.data.find(({ date }) => date === event.data.content.date) ?? null;
+    if (event.dataIndex !== undefined)
+      return chart.data.find(({ date }) => date === event.data.content.date) ?? null;
     const pixel = [event.event.offsetX, event.event.offsetY];
-    const [time] = this.chart?.convertFromPixel({ seriesId: chart.id }, pixel) as unknown as [number, number];
+    const [time] = this.chart?.convertFromPixel({ seriesId: chart.id }, pixel) as unknown as [
+      number,
+      number,
+    ];
     return pointAtTime(chart, time, this.lineShape());
   }
 
@@ -635,7 +825,9 @@ export class TimelineChart {
     const on = shown.has(id);
     this.shownHypotheses.set(shown);
     storeShownHypotheses(shown);
-    const line = this.charts().find(({ hypotheses }) => hypotheses?.some((entry) => entry.id === id));
+    const line = this.charts().find(({ hypotheses }) =>
+      hypotheses?.some((entry) => entry.id === id),
+    );
     this.applyLegend(on && line ? legendOnly(this.charts(), [line]) : this.legendSelection());
     /* A hypothesis switched off takes its lit note along: its bars, stretch and days. */
     const lit = this.activeHighlight()?.hypothesis;
@@ -677,7 +869,9 @@ export class TimelineChart {
     const found = highlightOf(this.charts(), ref);
     if (!found) return;
     this.applyLegend(legendOnly(this.charts(), litLines(found)));
-    const [barId] = highlightBarIds(found.highlight).filter((id) => this.bars.some((bar) => bar.content.id === id));
+    const [barId] = highlightBarIds(found.highlight).filter((id) =>
+      this.bars.some((bar) => bar.content.id === id),
+    );
     if (barId) {
       this.selectBar(barId, ref);
     } else {
@@ -711,15 +905,23 @@ export class TimelineChart {
 
   /* One update for the bars, the point mark and the event alike: each `setOption`
      redraws every bar, whatever it touches. */
-  private paintSelected(barId: string | null, pick: ChartPick | null, eventId: string | null = null): void {
+  private paintSelected(
+    barId: string | null,
+    pick: ChartPick | null,
+    eventId: string | null = null,
+  ): void {
     this.bars = paintSelection(this.bars, barId, this.highlightBars());
     const point = pick?.point;
     const marked = point ? pick.chart : null;
     const series: object[] = [{ id: GANTT_SERIES_ID, data: this.bars }];
     /* By id: a plan's line shares its series' name. */
-    if (this.markedChart && this.markedChart !== marked) series.push({ id: this.markedChart.id, markPoint: { data: [] } });
+    if (this.markedChart && this.markedChart !== marked)
+      series.push({ id: this.markedChart.id, markPoint: { data: [] } });
     if (marked && point) {
-      series.push({ id: marked.id, markPoint: pointMark(marked, point, this.money(), chartColor(this.charts(), marked)) });
+      series.push({
+        id: marked.id,
+        markPoint: pointMark(marked, point, this.money(), chartColor(this.charts(), marked)),
+      });
     }
     this.markedChart = marked;
     series.push(...eventSelectionUpdate(this.events(), this.litEvent, eventId));
@@ -762,7 +964,9 @@ export class TimelineChart {
       return;
     }
     this.referencePick.set({ seriesId, index });
-    this.chart?.setOption({ series: this.highlightSegments(highlightOf(this.charts(), this.activeHighlight())) });
+    this.chart?.setOption({
+      series: this.highlightSegments(highlightOf(this.charts(), this.activeHighlight())),
+    });
     this.placeReference();
   }
 
@@ -770,11 +974,19 @@ export class TimelineChart {
     if (!this.referencePick()) return;
     this.referencePick.set(null);
     this.referenceAt.set(null);
-    this.chart?.setOption({ series: this.highlightSegments(highlightOf(this.charts(), this.activeHighlight())) });
+    this.chart?.setOption({
+      series: this.highlightSegments(highlightOf(this.charts(), this.activeHighlight())),
+    });
   }
 
   private highlightSegments(lit: ReturnType<typeof highlightOf>): object[] {
-    return buildHighlightSegments(this.charts(), lit, this.money(), this.lineShape(), this.referencePick());
+    return buildHighlightSegments(
+      this.charts(),
+      lit,
+      this.money(),
+      this.lineShape(),
+      this.referencePick(),
+    );
   }
 
   /* Beside its dashed line. ECharts drops a mark with an end out of the zoom, and the popover
@@ -786,16 +998,29 @@ export class TimelineChart {
     let place: ReferencePlace | null = null;
     if (pick && note && chart) {
       const pixel = ({ date, value }: ChartPoint) =>
-        chart.convertToPixel({ seriesId: pick.seriesId }, [date, value]) as unknown as [number, number];
+        chart.convertToPixel({ seriesId: pick.seriesId }, [date, value]) as unknown as [
+          number,
+          number,
+        ];
       const [start, end] = [pixel(note.from), pixel(note.to)];
-      if (chart.containPixel({ gridIndex: 1 }, start) && chart.containPixel({ gridIndex: 1 }, end)) {
+      if (
+        chart.containPixel({ gridIndex: 1 }, start) &&
+        chart.containPixel({ gridIndex: 1 }, end)
+      ) {
         /* The grid's rect is not on the public API; the whole chart stands in without it. */
-        const grid = (chart as any).getModel?.().getComponent('grid', 1)?.coordinateSystem?.getRect?.() ?? { x: 0, width: chart.getWidth() };
-        place = referencePlace(start, end, grid, { width: chart.getWidth(), height: chart.getHeight() });
+        const grid = (chart as any)
+          .getModel?.()
+          .getComponent('grid', 1)
+          ?.coordinateSystem?.getRect?.() ?? { x: 0, width: chart.getWidth() };
+        place = referencePlace(start, end, grid, {
+          width: chart.getWidth(),
+          height: chart.getHeight(),
+        });
       }
     }
     const was = this.referenceAt();
-    if (place?.x !== was?.x || place?.y !== was?.y || place?.side !== was?.side) this.referenceAt.set(place);
+    if (place?.x !== was?.x || place?.y !== was?.y || place?.side !== was?.side)
+      this.referenceAt.set(place);
   }
 
   private clearSelection(): void {

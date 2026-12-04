@@ -23,10 +23,6 @@
 
 .settings-trigger:focus-visible,
 .settings-close:focus-visible,
-.segmented-option:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 1px;
-}
 
 /* Centred in the viewport: the page's reset takes away the <dialog>'s own auto margin. */
 .settings-dialog {
@@ -92,38 +88,4 @@
   font-size: 13px;
   line-height: 1.4;
   color: var(--ink-4);
-}
-
-/* The toolbar's segmented control, repeated: component styles do not reach here. */
-.segmented {
-  display: inline-flex;
-  height: 1.9rem;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-}
-
-.segmented-option {
-  appearance: none;
-  padding: 0 0.75rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-3);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition:
-    color 140ms ease,
-    background-color 140ms ease;
-}
-
-.segmented-option:hover {
-  color: var(--ink);
-}
-
-.segmented-option.is-active {
-  background: var(--ink);
-  color: #ffffff;
 }

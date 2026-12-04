@@ -34,18 +34,11 @@
     <p class="settings-hint">
       Как се чертаят линиите с по една стойност за година, като дефицита и бюджетите по закон.
     </p>
-    <div class="segmented" role="group" aria-labelledby="settings-shape">
-      @for (option of shapes; track option.value) {
-        <button
-          type="button"
-          class="segmented-option"
-          [class.is-active]="lineShape() === option.value"
-          [attr.aria-pressed]="lineShape() === option.value"
-          (click)="lineShapeChange.emit(option.value)"
-        >
-          {{ option.label }}
-        </button>
-      }
-    </div>
+    <app-segmented
+      labelledBy="settings-shape"
+      [options]="shapes"
+      [value]="lineShape()"
+      (selected)="lineShapeChange.emit($event)"
+    />
   </section>
 </dialog>

@@ -30,44 +30,6 @@
   margin-inline-start: auto;
 }
 
-.segmented {
-  display: inline-flex;
-  height: 1.9rem;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-}
-
-.segmented-option {
-  appearance: none;
-  padding: 0 0.6rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-3);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition:
-    color 140ms ease,
-    background-color 140ms ease;
-}
-
-.segmented-option:hover {
-  color: var(--ink);
-}
-
-.segmented-option.is-active {
-  background: var(--ink);
-  color: #ffffff;
-}
-
-.segmented-option:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 1px;
-}
-
 /* Positioned for the legend, which stands over the canvas's right column. */
 .stage-canvas-wrap {
   position: relative;
