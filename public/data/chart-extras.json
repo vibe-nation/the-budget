@@ -91,5 +91,11 @@
     "eurostatLinks": {
       "NAMA_10_GDP": "https://ec.europa.eu/eurostat/databrowser/bookmark/43ccd5f4-1de7-4dec-afe9-9e4ca4775509?lang=en"
     }
+  },
+  {
+    "chartId": "government-compensation-of-employees-percent",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/26b5ac9c-877f-46a8-bfe6-4cf72cf9a215?lang=en"
+    }
   }
 ]
