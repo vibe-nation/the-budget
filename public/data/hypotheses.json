@@ -148,11 +148,7 @@
           ],
           "realitySources": [
             {
-              "name": "Държавен дефицит/излишък, дълг и свързани данни (Евростат, % от БВП)",
-              "link": [
-                "https://ec.europa.eu/eurostat/databrowser/bookmark/c9f2b4b9-0bbf-4a41-8706-b42235eeaff9?lang=en"
-              ],
-              "media": "Евростат"
+              "chartId": "government-deficit-and-surplus-percent"
             }
           ]
         },
@@ -221,11 +217,7 @@
           ],
           "realitySources": [
             {
-              "name": "Държавен дефицит/излишък, дълг и свързани данни (Евростат, % от БВП)",
-              "link": [
-                "https://ec.europa.eu/eurostat/databrowser/bookmark/c9f2b4b9-0bbf-4a41-8706-b42235eeaff9?lang=en"
-              ],
-              "media": "Евростат"
+              "chartId": "government-deficit-and-surplus-percent"
             }
           ]
         },
@@ -296,11 +288,7 @@
           ],
           "realitySources": [
             {
-              "name": "Държавен дефицит/излишък, дълг и свързани данни (Евростат, евро)",
-              "link": [
-                "https://ec.europa.eu/eurostat/databrowser/bookmark/278e4968-edeb-405a-9113-a1f6b546c3c0?lang=en"
-              ],
-              "media": "Евростат"
+              "chartId": "government-debt-eur"
             }
           ]
         }
@@ -415,11 +403,7 @@
           ],
           "realitySources": [
             {
-              "name": "Държавен дефицит/излишък, дълг и свързани данни (Евростат, % от БВП)",
-              "link": [
-                "https://ec.europa.eu/eurostat/databrowser/bookmark/c9f2b4b9-0bbf-4a41-8706-b42235eeaff9?lang=en"
-              ],
-              "media": "Евростат"
+              "chartId": "government-deficit-and-surplus-percent"
             }
           ]
         },
@@ -603,11 +587,7 @@
           ],
           "realitySources": [
             {
-              "name": "Държавен дефицит/излишък, дълг и свързани данни (Евростат, % от БВП)",
-              "link": [
-                "https://ec.europa.eu/eurostat/databrowser/bookmark/c9f2b4b9-0bbf-4a41-8706-b42235eeaff9?lang=en"
-              ],
-              "media": "Евростат"
+              "chartId": "government-deficit-and-surplus-percent"
             }
           ]
         },
@@ -681,11 +661,7 @@
           ],
           "realitySources": [
             {
-              "name": "Държавен дефицит/излишък, дълг и свързани данни (Евростат, % от БВП)",
-              "link": [
-                "https://ec.europa.eu/eurostat/databrowser/bookmark/c9f2b4b9-0bbf-4a41-8706-b42235eeaff9?lang=en"
-              ],
-              "media": "Евростат"
+              "chartId": "government-deficit-and-surplus-percent"
             }
           ]
         },
@@ -756,11 +732,7 @@
           "realityTrigger": "За три години държавният дълг нараства с 15,6 млрд. лв.",
           "realitySources": [
             {
-              "name": "Държавен дефицит/излишък, дълг и свързани данни (Евростат, евро)",
-              "link": [
-                "https://ec.europa.eu/eurostat/databrowser/bookmark/278e4968-edeb-405a-9113-a1f6b546c3c0?lang=en"
-              ],
-              "media": "Евростат"
+              "chartId": "government-debt-eur"
             }
           ]
         },
@@ -822,11 +794,7 @@
           ],
           "realitySources": [
             {
-              "name": "Държавен дефицит/излишък, дълг и свързани данни (Евростат, % от БВП)",
-              "link": [
-                "https://ec.europa.eu/eurostat/databrowser/bookmark/621521b3-453b-4d26-ba3a-b1c1ea809a08?lang=en"
-              ],
-              "media": "Евростат"
+              "chartId": "government-debt-percent"
             }
           ]
         }
@@ -911,6 +879,19 @@
               "budgetYear": 2022,
               "edge": "end"
             }
+          ],
+          "sources": [
+            {
+              "name": "Бедни и богати: за двете тарифи на социалната ножица",
+              "author": "Теменужка Петкова",
+              "link": ["https://www.youtube.com/watch?v=ef-jTYIh_0M&t=170s"],
+              "media": "Nova News"
+            }
+          ],
+          "realitySources": [
+            {
+              "chartId": "government-deficit-and-surplus-percent"
+            }
           ]
         },
         {
@@ -951,6 +932,19 @@
               "label": "Край на бюджет 2023",
               "budgetYear": 2023,
               "edge": "end"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Бедни и богати: за двете тарифи на социалната ножица",
+              "author": "Теменужка Петкова",
+              "link": ["https://www.youtube.com/watch?v=ef-jTYIh_0M&t=177s"],
+              "media": "Nova News"
+            }
+          ],
+          "realitySources": [
+            {
+              "chartId": "government-deficit-and-surplus-percent"
             }
           ]
         }

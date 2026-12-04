@@ -658,6 +658,28 @@ describe('realityLinks', () => {
     ]);
     expect(realityLinks({})).toEqual([]);
   });
+
+  it('links a line of the chart by its id, titled by its name, to its first source', () => {
+    const chart = {
+      id: 'government-debt-eur',
+      name: 'Държавен дълг',
+      unit: 'EUR',
+      sources: [
+        {
+          name: { en: 'Debt', bg: 'Дълг' },
+          dataset_id: 'GOV_10DD_EDPT1',
+          url: ['https://example.org/bookmark'],
+        },
+      ],
+      data: [],
+    } as const satisfies ChartSeries;
+    expect(
+      realityLinks(
+        { realitySources: [{ chartId: 'government-debt-eur' }, { chartId: 'missing' }] },
+        [chart],
+      ),
+    ).toEqual([{ label: 'източник', url: 'https://example.org/bookmark', title: 'Държавен дълг' }]);
+  });
 });
 
 describe('quoteParts', () => {

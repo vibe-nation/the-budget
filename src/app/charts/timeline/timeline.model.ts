@@ -457,9 +457,10 @@ export interface HypothesisHighlight {
   readonly ownLine?: boolean;
   /** Where what the note says comes from, linked after it. */
   readonly sources?: readonly Source[];
-  /** Where the words of `reality` its `realityTrigger` names come from, such as a Eurostat view,
-   *  each linked as „[източник]“ before them. */
-  readonly realitySources?: readonly Source[];
+  /** Where the words of `reality` its `realityTrigger` names come from, each linked as
+   *  „[източник]“ before them: a line of the chart by its `charts.json` id, titled by its name
+   *  and linked to its first source's first link, whatever the source, or a source of its own. */
+  readonly realitySources?: readonly RealitySource[];
   /** Other lines, by `charts.json` id, drawn out over the same segment and switched on with the
    *  note. */
   readonly alsoCharts?: readonly string[];
@@ -475,6 +476,13 @@ export interface HypothesisHighlight {
  * A budget year shaded with a hypothesis: the days its law ran in `budget-periods.json`, from
  * the first day of its own law to the last day it ran extended, both included.
  */
+/** A line of the chart, by its `charts.json` id, cited by its name and its source's link. */
+export interface ChartCitation {
+  readonly chartId: string;
+}
+
+export type RealitySource = Source | ChartCitation;
+
 /** A source of a hypothesis. Its quote, when it has a `highlight`, is clicked as a note is. */
 export interface HypothesisSource extends Source {
   readonly highlight?: Omit<HypothesisHighlight, 'text'>;

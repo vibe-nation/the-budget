@@ -279,12 +279,20 @@ export interface RealityPart extends QuotePart {
   }[];
 }
 
-/** A note's `realitySources`, each linked as „източник“, titled by the source's name over its
- *  medium, as the line's panel names its source. */
-export const realityLinks = ({
-  realitySources = [],
-}: Pick<HypothesisHighlight, 'realitySources'>): { label: string; url: string; title: string }[] =>
+/** A note's `realitySources`, each linked as „източник“. A line of the chart is titled by its
+ *  name and links its first source's first link, whatever the source: a saved Eurostat view
+ *  when `chart-extras.json` gives one. A source of its own is titled by its name over its
+ *  medium. An unknown line links nothing. */
+export const realityLinks = (
+  { realitySources = [] }: Pick<HypothesisHighlight, 'realitySources'>,
+  charts: readonly ChartSeries[] = [],
+): { label: string; url: string; title: string }[] =>
   realitySources.flatMap((source) => {
+    if ('chartId' in source) {
+      const chart = charts.find(({ id }) => id === source.chartId);
+      const url = chart?.sources?.[0]?.url[0];
+      return chart && url ? [{ label: 'източник', url, title: chart.name }] : [];
+    }
     const url = source.link?.[0];
     return url
       ? [{ label: 'източник', url, title: [source.name, source.media].filter(Boolean).join('\n') }]
@@ -293,14 +301,18 @@ export const realityLinks = ({
 
 /* The retelling cut at the notes' reality triggers. A part is lit too while the note that first
    has its note's quote trigger is, so a note split into parts lights them all. */
-function realityParts(reality: string, notes: readonly HypothesisHighlight[]): RealityPart[] {
+function realityParts(
+  reality: string,
+  notes: readonly HypothesisHighlight[],
+  charts: readonly ChartSeries[],
+): RealityPart[] {
   return quoteParts(
     reality,
     notes.map(({ realityTrigger }) => ({ trigger: realityTrigger })),
   ).map((part) => {
     const trigger = part.highlight === null ? undefined : notes[part.highlight].trigger;
     const owner = trigger ? notes.findIndex((note) => note.trigger === trigger) : -1;
-    const links = part.highlight === null ? [] : realityLinks(notes[part.highlight]);
+    const links = part.highlight === null ? [] : realityLinks(notes[part.highlight], charts);
     const sourced = links.length ? { ...part, links } : part;
     return owner < 0 || owner === part.highlight
       ? sourced
@@ -561,7 +573,7 @@ export const hypothesisRows = (
     shown: shown.has(id),
     description: hypothesis.description ?? [],
     reality: hypothesis.reality
-      ? realityParts(hypothesis.reality, hypothesis.highlights ?? [])
+      ? realityParts(hypothesis.reality, hypothesis.highlights ?? [], charts)
       : [],
     highlights: (hypothesis.highlights ?? []).flatMap((note, index, notes) => {
       if (!note.text) return [];
