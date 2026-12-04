@@ -370,7 +370,7 @@ function timeRangeLabel(params: any): string {
   const election = c.election ? electionTooltipHtml(c.election) : '';
 
   return `<div style="font-family:'Sofia Sans',sans-serif;max-width:420px;min-width:220px;border-left:4px solid ${fill};padding:14px 16px;white-space:normal;word-wrap:break-word;">
-    <div style="margin-bottom:8px;font-size:13px;font-weight:700;color:#4b5563;">${roleLabel(c.group, c.status)}</div>
+    <div style="margin-bottom:8px;font-size:15px;font-weight:700;color:#4b5563;">${roleLabel(c.group, c.status)}</div>
     <div style="font-size:16px;font-weight:700;color:#0f1115;line-height:1.25;margin-bottom:10px;">${title}</div>
     <div style="height:1px;background:#f4f5f7;margin-bottom:10px;"></div>
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">

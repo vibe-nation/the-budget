@@ -61,7 +61,7 @@
 /* The office the person held, printed under their name. */
 .dcb-role {
   margin: 0.2rem 0 0;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--dcb-ink-3);
   line-height: 1.3;
