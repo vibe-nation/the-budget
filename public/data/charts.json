@@ -52794,5 +52794,671 @@
       "wholeYear": true,
       "perMonth": true
     }
+  },
+  {
+    "id": "public-sector-salary-eur",
+    "name": "Средна заплата в обществения сектор",
+    "sources": [
+      {
+        "name": {
+          "en": "National Statistical Institute: Average annual wages and salaries by kind of ownership",
+          "bg": "Национален статистически институт: Средна годишна заплата по форми на собственост"
+        },
+        "dataset_id": "NSI_WAGES_OWNERSHIP",
+        "url": ["https://www.nsi.bg/statistical-data/173/560"]
+      }
+    ],
+    "dataset": {
+      "id": "NSI_WAGES_OWNERSHIP",
+      "label": {
+        "en": "Average annual wages and salaries of the employees under labour contract by kind of ownership",
+        "bg": "Средна годишна заплата на наетите лица по трудово и служебно правоотношение по форми на собственост"
+      },
+      "selection": {
+        "sector": {
+          "code": "PUBLIC",
+          "label": {
+            "en": "Public sector",
+            "bg": "Обществен сектор"
+          }
+        },
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "axis": "monthly",
+      "wholeYear": true,
+      "perMonth": true
+    },
+    "data": [
+      {
+        "date": "2009-12-31",
+        "value": 4378.19,
+        "change": 0,
+        "change_percent": 0,
+        "report": {
+          "title": "Статистически годишник 2011: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2009-12-31",
+          "amount": 8563,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2009 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2011.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2011.pdf",
+          "filePage": 145
+        }
+      },
+      {
+        "date": "2010-12-31",
+        "value": 4592.93,
+        "change": 214.74,
+        "change_percent": 4.79,
+        "report": {
+          "title": "Статистически годишник 2012: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2010-12-31",
+          "amount": 8983,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2010 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2012.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2012.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2011-12-31",
+        "value": 4669.63,
+        "change": 76.7,
+        "change_percent": 1.66,
+        "report": {
+          "title": "Статистически годишник 2013: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2011-12-31",
+          "amount": 9133,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2011 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2013.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2013.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2012-12-31",
+        "value": 4855.23,
+        "change": 185.6,
+        "change_percent": 3.9,
+        "report": {
+          "title": "Статистически годишник 2014: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2012-12-31",
+          "amount": 9496,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2012 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2014.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2014.pdf",
+          "filePage": 147
+        }
+      },
+      {
+        "date": "2013-12-31",
+        "value": 5126.72,
+        "change": 271.49,
+        "change_percent": 5.44,
+        "report": {
+          "title": "Статистически годишник 2015: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2013-12-31",
+          "amount": 10027,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2013 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2015.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2015.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2014-12-31",
+        "value": 5447.3,
+        "change": 320.58,
+        "change_percent": 6.06,
+        "report": {
+          "title": "Статистически годишник 2016: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2014-12-31",
+          "amount": 10654,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2014 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2016.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2016.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2015-12-31",
+        "value": 5679.94,
+        "change": 232.64,
+        "change_percent": 4.18,
+        "report": {
+          "title": "Статистически годишник 2017: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2015-12-31",
+          "amount": 11109,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2015 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2017.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2017.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2016-12-31",
+        "value": 6018.93,
+        "change": 338.99,
+        "change_percent": 5.8,
+        "report": {
+          "title": "Статистически годишник 2018: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2016-12-31",
+          "amount": 11772,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2016 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2018.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2018.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2017-12-31",
+        "value": 6538.91,
+        "change": 519.98,
+        "change_percent": 8.28,
+        "report": {
+          "title": "Статистически годишник 2019: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2017-12-31",
+          "amount": 12789,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2017 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2019.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2019.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2018-12-31",
+        "value": 7098.78,
+        "change": 559.87,
+        "change_percent": 8.21,
+        "report": {
+          "title": "Статистически годишник 2020: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2018-12-31",
+          "amount": 13884,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2018 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2020.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2020.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2019-12-31",
+        "value": 7936.27,
+        "change": 837.49,
+        "change_percent": 11.14,
+        "report": {
+          "title": "Статистически годишник 2021: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2019-12-31",
+          "amount": 15522,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2019 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2021.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2021.pdf",
+          "filePage": 151
+        }
+      },
+      {
+        "date": "2020-12-31",
+        "value": 8814.16,
+        "change": 877.89,
+        "change_percent": 10.48,
+        "report": {
+          "title": "Статистически годишник 2022: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2020-12-31",
+          "amount": 17239,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2020 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2022.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2022.pdf",
+          "filePage": 151
+        }
+      },
+      {
+        "date": "2021-12-31",
+        "value": 10184.93,
+        "change": 1370.77,
+        "change_percent": 14.43,
+        "report": {
+          "title": "Статистически годишник 2023: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2021-12-31",
+          "amount": 19920,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2021 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2023.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2023.pdf",
+          "filePage": 151
+        }
+      },
+      {
+        "date": "2022-12-31",
+        "value": 11095.03,
+        "change": 910.1,
+        "change_percent": 8.55,
+        "report": {
+          "title": "Статистически годишник 2024: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2022-12-31",
+          "amount": 21700,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2022 г.",
+          "fileUrl": "https://www.nsi.bg/file/30263/God2024.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2024.pdf",
+          "filePage": 159
+        }
+      },
+      {
+        "date": "2023-12-31",
+        "value": 12824.73,
+        "change": 1729.7,
+        "change_percent": 14.46,
+        "report": {
+          "title": "Статистически годишник 2025: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2023-12-31",
+          "amount": 25083,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2023 г.",
+          "fileUrl": "https://www.nsi.bg/file/35970/God2025.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2025.pdf",
+          "filePage": 159
+        }
+      },
+      {
+        "date": "2024-12-31",
+        "value": 14666.41,
+        "change": 1841.68,
+        "change_percent": 13.4,
+        "report": {
+          "title": "Статистически годишник 2025: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2024-12-31",
+          "amount": 28685,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2024 г.",
+          "fileUrl": "https://www.nsi.bg/file/35970/God2025.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2025.pdf",
+          "filePage": 159
+        }
+      },
+      {
+        "date": "2025-12-31",
+        "value": 16458.49,
+        "change": 1792.08,
+        "change_percent": 11.52,
+        "report": {
+          "title": "Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности, сектори, пол – национално ниво, лист „2025КИД2025“",
+          "publisher": "Национален статистически институт",
+          "date": "2025-12-31",
+          "amount": 32190,
+          "amountUnit": "лв.",
+          "row": "Общо, обществен сектор, 2025 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Labour_2.2.1_BGN.xlsx",
+          "copy": "data/nsi/wages-by-ownership/Labour_2.2.1_BGN.xlsx"
+        }
+      }
+    ]
+  },
+  {
+    "id": "private-sector-salary-eur",
+    "name": "Средна заплата в частния сектор",
+    "sources": [
+      {
+        "name": {
+          "en": "National Statistical Institute: Average annual wages and salaries by kind of ownership",
+          "bg": "Национален статистически институт: Средна годишна заплата по форми на собственост"
+        },
+        "dataset_id": "NSI_WAGES_OWNERSHIP",
+        "url": ["https://www.nsi.bg/statistical-data/173/560"]
+      }
+    ],
+    "dataset": {
+      "id": "NSI_WAGES_OWNERSHIP",
+      "label": {
+        "en": "Average annual wages and salaries of the employees under labour contract by kind of ownership",
+        "bg": "Средна годишна заплата на наетите лица по трудово и служебно правоотношение по форми на собственост"
+      },
+      "selection": {
+        "sector": {
+          "code": "PRIVATE",
+          "label": {
+            "en": "Private sector",
+            "bg": "Частен сектор"
+          }
+        },
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "axis": "monthly",
+      "wholeYear": true,
+      "perMonth": true
+    },
+    "data": [
+      {
+        "date": "2009-12-31",
+        "value": 3520.76,
+        "change": 0,
+        "change_percent": 0,
+        "report": {
+          "title": "Статистически годишник 2011: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2009-12-31",
+          "amount": 6886,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2009 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2011.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2011.pdf",
+          "filePage": 145
+        }
+      },
+      {
+        "date": "2010-12-31",
+        "value": 3766.18,
+        "change": 245.42,
+        "change_percent": 6.74,
+        "report": {
+          "title": "Статистически годишник 2012: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2010-12-31",
+          "amount": 7366,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2010 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2012.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2012.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2011-12-31",
+        "value": 4052.5,
+        "change": 286.32,
+        "change_percent": 7.32,
+        "report": {
+          "title": "Статистически годишник 2013: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2011-12-31",
+          "amount": 7926,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2011 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2013.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2013.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2012-12-31",
+        "value": 4360.3,
+        "change": 307.8,
+        "change_percent": 7.32,
+        "report": {
+          "title": "Статистически годишник 2014: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2012-12-31",
+          "amount": 8528,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2012 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2014.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2014.pdf",
+          "filePage": 147
+        }
+      },
+      {
+        "date": "2013-12-31",
+        "value": 4629.24,
+        "change": 268.94,
+        "change_percent": 5.98,
+        "report": {
+          "title": "Статистически годишник 2015: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2013-12-31",
+          "amount": 9054,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2013 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2015.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2015.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2014-12-31",
+        "value": 4909.42,
+        "change": 280.18,
+        "change_percent": 5.87,
+        "report": {
+          "title": "Статистически годишник 2016: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2014-12-31",
+          "amount": 9602,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2014 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2016.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2016.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2015-12-31",
+        "value": 5294.43,
+        "change": 385.01,
+        "change_percent": 7.55,
+        "report": {
+          "title": "Статистически годишник 2017: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2015-12-31",
+          "amount": 10355,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2015 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2017.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2017.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2016-12-31",
+        "value": 5755.61,
+        "change": 461.18,
+        "change_percent": 8.35,
+        "report": {
+          "title": "Статистически годишник 2018: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2016-12-31",
+          "amount": 11257,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2016 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2018.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2018.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2017-12-31",
+        "value": 6311.39,
+        "change": 555.78,
+        "change_percent": 9.21,
+        "report": {
+          "title": "Статистически годишник 2019: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2017-12-31",
+          "amount": 12344,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2017 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2019.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2019.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2018-12-31",
+        "value": 7013.39,
+        "change": 702,
+        "change_percent": 10.54,
+        "report": {
+          "title": "Статистически годишник 2020: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2018-12-31",
+          "amount": 13717,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2018 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2020.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2020.pdf",
+          "filePage": 146
+        }
+      },
+      {
+        "date": "2019-12-31",
+        "value": 7727.67,
+        "change": 714.28,
+        "change_percent": 9.69,
+        "report": {
+          "title": "Статистически годишник 2021: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2019-12-31",
+          "amount": 15114,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2019 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2021.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2021.pdf",
+          "filePage": 151
+        }
+      },
+      {
+        "date": "2020-12-31",
+        "value": 8440.41,
+        "change": 712.74,
+        "change_percent": 8.82,
+        "report": {
+          "title": "Статистически годишник 2022: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2020-12-31",
+          "amount": 16508,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2020 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2022.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2022.pdf",
+          "filePage": 151
+        }
+      },
+      {
+        "date": "2021-12-31",
+        "value": 9383.74,
+        "change": 943.33,
+        "change_percent": 10.58,
+        "report": {
+          "title": "Статистически годишник 2023: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2021-12-31",
+          "amount": 18353,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2021 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/publications/God2023.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2023.pdf",
+          "filePage": 151
+        }
+      },
+      {
+        "date": "2022-12-31",
+        "value": 10786.21,
+        "change": 1402.47,
+        "change_percent": 13.91,
+        "report": {
+          "title": "Статистически годишник 2024: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2022-12-31",
+          "amount": 21096,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2022 г.",
+          "fileUrl": "https://www.nsi.bg/file/30263/God2024.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2024.pdf",
+          "filePage": 159
+        }
+      },
+      {
+        "date": "2023-12-31",
+        "value": 12421.84,
+        "change": 1635.63,
+        "change_percent": 14.1,
+        "report": {
+          "title": "Статистически годишник 2025: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2023-12-31",
+          "amount": 24295,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2023 г.",
+          "fileUrl": "https://www.nsi.bg/file/35970/God2025.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2025.pdf",
+          "filePage": 159
+        }
+      },
+      {
+        "date": "2024-12-31",
+        "value": 14134.15,
+        "change": 1712.31,
+        "change_percent": 12.9,
+        "report": {
+          "title": "Статистически годишник 2025: Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности и форми на собственост",
+          "publisher": "Национален статистически институт",
+          "date": "2024-12-31",
+          "amount": 27644,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2024 г.",
+          "fileUrl": "https://www.nsi.bg/file/35970/God2025.pdf",
+          "copy": "data/nsi/wages-by-ownership/God2025.pdf",
+          "filePage": 159
+        }
+      },
+      {
+        "date": "2025-12-31",
+        "value": 15753.41,
+        "change": 1619.26,
+        "change_percent": 10.84,
+        "report": {
+          "title": "Средна годишна заплата на наетите лица по трудово и служебно правоотношение по икономически дейности, сектори, пол – национално ниво, лист „2025КИД2025“",
+          "publisher": "Национален статистически институт",
+          "date": "2025-12-31",
+          "amount": 30811,
+          "amountUnit": "лв.",
+          "row": "Общо, частен сектор, 2025 г.",
+          "fileUrl": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Labour_2.2.1_BGN.xlsx",
+          "copy": "data/nsi/wages-by-ownership/Labour_2.2.1_BGN.xlsx"
+        }
+      }
+    ]
   }
 ]

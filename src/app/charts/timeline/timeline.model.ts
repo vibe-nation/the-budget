@@ -241,8 +241,9 @@ export interface TodayData {
   readonly entries: readonly TodayEntry[];
 }
 
-/** A figure as a ministry's statistical file prints it, such as the Ministry of Finance's monthly
- *  fiscal reserve: no gazette stands behind it, so the file itself and a copy of it are the source. */
+/** A figure as a ministry's or the statistics institute's file prints it, such as the Ministry of
+ *  Finance's monthly fiscal reserve or a table of НСИ's Statistical Yearbook: no gazette stands behind
+ *  it, so the file itself and a copy of it are the source. */
 export interface ReportCitation {
   /** The file's title on the ministry's page. */
   readonly title: string;

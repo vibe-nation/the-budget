@@ -196,6 +196,14 @@
     }
   },
   {
+    "chartId": "public-sector-salary-eur",
+    "group": "Социални показатели"
+  },
+  {
+    "chartId": "private-sector-salary-eur",
+    "group": "Социални показатели"
+  },
+  {
     "chartId": "mvr-budget-eur",
     "group": "Силови структури",
     "perDay": true

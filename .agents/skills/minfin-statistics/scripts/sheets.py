@@ -23,14 +23,15 @@ def column_letter(index):
     return letters
 
 
-def read_xlsx(path):
+def read_xlsx(path, sheet_name=None):
+    """The first sheet, or the one named `sheet_name`."""
     with zipfile.ZipFile(path) as book:
         names = book.namelist()
         strings = []
         if 'xl/sharedStrings.xml' in names:
             for item in ET.fromstring(book.read('xl/sharedStrings.xml')).findall('m:si', _NS):
                 strings.append(''.join(t.text or '' for t in item.iter(f'{{{_NS["m"]}}}t')))
-        sheet = _first_sheet_xlsx(book, names)
+        sheet = _first_sheet_xlsx(book, names, sheet_name)
         rows = []
         for row in ET.fromstring(book.read(sheet)).iter(f'{{{_NS["m"]}}}row'):
             cells = {}
@@ -53,11 +54,16 @@ def read_xlsx(path):
         return rows
 
 
-def _first_sheet_xlsx(book, names):
-    """The sheet the workbook lists first, which is not always sheet1.xml."""
+def _first_sheet_xlsx(book, names, sheet_name=None):
+    """The sheet the workbook lists first, which is not always sheet1.xml, or the one named."""
     try:
         workbook = ET.fromstring(book.read('xl/workbook.xml'))
-        sheet = workbook.find('m:sheets/m:sheet', _NS)
+        sheets = workbook.findall('m:sheets/m:sheet', _NS)
+        if sheet_name is not None:
+            sheets = [s for s in sheets if (s.get('name') or '').strip() == sheet_name.strip()]
+            if not sheets:
+                raise ValueError(f'no sheet named {sheet_name!r}')
+        sheet = sheets[0] if sheets else None
         first = sheet.get(_REL) if sheet is not None else None
         rels = ET.fromstring(book.read('xl/_rels/workbook.xml.rels'))
         for rel in rels:

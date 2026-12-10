@@ -580,9 +580,14 @@ describe('chartCard', () => {
       const inUnits: Readonly<Record<string, number>> = {
         'млн. лв.': 1_000_000 / 1.95583,
         'млн. евро': 1_000_000,
+        'лв.': 1 / 1.95583,
       };
 
-      expect(reports.map(({ id }) => id)).toEqual(['fiscal-reserve-accounts-eur']);
+      expect(reports.map(({ id }) => id)).toEqual([
+        'fiscal-reserve-accounts-eur',
+        'public-sector-salary-eur',
+        'private-sector-salary-eur',
+      ]);
       for (const { id, data } of reports) {
         for (const { date, value, report } of data) {
           const { amount, amountUnit } = report!;
