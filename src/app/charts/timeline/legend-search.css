@@ -1,0 +1,113 @@
+/* In the toolbar's row. A small basis, because the row wraps by it: the field
+   gives up its width before the buttons give up the line, and takes it back as
+   far as its maximum whenever there is room. */
+:host {
+  position: relative;
+  flex: 1 1 11rem;
+  max-width: 28rem;
+  font-family: 'Sofia Sans', sans-serif;
+}
+
+/* A line of its own on a phone: the toolbar's controls fill the one above. */
+@media (max-width: 640px) {
+  :host {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+/* At the top of the legend, in a row with its clear button: whatever width the
+   button leaves. */
+:host(.is-docked) {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+
+.search-field {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 0.4rem 0 0.9rem;
+  border: 1px solid var(--ink-5);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-3);
+  cursor: text;
+}
+
+.search-field:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+:host(.is-miss) .search-field {
+  border-color: #f0a9a9;
+}
+
+:host(.is-miss) .search-count {
+  color: #b91c1c;
+}
+
+.search-icon {
+  flex: none;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.search-input::placeholder {
+  color: var(--ink-4);
+  opacity: 1;
+}
+
+/* Touch browsers zoom the page to a field set under 16px. */
+@media (pointer: coarse) {
+  .search-input {
+    font-size: 16px;
+  }
+}
+
+.search-count {
+  flex: none;
+  color: var(--ink-4);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.search-clear {
+  appearance: none;
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-4);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  color: var(--ink);
+  background: var(--surface-3);
+}
+
+.search-clear:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+}

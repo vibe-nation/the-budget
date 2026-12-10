@@ -1,0 +1,304 @@
+.today {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 0.75rem var(--page-inset) 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.today-lead {
+  margin: 0.15rem 0 0.4rem;
+  font-size: 17px;
+}
+
+.today-error {
+  margin: 2rem 0;
+  color: var(--ink-2);
+}
+
+.today-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+/* The table keeps its columns on a phone and scrolls inside this box, not the page. */
+.today-scroll {
+  overflow-x: auto;
+  container-type: inline-size;
+}
+
+.today-scroll:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.today-table {
+  width: 100%;
+  min-width: 50rem;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.today-table thead th {
+  padding: 0.15rem 0.5rem;
+  border-bottom: 1px solid var(--ink-5);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+}
+
+.today-table td,
+.today-table tbody th {
+  padding: 0.1rem 0.5rem 0.35rem;
+  vertical-align: baseline;
+}
+
+/* The rule under a row is its amount, thickened along the hairline as far as the figure
+   reaches. It stands in the row's bottom padding, clear of the text: touching the letters,
+   a short bar reads as an underlined word. */
+.today-table .today-bar-row td {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Measured against the visible box, not the table: on a phone the table is wider than the
+   screen and the longest bars would all look full. The floor keeps the smallest bodies
+   visible, as at scale they would be under a pixel. */
+.today-bar {
+  position: sticky;
+  inset-inline-start: 0;
+  display: block;
+  width: calc(var(--today-bar) * 1cqi);
+  height: 3px;
+  min-width: 2px;
+  margin-top: -3px;
+  border-radius: 0 2px 2px 0;
+  background-color: var(--ink);
+}
+
+.today-row {
+  cursor: pointer;
+}
+
+/* Only where a pointer can hover: a tap on a phone would leave the row lit. */
+@media (hover: hover) {
+  .today-table tbody tr:not(.today-detail):hover {
+    background-color: var(--surface-3);
+  }
+}
+
+/* One line per row on a laptop, so the whole table fits its screen. Only a name may wrap
+   when the width runs out, which keeps the table from scrolling sideways. */
+@media (min-width: 80rem) {
+  .today-table td {
+    white-space: nowrap;
+  }
+}
+
+.today-table thead th:first-child,
+.today-table tbody th {
+  padding-inline-start: 0;
+}
+
+.today-table thead th.today-num,
+.today-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.today-table tfoot th,
+.today-table tfoot td {
+  padding-block: 0.2rem;
+  border-top: 2px solid var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.today-table tfoot th {
+  padding-inline-start: 0;
+}
+
+.today-name {
+  color: var(--ink);
+  font-weight: 400;
+  text-align: left;
+}
+
+.today-abbr {
+  margin-inline-start: 0.35rem;
+  color: var(--abbr);
+  font-size: 16px;
+}
+
+.today-source {
+  color: var(--ink-3);
+  font-size: 16px;
+}
+
+/* Flush with the table's right edge, as the names are with its left. */
+.today-table thead th:last-child,
+.today-table .today-source {
+  padding-inline-end: 0;
+  text-align: right;
+}
+
+.today-external {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-start: 0.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.today-lead a,
+.today-citation-links a,
+.today-note a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+/* Tailwind takes the underline off links; without it the law would not read as one. */
+.today-lead a,
+.today-note a,
+.today-citation-links a {
+  text-decoration-line: underline;
+}
+
+.today-lead a:hover,
+.today-citation-links a:hover,
+.today-note a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.today-source-toggle {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.today-source-toggle:hover {
+  text-decoration-line: underline;
+}
+
+.today-source-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.today-chevron {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.today-source-toggle[aria-expanded='true'] .today-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .today-chevron {
+    transition: transform 140ms ease;
+  }
+}
+
+/* More specific than the one-line rule for laptops: a citation is long and has to wrap. */
+.today-table .today-detail td {
+  padding: 0.35rem 0.5rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+/* On a phone the table is wider than its box. Held to the box's width and pinned to its edge,
+   the citation can be read wherever the table is scrolled to. */
+.today-citations {
+  position: sticky;
+  inset-inline-start: 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+  max-width: calc(100cqi - 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.today-citation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.today-table .today-part .today-name {
+  padding-inline-start: 1.25rem;
+  font-size: 16px;
+}
+
+.today-table .today-part td.today-num {
+  font-size: 16px;
+}
+
+.today-note {
+  max-width: 60rem;
+  margin: 3rem auto 0;
+  color: var(--ink-3);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* The box that puts a row into „Общо“. Native, so that the keyboard and screen readers know it. */
+.today-include {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0 0.45rem 0 0;
+  vertical-align: -0.1em;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.today-include:disabled {
+  cursor: default;
+}
+
+/* A row left out stays readable, as the reader may want it back, but steps back from the rest. */
+.today-table .today-left-out th,
+.today-table .today-left-out td.today-num {
+  color: var(--ink-4);
+}
+
+.today-table .today-left-out .today-abbr {
+  color: var(--ink-5);
+}
+
+.today-left-out .today-bar {
+  background-color: var(--ink-5);
+}

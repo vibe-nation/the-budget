@@ -1,0 +1,196 @@
+<!-- Rendered in the site header, through NavSlot. -->
+<ng-template #toolbar>
+  <div class="today-toolbar">
+    <app-segmented
+      label="Мерна единица"
+      [options]="magnitudes"
+      [value]="money().magnitude"
+      (selected)="setMagnitude($event)"
+    />
+    <app-segmented
+      label="Валута"
+      [options]="currencies"
+      [value]="money().currency"
+      (selected)="setCurrency($event)"
+    />
+  </div>
+</ng-template>
+
+<ng-template #row let-cell let-isPart="isPart">
+  @let isOpen = openSources().has(cell.id);
+  @let isIncluded = !excluded().has(cell.key);
+  @let parentLeftOut = isPart && excluded().has(cell.parentKey);
+  <tr
+    class="today-row"
+    [class.today-part]="isPart"
+    [class.today-left-out]="!isIncluded || parentLeftOut"
+    (click)="toggleFromRow(cell.key, parentLeftOut)"
+  >
+    <th scope="row" class="today-name">
+      <input
+        type="checkbox"
+        class="today-include"
+        [checked]="isIncluded"
+        [disabled]="parentLeftOut"
+        [attr.aria-label]="'Включи в „Общо“: ' + cell.name"
+        [title]="
+          parentLeftOut
+            ? 'Институцията не е включена в „Общо“'
+            : isIncluded
+              ? 'Извади от „Общо“'
+              : 'Включи в „Общо“'
+        "
+        (click)="$event.stopPropagation()"
+        (change)="toggleIncluded(cell.key)"
+      />
+      {{ cell.name }}
+      @if (cell.abbr) {
+        <span class="today-abbr">{{ cell.abbr }}</span>
+      }
+    </th>
+    <td class="today-num">{{ cell.daily }}</td>
+    <td class="today-num">{{ cell.monthly }}</td>
+    <td class="today-num">{{ cell.total }}</td>
+    <td class="today-source">
+      <button
+        type="button"
+        class="today-source-toggle"
+        [attr.aria-expanded]="isOpen"
+        [attr.aria-controls]="isOpen ? cell.id : null"
+        [title]="isOpen ? 'Скрий пълния източник' : 'Покажи пълния източник'"
+        (click)="toggleSource(cell.id); $event.stopPropagation()"
+      >
+        {{ cell.sourceLabel }}
+        <svg class="today-chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+    </td>
+  </tr>
+  <tr
+    class="today-bar-row"
+    [class.today-part]="isPart"
+    [class.today-left-out]="!isIncluded || parentLeftOut"
+    aria-hidden="true"
+  >
+    <td colspan="5"><span class="today-bar" [style.--today-bar]="cell.barPercent"></span></td>
+  </tr>
+  @if (isOpen) {
+    <tr class="today-detail" [id]="cell.id">
+      <td colspan="5">
+        <ul class="today-citations">
+          @for (citation of cell.citations; track citation.text) {
+            <li>
+              {{ citation.text }}
+              <span class="today-citation-links">
+                @for (link of citation.links; track link.href) {
+                  <a [href]="link.href" target="_blank" rel="noopener"
+                    >{{ link.label }}
+                    <svg class="today-external" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M15 3h6v6" />
+                      <path d="M10 14 21 3" />
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    </svg>
+                  </a>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </td>
+    </tr>
+  }
+</ng-template>
+
+<div class="today">
+  @if (error(); as message) {
+    <p class="today-error" role="alert">{{ message }}</p>
+  } @else if (year(); as year) {
+    <h1>Бюджетът през {{ year }} г.</h1>
+    <p class="today-lead">
+      Колко получават институциите по
+      @if (law()?.gazette?.actUrl; as actUrl) {
+        <a [href]="actUrl" target="_blank" rel="noopener">закона за държавния бюджет {{ year }}</a>
+      } @else {
+        закона за държавния бюджет {{ year }}
+      }
+    </p>
+
+    <div
+      class="today-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Таблица с бюджетите на институциите"
+    >
+      <table class="today-table">
+        <thead>
+          <tr>
+            <th scope="col">
+              <input
+                type="checkbox"
+                class="today-include"
+                [checked]="selection() === 'all'"
+                [indeterminate]="selection() === 'some'"
+                aria-label="Включи всички в „Общо“"
+                [title]="
+                  selection() === 'all' ? 'Извади всички от „Общо“' : 'Включи всички в „Общо“'
+                "
+                (change)="toggleAll()"
+              />
+              Институция
+            </th>
+            <th scope="col" class="today-num">На ден</th>
+            <th scope="col" class="today-num">На месец</th>
+            <th scope="col" class="today-num">За {{ year }} г.</th>
+            <th scope="col">Източник</th>
+          </tr>
+        </thead>
+        @for (cell of cells(); track cell.name) {
+          <tbody>
+            <ng-container
+              [ngTemplateOutlet]="row"
+              [ngTemplateOutletContext]="{ $implicit: cell }"
+            />
+            @for (part of cell.parts; track part.name) {
+              <ng-container
+                [ngTemplateOutlet]="row"
+                [ngTemplateOutletContext]="{ $implicit: part, isPart: true }"
+              />
+            }
+          </tbody>
+        }
+        @if (total(); as total) {
+          <tfoot>
+            <tr>
+              <th scope="row" class="today-name">
+                {{ selection() === 'all' ? 'Общо' : 'Общо за отметнатите' }}
+              </th>
+              <td class="today-num">{{ total.daily }}</td>
+              <td class="today-num">{{ total.monthly }}</td>
+              <td class="today-num">{{ total.total }}</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        }
+      </table>
+    </div>
+
+    <p class="today-note">
+      В таблицата са включени само част от институциите.
+      @if (law(); as law) {
+        Източник, освен където е посочено друго:
+        @if (law.gazette.actUrl; as actUrl) {
+          <a [href]="actUrl" target="_blank" rel="noopener"
+            >{{ law.title }}, {{ law.gazette.citation }}</a
+          >
+        } @else {
+          {{ law.title }}, {{ law.gazette.citation }}
+        }
+        Страниците са от броя на „Държавен вестник“.
+      }
+      Допълнителните средства, отпуснати през годината с постановления на Министерския съвет, не са
+      включени. „На месец“ е годишната сума, разделена на 12, а „На ден“ — на {{ days() }} дни.
+      Левовете са по фиксирания курс 1 евро = 1,95583 лв.
+    </p>
+  }
+</div>

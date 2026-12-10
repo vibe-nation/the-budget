@@ -1,0 +1,586 @@
+/* The header's column: as wide as it, and short of the corner on the right as it is, so the
+   table runs from under the brand to under the last button. */
+:host {
+  /* A row's portrait, and the column of names beside it: wide enough for a first and last name,
+     so every statement starts at the same edge. */
+  --face: 1.75rem;
+  --name-column: 10.5rem;
+  /* The portrait beside a quote, the panel's largest face. */
+  --speaker-face: 2.5rem;
+  /* Wide enough for the quote's bar to stand in its middle, clear of the face and of the words. */
+  --speaker-gap: 1.25rem;
+  /* The red a note is lit in, as its stretch on the chart. */
+  --lit: #dc2626;
+  --lit-tint: rgba(220, 38, 38, 0.2);
+  --ink-tint: rgba(15, 17, 21, 0.05);
+  /* How far the rows' content and the panel's sit in from the column's edge: the faces in the
+     table and in the panel start at the same place. */
+  --inset: 1.25rem;
+
+  display: block;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 0.5rem calc(var(--page-inset) + var(--corner-clearance, 2.5rem)) 0 var(--page-inset);
+}
+
+/* Read by a screen reader, kept off the screen: a colon the layout already says. */
+.hypotheses-colon {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- The table ---- */
+
+.hypotheses {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.hypotheses th,
+.hypotheses td {
+  padding: 0.25rem 1.25rem 0.25rem 0;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: start;
+  vertical-align: middle;
+}
+
+/* The same inset at both ends, so the shown row's tint frames its content evenly. */
+.hypotheses tr > :first-child {
+  padding-inline-start: var(--inset);
+}
+
+.hypotheses tr > :last-child {
+  padding-inline-end: var(--inset);
+}
+
+.hypotheses thead th {
+  padding-top: 0;
+  padding-bottom: 0.3rem;
+  border-bottom-color: var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+/* A row header, but in the table's plain weight: the shown row is marked by its bar and tint. */
+.hypotheses-statement {
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.hypotheses-statement-body {
+  display: grid;
+  grid-template-columns: minmax(var(--face), max-content) var(--name-column) minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: center;
+  min-height: var(--face);
+}
+
+/* Several speakers overlap a little, as a group, rather than push the statement aside. */
+.hypotheses-faces {
+  --avatar-size: var(--face);
+  grid-column: 1;
+  display: inline-flex;
+}
+
+.hypotheses-faces app-person-avatar + app-person-avatar {
+  margin-inline-start: -0.5rem;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.hypotheses-statement-body > .hypotheses-author {
+  grid-column: 2;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hypotheses-statement-text {
+  grid-column: 3;
+}
+
+.hypotheses .hypotheses-meta {
+  font-size: 14px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hypotheses-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The whole row is the switch. Every row reads at full strength; the one shown is marked by a
+   bar in the hypotheses' ink down its start and a tint of the same ink, so it stands apart
+   from the hover's grey and from the red of a lit note. */
+.hypotheses-row {
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.hypotheses-row:hover {
+  background: var(--surface-3);
+}
+
+.hypotheses-row.is-shown {
+  background: var(--ink-tint);
+}
+
+.hypotheses-row.is-shown:hover {
+  background: rgba(15, 17, 21, 0.08);
+}
+
+.hypotheses-row.is-shown > :first-child {
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+.hypotheses-row:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: -2px;
+}
+
+/* ---- The hypothesis shown: what was said, and under it what happened ---- */
+
+/* A square band of tint, no frame: it stands apart from the table by its ground alone. */
+.hypotheses-note {
+  margin: 0.6rem 0 0;
+  padding: 0.7rem var(--inset) 0.8rem;
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  animation: hypotheses-note-in 180ms ease-out;
+}
+
+/* Opened from its row, it settles into place rather than appearing in one jump. */
+@keyframes hypotheses-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* The title with the ✕ that closes the hypothesis: the same switch as its row. */
+.hypotheses-note-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* The title runs on into its source, which stays with the title's last word. */
+.hypotheses-note-heading {
+  flex: 1;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.hypotheses-note-title {
+  display: inline;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hypotheses-note-source {
+  margin-inline-start: 0.5rem;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+.hypotheses-note-title .hypotheses-author {
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* A bare ✕, its square ground shown under the pointer. */
+.hypotheses-note-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: -0.2rem -0.45rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-4);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.hypotheses-note-close:hover {
+  color: var(--ink);
+  background-color: var(--ink-tint);
+}
+
+.hypotheses-note-close:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: 1px;
+}
+
+/* What was said, and under it what happened, each across the panel's whole width so a line holds
+   as many words as it can. The reality keeps the quote's edge, the faces alone in the margin. */
+.hypotheses-note-body {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.hypotheses-truth {
+  margin-inline-start: calc(var(--speaker-face) + var(--speaker-gap));
+}
+
+/* A thin rule between what was said and what happened. */
+* + .hypotheses-truth {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Everyone who said it, each in their own words: one claim can have several speakers. The name
+   runs into the quote, and the face stands in the margin beside them both, so a quote that wraps
+   keeps its edge. Their sources follow the title. */
+.hypotheses-sayings {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hypotheses-saying {
+  --avatar-size: var(--speaker-face);
+  position: relative;
+  min-height: var(--speaker-face);
+  padding-inline-start: calc(var(--speaker-face) + var(--speaker-gap));
+}
+
+.hypotheses-saying > app-person-avatar {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+}
+
+.hypotheses-saying-author {
+  margin-inline-end: 0.3rem;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The words themselves in the speaker's voice, the size of what happened below them, between
+   quotation marks drawn large enough to be seen before they are read. */
+.hypotheses-saying q {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.hypotheses-saying q::before,
+.hypotheses-saying q::after {
+  font-size: 1.75em;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 0;
+  color: var(--ink-4);
+}
+
+/* „ sits on the line, “ hangs from its top: each brought to the words it opens and closes. */
+.hypotheses-saying q::before {
+  margin-inline-end: 0.05em;
+  vertical-align: -0.08em;
+}
+
+.hypotheses-saying q::after {
+  margin-inline-start: 0.05em;
+  vertical-align: -0.28em;
+}
+
+.hypotheses-link {
+  margin-inline-start: 0.4rem;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+/* The notes, in line with the quote above them: a bullet, red while the note is lit, the note,
+   and after it the moment of the video it cites. A note that wraps keeps its edge; the moment
+   stays beside its first line. */
+/* Hidden for now. */
+.hypotheses-highlights {
+  display: none;
+  margin: 0.3rem 0 0;
+  padding: 0 0 0 calc(var(--speaker-face) + var(--speaker-gap));
+  list-style: none;
+}
+
+.hypotheses-highlights li {
+  display: flex;
+  align-items: baseline;
+}
+
+.hypotheses-highlights li::before {
+  content: '•';
+  flex: none;
+  width: 1rem;
+  color: var(--ink-4);
+}
+
+.hypotheses-highlights li:has(> .is-active)::before {
+  color: var(--lit);
+}
+
+.hypotheses-highlights li > .hypotheses-highlight {
+  min-width: 0;
+}
+
+.hypotheses-highlights li > .hypotheses-link {
+  flex: none;
+  margin-inline-start: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* In a quote the text's own space sets the link apart from the words before it. */
+/* A sign alone, in the colour of the names' short forms: play for a video's moment, a chart for
+   a data source. Its tooltip tells what it opens. */
+.hypotheses-quote-link {
+  color: var(--abbr);
+  position: relative;
+  margin-inline-start: 0;
+  margin-inline-end: 0.3em;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Hovered or focused, a quote's link tells at once what it opens: a video's moment over who
+   said it, or a source's name over its medium, as the line's panel names it. */
+.hypotheses-quote-link:hover {
+  color: color-mix(in srgb, var(--abbr) 70%, white);
+}
+
+/* The sign sits on the text's middle, as a letter would. */
+.hypotheses-quote-link svg {
+  display: inline-block;
+  vertical-align: -0.32em;
+}
+
+.hypotheses-quote-link[data-tip]:is(:hover, :focus-visible)::after {
+  content: attr(data-tip);
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(100% + 6px);
+  z-index: 20;
+  width: max-content;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--ink-4) 40%, transparent);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  color: var(--ink);
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.4;
+  /* Each line whole: the name as the panel gives it, the medium under it. */
+  white-space: pre;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+/* What lights the chart, a note or a quote's words alike, reads as plain text and shows a grey
+   tint under the pointer; the one clicked is tinted in the red its stretch is drawn in. */
+.hypotheses-highlight {
+  padding: 0.05rem 0.4rem;
+  margin-inline-start: -0.4rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.hypotheses-highlight:hover {
+  background: var(--ink-tint);
+}
+
+.hypotheses-highlight:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: 1px;
+}
+
+.hypotheses-highlight.is-active {
+  background: var(--lit-tint);
+}
+
+/* A trigger: the words of the quote a note answers, marked by a faint dotted underline that turns
+   red while lit. Clicked, they light that note; they wrap with the quote, the tint following
+   each line. */
+.hypotheses-trigger {
+  padding: 0 0.1rem;
+  cursor: pointer;
+  text-decoration: underline dotted 1px color-mix(in srgb, var(--ink-3) 55%, transparent);
+  text-underline-offset: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hypotheses-trigger:hover {
+  background: var(--ink-tint);
+}
+
+.hypotheses-trigger:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: 1px;
+}
+
+.hypotheses-trigger.is-active {
+  background: var(--lit-tint);
+  text-decoration-color: color-mix(in srgb, var(--lit) 70%, transparent);
+}
+
+/* What happened, in the same plain weight as what was said. */
+.hypotheses-reality {
+  margin: 0;
+  color: var(--ink);
+}
+
+.hypotheses-reality-label {
+  font-weight: 700;
+}
+
+/* The years in columns, so a long run stays short. */
+.hypotheses-note-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 15rem auto;
+  column-gap: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hypotheses-reality + .hypotheses-note-lines {
+  margin-top: 0.4rem;
+}
+
+.hypotheses-note-lines li {
+  break-inside: avoid;
+}
+
+/* On a phone the corner is hidden, and the header gives up its room: so does the table. Three
+   columns would leave the statement a few words a line, so each row stacks instead: the name over
+   the statement beside a face as tall as both, and the date and source on a line under them, at
+   the statement's edge. The column headings, with nothing under them, are left to a screen
+   reader. */
+@media (max-width: 640px) {
+  :host {
+    --corner-clearance: 0rem;
+    --inset: 0.875rem;
+    --face: 2rem;
+    --speaker-face: 2.25rem;
+    --speaker-gap: 1rem;
+  }
+
+  .hypotheses,
+  .hypotheses tbody {
+    display: block;
+  }
+
+  .hypotheses thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hypotheses-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 1rem;
+    row-gap: 0.1rem;
+    padding: 0.45rem var(--inset);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .hypotheses .hypotheses-row > th,
+  .hypotheses .hypotheses-row > td {
+    padding: 0;
+    border: 0;
+  }
+
+  .hypotheses .hypotheses-statement {
+    grid-column: 1 / -1;
+  }
+
+  .hypotheses .hypotheses-row > .hypotheses-meta {
+    padding-inline-start: calc(var(--face) + 0.75rem);
+    font-size: 13px;
+  }
+
+  .hypotheses-row.is-shown {
+    box-shadow: inset 3px 0 0 var(--ink);
+  }
+
+  .hypotheses-row.is-shown > :first-child {
+    box-shadow: none;
+  }
+
+  .hypotheses-statement-body {
+    grid-template-columns: minmax(var(--face), max-content) minmax(0, 1fr);
+    row-gap: 0.1rem;
+  }
+
+  .hypotheses-faces {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .hypotheses-statement-body > .hypotheses-author,
+  .hypotheses-statement-text {
+    grid-column: 2;
+  }
+
+  .hypotheses-highlights {
+    padding-inline-start: 0;
+  }
+
+  .hypotheses-truth {
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hypotheses-note {
+    animation: none;
+  }
+
+  .hypotheses-row,
+  .hypotheses-highlight {
+    transition: none;
+  }
+}
+
+/* The title is a link to where it was said, yet reads as a title. */
+.hypotheses-statement-link {
+  color: inherit;
+  text-decoration: none;
+}

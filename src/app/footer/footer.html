@@ -1,0 +1,83 @@
+<footer class="site-footer">
+  <div class="footer-top">
+    <nav class="footer-nav" aria-label="Страниците на сайта">
+      <a class="footer-nav-link" routerLink="/today">Колко изхарчи държавата днес</a>
+      <a class="footer-nav-link" routerLink="/documentation">Документация</a>
+      <a class="footer-nav-link" [href]="githubUrl" target="_blank" rel="noopener">Отворен код</a>
+      <a
+        class="footer-nav-link"
+        [href]="githubUrl + '/tree/main/public/data'"
+        target="_blank"
+        rel="noopener"
+        >Отворени данни</a
+      >
+    </nav>
+    <div class="footer-buttons">
+      <a
+        class="footer-round-btn footer-github-btn"
+        [href]="githubUrl"
+        target="_blank"
+        rel="noopener"
+        title="Кодът и данните в GitHub"
+        aria-label="Кодът и данните в GitHub"
+      >
+        <svg viewBox="0 0 16 16" width="34" height="34" aria-hidden="true">
+          <path
+            d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+          />
+        </svg>
+      </a>
+      <!-- Shares the page being read; a plain link, so it works without scripts. -->
+      <a
+        class="footer-round-btn footer-facebook-btn"
+        [href]="facebookShareUrl()"
+        target="_blank"
+        rel="noopener"
+        title="Сподели във Facebook"
+        aria-label="Сподели във Facebook"
+      >
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+          <path
+            d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"
+          />
+        </svg>
+      </a>
+    </div>
+    <!-- GitHub lets no other site star a repository, so the call to action opens
+         the repository page, where the reader clicks Star. The line keeps its
+         height before the count arrives, so the footer does not jump. -->
+    <div class="footer-github-stats">
+      <span class="footer-star-group">
+        <a
+          class="footer-star-cta"
+          [href]="githubUrl"
+          target="_blank"
+          rel="noopener"
+          title="Отвори хранилището в GitHub и натисни Star"
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path
+              d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+            />
+          </svg>
+          Звезда в GitHub
+        </a>
+        @if (stats(); as s) {
+          <a
+            class="footer-star-count"
+            [href]="githubUrl + '/stargazers'"
+            target="_blank"
+            rel="noopener"
+            [attr.aria-label]="s.stars + (s.stars === 1 ? ' звезда' : ' звезди')"
+            >{{ s.stars }}</a
+          >
+        }
+      </span>
+    </div>
+  </div>
+  <p class="footer-disclaimer">
+    Данните са от официални публични източници: Евростат, Министерството на финансите, „Държавен
+    вестник“ и други. Всеки източник е посочен с името си и с връзка към него. Възможно е в данните
+    да има неточности.
+  </p>
+</footer>

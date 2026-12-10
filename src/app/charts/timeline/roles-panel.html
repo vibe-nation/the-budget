@@ -1,0 +1,242 @@
+<aside
+  class="roles-panel"
+  [class.open]="open()"
+  [inert]="!open()"
+  role="group"
+  aria-label="Филтър по институция"
+>
+  <div class="side-panel-bar">
+    <span class="side-panel-title">Институции</span>
+    <div class="roles-panel-bar-actions">
+      <!-- Enabled only once the reader has dragged something out of the default order. -->
+      <button
+        type="button"
+        class="roles-panel-tool"
+        [disabled]="defaultOrder()"
+        title="Върни подредбата по подразбиране"
+        aria-label="Върни подредбата по подразбиране"
+        (click)="orderReset.emit()"
+      >
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+          <path
+            d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M3 2.6v2.9h2.9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+    <!-- With nothing selected the row labels are gone, so the panel has to stay open. -->
+    @if (!noneSelected()) {
+      <button type="button" class="side-panel-close" aria-label="Затвори" (click)="closed.emit()">
+        ✕
+      </button>
+    }
+  </div>
+
+  <!-- A name search over the office-holders. While it has focus or text its list stands in for
+       the institutions list; a pick lights the person's bars on the chart. -->
+  <div class="roles-person-search">
+    <div class="person-search-field">
+      <svg class="person-search-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" />
+        <path d="M10.2 10.2 L13.5 13.5" fill="none" stroke="currentColor" stroke-linecap="round" />
+      </svg>
+      <input
+        type="text"
+        class="person-search-input"
+        placeholder="Търси"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="roles-person-list"
+        aria-label="Търсене по име сред длъжностните лица"
+        [attr.aria-expanded]="listShown()"
+        [attr.aria-activedescendant]="active() >= 0 ? 'roles-person-option-' + active() : null"
+        [value]="query()"
+        (input)="setQuery($event)"
+        (focus)="openSearch()"
+        (pointerdown)="openSearch()"
+        (blur)="onBlur($event)"
+        (keydown)="onKeydown($event)"
+      />
+      @if (query()) {
+        <span class="person-search-count" [class.is-miss]="!options().length" aria-live="polite">
+          {{ options().length ? options().length + overflow() : 'няма' }}
+        </span>
+        <button
+          type="button"
+          class="person-search-clear"
+          (click)="clearQuery()"
+          aria-label="Изчисти търсенето"
+        >
+          ✕
+        </button>
+      }
+    </div>
+    <!-- The picked office-holders: the body opens the person on the chart, the ✕ lets go. -->
+    @if (pickedPeople().length) {
+      <div class="roles-person-picks" role="group" aria-label="Избрани длъжностни лица">
+        @for (person of pickedPeople(); track person.name) {
+          <span class="person-token">
+            <button
+              type="button"
+              class="person-token-body"
+              [attr.aria-label]="'Покажи ' + person.name + ' в графиката'"
+              (click)="personOpened.emit(person.name)"
+            >
+              <app-person-avatar class="person-token-avatar" [portrait]="person.portrait" />
+              <span class="person-token-name">{{ person.name }}</span>
+            </button>
+            <button
+              type="button"
+              class="person-token-remove"
+              [attr.aria-label]="'Премахни ' + person.name"
+              (click)="personToggled.emit(person.name)"
+            >
+              ✕
+            </button>
+          </span>
+        }
+      </div>
+    }
+  </div>
+
+  @if (listShown()) {
+    <!-- A press anywhere in the list keeps focus in the field, so the list, which a blur shuts,
+         stays for the press to land. -->
+    <ul
+      class="roles-person-results"
+      id="roles-person-list"
+      role="listbox"
+      aria-label="Длъжностни лица"
+      aria-multiselectable="true"
+      (mousedown)="$event.preventDefault()"
+    >
+      @for (option of options(); track option.person.name; let i = $index) {
+        <li role="presentation">
+          <button
+            type="button"
+            class="person-suggestion roles-person-suggestion"
+            [id]="'roles-person-option-' + i"
+            role="option"
+            tabindex="-1"
+            [attr.aria-selected]="option.picked"
+            [class.is-active]="active() === i"
+            [class.is-picked]="option.picked"
+            (click)="pick(option.person.name)"
+            (mouseenter)="active.set(i)"
+          >
+            <span class="person-suggestion-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10">
+                <path
+                  d="M2.5 6 L5 8.5 L9.5 3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <app-person-avatar
+              class="person-suggestion-avatar"
+              [portrait]="option.person.portrait"
+            />
+            <span class="roles-person-text">
+              <span class="person-suggestion-name">{{ option.person.name }}</span>
+              <span class="roles-person-institutions">{{
+                option.person.institutions.join(' · ')
+              }}</span>
+            </span>
+            <span class="person-suggestion-count">{{ option.person.tenures }}</span>
+          </button>
+        </li>
+      } @empty {
+        <li class="roles-person-empty" role="presentation">Няма длъжностно лице с това име</li>
+      }
+      @if (overflow()) {
+        <li class="person-suggestions-more" role="presentation">…и още {{ overflow() }} лица</li>
+      }
+    </ul>
+  }
+
+  <ul
+    #list
+    class="roles-panel-list"
+    [class.is-hidden]="listShown()"
+    role="listbox"
+    aria-label="Избор на институции"
+    cdkDropList
+    cdkDropListLockAxis="y"
+    (cdkDropListDropped)="onDrop($event)"
+  >
+    @for (row of rows(); track row.name) {
+      <li
+        class="role-dropdown-row"
+        role="presentation"
+        cdkDrag
+        [attr.data-role]="row.name"
+        [class.is-focused]="focused() === row.name"
+        [class.is-related]="related()?.has(row.name)"
+      >
+        <button
+          type="button"
+          class="role-drag-grip"
+          cdkDragHandle
+          tabindex="-1"
+          aria-hidden="true"
+          title="Плъзни, за да преместиш"
+        >
+          <svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true">
+            <circle cx="3" cy="4" r="1.1" />
+            <circle cx="7" cy="4" r="1.1" />
+            <circle cx="3" cy="8" r="1.1" />
+            <circle cx="7" cy="8" r="1.1" />
+            <circle cx="3" cy="12" r="1.1" />
+            <circle cx="7" cy="12" r="1.1" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="role-dropdown-item"
+          role="option"
+          [class.is-active]="selected().has(row.name)"
+          [attr.aria-selected]="selected().has(row.name)"
+          [title]="row.description"
+          (click)="toggled.emit(row.name)"
+        >
+          <span class="role-dropdown-check" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="10" height="10">
+              <path
+                d="M2.5 6 L5 8.5 L9.5 3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="role-dropdown-name">{{ row.name }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+
+  @if (noneSelected()) {
+    <p class="roles-panel-hint">
+      Изберете поне една институция, за да се появят редове в графиката.
+    </p>
+  }
+</aside>

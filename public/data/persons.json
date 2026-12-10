@@ -1,0 +1,704 @@
+[
+  {
+    "name": "Бойко Борисов",
+    "photo": "persons/boyko-borisov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:EPP_Congress_2025_Valencia_Day_1_(54484217152)_(cropped).jpg",
+    "photoCredit": "European People's Party, CC BY 2.0"
+  },
+  {
+    "name": "Теменужка Петкова",
+    "photo": "persons/temenuzhka-petkova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Temenuzhka_Petkova_-_Minister_of_Finance_(cropped).jpg",
+    "photoCredit": "Министерски съвет на Република България, CC BY 4.0"
+  },
+  {
+    "name": "Тошко Йорданов",
+    "photo": "persons/toshko-yordanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Toshko_Yordanov_(45NS).png",
+    "photoCredit": "Народно събрание, CC BY 2.5 BG"
+  },
+  {
+    "name": "Александър Малинов",
+    "photo": "persons/aleksandar-malinov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Aleksandar_Malinov.jpg",
+    "photoCredit": "Неизвестен, public domain"
+  },
+  {
+    "name": "Александър Цанков",
+    "photo": "persons/aleksandar-tsankov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Aleksandar_Tsankov.png",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Андрей Гюров",
+    "photo": "persons/andrey-gyurov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Andrey-Gyurov-PM.jpg",
+    "photoCredit": "Unknown author, CC BY 4.0"
+  },
+  {
+    "name": "Андрей Тошев",
+    "photo": "persons/andrey-toshev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Andrey_Toshev.png",
+    "photoCredit": "Koncern Ilustrowany Kurier Codzienny - Archiwum Ilustracji, sygnatura: 1-E-1771, CC BY-SA 4.0"
+  },
+  {
+    "name": "Антон Югов",
+    "photo": "persons/anton-yugov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Anton_Yugov.png",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Андрей Ляпчев",
+    "photo": "persons/andrey-lyapchev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:BASA-252K-3-23-1-Andrey_Lyapchev_-_Dimitar_Karastoyanov_Foto.jpg",
+    "photoCredit": "Dimitar Karastoyanov, public domain"
+  },
+  {
+    "name": "Васил Радославов",
+    "photo": "persons/vasil-radoslavov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:BASA-313K-1-2536-7-Vasil_Radoslavov.jpg",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Иван Гешов",
+    "photo": "persons/ivan-geshov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:BASA-568K-2-147-3-Ivan_Evstratiev_Geshov_(cropped).jpg",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Димитър Станчов",
+    "photo": "persons/dimitar-stanchov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:BASA-600K-3-451-1-Dimitar_Stanchov,_1896.jpg",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Благовест Сендов",
+    "photo": "persons/blagovest-sendov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Blagovest_Sendov_(39NS).jpg",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Борислав Великов",
+    "photo": "persons/borislav-velikov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Borislav_Velikov_(39NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Димитър Петков",
+    "photo": "persons/dimitar-petkov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:D._Petkov_(W_Le_Queux).jpg",
+    "photoCredit": "William Le Queux (1864-1927), public domain"
+  },
+  {
+    "name": "Димитър Главчев",
+    "photo": "persons/dimitar-glavchev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dimitar_Glavchev_2024.jpg",
+    "photoCredit": "Unknown author, CC BY 4.0"
+  },
+  {
+    "name": "Димитър Греков",
+    "photo": "persons/dimitar-grekov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dimitar_Grekov.jpg",
+    "photoCredit": "The original uploader was Nk at Bulgarian Wikipedia., public domain"
+  },
+  {
+    "name": "Добри Божилов",
+    "photo": "persons/dobri-bozhilov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dobri_Bozhilov1.png",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Драган Цанков",
+    "photo": "persons/dragan-tsankov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dragan-Tzankov.png",
+    "photoCredit": "Original photographer unknown., public domain"
+  },
+  {
+    "name": "Гълъб Донев",
+    "photo": "persons/galab-donev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Galab_Donev_(52NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Георги Близнашки",
+    "photo": "persons/georgi-bliznashki.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Georgi_Bliznashki_portrait.jpg",
+    "photoCredit": "president.bg, CC BY 2.5 bg"
+  },
+  {
+    "name": "Георги Димитров",
+    "photo": "persons/georgi-dimitrov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Georgi_Dimitrow.png",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Георги Кьосеиванов",
+    "photo": "persons/georgi-kyoseivanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Georgi_Kyoseivanov1.png",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Георги Първанов",
+    "photo": "persons/georgi-parvanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Georgi_Parvanov_Senate_of_Poland_01.jpg",
+    "photoCredit": "Katarzyna Czerwińska, CC BY-SA 3.0 pl"
+  },
+  {
+    "name": "Георги Пирински",
+    "photo": "persons/georgi-pirinski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Georgi_Pirinski_2009.jpg",
+    "photoCredit": "Вени Марковски, CC BY 3.0"
+  },
+  {
+    "name": "Горица Грънчарова-Кожарева",
+    "photo": "persons/goritsa-grancharova-kozhareva.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Goritsa_Grancharova-Kozhareva_cropped.jpg",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Ива Митева",
+    "photo": "persons/iva-miteva.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Iva_Miteva_(cropped).jpg",
+    "photoCredit": "Athena012, CC BY-SA 4.0"
+  },
+  {
+    "name": "Иван Багрянов",
+    "photo": "persons/ivan-bagryanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Ivan_Bagryanov.jpg",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Иван Костов",
+    "photo": "persons/ivan-kostov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Ivan_Kostov_2013_05(cropped).jpg",
+    "photoCredit": "Gabriel VanHelsing, CC BY-SA 3.0"
+  },
+  {
+    "name": "Ивайло Московски",
+    "photo": "persons/ivaylo-moskovski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Ivaylo_Moskovski.jpg",
+    "photoCredit": "Kvardev, CC0"
+  },
+  {
+    "name": "Жан Виденов",
+    "photo": "persons/zhan-videnov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Jean_Videnov_1995.png",
+    "photoCredit": "Unknown author, CC BY 4.0"
+  },
+  {
+    "name": "Казимир Ернрот",
+    "photo": "persons/kazimir-ernrot.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Johan_Casimir_Ehrnrooth.jpg",
+    "photoCredit": "Ivan Karastoyanov, public domain"
+  },
+  {
+    "name": "Илияна Йотова",
+    "photo": "persons/iliyana-yotova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:President_Iliana_Iotova_(cropped).jpg",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Александър Стамболийски",
+    "photo": "persons/aleksandar-stamboliyski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:STAMBOLIYSKI2.jpg",
+    "photoCredit": "User:BASA Спасимир, CC0"
+  },
+  {
+    "name": "Васил Коларов",
+    "photo": "persons/vasil-kolarov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:V.kolarov.jpg",
+    "photoCredit": "The original uploader was Nk at Bulgarian Wikipedia., CC BY 2.5 bg"
+  },
+  {
+    "name": "Валери Димитров",
+    "photo": "persons/valeri-dimitrov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Valeri_Dimitroff.png",
+    "photoCredit": "Anarchazys, CC BY-SA 4.0"
+  },
+  {
+    "name": "Вежди Рашидов",
+    "photo": "persons/vezhdi-rashidov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Vezhdi_Rashidov_(48NS).png",
+    "photoCredit": "Juli KRIVOSHIEV, CC BY 2.5 bg"
+  },
+  {
+    "name": "Йордан Соколов",
+    "photo": "persons/yordan-sokolov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Yordan_Sokolov_(39NS).jpg",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Ангел Марин",
+    "photo": "persons/angel-marin.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B3%D0%B5%D0%BB_%D0%9C%D0%B0%D1%80%D0%B8%D0%BD_(12-12-2018).jpg",
+    "photoCredit": "president.bg, CC BY 2.5 bg"
+  },
+  {
+    "name": "Андрей Луканов",
+    "photo": "persons/andrey-lukanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%9B%D1%83%D0%BA%D0%B0%D0%BD%D0%BE%D0%B2_-_01_(08-05-1990).jpg",
+    "photoCredit": "European Communities, CC BY 4.0"
+  },
+  {
+    "name": "Богдан Филов",
+    "photo": "persons/bogdan-filov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%B3%D0%B4%D0%B0%D0%BD_%D0%A4%D0%B8%D0%BB%D0%BE%D0%B2.jpg",
+    "photoCredit": "Министерство на външните работи, CC BY-SA 2.5"
+  },
+  {
+    "name": "Вълко Червенков",
+    "photo": "persons/valko-chervenkov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%8B%D0%BB%D0%BA%D0%BE_%D0%A7%D0%B5%D1%80%D0%B2%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2_(1949).jpg",
+    "photoCredit": "TASS, public domain"
+  },
+  {
+    "name": "Желю Желев",
+    "photo": "persons/zhelyu-zhelev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Zhelev_1996_(cropped).jpg",
+    "photoCredit": "Patrick Bombaert - European Commission, CC BY 4.0"
+  },
+  {
+    "name": "Никола Мушанов",
+    "photo": "persons/nikola-mushanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:BASA-1303K-1-122-10-Nikola_Mushanov.jpg",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Константин Стоилов",
+    "photo": "persons/konstantin-stoilov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:BASA-568K-2-157-1-Konstantin_Stoilov.jpg",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Росен Плевнелиев",
+    "photo": "persons/rosen-plevneliev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:BG_President_Rosen_Plevneliev.JPG",
+    "photoCredit": "Administration to the President of the Republic of Bulgaria, CC BY-SA 3.0"
+  },
+  {
+    "name": "Петър Младенов",
+    "photo": "persons/petar-mladenov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Bulgaarse_minister_buitenlandse_zaken_Petar_Mladenof_in_Nederland_gearriveerd_i,_Bestanddeelnr_928-5307_(cropped).jpg",
+    "photoCredit": "Bert Verhoeff for Anefo, CC0"
+  },
+  {
+    "name": "Кимон Георгиев",
+    "photo": "persons/kimon-georgiev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:K.georgiev.jpg",
+    "photoCredit": "originally uploaded by Nk, public domain"
+  },
+  {
+    "name": "Кирил Петков",
+    "photo": "persons/kiril-petkov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kiril_Petkov_(48NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Климент Търновски",
+    "photo": "persons/kliment-tarnovski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kliment_of_Tarnovo.jpg",
+    "photoCredit": "П. Габровски, public domain"
+  },
+  {
+    "name": "Константин Муравиев",
+    "photo": "persons/konstantin-muraviev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Konstantin_Muraviev.jpg",
+    "photoCredit": "The Ministry of Foreign Affairs of Bulgaria, CC BY 2.5"
+  },
+  {
+    "name": "Марин Райков",
+    "photo": "persons/marin-raykov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Marin_Raykov_(cropped).jpg",
+    "photoCredit": "MFA Bulgaria from България, CC BY 2.0"
+  },
+  {
+    "name": "Михаела Доцова",
+    "photo": "persons/mihaela-dotsova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Mihaela_Dotsova_(52NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Михаил Миков",
+    "photo": "persons/mihail-mikov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Mihail-Mikov_(cropped).jpg",
+    "photoCredit": "Ани Петрова, public domain"
+  },
+  {
+    "name": "Мирослав Иванов",
+    "photo": "persons/miroslav-ivanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Miroslav_Ivanov_(47NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Наталия Киселова",
+    "photo": "persons/nataliya-kiselova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Nataliya_Kiselova.png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Никола Минчев",
+    "photo": "persons/nikola-minchev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Nikola_Minchev_(48NS).png",
+    "photoCredit": "Juli KRIVOSHIEV, CC BY 2.5 bg"
+  },
+  {
+    "name": "Николай Денков",
+    "photo": "persons/nikolay-denkov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Nikolai_Denkov_official_portrait.jpg",
+    "photoCredit": "Unknown author, CC BY 4.0"
+  },
+  {
+    "name": "Николай Тодоров",
+    "photo": "persons/nikolay-todorov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Nikolai_Todorov_(1972).tiff",
+    "photoCredit": "R. Lesage, CC BY-SA 3.0 igo"
+  },
+  {
+    "name": "Румен Радев",
+    "photo": "persons/rumen-radev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_Rumen_Radev_v2_(2026).jpg",
+    "photoCredit": "Unknown author, CC BY 4.0"
+  },
+  {
+    "name": "Огнян Герджиков",
+    "photo": "persons/ognyan-gerdzhikov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Ognyan_Gerdzhikov.jpg",
+    "photoCredit": "Press Service of the Prime Minister of the Republic of Bulgaria / Press Service of the President of the Republic of Bulgaria, CC BY 2.5 bg"
+  },
+  {
+    "name": "Петър Гудев",
+    "photo": "persons/petar-gudev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Petar_Gudev_2.jpg",
+    "photoCredit": "Неизвестен, public domain"
+  },
+  {
+    "name": "Петър Стоянов",
+    "photo": "persons/petar-stoyanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Petar_Stoyanov_2006.jpg",
+    "photoCredit": "European People's Party, CC BY 2.0"
+  },
+  {
+    "name": "Петър Чобанов",
+    "photo": "persons/petar-chobanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Petar_Tchobanov_(46NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Пенчо Златев",
+    "photo": "persons/pencho-zlatev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Petko_Zlatev.jpg",
+    "photoCredit": "Неизвестен, public domain"
+  },
+  {
+    "name": "Пламен Орешарски",
+    "photo": "persons/plamen-oresharski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Plamen_Oresharski_(41NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Рачо Петров",
+    "photo": "persons/racho-petrov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Racho_Petrov.jpg",
+    "photoCredit": "originally uploaded by Пакко, public domain"
+  },
+  {
+    "name": "Рая Назарян",
+    "photo": "persons/raya-nazaryan.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Raya_Nazaryan_(51NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Ренета Инджова",
+    "photo": "persons/reneta-indzhova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Reneta_Indzhova_2020_(cropped).png",
+    "photoCredit": "Kinematografski Izbor, CC BY 3.0"
+  },
+  {
+    "name": "Росен Желязков",
+    "photo": "persons/rosen-zhelyazkov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Rosen_Zhelyazkov_2025_(cropped).jpg",
+    "photoCredit": "Daina Le Lardic - European Parliament, European Parliament"
+  },
+  {
+    "name": "Росица Кирова",
+    "photo": "persons/rositsa-kirova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Rositsa_Kirova.png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Сергей Станишев",
+    "photo": "persons/sergey-stanishev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Sergey_Stanishev_2009_elections_diff_crop.jpg",
+    "photoCredit": "Vladimir Petkov, CC BY-SA 2.0"
+  },
+  {
+    "name": "Симеон Сакскобургготски",
+    "photo": "persons/simeon-sakskoburggotski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Simeon_Borisov_Sakskoburggotski_(Saxe-Coburg-Gotha,_Simeon_II)_in_2017_(cropped).jpg",
+    "photoCredit": "Grey Geezer, CC BY-SA 4.0"
+  },
+  {
+    "name": "Леонид Соболев",
+    "photo": "persons/leonid-sobolev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Sobolevln.jpg",
+    "photoCredit": "Fototipiia V. Shteina i S. Lapteva, public domain"
+  },
+  {
+    "name": "Станко Тодоров",
+    "photo": "persons/stanko-todorov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Stanko_Todorov.jpg",
+    "photoCredit": "Politburo of the Bulgarian Communist Party official pictures - public domain, CC0"
+  },
+  {
+    "name": "Стефан Янев",
+    "photo": "persons/stefan-yanev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Stefan_Janev_(48NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Стефан Софиянски",
+    "photo": "persons/stefan-sofiyanski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Stefan_Sofiyanski_(40NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Стефан Стамболов",
+    "photo": "persons/stefan-stambolov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Stefan_Stambolov_by_Georgi_Danchov_Zografina.jpg",
+    "photoCredit": "Georgi Danchov, public domain"
+  },
+  {
+    "name": "Стоян Данев",
+    "photo": "persons/stoyan-danev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Stoyan_Danev_by_Ivan_Karastoyanov.jpg",
+    "photoCredit": "Ivan Karastoyanov, public domain"
+  },
+  {
+    "name": "Стоян Мавродиев",
+    "photo": "persons/stoyan-mavrodiev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Stoyan_Mavrodiev_(41NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Петко Каравелов",
+    "photo": "persons/petko-karavelov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%B2%D0%B5%D0%BB%D0%BE%D0%B2_%D0%9F%D0%B5%D1%82%D0%BA%D0%BE.jpg",
+    "photoCredit": "Рисовал П. Ф. Борель, гравировал И. И. Матюшин, public domain"
+  },
+  {
+    "name": "Любен Беров",
+    "photo": "persons/lyuben-berov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%9B%D1%8E%D0%B1%D0%B5%D0%BD_%D0%91%D0%B5%D1%80%D0%BE%D0%B2_-_01_(08-03-1993).jpg",
+    "photoCredit": "Christian Lambiotte / European Communities, CC BY 4.0"
+  },
+  {
+    "name": "Маргарита Попова",
+    "photo": "persons/margarita-popova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B3%D0%B0%D1%80%D0%B8%D1%82%D0%B0_%D0%9F%D0%BE%D0%BF%D0%BE%D0%B2%D0%B0.jpg",
+    "photoCredit": "president.bg, CC BY 2.5 bg"
+  },
+  {
+    "name": "Теодор Теодоров",
+    "photo": "persons/teodor-teodorov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Teodor_Teodorov.jpg",
+    "photoCredit": "originally uploaded by Emil, public domain"
+  },
+  {
+    "name": "Тодор Иванчов",
+    "photo": "persons/todor-ivanchov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:TodorIvanchov.jpg",
+    "photoCredit": "Unknown author, public domain"
+  },
+  {
+    "name": "Тодор Бурмов",
+    "photo": "persons/todor-burmov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Todor_Burmov.jpg",
+    "photoCredit": "РИМ – Габрово, public domain"
+  },
+  {
+    "name": "Тодор Кавалджиев",
+    "photo": "persons/todor-kavaldzhiev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Todor_Kavaldzhiev_Crop_2.jpg",
+    "photoCredit": "Mnoogood, CC BY-SA 3.0"
+  },
+  {
+    "name": "Тодор Живков",
+    "photo": "persons/todor-zhivkov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Todor_Zhivkov_,_eerste_secretaris_Communistische_Partij_en_president_van_Bulgari,_Bestanddeelnr_924-8077_(cropped).jpg",
+    "photoCredit": "Anefo, CC0"
+  },
+  {
+    "name": "Цецка Цачева",
+    "photo": "persons/tsetska-tsacheva.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Tsetska_Tsacheva_-_2017_(cropped).jpg",
+    "photoCredit": "EU2018BG Bulgarian Presidency, CC BY 2.0"
+  },
+  {
+    "name": "Цвета Караянчева",
+    "photo": "persons/tsveta-karayancheva.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Tsveta_Karayancheva_(50NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Цветан Цветков",
+    "photo": "persons/tsvetan-tsvetkov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Tsvetan_Tsvetkov,_National_Audit_Office,_Chairperson,_Joint_Briefings,_EOM_Bulgaria,_1_April_2021_(51018622150).jpg",
+    "photoCredit": "OSCE Parliamentary Assembly from Copenhagen, Denmark, CC BY-SA 2.0"
+  },
+  {
+    "name": "Асен Василев",
+    "photo": "persons/asen-vasilev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Assen_Vassilev_of_the_presentation_of_the_2022_Budget_(cropped).jpg",
+    "photoCredit": "Министерство на финансите, CC BY 4.0"
+  },
+  {
+    "name": "Людмила Петкова",
+    "photo": "persons/lyudmila-petkova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Lyudmila_Petkova_official_portrait_2024.jpg",
+    "photoCredit": "Министерски съвет на Република България, CC BY 4.0"
+  },
+  {
+    "name": "Байрам Байрам",
+    "photo": "persons/bayram-bayram.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Bayram_Bayram_(45NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Бойко Атанасов",
+    "photo": "persons/boyko-atanasov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:BoykoAtanasov1.jpg",
+    "photoCredit": "Mind2021, CC BY-SA 4.0"
+  },
+  {
+    "name": "Делян Добрев",
+    "photo": "persons/delyan-dobrev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Delian_Dobrev_(46NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Димитър Попов",
+    "photo": "persons/dimitar-popov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dimitur_Popov.jpg",
+    "photoCredit": "European Communities, CC BY 4.0"
+  },
+  {
+    "name": "Георги Клисурски",
+    "photo": "persons/georgi-klisurski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Georgi_Klisurski.jpg",
+    "photoCredit": "Unknown author, CC BY 4.0"
+  },
+  {
+    "name": "Иван Искров",
+    "photo": "persons/ivan-iskrov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Ivan_Iskrov,_Governor_of_the_Bulgarian_National_Bank.jpg",
+    "photoCredit": "Unknown author, CC BY-SA 3.0"
+  },
+  {
+    "name": "Калин Христов",
+    "photo": "persons/kalin-hristov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kalin_Hristov.jpg",
+    "photoCredit": "Unknown author, CC BY 2.5"
+  },
+  {
+    "name": "Кирил Ананиев",
+    "photo": "persons/kiril-ananiev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kiril_Ananiev_2017-11-15.jpg",
+    "photoCredit": "EU2018BG Bulgarian Presidency, CC BY 2.0"
+  },
+  {
+    "name": "Кирил Вълчев",
+    "photo": "persons/kiril-valchev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Sedmicata_Darik_radio_Kiril_Valchev_20170610.jpg",
+    "photoCredit": "Advokiril, CC BY-SA 4.0"
+  },
+  {
+    "name": "Валери Белчев",
+    "photo": "persons/valeri-belchev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Valeri_Belchev_(minister).jpg",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Владислав Горанов",
+    "photo": "persons/vladislav-goranov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Vladislav_Goranov_2017-11-15_(cropped).jpg",
+    "photoCredit": "EU2018BG Bulgarian Presidency, CC BY 2.0"
+  },
+  {
+    "name": "Йордан Цонев",
+    "photo": "persons/yordan-tsonev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Yordan_Tsonev_(45NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Филип Димитров",
+    "photo": "persons/filip-dimitrov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dimitrov.JPG",
+    "photoCredit": "Ariasking, CC BY 3.0"
+  },
+  {
+    "name": "Константин Проданов",
+    "photo": "persons/konstantin-prodanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Konstantin_Prodanov_(52NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Любомир Каримански",
+    "photo": "persons/lyubomir-karimanski.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Lyubomir_Karimanski_(46NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Менда Стоянова",
+    "photo": "persons/menda-stoyanova.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Menda_Stoyanova_(41NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Милен Велчев",
+    "photo": "persons/milen-velchev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Milen_Velchev.jpg",
+    "photoCredit": "Вени Марковски, CC BY 3.0"
+  },
+  {
+    "name": "Муравей Радев",
+    "photo": "persons/muravey-radev.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Muravey_Radev.jpg",
+    "photoCredit": "Unknown author, CC BY 2.5"
+  },
+  {
+    "name": "Нина Радева",
+    "photo": "persons/nina-radeva.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Nina_Radeva_(39NS).jpg",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Петър Димитров",
+    "photo": "persons/petar-dimitrov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Petar_Dimitrov_(41NS).png",
+    "photoCredit": "Unknown author, CC BY 2.5 bg"
+  },
+  {
+    "name": "Росица Велкова-Желева",
+    "photo": "persons/rositsa-velkova-zheleva.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Rositsa_Velkova-Zheleva.jpg",
+    "photoCredit": "Unknown author, CC BY 2.5"
+  },
+  {
+    "name": "Румен Овчаров",
+    "photo": "persons/rumen-ovcharov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Rumen_Ovcharov.jpg",
+    "photoCredit": "Vladimir Petkov, CC BY-SA 2.0"
+  },
+  {
+    "name": "Румен Порожанов",
+    "photo": "persons/rumen-porozhanov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Rumen_Porodzanov,_Minister_of_Agriculture,_Food_and_Forestry_(38424525684).jpg",
+    "photoCredit": "EU2018BG Bulgarian Presidency, CC BY 2.0"
+  },
+  {
+    "name": "Симеон Дянков",
+    "photo": "persons/simeon-dyankov.jpg",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Simeon_Djankov.jpg",
+    "photoCredit": "World Economic Forum, CC BY-SA 2.0"
+  }
+]

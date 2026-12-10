@@ -1,0 +1,167 @@
+<!-- Rendered in the site header, through NavSlot. The search stands here only
+     while the legend runs under the chart; beside it, it heads the legend. -->
+<ng-template #toolbar>
+  <div class="chart-toolbar">
+    @if (charts().length && narrow()) {
+      <app-legend-search [charts]="charts()" [(query)]="legendQuery" />
+    }
+    <div class="toolbar-end">
+      @if (eventToggles().length) {
+        <app-events-menu [toggles]="eventToggles()" (toggled)="toggleEventBand($event)" />
+      }
+      <app-segmented [options]="labelOptions" [value]="labels()" (selected)="toggleLabels()" />
+      <app-segmented
+        label="Мерна единица"
+        [options]="scales()"
+        [value]="scaleShown()"
+        (selected)="setMagnitude($event)"
+      />
+      <app-segmented
+        label="Валута"
+        [options]="currencies"
+        [value]="money().currency"
+        (selected)="setCurrency($event)"
+      />
+    </div>
+  </div>
+</ng-template>
+
+<section class="stage">
+  @if (error(); as message) {
+    <p class="stage-status stage-status--error">{{ message }}</p>
+  } @else if (initialOption(); as option) {
+    @if (hypothesisTableRows().length) {
+      <app-hypotheses-table
+        [rows]="hypothesisTableRows()"
+        [activeHighlight]="activeHighlight()"
+        (toggled)="toggleHypothesis($event)"
+        (highlighted)="toggleHighlight($event)"
+      />
+    }
+    <div class="stage-canvas-wrap">
+      <div
+        echarts
+        class="stage-canvas"
+        [style.height.px]="stage().height"
+        [options]="option"
+        [initOpts]="initOpts"
+        (chartInit)="onChartInit($event)"
+        (chartClick)="onChartClick($event)"
+        (chartDataZoom)="onDataZoom($event)"
+      ></div>
+      <!-- A dashed reference line clicked: what it tells, pinned to it until closed. -->
+      @if (referenceNote(); as note) {
+        @if (referenceAt(); as at) {
+          <div
+            class="reference-popover"
+            [class.reference-popover--right]="at.side === 'right'"
+            role="dialog"
+            aria-label="Разлика по пунктирната линия"
+            [style.left.px]="at.x"
+            [style.top.px]="at.y"
+          >
+            <button
+              type="button"
+              class="reference-popover-close"
+              aria-label="Затвори"
+              (click)="closeReference()"
+            >
+              ✕
+            </button>
+            <p class="reference-popover-label">Разлика</p>
+            <p class="reference-popover-change">
+              {{ note.change }}<span class="reference-popover-unit">{{ note.unit }}</span>
+            </p>
+            <!-- The two ends the dashed line joins: each day over its reading. -->
+            <dl class="reference-popover-ends">
+              <div>
+                <dt>{{ shortDate(note.from.date) }}</dt>
+                <dd>
+                  {{ note.fromText }}<span class="reference-popover-unit">{{ note.unit }}</span>
+                </dd>
+              </div>
+              <div class="reference-popover-end-to">
+                <dt>{{ shortDate(note.to.date) }}</dt>
+                <dd>
+                  {{ note.toText }}<span class="reference-popover-unit">{{ note.unit }}</span>
+                </dd>
+              </div>
+            </dl>
+            @if (note.text) {
+              <p class="reference-popover-text">{{ note.text }}</p>
+            }
+          </div>
+        }
+      }
+      <!-- Beside the line grid on a wide chart, in the column the chart keeps
+           free; under it on a narrow one, where the chart keeps no column. -->
+      @if (charts().length) {
+        <app-lines-legend
+          [charts]="charts()"
+          [selection]="legendSelection()"
+          [query]="legendQuery()"
+          [narrow]="narrow()"
+          [style.width.px]="narrow() ? null : legendColumnPx()"
+          (toggled)="toggleSeries($event)"
+          (hovered)="hoverSeries($event)"
+          (cleared)="clearSeries()"
+        >
+          @if (!narrow()) {
+            <app-legend-search docked [charts]="charts()" [(query)]="legendQuery" />
+          }
+        </app-lines-legend>
+      }
+    </div>
+  } @else {
+    <p class="stage-status">Зареждане…</p>
+  }
+</section>
+
+<!-- The ✕ floats over the card's corner, pinned so it survives scrolling. On a wide
+     chart the panel lies over the legend, out to the grid's right edge, so the chart keeps its size. -->
+<div
+  class="detail-panel"
+  [class.open]="cardOpen()"
+  [inert]="!cardOpen()"
+  [style.--reading-panel-w]="narrow() ? null : detailPanelPx() + 'px'"
+>
+  @if (cardOpen() && card(); as content) {
+    <button
+      type="button"
+      class="side-panel-close side-panel-close--floating"
+      aria-label="Затвори"
+      (click)="closeCard()"
+    >
+      ✕
+    </button>
+    <div class="detail-panel-body">
+      <!-- The row leads only when the card has no head of its own: a term stripe,
+           which names no one. A person's bar prints name and role in the card. -->
+      @if (!content.name) {
+        <span class="detail-panel-eyebrow">{{ content.group }}</span>
+      }
+      <app-detail-card
+        [content]="content"
+        [relatedTenures]="related()"
+        (selectTenure)="selectBar($event)"
+        (locate)="reveal(true)"
+      />
+    </div>
+  }
+</div>
+
+<app-roles-panel
+  [rows]="rows()"
+  [selected]="selected()"
+  [open]="panelOpen()"
+  [focused]="focusedRole()"
+  [defaultOrder]="isDefaultOrder()"
+  [people]="panelPeople()"
+  [picks]="pickedPersons()"
+  (toggled)="toggleRole($event)"
+  (orderReset)="resetOrder()"
+  (moved)="moveRow($event)"
+  (closed)="closePanel()"
+  (personToggled)="togglePerson($event)"
+  (personOpened)="openPerson($event)"
+/>

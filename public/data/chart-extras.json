@@ -1,0 +1,415 @@
+[
+  {
+    "chartId": "government-deficit-and-surplus-eur",
+    "group": "Държавни показатели",
+    "fill": true,
+    "horizontalLines": [
+      {
+        "value": 0,
+        "color": "#000000",
+        "width": 1
+      }
+    ],
+    "eurostatLinks": {
+      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/571e55be-9cff-47bd-abd3-d69bf5d9d05f?lang=en"
+    }
+  },
+  {
+    "chartId": "government-deficit-and-surplus-percent",
+    "group": "Държавни показатели",
+    "fill": true,
+    "horizontalLines": [
+      {
+        "value": 0,
+        "color": "#000000",
+        "width": 1
+      },
+      {
+        "value": -3,
+        "color": "#ff0000",
+        "width": 2,
+        "type": "dotted",
+        "label": "Критериите от Маастрихт: -3% дефицит"
+      }
+    ],
+    "eurostatLinks": {
+      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/c9f2b4b9-0bbf-4a41-8706-b42235eeaff9?lang=en"
+    }
+  },
+  {
+    "chartId": "government-debt-eur",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/278e4968-edeb-405a-9113-a1f6b546c3c0?lang=en"
+    }
+  },
+  {
+    "chartId": "government-debt-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/621521b3-453b-4d26-ba3a-b1c1ea809a08?lang=en"
+    }
+  },
+  {
+    "chartId": "gdp-eur",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10DD_EDPT1": "https://ec.europa.eu/eurostat/databrowser/bookmark/b9030b6e-a9b4-4325-9b5c-ff24cc5c4aca?lang=en"
+    }
+  },
+  {
+    "chartId": "government-interest-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/0b3a01e3-1f36-49c1-86ba-0b78b6edccd7?lang=en"
+    }
+  },
+  {
+    "chartId": "government-expenditure-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/fc355d78-e18c-419d-9b5a-cca80899cba4?lang=en"
+    }
+  },
+  {
+    "chartId": "inflation-annual-rate",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "PRC_HICP_MINR": "https://ec.europa.eu/eurostat/databrowser/bookmark/c2f419ba-00b4-44c6-9f96-bef7673218ef?lang=en"
+    }
+  },
+  {
+    "chartId": "gini-coefficient",
+    "group": "Социални показатели",
+    "eurostatLinks": {
+      "ILC_DI12": "https://ec.europa.eu/eurostat/databrowser/bookmark/ca29e2f4-814e-4b31-9fe0-2b7d61771897?lang=en"
+    }
+  },
+  {
+    "chartId": "eu-own-resources-eur",
+    "group": "Европейски съюз",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/b9d0e010-10eb-439c-b767-180868b035c3?lang=en"
+    }
+  },
+  {
+    "chartId": "eu-own-resources-percent",
+    "group": "Европейски съюз",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/05c28f85-9b83-400b-a0de-07cf54c40b57?lang=en"
+    }
+  },
+  {
+    "chartId": "real-gdp-growth-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "NAMA_10_GDP": "https://ec.europa.eu/eurostat/databrowser/bookmark/43ccd5f4-1de7-4dec-afe9-9e4ca4775509?lang=en"
+    }
+  },
+  {
+    "chartId": "government-compensation-of-employees-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/26b5ac9c-877f-46a8-bfe6-4cf72cf9a215?lang=en"
+    }
+  },
+  {
+    "chartId": "government-social-benefits-percent",
+    "group": "Социални показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/395b0f8f-adb7-42ba-bd1b-608f7b02225a?lang=en"
+    }
+  },
+  {
+    "chartId": "government-revenue-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/cf9e8ff2-432c-4a37-9be3-f4fe05eb8934?lang=en"
+    }
+  },
+  {
+    "chartId": "vat-revenue-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/7ef03a0e-a224-4cf8-b942-d45ab1304757?lang=en"
+    }
+  },
+  {
+    "chartId": "vat-revenue-eur",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/648508c4-3ea8-46b8-ac4b-a289d3bc6725?lang=en"
+    }
+  },
+  {
+    "chartId": "personal-income-tax-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/8c148efa-e5c0-4f4a-a267-92be3b1a4b7c?lang=en"
+    }
+  },
+  {
+    "chartId": "personal-income-tax-eur",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/484abe88-edac-44ef-8ea8-fb04ec7306b8?lang=en"
+    }
+  },
+  {
+    "chartId": "social-contributions-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/ac8fb6fe-fa4a-43d8-b112-b69e720547cd?lang=en"
+    }
+  },
+  {
+    "chartId": "social-contributions-eur",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/6b256ca8-13c8-4abb-97a3-b87527632106?lang=en"
+    }
+  },
+  {
+    "chartId": "government-investment-percent",
+    "group": "Държавни показатели",
+    "eurostatLinks": {
+      "GOV_10A_MAIN": "https://ec.europa.eu/eurostat/databrowser/bookmark/4708bcb9-4406-41e6-9735-57551bb8d8ce?lang=en"
+    }
+  },
+  {
+    "chartId": "max-insurance-income-eur",
+    "group": "Социални показатели"
+  },
+  {
+    "chartId": "minimum-wage-eur",
+    "group": "Социални показатели"
+  },
+  {
+    "chartId": "minimum-pension-eur",
+    "group": "Социални показатели"
+  },
+  {
+    "chartId": "mvr-budget-eur",
+    "group": "Силови структури",
+    "perDay": true
+  },
+  {
+    "chartId": "nso-budget-eur",
+    "group": "Силови структури",
+    "perDay": true
+  },
+  {
+    "chartId": "dans-budget-eur",
+    "group": "Силови структури",
+    "perDay": true
+  },
+  {
+    "chartId": "nzok-budget-eur",
+    "group": "Здравеопазване",
+    "perDay": true
+  },
+  {
+    "chartId": "health-ministry-budget-eur",
+    "group": "Здравеопазване",
+    "perDay": true
+  },
+  {
+    "chartId": "judiciary-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "vss-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "inspectorate-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "vks-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "vas-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "courts-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "prosecution-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "national-investigation-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "investigation-services-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "nij-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "justice-ministry-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "dato-budget-eur",
+    "group": "Силови структури",
+    "perDay": true
+  },
+  {
+    "chartId": "parliament-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "dar-budget-eur",
+    "group": "Силови структури",
+    "perDay": true
+  },
+  {
+    "chartId": "audit-office-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "fsc-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "constitutional-court-budget-eur",
+    "group": "Съдебна власт",
+    "perDay": true
+  },
+  {
+    "chartId": "nbksrs-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "defence-ministry-budget-eur",
+    "group": "Силови структури",
+    "perDay": true
+  },
+  {
+    "chartId": "regional-ministry-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "bdz-subsidy-eur",
+    "group": "Бюджети на институции"
+  },
+  {
+    "chartId": "agriculture-ministry-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "fiscal-reserve-accounts-eur",
+    "group": "Държавни показатели"
+  },
+  {
+    "chartId": "eu-received-eur",
+    "group": "Европейски съюз"
+  },
+  {
+    "chartId": "education-ministry-budget-eur",
+    "group": "Образование и наука",
+    "perDay": true
+  },
+  {
+    "chartId": "bas-subsidy-eur",
+    "group": "Образование и наука"
+  },
+  {
+    "chartId": "labour-ministry-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "finance-ministry-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "foreign-ministry-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "culture-ministry-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "bnr-subsidy-eur",
+    "group": "Обществени медии"
+  },
+  {
+    "chartId": "bnt-subsidy-eur",
+    "group": "Обществени медии"
+  },
+  {
+    "chartId": "bta-subsidy-eur",
+    "group": "Обществени медии"
+  },
+  {
+    "chartId": "cik-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
+    "chartId": "government-defence-expenditure-percent",
+    "group": "Силови структури",
+    "eurostatLinks": {
+      "GOV_10A_EXP": "https://ec.europa.eu/eurostat/databrowser/bookmark/fe56861d-1698-4f14-81a2-5d999cca0c11?lang=en"
+    }
+  },
+  {
+    "chartId": "government-defence-expenditure-eur",
+    "group": "Силови структури",
+    "eurostatLinks": {
+      "GOV_10A_EXP": "https://ec.europa.eu/eurostat/databrowser/bookmark/ee385825-6227-4995-aa86-8c677d3eaabc?lang=en"
+    }
+  },
+  {
+    "chartId": "government-public-order-expenditure-percent",
+    "group": "Силови структури",
+    "eurostatLinks": {
+      "GOV_10A_EXP": "https://ec.europa.eu/eurostat/databrowser/bookmark/a2f5ec31-841e-4fb0-9670-72c82405c0a2?lang=en"
+    }
+  },
+  {
+    "chartId": "government-public-order-expenditure-eur",
+    "group": "Силови структури",
+    "eurostatLinks": {
+      "GOV_10A_EXP": "https://ec.europa.eu/eurostat/databrowser/bookmark/8ab784c1-f822-4fb6-8b67-ead6d5dafbfc?lang=en"
+    }
+  },
+  {
+    "chartId": "dksi-budget-eur",
+    "group": "Силови структури"
+  },
+  {
+    "chartId": "konpi-budget-eur",
+    "group": "Силови структури"
+  }
+]

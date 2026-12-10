@@ -1,0 +1,238 @@
+<table class="hypotheses" aria-label="Хипотези">
+  <thead>
+    <tr>
+      <th scope="col">Хипотеза</th>
+      <th scope="col">Дата</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.id) {
+      <tr
+        class="hypotheses-row"
+        tabindex="0"
+        [class.is-shown]="row.shown"
+        [attr.aria-current]="row.shown ? 'true' : null"
+        (click)="onRowClick($event, row.id)"
+        (keydown.enter)="onRowKey($event, row.id)"
+        (keydown.space)="onRowKey($event, row.id)"
+      >
+        <th scope="row" class="hypotheses-statement">
+          <!-- Face, name and statement each in a column of their own, so every statement starts at
+               the same edge and one that wraps keeps it. -->
+          <div class="hypotheses-statement-body">
+            @if (row.portraits.length) {
+              <span class="hypotheses-faces">
+                @for (portrait of row.portraits; track portrait.name) {
+                  <app-person-avatar [portrait]="portrait" />
+                }
+              </span>
+            }
+            @if (row.author) {
+              <!-- The colon is for a screen reader: on screen the column sets the name apart. -->
+              <span class="hypotheses-author"
+                >{{ row.author }}<span class="hypotheses-colon">:</span></span
+              >{{ ' ' }}
+            }
+            <span class="hypotheses-statement-text">{{ row.statement }}</span>
+          </div>
+        </th>
+        <td class="hypotheses-meta">{{ row.date || '–' }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+@for (row of explained(); track row.id) {
+  <section class="hypotheses-note" [attr.aria-label]="row.statement">
+    <div class="hypotheses-note-head">
+      <!-- The title, and right after its last word where it was said. Linked, the source is one
+           word, its medium, day and moment in the tooltip; without a link, its medium is all there
+           is to say. One a speaker, in the order the quotes below name them. -->
+      <div class="hypotheses-note-heading">
+        <h3 class="hypotheses-note-title">
+          @if (row.author) {
+            <span class="hypotheses-author">{{ row.author }}:</span>
+          }
+          {{ ' ' }}
+          @if (statementUrl(row); as url) {
+            <a class="hypotheses-statement-link" [href]="url" target="_blank" rel="noopener">{{
+              row.statement
+            }}</a>
+          } @else {
+            {{ row.statement }}
+          }
+        </h3>
+        @for (saying of row.sayings; track $index) {
+          @if (saying.url) {
+            <a
+              class="hypotheses-link hypotheses-note-source"
+              [href]="saying.url"
+              [title]="sayingSource(saying)"
+              target="_blank"
+              rel="noopener"
+              >Източник&nbsp;↗</a
+            >
+          } @else if (saying.where) {
+            <span class="hypotheses-note-source">{{ saying.where }}</span>
+          }
+        }
+      </div>
+      <button
+        type="button"
+        class="hypotheses-note-close"
+        aria-label="Затвори"
+        title="Затвори"
+        (click)="toggled.emit(row.id)"
+      >
+        ✕
+      </button>
+    </div>
+    <!-- What was said, and under it what happened. -->
+    <div class="hypotheses-note-body">
+      @if (row.sayings.length || row.highlights.length) {
+        <div class="hypotheses-said">
+          @if (row.sayings.length) {
+            <ul class="hypotheses-sayings" aria-label="Изказвания">
+              @for (saying of row.sayings; track $index) {
+                <!-- The face beside the name and the quote, so a quote that wraps keeps its edge. The
+                     quote's own spaces come from the data, so the name keeps its own by a margin. -->
+                <li class="hypotheses-saying">
+                  @if (saying.portrait; as portrait) {
+                    <app-person-avatar class="hypotheses-saying-face" [portrait]="portrait" />
+                  }
+                  @if (saying.author) {
+                    <span class="hypotheses-saying-author">{{ saying.author }}:</span>
+                  }
+                  @if (saying.highlight !== null) {
+                    <button
+                      type="button"
+                      class="hypotheses-highlight"
+                      [class.is-active]="isActive(row.id, saying.highlight, true)"
+                      [attr.aria-pressed]="isActive(row.id, saying.highlight, true)"
+                      (click)="
+                        highlighted.emit({
+                          hypothesis: row.id,
+                          index: saying.highlight,
+                          saying: true,
+                        })
+                      "
+                    >
+                      <q>{{ saying.text }}</q>
+                    </button>
+                  } @else {
+                    <!-- Each part in its own element: the quote's own spaces come from the data. -->
+                    <q class="hypotheses-quote">
+                      @for (part of saying.parts; track $index) {
+                        @if (part.highlight === null) {
+                          <span>{{ part.text }}</span>
+                        } @else {
+                          @for (link of part.links ?? []; track link.url) {
+                            <a
+                              class="hypotheses-link hypotheses-quote-link"
+                              [href]="link.url"
+                              [attr.data-tip]="link.title"
+                              [attr.aria-description]="link.title"
+                              target="_blank"
+                              rel="noopener"
+                              [attr.aria-label]="link.label"
+                              ><svg lucideIcon="play" [size]="17" aria-hidden="true"
+                            /></a>
+                          }
+                          <span
+                            role="button"
+                            tabindex="0"
+                            class="hypotheses-trigger"
+                            [class.is-active]="isPartActive(row.id, part)"
+                            [attr.aria-pressed]="isPartActive(row.id, part)"
+                            (click)="light(row.id, part.highlight)"
+                            (keydown.enter)="
+                              highlighted.emit({ hypothesis: row.id, index: part.highlight })
+                            "
+                            (keydown.space)="$event.preventDefault(); light(row.id, part.highlight)"
+                            >{{ part.text }}</span
+                          >
+                        }
+                      }
+                    </q>
+                  }
+                </li>
+              }
+            </ul>
+          }
+          @if (row.highlights.length) {
+            <!-- The notes that point at the chart, each followed by the video moment it cites. -->
+            <ul class="hypotheses-highlights">
+              @for (note of row.highlights; track note.index) {
+                <li>
+                  <button
+                    type="button"
+                    class="hypotheses-highlight"
+                    [class.is-active]="isNoteActive(row.id, note)"
+                    [attr.aria-pressed]="isNoteActive(row.id, note)"
+                    (click)="highlighted.emit({ hypothesis: row.id, index: note.index })"
+                  >
+                    {{ note.text }}
+                  </button>
+                  @for (link of note.links; track link.url) {
+                    <a
+                      class="hypotheses-link"
+                      [href]="link.url"
+                      [title]="link.title"
+                      target="_blank"
+                      rel="noopener"
+                      >{{ link.label }}&nbsp;↗</a
+                    >
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+      @if (row.reality.length || row.description.length) {
+        <div class="hypotheses-truth">
+          @if (row.reality.length) {
+            <p class="hypotheses-reality">
+              <span class="hypotheses-reality-label">В действителност:</span>{{ ' ' }}
+              @for (part of row.reality; track $index) {
+                @if (part.highlight === null) {
+                  <span>{{ part.text }}</span>
+                } @else {
+                  @for (link of part.links ?? []; track link.url) {
+                    <a
+                      class="hypotheses-link hypotheses-quote-link"
+                      [href]="link.url"
+                      [attr.data-tip]="link.title"
+                      [attr.aria-description]="link.title"
+                      target="_blank"
+                      rel="noopener"
+                      [attr.aria-label]="link.label"
+                      ><svg lucideIcon="chart-line" [size]="17" aria-hidden="true"
+                    /></a>
+                  }
+                  <span
+                    role="button"
+                    tabindex="0"
+                    class="hypotheses-trigger"
+                    [class.is-active]="isRealityActive(row.id, part)"
+                    [attr.aria-pressed]="isRealityActive(row.id, part)"
+                    (click)="lightReality(row.id, part.highlight)"
+                    (keydown.enter)="lightReality(row.id, part.highlight)"
+                    (keydown.space)="$event.preventDefault(); lightReality(row.id, part.highlight)"
+                    >{{ part.text }}</span
+                  >
+                }
+              }
+            </p>
+          }
+          @if (row.description.length) {
+            <ul class="hypotheses-note-lines">
+              @for (line of row.description; track $index) {
+                <li>{{ line }}</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
