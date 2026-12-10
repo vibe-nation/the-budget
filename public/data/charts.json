@@ -52588,5 +52588,211 @@
         "change_percent": 13.58
       }
     ]
+  },
+  {
+    "id": "average-salary-eur",
+    "name": "Средна брутна заплата",
+    "sources": [
+      {
+        "name": {
+          "en": "Average full time adjusted salary per employee (Eurostat, euro)",
+          "bg": "Средна заплата на нает, преизчислена за пълно работно време (Евростат, евро)"
+        },
+        "dataset_id": "NAMA_10_FTE",
+        "url": ["https://ec.europa.eu/eurostat/databrowser/view/NAMA_10_FTE/default/table?lang=en"]
+      }
+    ],
+    "dataset": {
+      "id": "NAMA_10_FTE",
+      "label": {
+        "en": "Average full time adjusted salary per employee",
+        "bg": "Средна заплата на нает, преизчислена за пълно работно време"
+      },
+      "updated": "2026-11-06T11:00:00+0100",
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          },
+          "description": "По една стойност за всяка календарна година."
+        },
+        "unit": {
+          "code": "NAC",
+          "label": {
+            "en": "National currency",
+            "bg": "Национална валута"
+          },
+          "description": "Суми във валутата на страната. За България Евростат ги дава в евро."
+        },
+        "geo": {
+          "code": "BG",
+          "label": {
+            "en": "Bulgaria",
+            "bg": "България"
+          },
+          "description": "Държавата или групата държави, за която са данните."
+        }
+      }
+    },
+    "unit": "EUR",
+    "data": [
+      {
+        "date": "2001-12-31",
+        "value": 1912,
+        "change": 0,
+        "change_percent": 0
+      },
+      {
+        "date": "2002-12-31",
+        "value": 2042,
+        "change": 130,
+        "change_percent": 6.58
+      },
+      {
+        "date": "2003-12-31",
+        "value": 2145,
+        "change": 103,
+        "change_percent": 4.92
+      },
+      {
+        "date": "2004-12-31",
+        "value": 2372,
+        "change": 227,
+        "change_percent": 10.05
+      },
+      {
+        "date": "2005-12-31",
+        "value": 2681,
+        "change": 309,
+        "change_percent": 12.23
+      },
+      {
+        "date": "2006-12-31",
+        "value": 2797,
+        "change": 116,
+        "change_percent": 4.24
+      },
+      {
+        "date": "2007-12-31",
+        "value": 3247,
+        "change": 450,
+        "change_percent": 14.89
+      },
+      {
+        "date": "2008-12-31",
+        "value": 3677,
+        "change": 430,
+        "change_percent": 12.42
+      },
+      {
+        "date": "2009-12-31",
+        "value": 4067,
+        "change": 390,
+        "change_percent": 10.07
+      },
+      {
+        "date": "2010-12-31",
+        "value": 4567,
+        "change": 500,
+        "change_percent": 11.58
+      },
+      {
+        "date": "2011-12-31",
+        "value": 4865,
+        "change": 298,
+        "change_percent": 6.32
+      },
+      {
+        "date": "2012-12-31",
+        "value": 5266,
+        "change": 401,
+        "change_percent": 7.92
+      },
+      {
+        "date": "2013-12-31",
+        "value": 5703,
+        "change": 437,
+        "change_percent": 7.97
+      },
+      {
+        "date": "2014-12-31",
+        "value": 6025,
+        "change": 322,
+        "change_percent": 5.49
+      },
+      {
+        "date": "2015-12-31",
+        "value": 6374,
+        "change": 349,
+        "change_percent": 5.63
+      },
+      {
+        "date": "2016-12-31",
+        "value": 6767,
+        "change": 393,
+        "change_percent": 5.98
+      },
+      {
+        "date": "2017-12-31",
+        "value": 7418,
+        "change": 651,
+        "change_percent": 9.18
+      },
+      {
+        "date": "2018-12-31",
+        "value": 8127,
+        "change": 709,
+        "change_percent": 9.12
+      },
+      {
+        "date": "2019-12-31",
+        "value": 8699,
+        "change": 572,
+        "change_percent": 6.8
+      },
+      {
+        "date": "2020-12-31",
+        "value": 9299,
+        "change": 600,
+        "change_percent": 6.67
+      },
+      {
+        "date": "2021-12-31",
+        "value": 10345,
+        "change": 1046,
+        "change_percent": 10.65
+      },
+      {
+        "date": "2022-12-31",
+        "value": 11880,
+        "change": 1535,
+        "change_percent": 13.81
+      },
+      {
+        "date": "2023-12-31",
+        "value": 13503,
+        "change": 1623,
+        "change_percent": 12.79
+      },
+      {
+        "date": "2024-12-31",
+        "value": 15387,
+        "change": 1884,
+        "change_percent": 13.04
+      },
+      {
+        "date": "2025-12-31",
+        "value": 16201,
+        "change": 814,
+        "change_percent": 5.15
+      }
+    ],
+    "meta": {
+      "axis": "monthly",
+      "wholeYear": true,
+      "perMonth": true
+    }
   }
 ]

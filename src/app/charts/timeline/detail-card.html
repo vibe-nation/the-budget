@@ -36,6 +36,11 @@
       @if (reading.note; as note) {
         <span class="dcb-reading-note">{{ note }}</span>
       }
+      @if (reading.perYear; as perYear) {
+        <span class="dcb-reading-day"
+          >за годината <strong>{{ perYear }}</strong></span
+        >
+      }
       @if (reading.perDay; as perDay) {
         <span class="dcb-reading-day"
           >средно <strong>{{ perDay }}</strong> на ден</span

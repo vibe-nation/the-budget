@@ -113,6 +113,7 @@ export const LINE_COLORS = [
   '#283593',
   '#81c784',
   '#a0522d',
+  '#00695c',
 ];
 
 /** The colour of the series at `index` of the chart list, on the chart and in the legend alike. */
@@ -308,6 +309,7 @@ function pointTooltip(
   marker: string,
   content: ChartPoint,
   perDay: string | null = null,
+  perYear: string | null = null,
 ): string {
   const { date, value, change = 0, change_percent: changePercent = 0 } = content;
   const institution = institutionName(chart);
@@ -330,6 +332,7 @@ function pointTooltip(
         <div style="font-size:22px;font-weight:800;color:#0f1115;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;">${tooltipNumber(value)}${unit}</div>
         <div style="font-size:15px;color:#0f1115;white-space:nowrap;">${shortDate(date)}</div>
       </div>
+      ${perYear ? `<div data-per-year style="font-size:16px;color:#475569;margin-top:4px;padding:0 14px;">за годината <span style="font-weight:700;color:#0f1115;font-variant-numeric:tabular-nums;">${perYear}</span></div>` : ''}
       ${perDay ? `<div data-per-day style="font-size:16px;color:#475569;margin-top:4px;padding:0 14px;">средно <span style="font-weight:700;color:#0f1115;font-variant-numeric:tabular-nums;">${perDay}</span> на ден</div>` : ''}
       ${band}
     </div>`;
@@ -339,10 +342,27 @@ function pointTooltip(
 const seriesMoney = (chart: ChartSeries, money: MoneyView): MoneyView =>
   chart.meta?.axis === 'monthly' ? { ...money, magnitude: 1 } : money;
 
-/** How a series' stored values are drawn: money in the reader's units, anything else as published. */
+/* A yearly amount drawn as its average a month: see `meta.perMonth`. */
+const MONTHS = 12;
+
+/** How a series' stored values are drawn: money in the reader's units, a `perMonth` year as its
+ *  twelfth, anything else as published. */
 export function displayValue(chart: ChartSeries, money: MoneyView): (value: number) => number {
+  const share = chart.meta?.perMonth ? MONTHS : 1;
   return (value) =>
-    isMoney(chart) ? convertMoney(value, chart.unit, seriesMoney(chart, money)) : value;
+    isMoney(chart) ? convertMoney(value, chart.unit, seriesMoney(chart, money)) / share : value;
+}
+
+/** The whole year's amount of a `perMonth` series, which the line draws a month at a time, in the
+ *  reader's currency; null for any other series. */
+export function perYearAmount(
+  chart: ChartSeries,
+  point: ChartPoint,
+  { currency }: MoneyView,
+): string | null {
+  if (!chart.meta?.perMonth || !isMoney(chart)) return null;
+  const units: MoneyView = { currency, magnitude: 1 };
+  return `${formatNumber(convertMoney(point.value, chart.unit, units))}${moneySuffix(units)}`;
 }
 
 /** The axis a series is drawn on: its unit's, unless the series asks for one of its own. */
@@ -401,11 +421,17 @@ function pointReading(chart: ChartSeries, point: ChartPoint, money: MoneyView): 
   const value = `${formatNumber(displayValue(chart, money)(point.value))}${unitSuffix(chart, money)}`;
   const date = humanDate(point.date);
   const daily = perDayAmount(chart, point, money);
+  const yearly = perYearAmount(chart, point, money);
   return {
     ...(closesYear(chart, point)
-      ? { label: `за ${point.date.slice(0, 4)} г. —`, value, note: date }
+      ? {
+          label: `${yearly ? 'средно на месец ' : ''}за ${point.date.slice(0, 4)} г. —`,
+          value,
+          note: date,
+        }
       : { label: `към ${date}`, value }),
     ...(daily ? { perDay: daily } : {}),
+    ...(yearly ? { perYear: yearly } : {}),
   };
 }
 
@@ -746,7 +772,14 @@ export function buildLineSeries(
     ...chart.meta?.style,
     tooltip: {
       formatter: (params: any) =>
-        pointTooltip(chart, suffix, params.marker, params.data.content, params.data.perDay ?? null),
+        pointTooltip(
+          chart,
+          suffix,
+          params.marker,
+          params.data.content,
+          params.data.perDay ?? null,
+          params.data.perYear ?? null,
+        ),
     },
     /* A point that starts a new measure is preceded by an empty one, which ECharts leaves the line
        open across. It has no `content`, so the pointer and the labels pass over it. */
@@ -761,6 +794,7 @@ export function buildLineSeries(
         },
         value: [point.date, convert(point.value)],
         ...(chart.perDay ? { perDay: perDayAmount(chart, point, money) } : {}),
+        ...(chart.meta?.perMonth ? { perYear: perYearAmount(chart, point, money) } : {}),
         ...(stepped && index === 0 ? { symbol: 'none', label: { show: false } } : {}),
       },
     ]),

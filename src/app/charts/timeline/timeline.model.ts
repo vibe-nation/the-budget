@@ -96,6 +96,8 @@ export interface CardReading {
   readonly note?: string;
   /** The average a day of a yearly amount, for a series with `perDay`. */
   readonly perDay?: string;
+  /** The whole year's amount, for a series with `meta.perMonth`, whose reading is a month's. */
+  readonly perYear?: string;
 }
 
 /** What the detail card prints: a bar or an event, or a series, which has no span of its own. */
@@ -345,6 +347,9 @@ export interface ChartSeries {
    * `planOf` makes the series the planned figures of the series with that id, such as a draft budget's
    * deficit beside Eurostat's: it is drawn in that series' colour and switched with it, and has no
    * legend entry of its own.
+   * `perMonth` draws a yearly amount per person, such as Eurostat's average salary, as its average a
+   * month, a twelfth, so that it reads beside monthly figures on the monthly axis. The stored value
+   * stays the year's, as the source publishes it, and the tooltip and the card state it too.
    */
   readonly meta?: {
     readonly style?: Readonly<Record<string, unknown>>;
@@ -352,6 +357,7 @@ export interface ChartSeries {
     readonly startsOff?: boolean;
     readonly wholeYear?: boolean;
     readonly planOf?: string;
+    readonly perMonth?: boolean;
   };
   readonly data: readonly ChartPoint[];
   /** From `chart-extras.json`, which is kept apart so that regenerating the series leaves it alone. */

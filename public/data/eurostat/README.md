@@ -52,6 +52,16 @@
 - **Периоди с данни:** 1975 – 2025 (за реалния растеж на БВП: 1996 – 2025)
 - **Адрес:** `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=EN&geo=BG`
 
+## [`nama_10_fte_jsonstat.json`](nama_10_fte_jsonstat.json)
+
+Годишна средна брутна заплата на нает в България, преизчислена за пълно работно време, от националните сметки, в евро и в национална валута. От него е серията „Средна брутна заплата“ в графиката, която се показва средно на месец.
+
+- **Набор:** `NAMA_10_FTE`
+- **Страница:** https://ec.europa.eu/eurostat/databrowser/view/NAMA_10_FTE/default/table?lang=en
+- **Обновен от Евростат:** 2026-11-06
+- **Периоди с данни:** 1995 – 2025 (за България: 2001 – 2025)
+- **Адрес:** `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?format=JSON&lang=EN&geo=BG`
+
 ## [`prc_hicp_minr_jsonstat.json`](prc_hicp_minr_jsonstat.json)
 
 Хармонизиран индекс на потребителските цени (ХИПЦ) на България: месечни индекси и темпове на изменение по групи стоки и услуги. От него е серията за годишната инфлация в графиката.

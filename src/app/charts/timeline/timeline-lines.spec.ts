@@ -278,6 +278,44 @@ describe('a monthly amount on the card', () => {
   });
 });
 
+describe('a yearly amount drawn a month at a time', () => {
+  beforeAll(() => moment.locale('bg'));
+  afterAll(() => moment.locale('en'));
+
+  const units = { currency: 'EUR', magnitude: 1 } as const;
+  const salary: ChartSeries = {
+    ...series('salary-eur', 'EUR', 16_200),
+    dataset: { selection: { freq: { code: 'A', label: { en: 'Annual', bg: 'Годишно' } } } },
+    data: [{ date: '2025-12-31', value: 16_200, change: 1_200, change_percent: 7.69 }],
+    meta: { axis: 'monthly', wholeYear: true, perMonth: true },
+  };
+
+  it('plots a twelfth of the year, with a twelfth of its change', () => {
+    const [point] = buildLineSeries(salary, units).data as any[];
+    expect(point.value[1]).toBe(1_350);
+    expect(point.content).toMatchObject({ value: 1_350, change: 100, change_percent: 7.69 });
+  });
+
+  it('states the month on the card, with the whole year beside it', () => {
+    const reading = chartCard(salary, salary.data[0], units).reading;
+    expect(reading?.value).toBe('1350 евро');
+    expect(reading?.perYear).toBe(`${formatNumber(16_200)} евро`);
+  });
+
+  it('states the whole year in the tooltip, in the reader’s currency', () => {
+    const drawn = buildLineSeries(salary, { currency: 'BGN', magnitude: 1_000_000 }) as any;
+    const html = drawn.tooltip.formatter({ marker: '', data: drawn.data.at(-1) });
+    expect(html).toContain('data-per-year');
+    expect(html).toContain(`${formatNumber(16_200 * 1.95583)} лева`);
+  });
+
+  it('leaves a monthly amount without the flag as it is', () => {
+    const plain = { ...salary, meta: { axis: 'monthly' as const } };
+    expect((buildLineSeries(plain, units).data as any[])[0].value[1]).toBe(16_200);
+    expect(chartCard(plain, plain.data[0], units).reading?.perYear).toBeUndefined();
+  });
+});
+
 describe('attachChartExtras', () => {
   const line = { value: -3, color: 'red', width: 2 };
 

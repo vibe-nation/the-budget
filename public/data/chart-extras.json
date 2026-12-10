@@ -189,6 +189,13 @@
     "group": "Социални показатели"
   },
   {
+    "chartId": "average-salary-eur",
+    "group": "Социални показатели",
+    "eurostatLinks": {
+      "NAMA_10_FTE": "https://ec.europa.eu/eurostat/databrowser/bookmark/48b9a77f-b053-42c3-8231-24ad0d9bbc6c?lang=en"
+    }
+  },
+  {
     "chartId": "mvr-budget-eur",
     "group": "Силови структури",
     "perDay": true
