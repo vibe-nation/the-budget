@@ -63,7 +63,7 @@ Wait for their answer. If a field is still open afterwards, ask again about that
 
 ### Choosing a unit
 
-The script writes a series in one of `BGN`, `EUR`, `percent`, `coefficient` and `index`, but each project's `charts.json` takes only some of them: the project file lists which, and how its chart shows them. Offer only those.
+The script writes a series in one of `BGN`, `EUR`, `percent`, `coefficient`, `index` and `per100k`, but each project's `charts.json` takes only some of them: the project file lists which, and how its chart shows them. Offer only those.
 
 | Unit | Output | Use |
 |---|---|---|
@@ -75,6 +75,7 @@ The script writes a series in one of `BGN`, `EUR`, `percent`, `coefficient` and 
 | `I25`, `VI_PPS_EU27_2020_HAB` | `index`, with `--chart-unit index --scale 1` | Price indices, and GDP per capita against EU-27 = 100 |
 | `GINI_HND` under `statinfo` | `coefficient` or `index`, with `--chart-unit <unit> --scale 1` | A coefficient on a scale from 0 to 100, as Eurostat publishes it |
 | `RCH_A` | `percent`, with `--chart-unit percent --scale 1` | Yearly inflation, month on the same month a year earlier: the figure the news quotes |
+| `P_HTHAB` | `per100k`, detected | A rate per hundred thousand inhabitants, such as judges or police officers: not a percent, and its own axis |
 
 Keep the unit the data is published in, because the goal is figures people can trust. A coefficient isn't a percent, so never offer `percent` for it, as a recommendation or as a way to avoid changing the app. If `charts.json` and the chart have no fitting unit, propose adding one, with its own value axis.
 
@@ -245,7 +246,7 @@ Push only after merging what the other copy has and this one lacks, such as labe
 - Each label has `en` and `bg`. `en` is Eurostat's wording, copied unchanged from the export. `bg` comes from `references/labels-bg.json`, because exports hold no Bulgarian.
 - Each selection item also has a `description` in Bulgarian only, saying what it is, from `references/descriptions.json`. Every item in the example has one, shortened here to `geo`. `geo` is explained once for the whole dimension, because a sentence per country would add nothing.
 - If the script stops with `Missing text`, typically on a new dataset, add what it names to those files, using the established statistical term and a single plain sentence. Show the new text to the user in step 4, since it is going into the data, and sync the skill afterwards.
-- `value` is in base units, so millions are multiplied out. `percent`, `coefficient` and `index` stay as published.
+- `value` is in base units, so millions are multiplied out. `percent`, `coefficient`, `index` and `per100k` stay as published.
 - A period is dated by its last day: `2025-12-31` for a year, `2026-06-30` for the first half-year or the second quarter, `2026-10-31` for a month.
 - `change` is the difference from the previous period.
 - `change_percent` is symmetric, `(new - old) / ((|new| + |old|) / 2) × 100`, because a plain percentage is meaningless when a deficit turns into a surplus. It runs from -200 to 200.

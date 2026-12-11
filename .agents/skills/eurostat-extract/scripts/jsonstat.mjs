@@ -188,10 +188,11 @@ export function resolveUnit(cube, pinned, rows, override = {}) {
   const scale = override.scale ?? SCALE_BY_PREFIX[prefix] ?? 1;
   if (override.chartUnit) return { chartUnit: override.chartUnit, scale };
   if (/^PC(_|$)/.test(code ?? '')) return { chartUnit: 'percent', scale: 1 };
+  if (code === 'P_HTHAB') return { chartUnit: 'per100k', scale: 1 };
   if (rest === 'EUR' || rest === 'BGN') return { chartUnit: rest, scale };
   if (rest === 'NAC') return { chartUnit: nationalCurrency(cube, pinned, rows, prefix), scale };
   throw new Error(
-    `Unit "${code}" has no automatic mapping. charts.json takes BGN, EUR, percent, coefficient or index: pass --chart-unit and ` +
+    `Unit "${code}" has no automatic mapping. charts.json takes BGN, EUR, percent, coefficient, index or per100k: pass --chart-unit and ` +
       `--scale if it is one of those (e.g. CP_MEUR is --chart-unit EUR --scale 1e6, Gini is --chart-unit coefficient).`,
   );
 }
@@ -262,6 +263,7 @@ function sourceFor(cube, pinned, chartUnit, label) {
     BGN: { en: 'leva', bg: 'лева' },
     coefficient: { en: 'coefficient', bg: 'коефициент' },
     index: { en: 'index', bg: 'индекс' },
+    per100k: { en: 'per 100 000 inhabitants', bg: 'на 100 000 души' },
   };
   const measure = measures[chartUnit] ?? percent;
   return {
@@ -441,8 +443,8 @@ function main() {
   }
 
   const chartUnit = values['chart-unit'];
-  if (chartUnit && !['BGN', 'EUR', 'percent', 'coefficient', 'index'].includes(chartUnit)) {
-    throw new Error(`--chart-unit must be BGN, EUR, percent, coefficient or index, got "${chartUnit}"`);
+  if (chartUnit && !['BGN', 'EUR', 'percent', 'coefficient', 'index', 'per100k'].includes(chartUnit)) {
+    throw new Error(`--chart-unit must be BGN, EUR, percent, coefficient, index or per100k, got "${chartUnit}"`);
   }
   if (!values.into) throw new Error('--into <file> is required');
 

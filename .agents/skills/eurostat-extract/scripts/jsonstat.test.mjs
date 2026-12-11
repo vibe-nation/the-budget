@@ -133,6 +133,15 @@ test('a coefficient keeps its scale and is cited as a coefficient', () => {
   assert.match(series.sources[0].name.bg, /\(Евростат, коефициент\)$/);
 });
 
+test('a rate per hundred thousand inhabitants keeps its value and is cited as such', () => {
+  const ds = fixture({ [at(EUR, BG, 0)]: 35.37 });
+  ds.dimension.unit.category.index = { P_HTHAB: 0, MIO_NAC: 1, PC_GDP: 2 };
+  const { series } = build(ds, { unit: 'P_HTHAB', geo: 'BG' });
+  assert.equal(series.unit, 'per100k');
+  assert.equal(series.data[0].value, 35.37);
+  assert.match(series.sources[0].name.bg, /\(Евростат, на 100 000 души\)$/);
+});
+
 test('symmetric percent matches charts.json and survives zero', () => {
   assert.equal(symmetricPercent(288e6, 356e6), 21.12);
   assert.equal(symmetricPercent(356e6, 38e6), -161.42);
