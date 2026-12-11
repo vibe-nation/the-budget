@@ -68,12 +68,6 @@ describe('the lines on offer', () => {
     expect(on).toEqual(['government-deficit-and-surplus-percent']);
   });
 
-  it('end the investigators in 2009, the last year the law lists them apart', () => {
-    for (const id of ['national-investigation-budget-eur', 'investigation-services-budget-eur']) {
-      expect(all.find((chart) => chart.id === id)?.data.at(-1)?.date).toBe('2009-12-31');
-    }
-  });
-
   it("hold a budget or a year's deficit flat across its year, and let a reading at a moment slope", () => {
     const held = (match: (id: string) => boolean) =>
       all.filter(({ id }) => match(id)).map(({ meta }) => !!meta?.wholeYear);
@@ -726,7 +720,7 @@ describe('chartCard', () => {
         data.some((point) => point.sources),
       );
 
-      expect(lawSeries).toHaveLength(42);
+      expect(lawSeries).toHaveLength(40);
       const inUnits: Readonly<Record<string, number>> = {
         'лв.': 1 / 1.95583,
         'хил. лв.': 1_000 / 1.95583,

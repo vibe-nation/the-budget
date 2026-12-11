@@ -264,16 +264,6 @@
     "perDay": true
   },
   {
-    "chartId": "national-investigation-budget-eur",
-    "group": "Съдебна власт",
-    "perDay": true
-  },
-  {
-    "chartId": "investigation-services-budget-eur",
-    "group": "Съдебна власт",
-    "perDay": true
-  },
-  {
     "chartId": "nij-budget-eur",
     "group": "Съдебна власт",
     "perDay": true

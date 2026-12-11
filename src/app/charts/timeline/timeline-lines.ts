@@ -65,8 +65,6 @@ export const LINE_COLORS = [
   '#b8860b',
   '#ad1457',
   '#558b2f',
-  '#00acc1',
-  '#a1887f',
   '#cddc39',
   '#ff8f00',
   '#37474f',
