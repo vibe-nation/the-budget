@@ -64,3 +64,19 @@ describe('toSourceRow', () => {
     });
   });
 });
+
+describe('a source in another language', () => {
+  it('prints a locator shared by the translation and the original only once', () => {
+    const row = toSourceRow({ name: 'x', link: [], quote: 'Плащал е. [PDF стр. 8]', quoteOriginal: 'He paid. [PDF стр. 8]' });
+    expect(row.excerpt).toEqual({ text: 'Плащал е.', locator: 'PDF стр. 8' });
+    expect(row.original).toEqual({ text: 'He paid.' });
+  });
+
+  it('keeps the original locator when it differs, and has none without one', () => {
+    expect(toSourceRow({ name: 'x', quote: 'Плащал е. [стр. 8]', quoteOriginal: 'He paid. [p. 8]' }).original).toEqual({
+      text: 'He paid.',
+      locator: 'p. 8',
+    });
+    expect(toSourceRow({ name: 'x', quote: 'Плащал е.' }).original).toBeNull();
+  });
+});

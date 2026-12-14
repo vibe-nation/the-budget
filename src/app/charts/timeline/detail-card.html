@@ -225,15 +225,19 @@
     <p class="dcb-comment">{{ content().comment }}</p>
   }
 
-  @if (primarySource(); as row) {
+  @if (sourceRows().length) {
     <section class="dcb-sources">
       <h4 class="dcb-section-title">
-        <span class="dcb-section-title-text">Източник</span>
+        <span class="dcb-section-title-text">{{
+          sourceRows().length === 1 ? 'Източник' : 'Източници'
+        }}</span>
         <span class="dcb-section-title-rule"></span>
       </h4>
 
       <div class="dcb-source-list">
-        <ng-container *ngTemplateOutlet="sourceItem; context: { $implicit: row }" />
+        @for (row of sourceRows(); track $index) {
+          <ng-container *ngTemplateOutlet="sourceItem; context: { $implicit: row }" />
+        }
       </div>
     </section>
   }
@@ -287,21 +291,6 @@
     </section>
   }
 
-  @if (otherSources().length) {
-    <section class="dcb-sources">
-      <h4 class="dcb-section-title">
-        <span class="dcb-section-title-text">Други източници и контекст</span>
-        <span class="dcb-section-title-rule"></span>
-      </h4>
-
-      <div class="dcb-source-list">
-        @for (row of otherSources(); track $index) {
-          <ng-container *ngTemplateOutlet="sourceItem; context: { $implicit: row }" />
-        }
-      </div>
-    </section>
-  }
-
   @if (metricHtml(); as html) {
     <section class="dcb-metric">
       <h4 class="dcb-section-title">
@@ -329,11 +318,11 @@
     </div>
   }
 
-  <!-- One source renderer, for the lead source and the list. What the document
+  <!-- One source renderer, for every entry of the list. What the document
        says leads the entry when there is a quote, and its own line (title, other
        copies, publisher, date) follows as the citation. -->
   <ng-template #sourceItem let-row>
-    <article class="dcb-src" [class.dcb-src--quoted]="row.excerpt" [attr.data-kind]="row.kind">
+    <article class="dcb-src" [class.dcb-src--quoted]="row.excerpt || row.original" [attr.data-kind]="row.kind">
       <span class="dcb-src-icon" aria-hidden="true">
         @if (row.kind === 'pdf') {
           <svg class="dcb-src-pdf" viewBox="0 0 24 24" width="24" height="24">
@@ -349,14 +338,14 @@
         }
       </span>
 
-      @if (row.excerpt) {
+      @if (row.excerpt || row.original) {
         <div class="dcb-excerpt">
           @if (row.url) {
             <a class="dcb-excerpt-link" [href]="row.url" target="_blank" rel="noopener">
-              <ng-container *ngTemplateOutlet="excerptBody; context: { $implicit: row.excerpt }" />
+              <ng-container *ngTemplateOutlet="excerptBody; context: { $implicit: row }" />
             </a>
           } @else {
-            <ng-container *ngTemplateOutlet="excerptBody; context: { $implicit: row.excerpt }" />
+            <ng-container *ngTemplateOutlet="excerptBody; context: { $implicit: row }" />
           }
         </div>
       }
@@ -411,12 +400,24 @@
     </article>
   </ng-template>
 
-  <ng-template #excerptBody let-quote>
-    <p class="dcb-quote">
-      <q class="dcb-quote-text">{{ quote.text }}</q>
-      @if (quote.locator) {
-        <span class="dcb-quote-locator">{{ quote.locator }}</span>
-      }
-    </p>
+  <!-- The quote and, where the source is not Bulgarian, its original under it,
+       each with its locator, as sofia and prehod print them. -->
+  <ng-template #excerptBody let-row>
+    @if (row.excerpt; as quote) {
+      <p class="dcb-quote">
+        <q class="dcb-quote-text">{{ quote.text }}</q>
+        @if (quote.locator) {
+          <span class="dcb-quote-locator">{{ quote.locator }}</span>
+        }
+      </p>
+    }
+    @if (row.original; as quote) {
+      <p class="dcb-quote dcb-quote--orig">
+        <q class="dcb-quote-text">{{ quote.text }}</q>
+        @if (quote.locator) {
+          <span class="dcb-quote-locator">{{ quote.locator }}</span>
+        }
+      </p>
+    }
   </ng-template>
 </div>

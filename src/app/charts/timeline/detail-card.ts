@@ -120,14 +120,10 @@ export class DetailCard {
     return election ? electionSources(election) : [];
   });
 
-  /* The lead source sits under „Източник“; the rest under „Други източници и контекст“. */
-  readonly primarySource = computed<SourceRow | null>(() => {
-    const source = this.content().sources?.[0];
-    return source ? toSourceRow(source) : null;
-  });
-  readonly otherSources = computed<SourceRow[]>(() => (this.content().sources ?? []).slice(1).map(toSourceRow));
+  /* Every source under one heading, „Източник“ or „Източници“, as in the sibling projects. */
+  readonly sourceRows = computed<SourceRow[]>(() => (this.content().sources ?? []).map(toSourceRow));
 
-  readonly firstSourceUrl = computed(() => this.primarySource()?.url ?? '');
+  readonly firstSourceUrl = computed(() => this.sourceRows()[0]?.url ?? '');
 
   /* A series without a file fails the request, and the section stays out. */
   private readonly metricFile = httpResource.text(() => {

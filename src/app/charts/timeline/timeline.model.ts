@@ -7,8 +7,10 @@ export interface Source {
   readonly date?: string;
   readonly media?: string;
   readonly comment?: string;
-  /** What the source says, with any locator in a trailing `[…]`. */
+  /** What the source says, in Bulgarian, with any locator in a trailing `[…]`. */
   readonly quote?: string;
+  /** Where the source is in another language: its own words, which `quote` translates. */
+  readonly quoteOriginal?: string;
   /** Which endpoint the source supports. An item with neither on any source is imprecise. */
   readonly from?: { readonly date?: string };
   readonly to?: { readonly date?: string };

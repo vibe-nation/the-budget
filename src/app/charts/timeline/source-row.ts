@@ -25,6 +25,8 @@ export interface SourceRow {
   readonly media: string;
   readonly date?: string;
   readonly excerpt: Excerpt | null;
+  /** Where the source is not in Bulgarian, its own words, printed under the translation. */
+  readonly original: Excerpt | null;
   readonly comment?: string;
   readonly mirrors: readonly Mirror[];
 }
@@ -101,13 +103,18 @@ export function mirrorLinks(links: readonly string[]): Mirror[] {
 export function toSourceRow(source: Source): SourceRow {
   const links = source.link ?? [];
   const url = links[0] ?? '';
+  const excerpt = toExcerpt(source.quote, source.name);
+  let original = toExcerpt(source.quoteOriginal);
+  /* The original usually carries the same locator as its translation; print it once. */
+  if (original?.locator && original.locator === excerpt?.locator) original = { text: original.text };
   return {
     name: source.name,
     url,
     kind: sourceKind(url),
     media: source.media ?? mediaLabel(url),
     date: source.date,
-    excerpt: toExcerpt(source.quote, source.name),
+    excerpt,
+    original,
     comment: source.comment,
     mirrors: mirrorLinks(links),
   };

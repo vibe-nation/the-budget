@@ -557,10 +557,9 @@
 }
 
 /* ───── Sources ───── */
-/* The lead source sits under its own „Източник“ heading and the rest under
-   „Други източници и контекст“; the heading is the whole distinction. Both
-   lists print their entries in one style, so a quote reads the same wherever
-   it stands and the reader compares them as equals. */
+/* Every source sits under one heading, „Източник“ or „Източници“, as in the
+   sibling projects. The entries print in one style, so a quote reads the same
+   wherever it stands and the reader compares them as equals. */
 /* 0.85rem plus the entry's own 0.5rem padding = the 1.35rem the description
    above has always had. The heading sits closer to its list than the other
    sections' do because the first entry brings its own padding. */
@@ -1010,6 +1009,21 @@
 /* Where in the document the passage is — the bracketed tail the dataset appends
    to a quote. Printed after the quote in the metadata style, not inside the
    quotation marks: it is the editor's, not the source's. */
+/* A source in another language: its own words under the translation, smaller
+   and fainter, in the quotation marks of its language, as sofia prints them. */
+.dcb-quote--orig .dcb-quote-text {
+  quotes: '\201C' '\201D';
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--dcb-ink-3);
+}
+
+/* Without a link the two quotes are not in the link's flex column, so they
+   take its gap here. */
+.dcb-excerpt > .dcb-quote + .dcb-quote {
+  margin-top: 0.5rem;
+}
+
 .dcb-quote-locator {
   display: block;
   margin-top: 0.15rem;
