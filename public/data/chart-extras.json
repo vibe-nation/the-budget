@@ -382,6 +382,11 @@
     "perDay": true
   },
   {
+    "chartId": "presidency-budget-eur",
+    "group": "Бюджети на институции",
+    "perDay": true
+  },
+  {
     "chartId": "government-defence-expenditure-percent",
     "group": "Силови структури",
     "eurostatLinks": {

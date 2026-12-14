@@ -52867,5 +52867,1033 @@
         }
       }
     ]
+  },
+  {
+    "id": "presidency-budget-eur",
+    "name": "Бюджет на Администрацията на президента",
+    "sources": [
+      {
+        "name": {
+          "en": "State Budget Acts of the Republic of Bulgaria, 2000–2026 (adopted expenditure, State Gazette)",
+          "bg": "Закони за държавния бюджет на Република България, 2000–2026 г. (приети разходи, „Държавен вестник“)"
+        },
+        "dataset_id": "ZDBRB",
+        "url": ["https://dv.parliament.bg/DVWeb/broeveList.faces", "https://www.minfin.bg/bg/247"]
+      }
+    ],
+    "dataset": {
+      "id": "ZDBRB",
+      "label": {
+        "en": "State Budget Act",
+        "bg": "Закон за държавния бюджет"
+      },
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        },
+        "institution": {
+          "code": "PRES",
+          "label": {
+            "en": "Administration of the President",
+            "bg": "Администрация на президента"
+          }
+        },
+        "indicator": {
+          "code": "EXPENDITURE",
+          "label": {
+            "en": "Adopted expenditure",
+            "bg": "Приети разходи"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "wholeYear": true
+    },
+    "data": [
+      {
+        "date": "2000-12-31",
+        "value": 1954822.25,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2000 г.",
+            "file": "ZDBRB-2000--DV-br-1-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false",
+            "amount": 3823.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 1 от 4.01.2000 г.",
+              "issue": 1,
+              "extraordinary": false,
+              "date": "2000-01-04",
+              "page": 2,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=148448&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "2. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 2,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 3 823,3 = 3 823,3); колоната „Приходи“ на реда е празна"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2001-12-31",
+        "value": 2224477.59,
+        "change": 269655.34,
+        "change_percent": 12.9,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2001 г.",
+            "file": "ZDBRB-2001--DV-br-108-2000.pdf",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false",
+            "amount": 4350.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2000 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2000-12-29",
+              "page": 3,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165401&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "2. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 4 350,7 = 4 350,7); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2002-12-31",
+        "value": 2230561.96,
+        "change": 6084.37,
+        "change_percent": 0.27,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2002 г.",
+            "file": "ZDBRB-2002.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2877/zakon_za_budgeta_2002.pdf",
+            "amount": 4362.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 111 от 28.12.2001 г.",
+              "issue": 111,
+              "extraordinary": false,
+              "date": "2001-12-28",
+              "page": 10,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142390&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "2. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 4 362,6 = 4 362,6); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2003-12-31",
+        "value": 2330212.75,
+        "change": 99650.79,
+        "change_percent": 4.37,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2003 г.",
+            "file": "ZDBRB-2003.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2878/LBUDGET.pdf",
+            "amount": 4557.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 120 (извънреден) от 29.12.2002 г.",
+              "issue": 120,
+              "extraordinary": true,
+              "date": "2002-12-29",
+              "page": 4,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142392&allowCache=true&openDirectly=false"
+            },
+            "article": 4,
+            "paragraph": 1,
+            "row": "2. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 4 557,5 = 4 557,5); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2004-12-31",
+        "value": 2480839.34,
+        "change": 150626.59,
+        "change_percent": 6.26,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2004 г.",
+            "file": "ZDBRB-2004.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2879/BUDGET20.pdf",
+            "amount": 4852.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 114 от 30.12.2003 г.",
+              "issue": 114,
+              "extraordinary": false,
+              "date": "2003-12-30",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=124338",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124554&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "2. Администрация на президентството",
+            "column": "Разходи",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 4 852,1 = 4 852,1); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2005-12-31",
+        "value": 2729276.06,
+        "change": 248436.72,
+        "change_percent": 9.54,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2005 г.",
+            "file": "ZDBRB-2005.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2880/Budjet_zakon2005.pdf",
+            "amount": 5338,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 115 от 30.12.2004 г.",
+              "issue": 115,
+              "extraordinary": false,
+              "date": "2004-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=18017",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "2. Администрация на президентството",
+            "column": "Разходи",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 5 338,0 = 5 338,0); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2006-12-31",
+        "value": 2860166.78,
+        "change": 130890.72,
+        "change_percent": 4.68,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2006 г.",
+            "file": "ZDBRB-2006.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2881/DB-2006+g+ot+NS-1.pdf",
+            "amount": 5594,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 105 (извънреден) от 29.12.2005 г.",
+              "issue": 105,
+              "extraordinary": true,
+              "date": "2005-12-29",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=1224",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81295&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "2. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 9,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 5 594,0 = 5 594,0); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2007-12-31",
+        "value": 2933792.81,
+        "change": 73626.03,
+        "change_percent": 2.54,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2007 г.",
+            "file": "ZDBRB-2007.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/2882/Zakon+2007+DV108.pdf",
+            "amount": 5738,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 от 29.12.2006 г.",
+              "issue": 108,
+              "extraordinary": false,
+              "date": "2006-12-29",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3060",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77130&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "2. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "приходи + субсидия = разходи (0 + 5 738,0 = 5 738,0); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2008-12-31",
+        "value": 3473717.04,
+        "change": 539924.23,
+        "change_percent": 16.85,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2008 г.",
+            "file": "ZDBRB-2008.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/4424/%09%09ZDBudget+2008.pdf%09%09",
+            "amount": 6794,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 31,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4615",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "1. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 6 794,0 = 6 794,0); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ],
+        "comment": "Ръст от 5 738,0 на 6 794,0 хил. лв. (+1 056,0, +18,4%) спрямо 2007 г. Законът дава само общата сума на реда по чл. 6, ал. 1, изцяло покрита от субсидия от централния бюджет, затова не може да се каже кои разходи растат. Причината не е потвърдена."
+      },
+      {
+        "date": "2009-12-31",
+        "value": 3657782.12,
+        "change": 184065.08,
+        "change_percent": 5.16,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2009 г.",
+            "file": "ZDBRB-2009.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/6138/%09%09Darjaven+budget+2009.pdf%09%09",
+            "amount": 7154,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 110 от 30.12.2008 г.",
+              "issue": 110,
+              "extraordinary": false,
+              "date": "2008-12-30",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13763",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60401&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "1. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 7 154,0 = 7 154,0); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2010-12-31",
+        "value": 2140063.3,
+        "change": -1517718.82,
+        "change_percent": -52.35,
+        "sources": [
+          {
+            "title": "Закон за изменение и допълнение на Закона за държавния бюджет на Република България за 2010 г.",
+            "file": "ZIDZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8206/ZID+2010.pdf",
+            "amount": 4185.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 56 от 23.07.2010 г.",
+              "issue": 56,
+              "extraordinary": false,
+              "date": "2010-07-23",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=34857",
+              "issueUrl": null
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "1 Администрация на президента",
+            "column": "Разходи",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "приходи + субсидия = разходи (0 + 4 185,6 = 4 185,6); колоните „Приходи“ и „Трансфери (нето)“ на реда са празни"
+            }
+          },
+          {
+            "title": "Закон за държавния бюджет на Република България за 2010 г.",
+            "file": "ZDBRB-2010.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/7558/ZDB+2010.pdf",
+            "amount": 5232,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 15.12.2009 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2009-12-15",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=27579",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=84713&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "1. Администрация на президента",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 5 232,0 = 5 232,0); колоните „Приходи“ и „Трансфери“ на реда са празни"
+            }
+          }
+        ],
+        "comment": "Приетата сума от 5 232,0 хил. лв. (ДВ, бр. 99 от 15.12.2009 г., чл. 6, ал. 1, ред 1, стр. 7) е изменена на 4 185,6 хил. лв. с § 4, т. 1 от Закона за изменение и допълнение на Закона за държавния бюджет за 2010 г. (ДВ, бр. 56 от 23.07.2010 г., стр. 5). Намалението е 1 046,4 хил. лв., точно 20 на сто от приетата сума; администрацията няма собствени приходи, затова с толкова пада и субсидията от централния бюджет. Спадът спрямо 2009 г. е 2 968,4 хил. лв. (−41,5%; по приетия закон 1 922,0 хил. лв., −26,9%). Причината не е посочена в закона и не е потвърдена."
+      },
+      {
+        "date": "2011-12-31",
+        "value": 2140267.81,
+        "change": 204.51,
+        "change_percent": 0.01,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2011 г.",
+            "file": "ZDBRB-2011.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/8842/2011.pdf",
+            "amount": 4186,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 17.12.2010 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2010-12-17",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41460",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=96065&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "1 Администрация на президента",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "приходи + субсидия = разходи (0 + 4 186,0 = 4 186,0); колоните „Приходи“ и „Трансфери (нето)“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2012-12-31",
+        "value": 2114703.22,
+        "change": -25564.59,
+        "change_percent": -1.2,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2012 г.",
+            "file": "ZDBRB-2012.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/10270/ZDB+2012+-+DV99.pdf",
+            "amount": 4136,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 16.12.2011 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2011-12-16",
+              "page": 27,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=59467",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=113175&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "1 Администрация на президента",
+            "column": "Разходи",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "приходи + субсидия = разходи (0 + 4 136,0 = 4 136,0); колоните „Приходи“ и „Трансфери (нето)“ на реда са празни"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2013-12-31",
+        "value": 3239545.36,
+        "change": 1124842.14,
+        "change_percent": 42.02,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2013 г.",
+            "file": "ZDBRB-2013.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/11810/ZDB+2013-DV+102.pdf",
+            "amount": 6336,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 21.12.2012 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2012-12-21",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=71189",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124988&allowCache=true&openDirectly=false"
+            },
+            "article": 6,
+            "paragraph": 1,
+            "row": "1 Администрация на президента",
+            "column": "Разходи",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "приходи + субсидия = разходи (0 + 6 336,0 = 6 336,0); колоните „Приходи“ и „Трансфери (нето)“ на реда са празни"
+            }
+          }
+        ],
+        "comment": "Ръст от 4 136,0 на 6 336,0 хил. лв. (+2 200,0, +53,2%) спрямо 2012 г. Законът дава само общата сума на реда по чл. 6, ал. 1, изцяло покрита от субсидия от централния бюджет, и не посочва за какво е увеличението. През 2014 г. сумата пада на 5 569,0 хил. лв. Причината не е потвърдена."
+      },
+      {
+        "date": "2014-12-31",
+        "value": 2847384.49,
+        "change": -392160.87,
+        "change_percent": -12.89,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2014 г.",
+            "file": "ZDBRB-2014.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/13667/ZAKON_za_dyrjavniq_budjet_na_Republika_Bylgariq_za_2014.pdf",
+            "amount": 5569,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 109 от 20.12.2013 г.",
+              "issue": 109,
+              "extraordinary": false,
+              "date": "2013-12-20",
+              "page": 14,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=81175",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142327&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 5 569,0 + 5 569,0 = 0); текущи + капиталови = II (5 316,0 + 253,0 = 5 569,0); III = III.1 (5 569,0)"
+            }
+          }
+        ],
+        "note": "Сумата в чл. 5 не е изменяна. Законът за изменение и допълнение на Закона за бюджета на НЗОК за 2014 г. (ДВ, бр. 67 от 12.08.2014 г., § 3, т. 2, стр. 2) пренаписва чл. 55: разходите по чл. 4–46 се утвърждават в размер 90 на сто. По приложение № 7а (стр. 3) сумата по чл. 55, ал. 2 за Администрацията на президента е 544 450 лв., от които 266 000 лв. (т. 1) отиват като допълнителен трансфер за НЗОК чрез намаление на бюджетното взаимоотношение на администрацията с централния бюджет, а останалите се предоставят, ако дефицитът по държавния бюджет не бъде превишен.",
+        "comment": "Спад от 6 336,0 на 5 569,0 хил. лв. (−767,0, −12,1%) спрямо 2013 г. От 2014 г. президентската администрация има собствен член в закона (чл. 5): текущите разходи са 5 316,0 хил. лв., а капиталовите 253,0 хил. лв. За 2013 г. законът дава само общата сума, затова не може да се каже кои разходи намаляват. Причината не е потвърдена."
+      },
+      {
+        "date": "2015-12-31",
+        "value": 3093315.88,
+        "change": 245931.39,
+        "change_percent": 8.28,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2015 г.",
+            "file": "ZDBRB-2015.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/15568/Zakon+za+durjaven+budget+2015.pdf",
+            "amount": 6050,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 107 от 24.12.2014 г.",
+              "issue": 107,
+              "extraordinary": false,
+              "date": "2014-12-24",
+              "page": 29,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=90900",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165335&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 8,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 6 050,0 + 6 050,0 = 0); текущи + капиталови = II (5 820,0 + 230,0 = 6 050,0); III = III.1 (6 050,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2016-12-31",
+        "value": 3093315.88,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2016 г.",
+            "file": "ZDBRB-2016.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/17315/ZDB2016.pdf",
+            "amount": 6050,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 96 (извънреден) от 9.12.2015 г.",
+              "issue": 96,
+              "extraordinary": true,
+              "date": "2015-12-09",
+              "page": 6,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99252",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=203078&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 6 050,0 + 6 050,0 = 0); текущи + капиталови = II (5 820,0 + 230,0 = 6 050,0); III = III.1 (6 050,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2017-12-31",
+        "value": 3128083.73,
+        "change": 34767.85,
+        "change_percent": 1.12,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2017 г.",
+            "file": "ZDBRB-2017.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/19036/Zakon+DBRB+2017.pdf",
+            "amount": 6118,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 9.12.2016 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2016-12-09",
+              "page": 42,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109996",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 6 118,0 + 6 118,0 = 0); текущи + капиталови = II (5 918,0 + 200,0 = 6 118,0); III = III.1 (6 118,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2018-12-31",
+        "value": 3409294.26,
+        "change": 281210.53,
+        "change_percent": 8.6,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2018 г.",
+            "file": "ZDBRB-2018.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/35940/ZDB2018.pdf",
+            "amount": 6668,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 12.12.2017 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2017-12-12",
+              "page": 24,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120521",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=284100&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 6 668,0 + 6 668,0 = 0); текущи + капиталови = II (6 468,0 + 200,0 = 6 668,0); III = III.1 (6 668,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2019-12-31",
+        "value": 3746235.61,
+        "change": 336941.35,
+        "change_percent": 9.42,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2019 г.",
+            "file": "ZDBRB-2019.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/39412/ZDBRB+2019.pdf",
+            "amount": 7327,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 103 (извънреден) от 13.12.2018 г.",
+              "issue": 103,
+              "extraordinary": true,
+              "date": "2018-12-13",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132563",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326980&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 7 327,0 + 7 327,0 = 0); текущи + капиталови = II (7 127,0 + 200,0 = 7 327,0); III = III.1 (7 327,0)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2020-12-31",
+        "value": 4155013.47,
+        "change": 408777.86,
+        "change_percent": 10.35,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2020 г.",
+            "file": "ZDBRB-2020.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/45899/Zakon+Budget+2020.pdf",
+            "amount": 8126.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 100 от 20.12.2019 г.",
+              "issue": 100,
+              "extraordinary": false,
+              "date": "2019-12-20",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143562",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=368368&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 6,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "I − II + III = IV (0 − 8 126,5 + 8 126,5 = 0); текущи + капиталови = II (7 926,5 + 200,0 = 8 126,5); III = III.1 (8 126,5); Σ ал. 2 = II (8 126,5)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2021-12-31",
+        "value": 4589611.57,
+        "change": 434598.1,
+        "change_percent": 9.94,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2021 г.",
+            "file": "ZDBRB-2021.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/46095/ZDB+2021.pdf",
+            "amount": 8976.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 104 от 8.12.2020 г.",
+              "issue": 104,
+              "extraordinary": false,
+              "date": "2020-12-08",
+              "page": 8,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154110",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414666&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 8 976,5 + 8 976,5 = 0); текущи + капиталови = II (8 776,5 + 200,0 = 8 976,5); III = III.1 (8 976,5); Σ ал. 2 = II (8 976,5)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2022-12-31",
+        "value": 4877008.74,
+        "change": 287397.17,
+        "change_percent": 6.07,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2022 г.",
+            "file": "ZDBRB-2022.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/51091/18_22-ZDBRB-2022.pdf",
+            "amount": 9538.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 18 от 4.03.2022 г.",
+              "issue": 18,
+              "extraordinary": false,
+              "date": "2022-03-04",
+              "page": 38,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=170229",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false"
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 9 538,6 + 9 538,6 = 0); текущи + капиталови = II (8 951,8 + 586,8 = 9 538,6); III = III.1 (9 538,6); Σ ал. 2 = II (9 538,6)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2023-12-31",
+        "value": 5543528.83,
+        "change": 666520.09,
+        "change_percent": 12.79,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2023 г.",
+            "file": "ZDBRB-2023.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/55662/ZDBRB2023%2C+DB.66.pdf",
+            "amount": 10842.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 66 от 1.08.2023 г.",
+              "issue": 66,
+              "extraordinary": false,
+              "date": "2023-08-01",
+              "page": 70,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=198020",
+              "issueUrl": null
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 9,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 10 842,2 + 10 842,2 = 0); текущи + капиталови = II (10 642,2 + 200,0 = 10 842,2); III = III.1 (10 842,2); Σ ал. 2 = II (10 842,2)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2024-12-31",
+        "value": 5481458,
+        "change": -62070.83,
+        "change_percent": -1.13,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2024 г.",
+            "file": "ZDBRB-2024.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/57073/ZDB2024.pdf",
+            "amount": 10720.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 108 (извънреден) от 30.12.2023 г.",
+              "issue": 108,
+              "extraordinary": true,
+              "date": "2023-12-30",
+              "page": 9,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
+              "issueUrl": null
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 9,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 10 720,8 + 10 720,8 = 0); текущи + капиталови = II (10 720,8 + 0, редът „Капиталови разходи“ е празен = 10 720,8); III = III.1 (10 720,8); Σ ал. 2 = II (10 720,8)"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2025-12-31",
+        "value": 7072853.98,
+        "change": 1591395.98,
+        "change_percent": 25.35,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2025 г.",
+            "file": "ZDBRB-2025.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/60901/ZDBRB+2025.pdf",
+            "amount": 13833.3,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 26 (извънреден) от 27.03.2025 г.",
+              "issue": 26,
+              "extraordinary": true,
+              "date": "2025-03-27",
+              "page": 5,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
+              "issueUrl": null
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 5,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 13 833,3 + 13 833,3 = 0); текущи + капиталови = II (13 523,1 + 310,2 = 13 833,3); III = III.1 (13 833,3); Σ ал. 2 = II (13 833,3)"
+            }
+          }
+        ],
+        "comment": "Ръст от 10 720,8 на 13 833,3 хил. лв. (+3 112,5, +29,0%) спрямо 2024 г. Текущите разходи растат от 10 720,8 на 13 523,1 хил. лв. (+2 802,3), от които персоналът от 8 134,8 на 9 837,1 хил. лв. (+1 702,3); капиталовите разходи са 310,2 хил. лв., при празен ред за 2024 г. Законът не посочва причината, затова тя не е потвърдена."
+      },
+      {
+        "date": "2026-12-31",
+        "value": 6595100,
+        "change": -477753.98,
+        "change_percent": -6.99,
+        "sources": [
+          {
+            "title": "Закон за държавния бюджет на Република България за 2026 г.",
+            "file": "ZDBRB-2026.pdf",
+            "fileUrl": "https://www.minfin.bg/upload/64609/ZDB-2026.pdf",
+            "amount": 6595.1,
+            "amountUnit": "хил. евро",
+            "gazette": {
+              "citation": "ДВ, бр. 69 от 31.07.2026 г.",
+              "issue": 69,
+              "extraordinary": false,
+              "date": "2026-07-31",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245041",
+              "issueUrl": null
+            },
+            "article": 5,
+            "paragraph": 1,
+            "row": "II. РАЗХОДИ",
+            "column": "Сума",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "I − II + III = IV (0 − 6 595,1 + 6 595,1 = 0); текущи + капиталови = II (6 423,8 + 171,3 = 6 595,1); III = III.1 (6 595,1); Σ ал. 2 = II (6 595,1)"
+            }
+          }
+        ]
+      }
+    ]
   }
 ]
