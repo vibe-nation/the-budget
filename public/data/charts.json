@@ -53895,5 +53895,1633 @@
         ]
       }
     ]
+  },
+  {
+    "id": "nzok-hospital-care-eur",
+    "name": "Болнична помощ (НЗОК)",
+    "sources": [
+      {
+        "name": {
+          "en": "National Health Insurance Fund Budget Acts, 2003–2026 (adopted payments, State Gazette)",
+          "bg": "Закони за бюджета на Националната здравноосигурителна каса, 2003–2026 г. (приети плащания, „Държавен вестник“)"
+        },
+        "dataset_id": "ZBNZOK",
+        "url": ["https://dv.parliament.bg/DVWeb/broeveList.faces"]
+      }
+    ],
+    "dataset": {
+      "id": "ZBNZOK",
+      "label": {
+        "en": "National Health Insurance Fund Budget Act",
+        "bg": "Закон за бюджета на Националната здравноосигурителна каса"
+      },
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        },
+        "institution": {
+          "code": "NZOK",
+          "label": {
+            "en": "National Health Insurance Fund",
+            "bg": "Национална здравноосигурителна каса"
+          }
+        },
+        "indicator": {
+          "code": "HOSPITAL_CARE",
+          "label": {
+            "en": "Adopted health insurance payments for hospital care",
+            "bg": "Приети здравноосигурителни плащания за болнична медицинска помощ"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "startsOff": true,
+      "wholeYear": true
+    },
+    "data": [
+      {
+        "date": "2003-12-31",
+        "value": 102258376.24,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2003 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142384&allowCache=true&openDirectly=false",
+            "amount": 200000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 119 от 27.12.2002 г.",
+              "issue": 119,
+              "extraordinary": false,
+              "date": "2002-12-27",
+              "page": 17,
+              "actUrl": null,
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=142384&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. Болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 17,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2004-12-31",
+        "value": 132817576.17,
+        "change": 30559199.93,
+        "change_percent": 26,
+        "sources": [
+          {
+            "title": "Закон за изменение на Закона за бюджета на Националната здравноосигурителна каса за 2004 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false",
+            "amount": 259768600,
+            "amountUnit": "лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 115 от 30.12.2004 г.",
+              "issue": 115,
+              "extraordinary": false,
+              "date": "2004-12-30",
+              "page": 2,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=18026",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „д“: т. 1.5.6",
+            "column": "текст",
+            "filePage": 2,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2004 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124554&allowCache=true&openDirectly=false",
+            "amount": 245105200,
+            "amountUnit": "лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 114 от 30.12.2003 г.",
+              "issue": 114,
+              "extraordinary": false,
+              "date": "2003-12-30",
+              "page": 43,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=124343",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124554&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. – за болнична медицинска помощ",
+            "column": "Сума",
+            "filePage": 43,
+            "checks": {
+              "file": true,
+              "gazetteAct": false,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 245 105 200 лв. Изменението му (ДВ, бр. 115 от 2004 г.) ги увеличава на 259 768 600 лв."
+      },
+      {
+        "date": "2005-12-31",
+        "value": 191785584.64,
+        "change": 58968008.47,
+        "change_percent": 36.33,
+        "sources": [
+          {
+            "title": "Закон за изменение на Закона за бюджета на Националната здравноосигурителна каса за 2005 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81298&allowCache=true&openDirectly=false",
+            "amount": 375100000,
+            "amountUnit": "лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 20.12.2005 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2005-12-20",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=1153",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81298&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „д“: т. 1.5.6",
+            "column": "текст",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2005 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false",
+            "amount": 295100000,
+            "amountUnit": "лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 115 от 30.12.2004 г.",
+              "issue": 115,
+              "extraordinary": false,
+              "date": "2004-12-30",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=18016",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=83391&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. – за болнична медицинска помощ",
+            "column": "Сума",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 295 100 000 лв. Изменението му (ДВ, бр. 102 от 2005 г.) ги увеличава на 375 100 000 лв."
+      },
+      {
+        "date": "2006-12-31",
+        "value": 314133641.47,
+        "change": 122348056.83,
+        "change_percent": 48.37,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2006 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81298&allowCache=true&openDirectly=false",
+            "amount": 614392,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 20.12.2005 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2005-12-20",
+              "page": 21,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=1164",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=81298&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума",
+            "filePage": 21,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "comment": "Редът расте от 375 100,0 хил. лв. за 2005 г. (след изменението) на 614 392 хил. лв. Законът не посочва причина и тя не е потвърдена."
+      },
+      {
+        "date": "2007-12-31",
+        "value": 389811997.98,
+        "change": 75678356.51,
+        "change_percent": 21.5,
+        "sources": [
+          {
+            "title": "Закон за изменение на Закона за бюджета на Националната здравноосигурителна каса за 2007 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=57013&allowCache=true&openDirectly=false",
+            "amount": 762406,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 27.11.2007 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2007-11-27",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4451",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=57013&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „з“: т. 1.5.6",
+            "column": "текст",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2007 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77136&allowCache=true&openDirectly=false",
+            "amount": 680206,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 105 от 22.12.2006 г.",
+              "issue": 105,
+              "extraordinary": false,
+              "date": "2006-12-22",
+              "page": 110,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3008",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=77136&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. – здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 110,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 680 206 хил. лв. Изменението му (ДВ, бр. 98 от 2007 г.) ги увеличава на 762 406 хил. лв."
+      },
+      {
+        "date": "2008-12-31",
+        "value": 401658119.57,
+        "change": 11846121.59,
+        "change_percent": 2.99,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2008 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false",
+            "amount": 785575,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 113 от 28.12.2007 г.",
+              "issue": 113,
+              "extraordinary": false,
+              "date": "2007-12-28",
+              "page": 24,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4613",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=48881&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 24,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2009-12-31",
+        "value": 476233619.49,
+        "change": 74575499.92,
+        "change_percent": 16.99,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2009 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60382&allowCache=true&openDirectly=false",
+            "amount": 931432,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 109 от 23.12.2008 г.",
+              "issue": 109,
+              "extraordinary": false,
+              "date": "2008-12-23",
+              "page": 21,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=13583",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=60382&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 21,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2010-12-31",
+        "value": 519949075.33,
+        "change": 43715455.84,
+        "change_percent": 8.78,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2011 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=95686&allowCache=true&openDirectly=false",
+            "amount": 1016932,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 14.12.2010 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2010-12-14",
+              "page": 37,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41232",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=95686&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 10, т. 1, б. „д“: ред 1.5.6",
+            "column": "текст",
+            "filePage": 37,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за изменение и допълнение на Закона за бюджета на Националната здравноосигурителна каса за 2010 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=89801&allowCache=true&openDirectly=false",
+            "amount": 886932,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 62 от 10.08.2010 г.",
+              "issue": 62,
+              "extraordinary": false,
+              "date": "2010-08-10",
+              "page": 10,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=35520",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=89801&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „б“, „дд“: ред 1.5.6",
+            "column": "текст",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2010 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=84713&allowCache=true&openDirectly=false",
+            "amount": 708932,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 15.12.2009 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2009-12-15",
+              "page": 79,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=27581",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=84713&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 79,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 708 932 хил. лв. Изменението му (ДВ, бр. 62 от 2010 г.) ги увеличава на 886 932 хил. лв. Изменението му (ДВ, бр. 98 от 2010 г.) ги увеличава на 1 016 932 хил. лв."
+      },
+      {
+        "date": "2011-12-31",
+        "value": 489827848.02,
+        "change": -30121227.31,
+        "change_percent": -5.97,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2011 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=95686&allowCache=true&openDirectly=false",
+            "amount": 958020,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 14.12.2010 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2010-12-14",
+              "page": 36,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41232",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=95686&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 36,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2012-12-31",
+        "value": 597636808.93,
+        "change": 107808960.91,
+        "change_percent": 19.83,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2012 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=113175&allowCache=true&openDirectly=false",
+            "amount": 1168876,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 16.12.2011 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2011-12-16",
+              "page": 7,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=59424",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=113175&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.5.6. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 7,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "comment": "Редът включва и лекарствената терапия при злокачествени заболявания (подред 1.5.6.5)."
+      },
+      {
+        "date": "2013-12-31",
+        "value": 621992197.69,
+        "change": 24355388.76,
+        "change_percent": 3.99,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2014 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=141369&allowCache=true&openDirectly=false",
+            "amount": 1216511,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 106 от 10.12.2013 г.",
+              "issue": 106,
+              "extraordinary": false,
+              "date": "2013-12-10",
+              "page": 23,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=80850",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=141369&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 15, т. 1, б. „е“: ред 1.1.3.7",
+            "column": "текст",
+            "filePage": 23,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2013 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124824&allowCache=true&openDirectly=false",
+            "amount": 1189511,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 101 от 18.12.2012 г.",
+              "issue": 101,
+              "extraordinary": false,
+              "date": "2012-12-18",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=71094",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=124824&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 1 189 511 хил. лв. Изменението му (ДВ, бр. 106 от 2013 г.) ги увеличава на 1 216 511 хил. лв.",
+        "comment": "Редът включва и лекарствената терапия при злокачествени заболявания: 90 000 хил. лв. (подред 1.1.3.7.4, стр. 3)."
+      },
+      {
+        "date": "2014-12-31",
+        "value": 647872258.84,
+        "change": 25880061.15,
+        "change_percent": 4.08,
+        "sources": [
+          {
+            "title": "Закон за изменение и допълнение на Закона за бюджета на Националната здравноосигурителна каса за 2014 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=163674&allowCache=true&openDirectly=false",
+            "amount": 1267128,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 28.11.2014 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2014-11-28",
+              "page": 13,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=90170",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=163674&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 1, б. „к“: ред 1.1.3.8",
+            "column": "текст",
+            "filePage": 13,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за изменение и допълнение на Закона за бюджета на Националната здравноосигурителна каса за 2014 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=159296&allowCache=true&openDirectly=false",
+            "amount": 1217128,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 67 от 12.08.2014 г.",
+              "issue": 67,
+              "extraordinary": false,
+              "date": "2014-08-12",
+              "page": 2,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=87153",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=159296&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „ж“: ред 1.1.3.8",
+            "column": "текст",
+            "filePage": 2,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2014 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=141369&allowCache=true&openDirectly=false",
+            "amount": 1017128,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 106 от 10.12.2013 г.",
+              "issue": 106,
+              "extraordinary": false,
+              "date": "2013-12-10",
+              "page": 20,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=80850",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=141369&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.8. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 20,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 1 017 128 хил. лв. Изменението му (ДВ, бр. 67 от 2014 г.) ги увеличава на 1 217 128 хил. лв. Изменението му (ДВ, бр. 98 от 2014 г.) ги увеличава на 1 267 128 хил. лв.",
+        "comment": "От 2014 г. лекарствената терапия при злокачествени заболявания е извън този ред, на отделен ред 1.1.3.7: 145 000 хил. лв. по приетия закон и 185 000 хил. лв. след измененията."
+      },
+      {
+        "date": "2015-12-31",
+        "value": 655944535.06,
+        "change": 8072276.22,
+        "change_percent": 1.24,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2015 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165335&allowCache=true&openDirectly=false",
+            "amount": 1282916,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 107 от 24.12.2014 г.",
+              "issue": 107,
+              "extraordinary": false,
+              "date": "2014-12-24",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=90898",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=165335&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.8. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2016-12-31",
+        "value": 686829632.43,
+        "change": 30885097.37,
+        "change_percent": 4.6,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2016 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=204299&allowCache=true&openDirectly=false",
+            "amount": 1343322,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 15.12.2015 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2015-12-15",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99250",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=204299&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2017-12-31",
+        "value": 745222693.18,
+        "change": 58393060.75,
+        "change_percent": 8.16,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2017 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false",
+            "amount": 1457528.9,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 9.12.2016 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2016-12-09",
+              "page": 14,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109994",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 14,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2018-12-31",
+        "value": 932883072.66,
+        "change": 187660379.48,
+        "change_percent": 22.37,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2018 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=285018&allowCache=true&openDirectly=false",
+            "amount": 1824560.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 101 от 19.12.2017 г.",
+              "issue": 101,
+              "extraordinary": false,
+              "date": "2017-12-19",
+              "page": 14,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120930",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=285018&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 14,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2019-12-31",
+        "value": 1023332498.22,
+        "change": 90449425.56,
+        "change_percent": 9.25,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2019 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326600&allowCache=true&openDirectly=false",
+            "amount": 2001464.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 11.12.2018 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2018-12-11",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132509",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326600&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2020-12-31",
+        "value": 1149017348.13,
+        "change": 125684849.91,
+        "change_percent": 11.57,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2020 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=367712&allowCache=true&openDirectly=false",
+            "amount": 2247282.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 17.12.2019 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2019-12-17",
+              "page": 4,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143519",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=367712&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 4,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2021-12-31",
+        "value": 1359763118.47,
+        "change": 210745770.34,
+        "change_percent": 16.8,
+        "sources": [
+          {
+            "title": "Закон за изменение и допълнение на Закона за бюджета на Националната здравноосигурителна каса за 2021 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=453943&allowCache=true&openDirectly=false",
+            "amount": 2659465.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 77 от 16.09.2021 г.",
+              "issue": 77,
+              "extraordinary": false,
+              "date": "2021-09-16",
+              "page": 10,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=162062",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=453943&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „б“: ред 1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2021 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414278&allowCache=true&openDirectly=false",
+            "amount": 2645000.5,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 103 от 4.12.2020 г.",
+              "issue": 103,
+              "extraordinary": false,
+              "date": "2020-12-04",
+              "page": 11,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154059",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414278&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 11,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 2 645 000,5 хил. лв. Изменението му (ДВ, бр. 77 от 2021 г.) ги увеличава на 2 659 465,5 хил. лв."
+      },
+      {
+        "date": "2022-12-31",
+        "value": 1427424980.7,
+        "change": 67661862.23,
+        "change_percent": 4.86,
+        "sources": [
+          {
+            "title": "Закон за изменение на Закона за бюджета на Националната здравноосигурителна каса за 2022 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=506403&allowCache=true&openDirectly=false",
+            "amount": 2791800.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 52 от 5.07.2022 г.",
+              "issue": 52,
+              "extraordinary": false,
+              "date": "2022-07-05",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=174604",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=506403&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „б“: ред 1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ и плащания с трансфер от централния бюджет",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2022 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false",
+            "amount": 2750899.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 18 от 4.03.2022 г.",
+              "issue": 18,
+              "extraordinary": false,
+              "date": "2022-03-04",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=170129",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ и плащания с трансфер от централния бюджет",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 2 750 899,6 хил. лв. Изменението му (ДВ, бр. 52 от 2022 г.) ги увеличава на 2 791 800,6 хил. лв.",
+        "comment": "Редът включва и плащания с трансфер от централния бюджет по чл. 5: 118 500,0 хил. лв. по приетия закон и 72 255,0 хил. лв. след изменението."
+      },
+      {
+        "date": "2023-12-31",
+        "value": 1589785973.22,
+        "change": 162360992.52,
+        "change_percent": 10.76,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2023 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=197925",
+            "amount": 3109351.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 66 от 1.08.2023 г.",
+              "issue": 66,
+              "extraordinary": false,
+              "date": "2023-08-01",
+              "page": null,
+              "actPage": 34,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=197925",
+              "issueUrl": null
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 1,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2024-12-31",
+        "value": 1826664076.12,
+        "change": 236878102.9,
+        "change_percent": 13.87,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2024 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202042",
+            "amount": 3572644.4,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 106 от 22.12.2023 г.",
+              "issue": 106,
+              "extraordinary": false,
+              "date": "2023-12-22",
+              "page": null,
+              "actPage": 73,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202042",
+              "issueUrl": null
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 1,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2025-12-31",
+        "value": 2124560723.58,
+        "change": 297896647.46,
+        "change_percent": 15.08,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2025 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233618",
+            "amount": 4155279.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 25 от 25.03.2025 г.",
+              "issue": 25,
+              "extraordinary": false,
+              "date": "2025-03-25",
+              "page": null,
+              "actPage": 30,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233618",
+              "issueUrl": null
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 1,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "value": 2341939300,
+        "change": 217378576.42,
+        "change_percent": 9.73,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2026 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=244981",
+            "amount": 2341939.3,
+            "amountUnit": "хил. евро",
+            "gazette": {
+              "citation": "ДВ, бр. 68 от 28.07.2026 г.",
+              "issue": 68,
+              "extraordinary": false,
+              "date": "2026-07-28",
+              "page": null,
+              "actPage": 34,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=244981",
+              "issueUrl": null
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.7. здравноосигурителни плащания за болнична медицинска помощ",
+            "column": "Сума (в хил. евро)",
+            "filePage": 1,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nzok-medicines-eur",
+    "name": "Лекарства (НЗОК)",
+    "sources": [
+      {
+        "name": {
+          "en": "National Health Insurance Fund Budget Acts, 2016–2026 (adopted payments, State Gazette)",
+          "bg": "Закони за бюджета на Националната здравноосигурителна каса, 2016–2026 г. (приети плащания, „Държавен вестник“)"
+        },
+        "dataset_id": "ZBNZOK",
+        "url": ["https://dv.parliament.bg/DVWeb/broeveList.faces"]
+      }
+    ],
+    "dataset": {
+      "id": "ZBNZOK",
+      "label": {
+        "en": "National Health Insurance Fund Budget Act",
+        "bg": "Закон за бюджета на Националната здравноосигурителна каса"
+      },
+      "selection": {
+        "freq": {
+          "code": "A",
+          "label": {
+            "en": "Annual",
+            "bg": "Годишно"
+          }
+        },
+        "institution": {
+          "code": "NZOK",
+          "label": {
+            "en": "National Health Insurance Fund",
+            "bg": "Национална здравноосигурителна каса"
+          }
+        },
+        "indicator": {
+          "code": "MEDICINES",
+          "label": {
+            "en": "Adopted health insurance payments for medicines, medical devices and dietary foods",
+            "bg": "Приети здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни"
+          }
+        }
+      }
+    },
+    "unit": "EUR",
+    "meta": {
+      "startsOff": true,
+      "wholeYear": true
+    },
+    "data": [
+      {
+        "date": "2016-12-31",
+        "value": 383942367.18,
+        "change": 0,
+        "change_percent": 0,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2016 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=204299&allowCache=true&openDirectly=false",
+            "amount": 750926,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 15.12.2015 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2015-12-15",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99250",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=204299&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "comment": "Графиката започва от 2016 г., когато редът за пръв път обединява лекарствата за домашно лечение и лекарствата за злокачествени заболявания, прилагани в болница (210 000 хил. лв., подред 1.1.3.5.1). За 2015 г. те са на два реда: 544 164 и 175 000 хил. лв. (ДВ, бр. 107 от 24.12.2014 г., стр. 4)."
+      },
+      {
+        "date": "2017-12-31",
+        "value": 408303175.63,
+        "change": 24360808.45,
+        "change_percent": 6.15,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2017 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false",
+            "amount": 798571.6,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 98 от 9.12.2016 г.",
+              "issue": 98,
+              "extraordinary": false,
+              "date": "2016-12-09",
+              "page": 14,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109994",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=246702&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 14,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2018-12-31",
+        "value": 511291881.2,
+        "change": 102988705.57,
+        "change_percent": 22.4,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2018 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=285018&allowCache=true&openDirectly=false",
+            "amount": 1000000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 101 от 19.12.2017 г.",
+              "issue": 101,
+              "extraordinary": false,
+              "date": "2017-12-19",
+              "page": 14,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120930",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=285018&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 14,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2019-12-31",
+        "value": 571522064.8,
+        "change": 60230183.6,
+        "change_percent": 11.12,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2019 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326600&allowCache=true&openDirectly=false",
+            "amount": 1117800,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 102 от 11.12.2018 г.",
+              "issue": 102,
+              "extraordinary": false,
+              "date": "2018-12-11",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132509",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=326600&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2020-12-31",
+        "value": 635944841.83,
+        "change": 64422777.03,
+        "change_percent": 10.67,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2020 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=367712&allowCache=true&openDirectly=false",
+            "amount": 1243800,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 99 от 17.12.2019 г.",
+              "issue": 99,
+              "extraordinary": false,
+              "date": "2019-12-17",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143519",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=367712&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2021-12-31",
+        "value": 693823082.78,
+        "change": 57878240.95,
+        "change_percent": 8.71,
+        "sources": [
+          {
+            "title": "Закон за изменение и допълнение на Закона за бюджета на Националната здравноосигурителна каса за 2021 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=453943&allowCache=true&openDirectly=false",
+            "amount": 1357000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 77 от 16.09.2021 г.",
+              "issue": 77,
+              "extraordinary": false,
+              "date": "2021-09-16",
+              "page": 10,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=162062",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=453943&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „б“: ред 1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 10,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2021 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414278&allowCache=true&openDirectly=false",
+            "amount": 1332000,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 103 от 4.12.2020 г.",
+              "issue": 103,
+              "extraordinary": false,
+              "date": "2020-12-04",
+              "page": 11,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154059",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=414278&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 11,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 1 332 000,0 хил. лв. Изменението му (ДВ, бр. 77 от 2021 г.) ги увеличава на 1 357 000,0 хил. лв."
+      },
+      {
+        "date": "2022-12-31",
+        "value": 774838712.98,
+        "change": 81015630.2,
+        "change_percent": 11.03,
+        "sources": [
+          {
+            "title": "Закон за изменение на Закона за бюджета на Националната здравноосигурителна каса за 2022 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=506403&allowCache=true&openDirectly=false",
+            "amount": 1515452.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 52 от 5.07.2022 г.",
+              "issue": 52,
+              "extraordinary": false,
+              "date": "2022-07-05",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=174604",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=506403&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "§ 1, т. 2, б. „б“: ред 1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          },
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2022 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false",
+            "amount": 1510452.8,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 18 от 4.03.2022 г.",
+              "issue": 18,
+              "extraordinary": false,
+              "date": "2022-03-04",
+              "page": 3,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=170129",
+              "issueUrl": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?&idFileAtt=479139&allowCache=true&openDirectly=false"
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 3,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": true,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ],
+        "note": "Законът приема 1 510 452,8 хил. лв. Изменението му (ДВ, бр. 52 от 2022 г.) ги увеличава на 1 515 452,8 хил. лв."
+      },
+      {
+        "date": "2023-12-31",
+        "value": 904357842.96,
+        "change": 129519129.98,
+        "change_percent": 15.43,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2023 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=197925",
+            "amount": 1768770.2,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 66 от 1.08.2023 г.",
+              "issue": 66,
+              "extraordinary": false,
+              "date": "2023-08-01",
+              "page": null,
+              "actPage": 34,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=197925",
+              "issueUrl": null
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 1,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2024-12-31",
+        "value": 1037178435.75,
+        "change": 132820592.79,
+        "change_percent": 13.68,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2024 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202042",
+            "amount": 2028544.7,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 106 от 22.12.2023 г.",
+              "issue": 106,
+              "extraordinary": false,
+              "date": "2023-12-22",
+              "page": null,
+              "actPage": 73,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202042",
+              "issueUrl": null
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 1,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2025-12-31",
+        "value": 1211010721.79,
+        "change": 173832286.04,
+        "change_percent": 15.46,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2025 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233618",
+            "amount": 2368531.1,
+            "amountUnit": "хил. лв.",
+            "gazette": {
+              "citation": "ДВ, бр. 25 от 25.03.2025 г.",
+              "issue": 25,
+              "extraordinary": false,
+              "date": "2025-03-25",
+              "page": null,
+              "actPage": 30,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233618",
+              "issueUrl": null
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. лв.)",
+            "filePage": 1,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "value": 1334348500,
+        "change": 123337778.21,
+        "change_percent": 9.69,
+        "sources": [
+          {
+            "title": "Закон за бюджета на Националната здравноосигурителна каса за 2026 г.",
+            "fileUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=244981",
+            "amount": 1334348.5,
+            "amountUnit": "хил. евро",
+            "gazette": {
+              "citation": "ДВ, бр. 68 от 28.07.2026 г.",
+              "issue": 68,
+              "extraordinary": false,
+              "date": "2026-07-28",
+              "page": null,
+              "actPage": 34,
+              "actUrl": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=244981",
+              "issueUrl": null
+            },
+            "article": 1,
+            "paragraph": 2,
+            "row": "1.1.3.5. здравноосигурителни плащания за лекарствени продукти, медицински изделия и диетични храни за специални медицински цели за домашно лечение…",
+            "column": "Сума (в хил. евро)",
+            "filePage": 1,
+            "checks": {
+              "file": true,
+              "gazetteAct": true,
+              "gazetteIssue": false,
+              "arithmetic": "сборът на редовете под „Здравноосигурителни плащания“ = общата сума на реда"
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

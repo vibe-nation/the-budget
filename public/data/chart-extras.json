@@ -224,6 +224,16 @@
     "perDay": true
   },
   {
+    "chartId": "nzok-hospital-care-eur",
+    "group": "Здравеопазване",
+    "perDay": true
+  },
+  {
+    "chartId": "nzok-medicines-eur",
+    "group": "Здравеопазване",
+    "perDay": true
+  },
+  {
     "chartId": "health-ministry-budget-eur",
     "group": "Здравеопазване",
     "perDay": true
