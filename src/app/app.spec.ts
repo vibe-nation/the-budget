@@ -39,8 +39,8 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const footer = (fixture.nativeElement as HTMLElement).querySelector('app-footer footer');
-    expect(footer?.querySelector('a[href$="/documentation"]')?.textContent).toContain(
-      'Документация',
+    expect(footer?.querySelector('.footer-nav a[href$="/today"]')?.textContent).toContain(
+      'Колко изхарчи държавата днес',
     );
     expect(footer?.querySelector<HTMLAnchorElement>('.footer-github-btn')?.href).toBe(
       'https://github.com/vibe-nation/the-budget',
