@@ -39,9 +39,14 @@ describe('public/data/today.json', () => {
     }
   });
 
+  /* The health fund lists only its two largest payments, so its parts stay below its total. */
+  const PARTLY_LISTED = ['Национална здравноосигурителна каса'];
+
   it('adds the parts of an institution up to its total', () => {
     for (const { name, amount, parts } of rows.filter((row) => row.parts.length)) {
-      expect(parts.reduce((sum, part) => sum + part.amount, 0), name).toBe(amount);
+      const sum = parts.reduce((total, part) => total + part.amount, 0);
+      if (PARTLY_LISTED.includes(name)) expect(sum, name).toBeLessThan(amount);
+      else expect(sum, name).toBe(amount);
     }
   });
 });

@@ -5,7 +5,19 @@
       "name": "Национална здравноосигурителна каса",
       "abbr": "НЗОК",
       "series": "nzok-budget-eur",
-      "lawShort": "ЗБНЗОК"
+      "lawShort": "ЗБНЗОК",
+      "parts": [
+        {
+          "name": "Болнична помощ",
+          "series": "nzok-hospital-care-eur",
+          "lawShort": "ЗБНЗОК"
+        },
+        {
+          "name": "Лекарства",
+          "series": "nzok-medicines-eur",
+          "lawShort": "ЗБНЗОК"
+        }
+      ]
     },
     {
       "name": "Министерство на вътрешните работи",
